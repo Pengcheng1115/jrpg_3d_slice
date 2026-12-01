@@ -1,0 +1,89 @@
+{
+  "id": "int_armor_stand_vox",
+  "glb_file": "int_armor_stand_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    30,
+    51,
+    22
+  ],
+  "voxel_count": 5212,
+  "quad_count": 2044,
+  "used_palette_indices": [
+    0,
+    27,
+    28,
+    36,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "mesh_stats": {
+    "vertices": 8176,
+    "triangles": 4088,
+    "min": [
+      -0.44,
+      0.0,
+      -0.36
+    ],
+    "max": [
+      0.56,
+      2.04,
+      0.28
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.44,
+    0.0,
+    -0.36
+  ],
+  "aabb_max": [
+    0.56,
+    2.04,
+    0.28
+  ],
+  "size_m": [
+    1.0,
+    2.04,
+    0.64
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_armor_stand_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_armor_stand_vox.meta.json",
+  "display_name": "全身骑士亮银板甲与披风展示架",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "armor_stand_body",
+      "role": "solid",
+      "center": [
+        0.04,
+        0.96,
+        0.0
+      ],
+      "size": [
+        0.96,
+        1.92,
+        0.56
+      ],
+      "min": [
+        -0.44,
+        0.0,
+        -0.28
+      ],
+      "max": [
+        0.52,
+        1.92,
+        0.28
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.0605
+}

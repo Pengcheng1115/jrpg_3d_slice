@@ -1,0 +1,85 @@
+{
+  "id": "r22_plaza_stone_flowerbed",
+  "glb_file": "r22_plaza_stone_flowerbed_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    52,
+    25,
+    44
+  ],
+  "voxel_count": 32368,
+  "quad_count": 4267,
+  "used_palette_indices": [
+    1,
+    2,
+    7,
+    9,
+    10,
+    11,
+    13,
+    15,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    50,
+    52,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 17068,
+    "triangles": 8534,
+    "min": [
+      -1.04,
+      0.0,
+      -0.88
+    ],
+    "max": [
+      1.04,
+      1.0,
+      0.88
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.04,
+    0.0,
+    -0.88
+  ],
+  "aabb_max": [
+    1.04,
+    1.0,
+    0.88
+  ],
+  "size_m": [
+    2.08,
+    1.0,
+    1.76
+  ],
+  "group": "plaza",
+  "zh_name": "雕花暖砂岩石砌花坛",
+  "repair_note": "repaired_r22_plaza_stone_flowerbed",
+  "target_size_m": [
+    2.08,
+    1.0,
+    1.76
+  ]
+}

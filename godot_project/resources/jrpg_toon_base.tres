@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://shaders/jrpg_toon.gdshader" id="1_toon"]
+[ext_resource type="Material" path="res://resources/jrpg_outline_char.tres" id="2_outline"]
+
+[resource]
+render_priority = 0
+next_pass = ExtResource("2_outline")
+shader = ExtResource("1_toon")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/roughness_val = 0.9
+shader_parameter/specular_val = 0.12
+shader_parameter/shadow_min_brightness = 0.54
+shader_parameter/shadow_tint = Color(0.4314, 0.3843, 0.4706, 1)
+shader_parameter/shadow_tint_mix = 0.22
+shader_parameter/rim_power = 4.5
+shader_parameter/rim_intensity = 0.22
+shader_parameter/rim_color = Color(1, 0.9529, 0.8627, 1)
+shader_parameter/emission_color = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 0.0
+shader_parameter/hit_flash = 0.0

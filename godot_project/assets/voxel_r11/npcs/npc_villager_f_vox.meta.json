@@ -1,0 +1,104 @@
+{
+  "id": "npc_villager_f_vox",
+  "glb_file": "npc_villager_f_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    15,
+    40,
+    12
+  ],
+  "voxel_count": 2640,
+  "quad_count": 1095,
+  "used_palette_indices": [
+    0,
+    1,
+    6,
+    7,
+    8,
+    12,
+    13,
+    17,
+    18,
+    24,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    34,
+    35,
+    37,
+    38,
+    42,
+    45,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 4380,
+    "triangles": 2190,
+    "min": [
+      -0.26,
+      0.0,
+      -0.22
+    ],
+    "max": [
+      0.34,
+      1.6,
+      0.26
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.26,
+    0.0,
+    -0.22
+  ],
+  "aabb_max": [
+    0.34,
+    1.6,
+    0.26
+  ],
+  "size_m": [
+    0.6,
+    1.6,
+    0.48
+  ],
+  "category": "npcs",
+  "glb_path": "res://assets/voxel_r11/npcs/npc_villager_f_vox.glb",
+  "meta_path": "res://assets/voxel_r11/npcs/npc_villager_f_vox.meta.json",
+  "facing": "+Z",
+  "rigged": false,
+  "collider_boxes": [
+    {
+      "name": "npc_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.8,
+        0.0
+      ],
+      "size": [
+        0.52,
+        1.6,
+        0.44
+      ],
+      "min": [
+        -0.26,
+        0.0,
+        -0.22
+      ],
+      "max": [
+        0.26,
+        1.6,
+        0.22
+      ]
+    }
+  ],
+  "display_name": "晨风镇花糕姑娘",
+  "role": "女居民/花店糕点姑娘",
+  "target_height_voxels": 40,
+  "max_srgb": 230,
+  "build_time_s": 0.0373
+}

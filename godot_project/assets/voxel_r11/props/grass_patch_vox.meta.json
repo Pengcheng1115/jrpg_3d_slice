@@ -1,0 +1,55 @@
+{
+  "id": "grass_patch_vox",
+  "glb_file": "grass_patch_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    20,
+    12,
+    20
+  ],
+  "voxel_count": 196,
+  "quad_count": 526,
+  "used_palette_indices": [
+    37,
+    38,
+    39,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 2104,
+    "triangles": 1052,
+    "min": [
+      -0.24,
+      0.0,
+      -0.24
+    ],
+    "max": [
+      0.28,
+      0.4,
+      0.28
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.24,
+    0.0,
+    -0.24
+  ],
+  "aabb_max": [
+    0.28,
+    0.4,
+    0.28
+  ],
+  "size_m": [
+    0.52,
+    0.4,
+    0.52
+  ],
+  "category": "props",
+  "display_name": "野草与野花簇",
+  "glb_path": "res://assets/voxel_r11/props/grass_patch_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": []
+}

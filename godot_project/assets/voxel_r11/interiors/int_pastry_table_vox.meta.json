@@ -1,0 +1,101 @@
+{
+  "id": "int_pastry_table_vox",
+  "glb_file": "int_pastry_table_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    55,
+    36,
+    28
+  ],
+  "voxel_count": 12504,
+  "quad_count": 2352,
+  "used_palette_indices": [
+    11,
+    12,
+    17,
+    18,
+    20,
+    24,
+    26,
+    27,
+    28,
+    29,
+    31,
+    34,
+    35,
+    36,
+    37,
+    39,
+    46,
+    47,
+    49,
+    51,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 9408,
+    "triangles": 4704,
+    "min": [
+      -1.06,
+      0.0,
+      -0.52
+    ],
+    "max": [
+      1.06,
+      1.44,
+      0.52
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.06,
+    0.0,
+    -0.52
+  ],
+  "aabb_max": [
+    1.06,
+    1.44,
+    0.52
+  ],
+  "size_m": [
+    2.12,
+    1.44,
+    1.04
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_pastry_table_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_pastry_table_vox.meta.json",
+  "display_name": "烘焙揉面长桌与三层蜂蜜蛋糕塔",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "pastry_table_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "size": [
+        2.12,
+        0.8,
+        1.04
+      ],
+      "min": [
+        -1.06,
+        0.0,
+        -0.52
+      ],
+      "max": [
+        1.06,
+        0.8,
+        0.52
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.1018
+}

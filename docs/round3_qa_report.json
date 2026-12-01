@@ -1,0 +1,337 @@
+{
+  "module": "verifier-r3",
+  "verified_at": "2026-11-18T19:18:23+08:00",
+  "overall_status": "PASS",
+  "project_root": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice",
+  "godot_executable_verified": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe",
+  "godot_version": "4.7.2.stable.official.ed1daf0bf",
+  "red_line_immutability_audit": {
+    "status": "PASS",
+    "terrain_builder_gd": {
+      "actual_path": "godot_project/scripts/visual/terrain_builder.gd",
+      "note": "Brief referenced scripts/world/terrain_builder.gd; actual repo path since Round 2 is scripts/visual/terrain_builder.gd",
+      "last_write_time": "2026-11-18 15:00:04",
+      "length_bytes": 17296,
+      "unmodified_in_round3": true,
+      "passed": true
+    },
+    "jrpg_terrain_4layer_gdshader": {
+      "path": "godot_project/shaders/jrpg_terrain_4layer.gdshader",
+      "last_write_time": "2026-11-18 14:42:01",
+      "length_bytes": 10042,
+      "unmodified_in_round3": true,
+      "passed": true
+    },
+    "grass_field_manager_gd": {
+      "actual_path": "godot_project/scripts/visual/grass_field_manager.gd",
+      "note": "Brief referenced scripts/world/grass_field_manager.gd; actual repo path since Round 2 is scripts/visual/grass_field_manager.gd",
+      "last_write_time": "2026-11-18 14:28:27",
+      "length_bytes": 6450,
+      "unmodified_in_round3": true,
+      "passed": true
+    },
+    "jrpg_grass_multimesh_gdshader": {
+      "path": "godot_project/shaders/jrpg_grass_multimesh.gdshader",
+      "last_write_time": "2026-11-18 14:36:22",
+      "length_bytes": 5659,
+      "unmodified_in_round3": true,
+      "passed": true
+    },
+    "battle_controller_gd": {
+      "path": "godot_project/scripts/battle/battle_controller.gd",
+      "last_write_time": "2026-11-18 16:32:05",
+      "length_bytes": 46021,
+      "unmodified_in_round3": true,
+      "arena_and_combat_verified": "Independent rolling grassland battle arena, CAM_HOME_POS=(0, 2.95, 9.6), right-side allies (baron/aren/lina), left-side enemies (ai_slime_clean, v2_skeleton_mage, v2_skeleton_warrior), turn-based attack/skill/item/defend/limit-break intact",
+      "passed": true
+    },
+    "town_controller_gd_layout_and_dialogue_text": {
+      "path": "godot_project/scripts/town/town_controller.gd",
+      "last_write_time": "2026-11-18 18:08:30",
+      "length_bytes": 42052,
+      "buildings_count_unchanged": 6,
+      "building_ids": ["inn", "blacksmith", "cottage", "bakery", "mayor_house", "windmill"],
+      "npcs_unchanged": {
+        "morris": {"pos": [2.8, 0.0, 6.6], "yaw_deg": 160.0, "lines_count": 4},
+        "mia": {"pos": [12.0, 0.0, 12.8], "yaw_deg": 135.0, "lines_count": 4}
+      },
+      "allowed_round3_edits_only": [
+        "CAM_DISTANCE updated from 6.2 to 8.0 (pitch -28.0 deg, FOV 40.0 deg, yaw locked 0)",
+        "Dialogue smooth close-up push-in (DIALOGUE_CAM_FOV=34.0, FWD=1.58, SIDE=1.82, HEIGHT=1.35, LOOK_HEIGHT=1.02, _is_dialogue_cam_clear raycast)",
+        "Per-line facial expression arrays (morris=[1,0,2,1], mia=[1,0,2,3]) & MaterialStylizer.set_face_expression hooks with reset to 0 on close_dialogue()"
+      ],
+      "passed": true
+    },
+    "doc_guardrails": {
+      "用户要求清单.md": {"last_write_time": "2026-11-18 17:57:02", "untouched": true},
+      "项目状态.md": {"last_write_time": "2026-11-18 17:57:49", "untouched": true}
+    }
+  },
+  "section1_render_aa_camera_audit": {
+    "status": "PASS",
+    "project_godot": {
+      "path": "godot_project/project.godot",
+      "viewport_resolution": "1920x1080",
+      "msaa_3d": 2,
+      "screen_space_aa": 1,
+      "use_taa": false,
+      "passed": true
+    },
+    "scene_environment_gd": {
+      "path": "godot_project/scripts/visual/scene_environment.gd",
+      "runtime_msaa_3d": "Viewport.MSAA_4X",
+      "runtime_screen_space_aa": "Viewport.SCREEN_SPACE_AA_FXAA",
+      "runtime_use_taa": false,
+      "passed": true
+    },
+    "jrpg_toon_gdshader": {
+      "path": "godot_project/shaders/jrpg_toon.gdshader",
+      "three_band_character_shading": true,
+      "lit_smoothstep_ndotl": [0.35, 0.41],
+      "warm_midtone_scale": [0.79, 0.74, 0.70],
+      "shadow_tint_hex": "#6E6278",
+      "shadow_min_brightness_default": 0.58,
+      "rim_light": {"rim_power": 3.3, "rim_band_smoothstep": [0.24, 0.52], "rim_color_hex": "#FFF3DC"},
+      "face_atlas_uv_hook": {
+        "uniforms": ["enable_face_atlas", "face_expr_index"],
+        "gltf_uv_condition": "enable_face_atlas && sample_uv.y > 0.752 && sample_uv.x >= 0.0 && sample_uv.x < 0.25",
+        "uv_shift": "sample_uv.x += float(clamp(face_expr_index, 0, 3)) * 0.25",
+        "textureGrad_used": true
+      },
+      "passed": true
+    },
+    "jrpg_outline_gdshader": {
+      "path": "godot_project/shaders/jrpg_outline.gdshader",
+      "outline_color_hex": "#2A1E1B",
+      "default_outline_width_m": 0.0032,
+      "passed": true
+    },
+    "material_stylizer_gd": {
+      "path": "godot_project/scripts/visual/material_stylizer.gd",
+      "character_and_monster_preset": {
+        "use_three_band": true,
+        "outline_width_m": 0.0032,
+        "rim_power": 3.3,
+        "rim_intensity": 0.36,
+        "shadow_min_brightness_default": 0.58,
+        "shadow_min_brightness_ai": 0.60
+      },
+      "building_outline_m": 0.010,
+      "prop_outline_m": 0.007,
+      "foliage_outline_m": 0.005,
+      "buildings_props_2_band": true,
+      "face_atlas_helpers": ["_detect_row3_4tile_face_uv", "enable_face_atlas", "set_face_expression"],
+      "passed": true
+    },
+    "town_camera_config": {
+      "CAM_DISTANCE": 8.0,
+      "CAM_PITCH_DEG": -28.0,
+      "CAM_FOV": 40.0,
+      "DIALOGUE_CAM_FOV": 34.0,
+      "passed": true
+    }
+  },
+  "binary_glb_audit": {
+    "status": "PASS",
+    "chars_v2": {
+      "v2_aren": {
+        "file": "godot_project/assets/chars_v2/v2_aren.glb",
+        "size_bytes": 4141512,
+        "verts": 4769,
+        "tris": 5832,
+        "bones": 41,
+        "animations": 83,
+        "missing_required_anims": [],
+        "external_uris": [],
+        "embedded_images": [{"name": "tex_v2_aren", "format": "PNG", "width": 2048, "height": 2048, "bytes": 974492}],
+        "uv_tile_check": {"godot_in_tile0": 102, "godot_in_tile1": 0, "tile0_u_range": [0.015, 0.235], "tile0_godot_v_range": [0.765, 0.985]},
+        "passed": true
+      },
+      "v2_lina": {
+        "file": "godot_project/assets/chars_v2/v2_lina.glb",
+        "size_bytes": 4062884,
+        "verts": 5143,
+        "tris": 6590,
+        "bones": 41,
+        "animations": 83,
+        "missing_required_anims": [],
+        "external_uris": [],
+        "embedded_images": [{"name": "tex_v2_lina", "format": "PNG", "width": 2048, "height": 2048, "bytes": 881169}],
+        "uv_tile_check": {"godot_in_tile0": 70, "godot_in_tile1": 0, "tile0_u_range": [0.015, 0.235], "tile0_godot_v_range": [0.765, 0.985]},
+        "passed": true
+      },
+      "v2_baron": {
+        "file": "godot_project/assets/chars_v2/v2_baron.glb",
+        "size_bytes": 4161248,
+        "verts": 5227,
+        "tris": 6116,
+        "bones": 41,
+        "animations": 83,
+        "missing_required_anims": [],
+        "external_uris": [],
+        "embedded_images": [
+          {"name": "tex_v2_baron", "format": "PNG", "width": 2048, "height": 2048, "bytes": 968466},
+          {"name": "weapons_bits_texture", "format": "PNG", "width": 1024, "height": 1024, "bytes": 17508}
+        ],
+        "uv_tile_check": {"godot_in_tile0": 98, "godot_in_tile1": 0, "tile0_u_range": [0.015, 0.235], "tile0_godot_v_range": [0.765, 0.985]},
+        "passed": true
+      },
+      "v2_npc_morris": {
+        "file": "godot_project/assets/chars_v2/v2_npc_morris.glb",
+        "size_bytes": 3999608,
+        "verts": 4480,
+        "tris": 6426,
+        "bones": 41,
+        "animations": 83,
+        "missing_required_anims": [],
+        "external_uris": [],
+        "embedded_images": [{"name": "tex_v2_npc_morris", "format": "PNG", "width": 2048, "height": 2048, "bytes": 842187}],
+        "uv_tile_check": {"godot_in_tile0": 70, "godot_in_tile1": 0, "tile0_u_range": [0.015, 0.235], "tile0_godot_v_range": [0.765, 0.985]},
+        "passed": true
+      },
+      "v2_npc_mia": {
+        "file": "godot_project/assets/chars_v2/v2_npc_mia.glb",
+        "size_bytes": 4125924,
+        "verts": 5318,
+        "tris": 7280,
+        "bones": 41,
+        "animations": 83,
+        "missing_required_anims": [],
+        "external_uris": [],
+        "embedded_images": [
+          {"name": "tex_v2_npc_mia", "format": "PNG", "width": 2048, "height": 2048, "bytes": 910186},
+          {"name": "tiny_treats_texture_1", "format": "PNG", "width": 1024, "height": 1024, "bytes": 20974}
+        ],
+        "uv_tile_check": {"godot_in_tile0": 70, "godot_in_tile1": 0, "tile0_u_range": [0.015, 0.235], "tile0_godot_v_range": [0.765, 0.985]},
+        "passed": true
+      }
+    },
+    "chars_v3_ai_aren": {
+      "file": "godot_project/assets/chars_v3/v3_aren_ai.glb",
+      "size_bytes": 5676568,
+      "verts": 12877,
+      "tris": 17500,
+      "tri_budget_strict": [15000, 20000],
+      "within_tri_budget": true,
+      "bones": 41,
+      "animations": 14,
+      "animation_tracks": ["Idle", "idle", "Walking_A", "walk", "Running_A", "run", "1H_Melee_Attack_Chop", "attack", "Spellcast_Shoot", "cast", "Hit_A", "hit", "Death_A", "death"],
+      "missing_required_anims": [],
+      "external_uris": [],
+      "embedded_images": [
+        {"name": "Aren_AI_Albedo_Native", "format": "PNG", "width": 2048, "height": 2048, "bytes": 4531622},
+        {"name": "knight_texture", "format": "PNG", "width": 1024, "height": 1024, "bytes": 14172}
+      ],
+      "native_hy3dpaint_preservation_check": {
+        "raw_source_glb": "third_party_packs/round3_ai_raw/hunyuan21_aren_2048_raw.glb",
+        "raw_tris": 17200,
+        "raw_rgb_mean": [104.39, 76.4, 54.62],
+        "v3_rgb_mean": [105.12, 77.17, 55.05],
+        "rgb_pixel_correlation_vs_raw_hy3dpaint": [1.0, 1.0, 1.0],
+        "note": "Exact native 2048x2048 UV layout preserved with gentle hue-preserving sRGB shadow toe lift (--shadow-lift 0.22); no Blender 2D projection substitute used."
+      },
+      "metrics_r3_ai_aren_cross_check": {
+        "max_anim_bbox_ratio": 1.0102,
+        "max_anim_bbox_with_sword_ratio": 1.0365,
+        "exploded": false,
+        "zero_weight_verts": 0
+      },
+      "passed": true
+    }
+  },
+  "godot_realtime_verification": {
+    "status": "PASS",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU (Vulkan 1.4.341, Forward+)",
+    "resolution": "1920x1080",
+    "headless_import": {
+      "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --headless --path godot_project --import --quit",
+      "exit_code": 0,
+      "console_errors": 0,
+      "console_warnings": 0,
+      "passed": true
+    },
+    "benchmark_1080p": {
+      "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --benchmark",
+      "exit_code": 0,
+      "console_errors": 0,
+      "console_warnings": 0,
+      "target_min_fps": 60.0,
+      "town": {
+        "duration_s": 5.0,
+        "frames": 1616,
+        "min_fps": 171.8,
+        "avg_fps": 323.0,
+        "max_fps": 668.9,
+        "draw_calls": 579,
+        "primitives": 567622
+      },
+      "battle": {
+        "duration_s": 5.0,
+        "frames": 1183,
+        "min_fps": 169.2,
+        "avg_fps": 236.5,
+        "max_fps": 291.5,
+        "draw_calls": 565,
+        "primitives": 652958
+      },
+      "passed": true
+    },
+    "auto_demo": {
+      "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --auto-demo",
+      "exit_code": 0,
+      "duration_s": 44.47,
+      "console_errors": 0,
+      "console_warnings": 0,
+      "passed": true
+    },
+    "verify_edge": {
+      "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --verify-edge",
+      "exit_code": 0,
+      "console_errors": 0,
+      "console_warnings": 0,
+      "ether_mp_restored": "45/45",
+      "defend_executed": "莉娜 defending=true mp_delta=0",
+      "defeat_modal": "battle_over=true",
+      "returned_to_town_pos": [0.0, 0.0165, -27.0],
+      "returned_to_town_yaw": 3.14159274101257,
+      "passed": true
+    }
+  },
+  "deliverables_and_metrics_audit": {
+    "status": "PASS",
+    "all_images_and_video_frames_visually_inspected_via_read_file": true,
+    "metrics_json_files": {
+      "docs/metrics_r3_render.json": {"size_bytes": 5303, "valid_json": true},
+      "docs/metrics_r3_faces.json": {"size_bytes": 7002, "valid_json": true},
+      "docs/metrics_r3_ai_aren.json": {"size_bytes": 6048, "valid_json": true}
+    },
+    "deliverables_round3": {
+      "sec1_cameras.json": {"size_bytes": 852},
+      "r3_sec1_before_closeup.png": {"width": 1920, "height": 1080, "size_bytes": 1999589, "inspected": true},
+      "r3_sec1_before_town_cam.png": {"width": 1920, "height": 1080, "size_bytes": 2238139, "inspected": true},
+      "r3_sec1_aa_fxaa_vs_taa.png": {"width": 1920, "height": 1080, "size_bytes": 1376103, "inspected": true},
+      "r3_sec1_after_closeup.png": {"width": 1920, "height": 1080, "size_bytes": 2028478, "inspected": true},
+      "r3_sec1_after_town_cam.png": {"width": 1920, "height": 1080, "size_bytes": 2427202, "inspected": true},
+      "r3_sec1_render_before_after.png": {"width": 1920, "height": 1080, "size_bytes": 1468350, "inspected": true},
+      "r3_sec1_camera_8m_and_dialogue_pushin.png": {"width": 1920, "height": 1080, "size_bytes": 2197740, "inspected": true},
+      "r3_sec2_five_characters_face_closeups.png": {"width": 1920, "height": 1080, "size_bytes": 866153, "inspected": true},
+      "r3_sec2_expression_matrix_5x4.png": {"width": 1920, "height": 2200, "size_bytes": 2798256, "inspected": true},
+      "r3_sec2_dialogue_expression_switch.png": {"width": 2448, "height": 1032, "size_bytes": 2228821, "inspected": true},
+      "r3_sec3_aren_gameplay_cam_compare.png": {"width": 1920, "height": 1080, "size_bytes": 2496737, "inspected": true},
+      "r3_sec3_aren_dialogue_closeup_compare.png": {"width": 1920, "height": 1080, "size_bytes": 1960304, "inspected": true},
+      "r3_sec3_aren_walk_attack_demo.mp4": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 60.0,
+        "frames": 600,
+        "duration_s": 10.0,
+        "size_bytes": 19516049,
+        "sample_frames_extracted_and_inspected": [179, 379, 579],
+        "inspected": true
+      }
+    },
+    "non_blocking_notes": [
+      "Section 1 r3_sec1_before_closeup/after_closeup captures were recorded prior to Section 2 face-atlas promotion to isolate the AA + 3-band toon + 0.0032m outline delta; Section 2 and Section 3 deliverables show the promoted 2048x2048 Nano Banana faces and v3_aren_ai together under the final Section 1 rendering pipeline."
+    ]
+  }
+}

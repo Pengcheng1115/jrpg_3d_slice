@@ -1,0 +1,66 @@
+{
+  "id": "int_chandelier_vox",
+  "glb_file": "int_chandelier_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    44,
+    32,
+    44
+  ],
+  "voxel_count": 2842,
+  "quad_count": 3372,
+  "used_palette_indices": [
+    3,
+    12,
+    17,
+    18,
+    24,
+    31,
+    35,
+    36,
+    50,
+    51,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 13488,
+    "triangles": 6744,
+    "min": [
+      -0.8,
+      0.0,
+      -0.8
+    ],
+    "max": [
+      0.8,
+      1.28,
+      0.8
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.8,
+    0.0,
+    -0.8
+  ],
+  "aabb_max": [
+    0.8,
+    1.28,
+    0.8
+  ],
+  "size_m": [
+    1.6,
+    1.28,
+    1.6
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_chandelier_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_chandelier_vox.meta.json",
+  "display_name": "铁艺轮式蜡烛吊灯",
+  "facing": "+Z",
+  "hang_offset_y": 1.28,
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [],
+  "max_srgb": 230,
+  "build_time_s": 0.1126
+}

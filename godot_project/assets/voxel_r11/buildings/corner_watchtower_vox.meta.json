@@ -1,0 +1,93 @@
+{
+  "id": "corner_watchtower_vox",
+  "glb_file": "corner_watchtower_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    95,
+    160,
+    95
+  ],
+  "voxel_count": 646605,
+  "quad_count": 34884,
+  "used_palette_indices": [
+    0,
+    3,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    35,
+    36,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 139536,
+    "triangles": 69768,
+    "min": [
+      -1.9,
+      0.0,
+      -1.9
+    ],
+    "max": [
+      1.9,
+      6.4,
+      1.9
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.9,
+    0.0,
+    -1.9
+  ],
+  "aabb_max": [
+    1.9,
+    6.4,
+    1.9
+  ],
+  "size_m": [
+    3.8,
+    6.4,
+    3.8
+  ],
+  "category": "buildings",
+  "display_name": "四角石砌箭楼瞭望塔",
+  "glb_path": "res://assets/voxel_r11/buildings/corner_watchtower_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "watchtower_shaft",
+      "role": "solid",
+      "center": [
+        0.0,
+        2.04,
+        0.0
+      ],
+      "size": [
+        2.92,
+        4.08,
+        2.92
+      ],
+      "min": [
+        -1.46,
+        0.0,
+        -1.46
+      ],
+      "max": [
+        1.46,
+        4.08,
+        1.46
+      ]
+    }
+  ],
+  "max_srgb": 227,
+  "build_time_s": 0.9715
+}

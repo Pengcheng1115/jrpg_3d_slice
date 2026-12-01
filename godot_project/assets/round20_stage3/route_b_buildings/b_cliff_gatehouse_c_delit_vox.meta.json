@@ -1,0 +1,80 @@
+{
+  "id": "b_cliff_gatehouse_c",
+  "glb_file": "b_cliff_gatehouse_c_delit_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    143,
+    145,
+    103
+  ],
+  "voxel_count": 688967,
+  "quad_count": 41269,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    13,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35,
+    48
+  ],
+  "mesh_stats": {
+    "vertices": 165076,
+    "triangles": 82538,
+    "min": [
+      -2.86,
+      0.0,
+      -2.06
+    ],
+    "max": [
+      2.82,
+      5.8,
+      2.02
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -2.86,
+    0.0,
+    -2.06
+  ],
+  "aabb_max": [
+    2.82,
+    5.8,
+    2.02
+  ],
+  "size_m": [
+    5.68,
+    5.8,
+    4.08
+  ],
+  "source_glb": "scratch/round20_stage3_colab_raw/delit/b_cliff_gatehouse_c_delit.glb",
+  "rigged": false,
+  "timings_sec": {
+    "voxelization_sec": 54.559,
+    "mesh_export_sec": 0.0,
+    "total_sec": 54.56
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "round": 40,
+  "target_m_per_px": 0.0155,
+  "npc_count": 13,
+  "qa_scale_check_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round40\\qa\\r40_npc_vs_hero_scale_check.png",
+  "npcs": {
+    "morris": {
+      "npc_key": "morris",
+      "pipeline": "flow_master",
+      "source_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round40\\gen_raw\\npc_morris_master.jpg",
+      "out_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round40_polish_ch1\\sprites\\chars\\morris_sheet.png",
+      "sheet_size": [
+        1024,
+        512
+      ],
+      "cols": 8,
+      "rows": 4,
+      "cell_px": [
+        128,
+        128
+      ],
+      "nonempty_cells": 32,
+      "total_cells": 32,
+      "target_height_m": 1.68,
+      "front_vis_h_px": 108,
+      "front_top_y": 16,
+      "front_foot_y": 124,
+      "world_pixel_size_m": 0.015556,
+      "head_w_px": 29,
+      "head_w_m": 0.4511,
+      "semi_alpha_px": 0,
+      "min_outline_luma": 45.53,
+      "has_mipmaps": false
+    },
+    "mia": {
+      "npc_key": "mia",
+      "pipeline": "r38_mia_normalized",
+      "source_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round38_heroes\\sprites\\chars\\mia_sheet.png",
+      "out_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round40_polish_ch1\\sprites\\chars\\mia_sheet.png",
+      "sheet_size": [
+        1024,
+        512
+      ],
+      "cols": 8,
+      "rows": 4,
+      "cell_px": [
+        128,
+        128
+      ],
+      "nonempty_cells": 32,
+      "total_cells": 32,
+      "target_height_m": 1.56,
+      "front_vis_h_px": 99,
+      "front_top_y": 25,
+      "front_foot_y": 124,
+      "world_pixel_size_m": 0.015758,
+      "head_w_px": 26,
+      "head_w_m": 0.4097,
+      "semi_alpha_px": 0,
+      "min_outline_luma": 45.63,
+      "has_mipmaps": false
+    },
+    "hawk": {
+      "npc_key": "hawk",
+      "pipeline": "flow_master",
+      "source_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round40\\gen_raw\\npc_hawk_master.jpg",
+      "out_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round40_polish_ch1\\sprites\\chars\\hawk_sheet.png",
+      "sheet_size": [
+        1024,
+        512
+      ],
+      "cols": 8,
+      "rows": 4,
+      "cell_px": [
+        128,
+        128
+      ],
+      "nonempty_cells": 32,
+      "total_cells": 32,
+      "target_height_m": 1.8,
+      "front_vis_h_px": 116,
+      "front_top_y": 8,
+      "front_foot_y": 124,
+      "world_pixel_size_m": 0.015517,
+      "head_w_px": 37,
+      "head_w_m": 0.5741,
+      "semi_alpha_px": 0,
+      "min_outline_luma": 45.79,
+      "has_mipmaps": false
+    },
+    "marta": {
+      "npc_key": "marta",
+      "pipeline": "flow_master",
+      "source_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round40\\gen_raw\\npc_marta_master.jpg",
+      "out_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round40_polish_ch1\\sprites\\chars\\marta_sheet.png",
+      "sheet_size": [
+        1024,
+        512
+      ],
+      "cols": 8,
+      "rows": 4,
+      "cell_px": [
+        128,
+        128
+      ],
+      "nonempty_cells": 32,
+      "total_cells": 32,
+      "target_height_m": 1.62,
+      "front_vis_h_px": 105,
+      "front_top_y": 19,
+      "front_foot_y": 124,
+      "world_pixel_size_m": 0.015429,
+      "head_w_px": 23,
+      "head_w_m": 0.3549,
+      "semi_alpha_px": 0,
+      "min_outline_luma": 45.98,
+      "has_mipmaps": false
+    },
+    "owen": {
+      "npc_key": "owen",
+      "pipeline": "flow_master",
+      "source_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round40\\gen_raw\\npc_owen_master.jpg",
+      "out_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round40_polish_ch1\\sprites\\chars\\owen_sheet.png",
+      "sheet_size": [
+        1024,
+        512
+      ],
+      "cols": 8,
+      "rows": 4,
+      "cell_px": [
+        128,
+        128
+      ],
+      "nonempty_cells": 32,
+      "total_cells": 32,
+      "target_height_m": 1.69,
+      "front_vis_h_px": 109,
+      "front_top_y": 15,
+      "front_foot_y": 124,
+      "world_pixel_size_m": 0.015505,
+      "head_w_px": 28,
+      "head_w_m": 0.4341,
+      "semi_alpha_px": 0,
+      "min_outline_luma": 45.53,
+      "has_mipmaps": false
+    },
+    "clara": {
+      "npc_key": "clara",
+      "pipeline": "flow_master",
+      "source_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round40\\gen_raw\\npc_clara_master.jpg",
+      "out_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round40_polish_ch1\\sprites\\chars\\clara_sheet.png",
+      "sheet_size": [
+        1024,
+        512
+      ],
+      "cols": 8,
+      "rows": 4,
+      "cell_px": [
+        128,
+        128
+      ],
+      "nonempty_cells": 32,
+      "total_cells": 32,
+      "target_height_m": 1.6,
+      "front_vis_h_px": 103,
+      "front_top_y": 21,
+      "front_foot_y": 124,
+      "world_pixel_size_m": 0.015534,
+      "head_w_px": 21,
+      "head_w_m": 0.3262,
+      "semi_alpha_px": 0,
+      "min_outline_luma": 45.6,
+      "has_mipmaps": false
+    },
+    "guard_rain": {
+      "npc_key": "guard_rain",
+      "pipeline": "flow_master",
+      "source_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round40\\gen_raw\\npc_guard_rain_master.jpg",
+      "out_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round40_polish_ch1\\sprites\\chars\\guard_rain_sheet.png",
+      "sheet_size": [
+        1024,
+        512
+      ],
+      "cols": 8,
+      "rows": 4,
+      "cell_px": [
+        128,
+        128
+      ],
+      "nonempty_cells": 32,
+      "total_cells": 32,
+      "target_height_m": 1.74,
+      "front_vis_h_px": 109,
+      "front_top_y": 15,
+      "front_foot_y": 124,
+      "world_pixel_size_m": 0.015963,
+      "head_w_px": 29,
+      "head_w_m": 0.4629,
+      "semi_alpha_px": 0,
+      "min_outline_luma": 45.49,
+      "has_mipmaps": false
+    },
+    "harold": {
+      "npc_key": "harold",
+      "pipeline": "flow_master",
+      "source_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round40\\gen_raw\\npc_harold_master.jpg",
+      "out_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round40_polish_ch1\\sprites\\chars\\harold_sheet.png",
+      "sheet_size": [
+        1024,
+        512
+      ],
+      "cols": 8,
+      "rows": 4,
+      "cell_px": [
+        128,
+        128
+      ],
+      "nonempty_cells": 32,
+      "total_cells": 32,
+      "target_height_m": 1.67,
+      "front_vis_h_px": 108,
+      "front_top_y": 16,
+      "front_foot_y": 124,
+      "world_pixel_size_m": 0.015463,
+      "head_w_px": 28,
+      "head_w_m": 0.433,
+      "semi_alpha_px": 0,
+      "min_outline_luma": 45.53,
+      "has_mipmaps": false
+    },
+    "bard": {
+      "npc_key": "bard",
+      "pipeline": "flow_master",
+      "source_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round40\\gen_raw\\npc_bard_master.jpg",
+      "out_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round40_polish_ch1\\sprites\\chars\\bard_sheet.png",
+      "sheet_size": [
+        1024,
+        512
+      ],
+      "cols": 8,
+      "rows": 4,
+      "cell_px": [
+        128,
+        128
+      ],
+      "nonempty_cells": 32,
+      "total_cells": 32,
+      "target_height_m": 1.68,
+      "front_vis_h_px": 108,
+      "front_top_y": 16,
+      "front_foot_y": 124,
+      "world_pixel_size_m": 0.015556,
+      "head_w_px": 16,
+      "head_w_m": 0.2489,
+      "semi_alpha_px": 0,
+      "min_outline_luma": 45.37,
+      "has_mipmaps": false
+    },
+    "merchant": {
+      "npc_key": "merchant",
+      "pipeline": "flow_master",
+      "source_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round40\\gen_raw\\npc_merchant_master.jpg",
+      "out_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round40_polish_ch1\\sprites\\chars\\merchant_sheet.png",
+      "sheet_size": [
+        1024,
+        512
+      ],
+      "cols": 8,
+      "rows": 4,
+      "cell_px": [
+        128,
+        128
+      ],
+      "nonempty_cells": 32,
+      "total_cells": 32,
+      "target_height_m": 1.7,
+      "front_vis_h_px": 110,
+      "front_top_y": 14,
+      "front_foot_y": 124,
+      "world_pixel_size_m": 0.015455,
+      "head_w_px": 16,
+      "head_w_m": 0.2473,
+      "semi_alpha_px": 0,
+      "min_outline_luma": 45.53,
+      "has_mipmaps": false
+    },
+    "patron_a": {
+      "npc_key": "patron_a",
+      "pipeline": "flow_master",
+      "source_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round40\\gen_raw\\npc_patron_a_master.jpg",
+      "out_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round40_polish_ch1\\sprites\\chars\\patron_a_sheet.png",
+      "sheet_size": [
+        1024,
+        512
+      ],
+      "cols": 8,
+      "rows": 4,
+      "cell_px": [
+        128,
+        128
+      ],
+      "nonempty_cells": 32,
+      "total_cells": 32,
+      "target_height_m": 1.66,
+      "front_vis_h_px": 107,
+      "front_top_y": 17,
+      "front_foot_y": 124,
+      "world_pixel_size_m": 0.015514,
+      "head_w_px": 26,
+      "head_w_m": 0.4034,
+      "semi_alpha_px": 0,
+      "min_outline_luma": 45.53,
+      "has_mipmaps": false
+    },
+    "patron_b": {
+      "npc_key": "patron_b",
+      "pipeline": "flow_master",
+      "source_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round40\\gen_raw\\npc_patron_b_master.jpg",
+      "out_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round40_polish_ch1\\sprites\\chars\\patron_b_sheet.png",
+      "sheet_size": [
+        1024,
+        512
+      ],
+      "cols": 8,
+      "rows": 4,
+      "cell_px": [
+        128,
+        128
+      ],
+      "nonempty_cells": 32,
+      "total_cells": 32,
+      "target_height_m": 1.73,
+      "front_vis_h_px": 112,
+      "front_top_y": 12,
+      "front_foot_y": 124,
+      "world_pixel_size_m": 0.015446,
+      "head_w_px": 32,
+      "head_w_m": 0.4943,
+      "semi_alpha_px": 0,
+      "min_outline_luma": 45.53,
+      "has_mipmaps": false
+    },
+    "villager_f": {
+      "npc_key": "villager_f",
+      "pipeline": "flow_master",
+      "source_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round40\\gen_raw\\npc_villager_f_master.jpg",
+      "out_path": "E:\\Antigravity_Projects\\jrpg_3d_slice\\godot_project\\assets\\round40_polish_ch1\\sprites\\chars\\villager_f_sheet.png",
+      "sheet_size": [
+        1024,
+        512
+      ],
+      "cols": 8,
+      "rows": 4,
+      "cell_px": [
+        128,
+        128
+      ],
+      "nonempty_cells": 32,
+      "total_cells": 32,
+      "target_height_m": 1.58,
+      "front_vis_h_px": 102,
+      "front_top_y": 22,
+      "front_foot_y": 124,
+      "world_pixel_size_m": 0.01549,
+      "head_w_px": 22,
+      "head_w_m": 0.3408,
+      "semi_alpha_px": 0,
+      "min_outline_luma": 45.98,
+      "has_mipmaps": false
+    }
+  }
+}

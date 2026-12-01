@@ -1,0 +1,99 @@
+{
+  "id": "npc_guard_vox",
+  "glb_file": "npc_guard_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    16,
+    44,
+    11
+  ],
+  "voxel_count": 2594,
+  "quad_count": 988,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    9,
+    24,
+    26,
+    27,
+    28,
+    31,
+    33,
+    34,
+    36,
+    44,
+    47,
+    49,
+    50,
+    51
+  ],
+  "mesh_stats": {
+    "vertices": 3952,
+    "triangles": 1976,
+    "min": [
+      -0.34,
+      0.0,
+      -0.22
+    ],
+    "max": [
+      0.3,
+      1.76,
+      0.22
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.34,
+    0.0,
+    -0.22
+  ],
+  "aabb_max": [
+    0.3,
+    1.76,
+    0.22
+  ],
+  "size_m": [
+    0.64,
+    1.76,
+    0.44
+  ],
+  "category": "npcs",
+  "glb_path": "res://assets/voxel_r11/npcs/npc_guard_vox.glb",
+  "meta_path": "res://assets/voxel_r11/npcs/npc_guard_vox.meta.json",
+  "facing": "+Z",
+  "rigged": false,
+  "collider_boxes": [
+    {
+      "name": "npc_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "size": [
+        0.52,
+        1.76,
+        0.44
+      ],
+      "min": [
+        -0.26,
+        0.0,
+        -0.22
+      ],
+      "max": [
+        0.26,
+        1.76,
+        0.22
+      ]
+    }
+  ],
+  "display_name": "晨风镇城防卫兵",
+  "role": "城镇守卫",
+  "target_height_voxels": 44,
+  "max_srgb": 230,
+  "build_time_s": 0.057
+}

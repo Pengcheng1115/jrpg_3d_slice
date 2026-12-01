@@ -1,0 +1,47 @@
+{
+  "id": "b_grand_tavern_r24_wall_2f_stub",
+  "glb_file": "wall_2f_stub.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    350,
+    260,
+    360
+  ],
+  "voxel_count": 53872,
+  "quad_count": 282,
+  "used_palette_indices": [
+    18,
+    22,
+    28
+  ],
+  "mesh_stats": {
+    "vertices": 1128,
+    "triangles": 564,
+    "min": [
+      -6.6,
+      3.64,
+      -5.36
+    ],
+    "max": [
+      6.76,
+      3.96,
+      5.36
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -6.6,
+    3.64,
+    -5.36
+  ],
+  "aabb_max": [
+    6.76,
+    3.96,
+    5.36
+  ],
+  "size_m": [
+    13.36,
+    0.32,
+    10.72
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "total_sec": 0.884,
+  "voxel_size_m": 0.04,
+  "count": 8,
+  "villagers": [
+    {
+      "id": "villager_01_traveler",
+      "role_zh": "蓝背心白袖旅人男子",
+      "glb_file": "villager_01_traveler.glb",
+      "total_h_vox": 40,
+      "total_h_m": 1.6002,
+      "head_h_vox": 15,
+      "head_share_pct": 37.5,
+      "head_body_ratio": 2.667,
+      "out_of_palette": 0,
+      "min_y": -0.0,
+      "part_count": 10,
+      "weapon_parts": [],
+      "triangles": 2962,
+      "pose_rotations_deg": {
+        "Part_head": [
+          2.0,
+          7.0,
+          0.0
+        ],
+        "Part_upper_arm_l": [
+          22.0,
+          0.0,
+          8.0
+        ],
+        "Part_lower_arm_l": [
+          -18.0,
+          0.0,
+          0.0
+        ],
+        "Part_upper_arm_r": [
+          -24.0,
+          0.0,
+          -8.0
+        ],
+        "Part_lower_arm_r": [
+          -28.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "villager_02_baker",
+      "role_zh": "棕衣围裙大妈/面包师（持面粉袋）",
+      "glb_file": "villager_02_baker.glb",
+      "total_h_vox": 37,
+      "total_h_m": 1.4915,
+      "head_h_vox": 14,
+      "head_share_pct": 37.8,
+      "head_body_ratio": 2.643,
+      "out_of_palette": 0,
+      "min_y": -0.0,
+      "part_count": 11,
+      "weapon_parts": [
+        "Part_weapon_l"
+      ],
+      "triangles": 3158,
+      "pose_rotations_deg": {
+        "Part_head": [
+          3.0,
+          -10.0,
+          2.0
+        ],
+        "Part_upper_arm_l": [
+          -22.0,
+          0.0,
+          12.0
+        ],
+        "Part_lower_arm_l": [
+          -34.0,
+          12.0,
+          0.0
+        ],
+        "Part_weapon_l": [
+          22.0,
+          0.0,
+          0.0
+        ],
+        "Part_upper_arm_r": [
+          10.0,
+          0.0,
+          -10.0
+        ],
+        "Part_lower_arm_r": [
+          -22.0,
+          -6.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "villager_03_merchant",
+      "role_zh": "戴帽红褐马甲摊贩（持果篮）",
+      "glb_file": "villager_03_merchant.glb",
+      "total_h_vox": 39,
+      "total_h_m": 1.5658,
+      "head_h_vox": 15,
+      "head_share_pct": 38.5,
+      "head_body_ratio": 2.6,
+      "out_of_palette": 0,
+      "min_y": -0.0,
+      "part_count": 11,
+      "weapon_parts": [
+        "Part_weapon_r"
+      ],
+      "triangles": 2820,
+      "pose_rotations_deg": {
+        "Part_head": [
+          -2.0,
+          10.0,
+          0.0
+        ],
+        "Part_upper_arm_r": [
+          -18.0,
+          0.0,
+          -10.0
+        ],
+        "Part_lower_arm_r": [
+          -32.0,
+          -12.0,
+          0.0
+        ],
+        "Part_weapon_r": [
+          28.0,
+          0.0,
+          0.0
+        ],
+        "Part_upper_arm_l": [
+          -28.0,
+          8.0,
+          16.0
+        ],
+        "Part_lower_arm_l": [
+          -42.0,
+          10.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "villager_04_woman_rose",
+      "role_zh": "玫瑰红长裙女子（聊天姿态）",
+      "glb_file": "villager_04_woman_rose.glb",
+      "total_h_vox": 37,
+      "total_h_m": 1.4813,
+      "head_h_vox": 14,
+      "head_share_pct": 37.8,
+      "head_body_ratio": 2.643,
+      "out_of_palette": 0,
+      "min_y": -0.0,
+      "part_count": 11,
+      "weapon_parts": [
+        "Part_weapon_l"
+      ],
+      "triangles": 3168,
+      "pose_rotations_deg": {
+        "Part_head": [
+          2.0,
+          14.0,
+          -4.0
+        ],
+        "Part_upper_arm_r": [
+          -28.0,
+          -10.0,
+          -14.0
+        ],
+        "Part_lower_arm_r": [
+          -54.0,
+          -18.0,
+          0.0
+        ],
+        "Part_upper_arm_l": [
+          8.0,
+          0.0,
+          10.0
+        ],
+        "Part_lower_arm_l": [
+          -18.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "villager_05_craftsman",
+      "role_zh": "墨绿短衫/卡其裤工匠（持木槌图纸）",
+      "glb_file": "villager_05_craftsman.glb",
+      "total_h_vox": 38,
+      "total_h_m": 1.5202,
+      "head_h_vox": 14,
+      "head_share_pct": 36.8,
+      "head_body_ratio": 2.714,
+      "out_of_palette": 0,
+      "min_y": -0.0,
+      "part_count": 12,
+      "weapon_parts": [
+        "Part_weapon_r",
+        "Part_weapon_l"
+      ],
+      "triangles": 2794,
+      "pose_rotations_deg": {
+        "Part_head": [
+          0.0,
+          -8.0,
+          2.0
+        ],
+        "Part_upper_arm_r": [
+          -16.0,
+          0.0,
+          -10.0
+        ],
+        "Part_lower_arm_r": [
+          -26.0,
+          0.0,
+          0.0
+        ],
+        "Part_upper_arm_l": [
+          12.0,
+          0.0,
+          12.0
+        ],
+        "Part_lower_arm_l": [
+          -20.0,
+          8.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "villager_06_kid",
+      "role_zh": "29体素金发草帽红结小童",
+      "glb_file": "villager_06_kid.glb",
+      "total_h_vox": 29,
+      "total_h_m": 1.1828,
+      "head_h_vox": 11,
+      "head_share_pct": 37.9,
+      "head_body_ratio": 2.636,
+      "out_of_palette": 0,
+      "min_y": -0.0,
+      "part_count": 11,
+      "weapon_parts": [
+        "Part_weapon_l"
+      ],
+      "triangles": 1880,
+      "pose_rotations_deg": {
+        "Part_head": [
+          -5.0,
+          -8.0,
+          3.0
+        ],
+        "Part_upper_arm_l": [
+          -26.0,
+          0.0,
+          16.0
+        ],
+        "Part_lower_arm_l": [
+          -24.0,
+          10.0,
+          0.0
+        ],
+        "Part_upper_arm_r": [
+          18.0,
+          0.0,
+          -14.0
+        ],
+        "Part_lower_arm_r": [
+          -16.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "villager_07_florist",
+      "role_zh": "绿裙花农女子（捧鲜花篮）",
+      "glb_file": "villager_07_florist.glb",
+      "total_h_vox": 37,
+      "total_h_m": 1.4859,
+      "head_h_vox": 14,
+      "head_share_pct": 37.8,
+      "head_body_ratio": 2.643,
+      "out_of_palette": 0,
+      "min_y": -0.0,
+      "part_count": 11,
+      "weapon_parts": [
+        "Part_weapon_l"
+      ],
+      "triangles": 3194,
+      "pose_rotations_deg": {
+        "Part_head": [
+          3.0,
+          8.0,
+          2.0
+        ],
+        "Part_upper_arm_l": [
+          -26.0,
+          8.0,
+          10.0
+        ],
+        "Part_lower_arm_l": [
+          -42.0,
+          18.0,
+          0.0
+        ],
+        "Part_weapon_l": [
+          38.0,
+          0.0,
+          0.0
+        ],
+        "Part_upper_arm_r": [
+          -16.0,
+          -6.0,
+          -10.0
+        ],
+        "Part_lower_arm_r": [
+          -34.0,
+          -14.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "villager_08_diner",
+      "role_zh": "蓝灰短袍观景居民（持木拐）",
+      "glb_file": "villager_08_diner.glb",
+      "total_h_vox": 37,
+      "total_h_m": 1.4863,
+      "head_h_vox": 14,
+      "head_share_pct": 37.8,
+      "head_body_ratio": 2.643,
+      "out_of_palette": 0,
+      "min_y": -0.0,
+      "part_count": 11,
+      "weapon_parts": [
+        "Part_weapon_r"
+      ],
+      "triangles": 2796,
+      "pose_rotations_deg": {
+        "Part_head": [
+          -3.0,
+          -14.0,
+          0.0
+        ],
+        "Part_upper_arm_r": [
+          -3.0,
+          0.0,
+          -5.0
+        ],
+        "Part_lower_arm_r": [
+          -4.0,
+          0.0,
+          0.0
+        ],
+        "Part_weapon_r": [
+          7.0,
+          0.0,
+          5.0
+        ],
+        "Part_upper_arm_l": [
+          18.0,
+          0.0,
+          10.0
+        ],
+        "Part_lower_arm_l": [
+          -32.0,
+          -12.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

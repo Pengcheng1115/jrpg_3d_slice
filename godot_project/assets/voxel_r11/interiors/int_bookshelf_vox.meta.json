@@ -1,0 +1,94 @@
+{
+  "id": "int_bookshelf_vox",
+  "glb_file": "int_bookshelf_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    50,
+    60,
+    16
+  ],
+  "voxel_count": 27798,
+  "quad_count": 2117,
+  "used_palette_indices": [
+    1,
+    9,
+    10,
+    16,
+    17,
+    18,
+    24,
+    33,
+    34,
+    36,
+    39,
+    41,
+    46,
+    47,
+    48
+  ],
+  "mesh_stats": {
+    "vertices": 8468,
+    "triangles": 4234,
+    "min": [
+      -0.96,
+      0.0,
+      -0.28
+    ],
+    "max": [
+      0.96,
+      2.4,
+      0.32
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.96,
+    0.0,
+    -0.28
+  ],
+  "aabb_max": [
+    0.96,
+    2.4,
+    0.32
+  ],
+  "size_m": [
+    1.92,
+    2.4,
+    0.6
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_bookshelf_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_bookshelf_vox.meta.json",
+  "display_name": "红木精装满格书架",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "bookshelf_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        1.2,
+        0.02
+      ],
+      "size": [
+        1.92,
+        2.4,
+        0.6
+      ],
+      "min": [
+        -0.96,
+        0.0,
+        -0.28
+      ],
+      "max": [
+        0.96,
+        2.4,
+        0.32
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.0599
+}

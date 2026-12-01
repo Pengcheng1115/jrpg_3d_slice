@@ -1,0 +1,8 @@
+Windbell Hamlet (晨风镇物语) Round 6 — Ambient Loops & Licenses
+================================================================
+
+[fountain_water] amb_fountain_water.wav — Water Loop 02 (100 CC0 SFX #2) by rubberduck (CC0-1.0) | https://opengameart.org/content/100-cc0-sfx-2
+[town_birds] amb_town_birds.wav — Ambient Bird Sounds by isaiah658 (CC0-1.0) | https://opengameart.org/content/ambient-bird-sounds
+[town_wind] amb_town_wind.wav — Wind 1 (PureData Wind Loop) by Luke.RUSTLTD (CC0-1.0) | https://opengameart.org/content/wind1
+[field_wind] amb_field_wind.wav — Park Ambiences - Wind by Thimras (CC0-1.0) | https://opengameart.org/content/park-ambiences
+[field_grass] amb_field_grass.wav — Moving Leaves Stereo (Random Sounds Samples) by HaelDB (CC0-1.0) | https://opengameart.org/content/random-sounds-samples

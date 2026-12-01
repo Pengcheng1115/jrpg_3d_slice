@@ -1,0 +1,84 @@
+{
+  "id": "fountain_vox",
+  "glb_file": "fountain_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    80,
+    56,
+    80
+  ],
+  "voxel_count": 61416,
+  "quad_count": 8892,
+  "used_palette_indices": [
+    18,
+    19,
+    20,
+    21,
+    35,
+    36,
+    43,
+    44,
+    46
+  ],
+  "mesh_stats": {
+    "vertices": 35568,
+    "triangles": 17784,
+    "min": [
+      -1.6,
+      0.0,
+      -1.6
+    ],
+    "max": [
+      1.6,
+      2.24,
+      1.6
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.6,
+    0.0,
+    -1.6
+  ],
+  "aabb_max": [
+    1.6,
+    2.24,
+    1.6
+  ],
+  "size_m": [
+    3.2,
+    2.24,
+    3.2
+  ],
+  "category": "buildings",
+  "display_name": "风铃喷泉",
+  "glb_path": "res://assets/voxel_r11/buildings/fountain_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "fountain_basin",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "size": [
+        2.88,
+        0.6,
+        2.88
+      ],
+      "min": [
+        -1.44,
+        0.0,
+        -1.44
+      ],
+      "max": [
+        1.44,
+        0.6,
+        1.44
+      ]
+    }
+  ]
+}

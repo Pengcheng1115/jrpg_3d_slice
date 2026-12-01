@@ -1,0 +1,219 @@
+{
+  "schema_version": "r28_opt_kits_v1",
+  "blender_version": "5.2.1",
+  "mesh_count": 7,
+  "meshes": [
+    {
+      "filename": "mountain_alpine_a.glb",
+      "bbox": [
+        [
+          -55.0,
+          0.0,
+          -42.5
+        ],
+        [
+          55.0,
+          82.0,
+          42.5
+        ]
+      ],
+      "dimensions_m": [
+        110.0,
+        82.0,
+        85.0
+      ],
+      "triangle_count": 1888,
+      "vertex_count": 3040,
+      "has_color_0": true,
+      "has_uvs": true,
+      "has_normals": true,
+      "materials": [
+        "mat_alpine_rock"
+      ],
+      "file_size_bytes": 134252,
+      "tri_budget": 2400
+    },
+    {
+      "filename": "mountain_alpine_b.glb",
+      "bbox": [
+        [
+          -55.0,
+          0.0,
+          -42.5
+        ],
+        [
+          55.0,
+          82.0,
+          42.5
+        ]
+      ],
+      "dimensions_m": [
+        110.0,
+        82.0,
+        85.0
+      ],
+      "triangle_count": 1888,
+      "vertex_count": 3081,
+      "has_color_0": true,
+      "has_uvs": true,
+      "has_normals": true,
+      "materials": [
+        "mat_alpine_rock"
+      ],
+      "file_size_bytes": 135892,
+      "tri_budget": 2400
+    },
+    {
+      "filename": "mountain_alpine_c.glb",
+      "bbox": [
+        [
+          -55.0,
+          0.0,
+          -42.5
+        ],
+        [
+          55.0,
+          82.0,
+          42.5
+        ]
+      ],
+      "dimensions_m": [
+        110.0,
+        82.0,
+        85.0
+      ],
+      "triangle_count": 1888,
+      "vertex_count": 3219,
+      "has_color_0": true,
+      "has_uvs": true,
+      "has_normals": true,
+      "materials": [
+        "mat_alpine_rock"
+      ],
+      "file_size_bytes": 141416,
+      "tri_budget": 2400
+    },
+    {
+      "filename": "coastal_island_a.glb",
+      "bbox": [
+        [
+          -37.5,
+          -4.0,
+          -27.5
+        ],
+        [
+          37.5,
+          22.0,
+          27.5
+        ]
+      ],
+      "dimensions_m": [
+        75.0,
+        26.0,
+        55.0
+      ],
+      "triangle_count": 1216,
+      "vertex_count": 2168,
+      "has_color_0": true,
+      "has_uvs": true,
+      "has_normals": true,
+      "materials": [
+        "mat_alpine_rock"
+      ],
+      "file_size_bytes": 95340,
+      "tri_budget": 1600
+    },
+    {
+      "filename": "coastal_island_b.glb",
+      "bbox": [
+        [
+          -37.5,
+          -4.0,
+          -27.5
+        ],
+        [
+          37.5,
+          22.0,
+          27.5
+        ]
+      ],
+      "dimensions_m": [
+        75.0,
+        26.0,
+        55.0
+      ],
+      "triangle_count": 1216,
+      "vertex_count": 2187,
+      "has_color_0": true,
+      "has_uvs": true,
+      "has_normals": true,
+      "materials": [
+        "mat_alpine_rock"
+      ],
+      "file_size_bytes": 96100,
+      "tri_budget": 1600
+    },
+    {
+      "filename": "arch_buttress_stone.glb",
+      "bbox": [
+        [
+          -6.0,
+          0.0,
+          0.0
+        ],
+        [
+          6.0,
+          14.5,
+          5.2
+        ]
+      ],
+      "dimensions_m": [
+        12.0,
+        14.5,
+        5.2
+      ],
+      "triangle_count": 478,
+      "vertex_count": 956,
+      "has_color_0": true,
+      "has_uvs": true,
+      "has_normals": true,
+      "materials": [
+        "mat_buttress_stone"
+      ],
+      "file_size_bytes": 42440,
+      "tri_budget": 900
+    },
+    {
+      "filename": "conservatory_dome.glb",
+      "bbox": [
+        [
+          -6.0,
+          0.0,
+          -5.0
+        ],
+        [
+          6.0,
+          7.5,
+          5.0
+        ]
+      ],
+      "dimensions_m": [
+        12.0,
+        7.5,
+        10.0
+      ],
+      "triangle_count": 1368,
+      "vertex_count": 2496,
+      "has_color_0": true,
+      "has_uvs": true,
+      "has_normals": true,
+      "materials": [
+        "mat_conservatory_iron",
+        "mat_conservatory_glass"
+      ],
+      "file_size_bytes": 110628,
+      "tri_budget": 1400
+    }
+  ],
+  "elapsed_sec": 1.12
+}

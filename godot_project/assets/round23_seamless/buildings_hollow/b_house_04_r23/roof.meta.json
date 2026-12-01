@@ -1,0 +1,66 @@
+{
+  "id": "b_house_04_r23_roof",
+  "glb_file": "roof.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    210,
+    195,
+    186
+  ],
+  "voxel_count": 275291,
+  "quad_count": 24943,
+  "used_palette_indices": [
+    1,
+    2,
+    7,
+    9,
+    10,
+    11,
+    16,
+    18,
+    20,
+    21,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "mesh_stats": {
+    "vertices": 99772,
+    "triangles": 49886,
+    "min": [
+      -3.88,
+      5.04,
+      -3.2
+    ],
+    "max": [
+      2.68,
+      7.8,
+      3.08
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -3.88,
+    5.04,
+    -3.2
+  ],
+  "aabb_max": [
+    2.68,
+    7.8,
+    3.08
+  ],
+  "size_m": [
+    6.56,
+    2.76,
+    6.28
+  ],
+  "building_id": "plaza_house_04",
+  "part_name": "roof"
+}

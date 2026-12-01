@@ -1,0 +1,1046 @@
+{
+  "pack_family": "KayKit (by Kay Lousberg)",
+  "audit_date": "2026-11-18",
+  "license": {
+    "name": "Creative Commons Zero v1.0 Universal (CC0 1.0 Public Domain Dedication)",
+    "url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": true,
+    "attribution_required": false,
+    "verified_in_pack_files": [
+      "KayKit-Character-Pack-Adventures-1.0-main/addons/kaykit_character_pack_adventures/LICENSE.txt",
+      "KayKit-Character-Pack-Skeletons-1.0-main/addons/kaykit_character_pack_skeletons/LICENSE.txt",
+      "KayKit-Medieval-Hexagon-Pack-1.0-main/addons/kaykit_medieval_hexagon_pack/LICENSE.txt",
+      "KayKit-Dungeon-Remastered-1.0-main/addons/kaykit_dungeon_remastered/Assets/LICENSE.txt",
+      "KayKit_Forest_Nature_Pack_1.0_FREE/License.txt"
+    ]
+  },
+  "downloaded_zips": [
+    {
+      "pack_name": "KayKit-Character-Pack-Adventures-1.0",
+      "source_type": "GitHub official repo",
+      "source_url": "https://codeload.github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/zip/refs/heads/main",
+      "repo_url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "itch_page": "https://kaylousberg.itch.io/kaykit-adventurers",
+      "local_zip_path": "third_party_packs/kaykit/KayKit-Character-Pack-Adventures-1.0.zip",
+      "zip_bytes": 6141833,
+      "zip_mb": 5.8573,
+      "creation_date_in_license": "13/03/2023 09:00"
+    },
+    {
+      "pack_name": "KayKit-Character-Pack-Skeletons-1.0",
+      "source_type": "GitHub official repo",
+      "source_url": "https://codeload.github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/zip/refs/heads/main",
+      "repo_url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+      "itch_page": "https://kaylousberg.itch.io/kaykit-skeletons",
+      "local_zip_path": "third_party_packs/kaykit/KayKit-Character-Pack-Skeletons-1.0.zip",
+      "zip_bytes": 6658096,
+      "zip_mb": 6.3497,
+      "creation_date_in_license": "02/02/2024 09:00"
+    },
+    {
+      "pack_name": "KayKit-Medieval-Hexagon-Pack-1.0",
+      "source_type": "GitHub official repo",
+      "source_url": "https://codeload.github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0/zip/refs/heads/main",
+      "repo_url": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "itch_page": "https://kaylousberg.itch.io/kaykit-medieval-hexagon",
+      "local_zip_path": "third_party_packs/kaykit/KayKit-Medieval-Hexagon-Pack-1.0.zip",
+      "zip_bytes": 8354303,
+      "zip_mb": 7.9673,
+      "creation_date_in_license": "26/04/2024 12:00"
+    },
+    {
+      "pack_name": "KayKit-Dungeon-Remastered-1.0",
+      "source_type": "GitHub official repo",
+      "source_url": "https://codeload.github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/zip/refs/heads/main",
+      "repo_url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+      "itch_page": "https://kaylousberg.itch.io/kaykit-dungeon",
+      "local_zip_path": "third_party_packs/kaykit/KayKit-Dungeon-Remastered-1.0.zip",
+      "zip_bytes": 6312130,
+      "zip_mb": 6.0197,
+      "creation_date_in_license": "13/03/2023 09:00"
+    },
+    {
+      "pack_name": "KayKit_Forest_Nature_Pack_1.0_FREE",
+      "source_type": "itch.io official page",
+      "requested_url_note": "https://kaylousberg.itch.io/kaykit-forest-nature-pack returned HTTP 404; official live slug on kaylousberg.itch.io is https://kaylousberg.itch.io/kaykit-forest (title: 'KayKit - Forest Nature Pack')",
+      "source_url": "https://kaylousberg.itch.io/kaykit-forest",
+      "itch_upload_id": "13520330",
+      "local_zip_path": "third_party_packs/kaykit/KayKit_Forest_Nature_Pack_1.0_FREE.zip",
+      "zip_bytes": 6435630,
+      "zip_mb": 6.1375,
+      "creation_date_in_license": "29/04/2025 17:00"
+    }
+  ],
+  "characters_and_rigging": {
+    "rigged": true,
+    "armature_name": "Rig",
+    "kaykit_rig_standard": "Rig_Medium (41 bones total: 23 deform/socket bones + 18 IK helper bones)",
+    "bone_list_41": [
+      "root",
+      "hips",
+      "spine",
+      "chest",
+      "upperarm.l",
+      "lowerarm.l",
+      "wrist.l",
+      "hand.l",
+      "handslot.l",
+      "upperarm.r",
+      "lowerarm.r",
+      "wrist.r",
+      "hand.r",
+      "handslot.r",
+      "head",
+      "upperleg.l",
+      "lowerleg.l",
+      "foot.l",
+      "toes.l",
+      "upperleg.r",
+      "lowerleg.r",
+      "foot.r",
+      "toes.r",
+      "kneeIK.l",
+      "control-toe-roll.l",
+      "control-heel-roll.l",
+      "control-foot-roll.l",
+      "heelIK.l",
+      "IK-foot.l",
+      "IK-toe.l",
+      "kneeIK.r",
+      "control-toe-roll.r",
+      "control-heel-roll.r",
+      "control-foot-roll.r",
+      "heelIK.r",
+      "IK-foot.r",
+      "IK-toe.r",
+      "elbowIK.l",
+      "handIK.l",
+      "elbowIK.r",
+      "handIK.r"
+    ],
+    "playable_characters_count": 5,
+    "playable_characters": [
+      {
+        "name": "Knight",
+        "raw_glb_tris": 7032,
+        "bare_height_m": 2.3145,
+        "head_to_body_ratio": 2.107,
+        "attachments_included": [
+          "1H_Sword",
+          "2H_Sword",
+          "1H_Sword_Offhand",
+          "Badge_Shield",
+          "Rectangle_Shield",
+          "Round_Shield",
+          "Spike_Shield",
+          "Knight_Helmet",
+          "Knight_Cape"
+        ]
+      },
+      {
+        "name": "Mage",
+        "raw_glb_tris": 5763,
+        "bare_height_m": 2.2027,
+        "head_to_body_ratio": 1.941,
+        "attachments_included": [
+          "1H_Wand",
+          "2H_Staff",
+          "Spellbook",
+          "Spellbook_open",
+          "Mage_Hat",
+          "Mage_Cape"
+        ]
+      },
+      {
+        "name": "Rogue",
+        "raw_glb_tris": 6457,
+        "bare_height_m": 2.187,
+        "head_to_body_ratio": 2.141,
+        "attachments_included": [
+          "Knife",
+          "Knife_Offhand",
+          "1H_Crossbow",
+          "2H_Crossbow",
+          "Throwable",
+          "Rogue_Cape"
+        ]
+      },
+      {
+        "name": "Rogue_Hooded",
+        "raw_glb_tris": 6115,
+        "bare_height_m": 2.2512,
+        "head_to_body_ratio": 2.14,
+        "attachments_included": [
+          "Knife",
+          "Knife_Offhand",
+          "1H_Crossbow",
+          "2H_Crossbow",
+          "Throwable",
+          "Rogue_Cape"
+        ]
+      },
+      {
+        "name": "Barbarian",
+        "raw_glb_tris": 6623,
+        "bare_height_m": 2.1863,
+        "head_to_body_ratio": 2.079,
+        "attachments_included": [
+          "1H_Axe",
+          "2H_Axe",
+          "1H_Axe_Offhand",
+          "Barbarian_Round_Shield",
+          "Mug",
+          "Barbarian_Hat",
+          "Barbarian_Cape"
+        ]
+      }
+    ],
+    "customization_and_equipment_swapping": {
+      "weapon_swapping": true,
+      "details": "All characters have handslot.l and handslot.r sockets plus 27 standalone weapon/shield/prop GLTFs in Adventures/Assets/gltf and 13 skeleton weapons/shields in Skeletons/Assets/gltf. IMPORTANT engine note: raw Adventures GLBs have ALL variant weapons/shields visible simultaneously on handslot.l/r (e.g. Knight has 4 shields + 3 swords clipping together unless toggled/stripped).",
+      "headgear_and_cape_swapping": true,
+      "details_headgear": "Headgear (Knight_Helmet, Mage_Hat, Barbarian_Hat, Skeleton_Warrior_Helmet, Skeleton_Mage_Hat, Skeleton_Rogue_Hood) and capes (Knight_Cape, Mage_Cape, Rogue_Cape, Barbarian_Cape, Skeleton_Rogue_Cape) are separate meshes parented to head/chest bones and can be toggled off/on.",
+      "hair_swapping": false,
+      "details_hair": "No separate modular hair library; hair/beards are baked directly into each character's Head mesh (e.g. Knight_Head, Mage_Head, Barbarian_Head, Rogue_Head). Also no dedicated civilian villager/NPC outfits in the free 1.0 Adventures pack (only 4 combat classes + 1 hooded Rogue variant)."
+    }
+  },
+  "animations_audit": {
+    "embedded_in_character_glbs": true,
+    "adventures_clip_count": 76,
+    "skeletons_clip_count": 95,
+    "adventures_all_clips": [
+      "1H_Melee_Attack_Chop",
+      "1H_Melee_Attack_Slice_Diagonal",
+      "1H_Melee_Attack_Slice_Horizontal",
+      "1H_Melee_Attack_Stab",
+      "1H_Ranged_Aiming",
+      "1H_Ranged_Reload",
+      "1H_Ranged_Shoot",
+      "1H_Ranged_Shooting",
+      "2H_Melee_Attack_Chop",
+      "2H_Melee_Attack_Slice",
+      "2H_Melee_Attack_Spin",
+      "2H_Melee_Attack_Spinning",
+      "2H_Melee_Attack_Stab",
+      "2H_Melee_Idle",
+      "2H_Ranged_Aiming",
+      "2H_Ranged_Reload",
+      "2H_Ranged_Shoot",
+      "2H_Ranged_Shooting",
+      "Block",
+      "Block_Attack",
+      "Block_Hit",
+      "Blocking",
+      "Cheer",
+      "Death_A",
+      "Death_A_Pose",
+      "Death_B",
+      "Death_B_Pose",
+      "Dodge_Backward",
+      "Dodge_Forward",
+      "Dodge_Left",
+      "Dodge_Right",
+      "Dualwield_Melee_Attack_Chop",
+      "Dualwield_Melee_Attack_Slice",
+      "Dualwield_Melee_Attack_Stab",
+      "Hit_A",
+      "Hit_B",
+      "Idle",
+      "Interact",
+      "Jump_Full_Long",
+      "Jump_Full_Short",
+      "Jump_Idle",
+      "Jump_Land",
+      "Jump_Start",
+      "Lie_Down",
+      "Lie_Idle",
+      "Lie_Pose",
+      "Lie_StandUp",
+      "PickUp",
+      "Running_A",
+      "Running_B",
+      "Running_Strafe_Left",
+      "Running_Strafe_Right",
+      "Sit_Chair_Down",
+      "Sit_Chair_Idle",
+      "Sit_Chair_Pose",
+      "Sit_Chair_StandUp",
+      "Sit_Floor_Down",
+      "Sit_Floor_Idle",
+      "Sit_Floor_Pose",
+      "Sit_Floor_StandUp",
+      "Spellcast_Long",
+      "Spellcast_Raise",
+      "Spellcast_Shoot",
+      "Spellcasting",
+      "T-Pose",
+      "Throw",
+      "Unarmed_Idle",
+      "Unarmed_Melee_Attack_Kick",
+      "Unarmed_Melee_Attack_Punch_A",
+      "Unarmed_Melee_Attack_Punch_B",
+      "Unarmed_Pose",
+      "Use_Item",
+      "Walking_A",
+      "Walking_B",
+      "Walking_Backwards",
+      "Walking_C"
+    ],
+    "skeletons_extra_19_clips": [
+      "1H_Melee_Attack_Jump_Chop",
+      "Death_C_Pose",
+      "Death_C_Skeletons",
+      "Death_C_Skeletons_Resurrect",
+      "Idle_B",
+      "Idle_Combat",
+      "Running_C",
+      "Skeleton_Inactive_Standing_Pose",
+      "Skeletons_Awaken_Floor",
+      "Skeletons_Awaken_Floor_Long",
+      "Skeletons_Awaken_Standing",
+      "Skeletons_Inactive_Floor_Pose",
+      "Spawn_Air",
+      "Spawn_Ground",
+      "Spawn_Ground_Skeletons",
+      "Spellcast_Summon",
+      "Taunt",
+      "Taunt_Longer",
+      "Walking_D_Skeletons"
+    ],
+    "required_7_actions_coverage": {
+      "covered_count": 7,
+      "required_count": 7,
+      "missing_core_actions": [],
+      "mapping": {
+        "idle": {
+          "native_available": true,
+          "exact_clips": [
+            "Idle",
+            "Idle_B (Skeletons)",
+            "Idle_Combat (Skeletons)",
+            "2H_Melee_Idle",
+            "Unarmed_Idle"
+          ],
+          "note": "Exact 'Idle' clip exists natively on all characters and skeletons."
+        },
+        "walk": {
+          "native_available": true,
+          "exact_clips": [
+            "Walking_A",
+            "Walking_B",
+            "Walking_C",
+            "Walking_Backwards",
+            "Walking_D_Skeletons (Skeletons)"
+          ],
+          "note": "Needs name alias walk -> Walking_A."
+        },
+        "run": {
+          "native_available": true,
+          "exact_clips": [
+            "Running_A",
+            "Running_B",
+            "Running_C (Skeletons)",
+            "Running_Strafe_Left",
+            "Running_Strafe_Right"
+          ],
+          "note": "Needs name alias run -> Running_A."
+        },
+        "attack": {
+          "native_available": true,
+          "exact_clips": [
+            "1H_Melee_Attack_Chop",
+            "1H_Melee_Attack_Slice_Diagonal",
+            "1H_Melee_Attack_Slice_Horizontal",
+            "1H_Melee_Attack_Stab",
+            "2H_Melee_Attack_Chop",
+            "2H_Melee_Attack_Spin",
+            "Dualwield_Melee_Attack_Chop",
+            "1H_Ranged_Shoot",
+            "2H_Ranged_Shoot",
+            "Unarmed_Melee_Attack_Punch_A"
+          ],
+          "note": "Rich weapon-specific attack variants; alias attack -> 1H_Melee_Attack_Chop (or weapon-appropriate clip)."
+        },
+        "cast": {
+          "native_available": true,
+          "exact_clips": [
+            "Spellcast_Shoot",
+            "Spellcast_Long",
+            "Spellcast_Raise",
+            "Spellcasting",
+            "Spellcast_Summon (Skeletons)"
+          ],
+          "note": "Native magic casting animations included; alias cast -> Spellcast_Shoot."
+        },
+        "hit": {
+          "native_available": true,
+          "exact_clips": [
+            "Hit_A",
+            "Hit_B",
+            "Block_Hit"
+          ],
+          "note": "Needs name alias hit -> Hit_A."
+        },
+        "death": {
+          "native_available": true,
+          "exact_clips": [
+            "Death_A",
+            "Death_A_Pose",
+            "Death_B",
+            "Death_B_Pose",
+            "Death_C_Skeletons (Skeletons)"
+          ],
+          "note": "Needs name alias death -> Death_A."
+        }
+      }
+    }
+  },
+  "monsters_audit": {
+    "total_monster_characters": 4,
+    "humanoid_monsters": [
+      "Skeleton_Warrior (6014 tris)",
+      "Skeleton_Mage (4645 tris)",
+      "Skeleton_Rogue (5358 tris)",
+      "Skeleton_Minion (4923 tris)"
+    ],
+    "skeleton_weapon_note": "Raw Skeleton_*.glb files come empty-handed; 13 skeleton weapons/shields are provided separately in Assets/gltf and must be attached to handslot.r/handslot.l (done in pack_compare exports).",
+    "non_humanoid_monsters_count": 0,
+    "non_humanoid_monster_gap": "严重缺口：免费 CC0 KayKit 包内完全没有非人形怪物（无史莱姆、狼/兽类、蝙蝠、昆虫、宝箱怪等），仅有 4 种骨架完全相同的人形骷髅兵种。第一轮自制噗噜兽或第三方怪物需补充。"
+  },
+  "environment_coverage": {
+    "town_buildings": {
+      "pack": "KayKit-Medieval-Hexagon-Pack-1.0",
+      "unique_colored_building_types": 18,
+      "building_type_list": [
+        "building_archeryrange",
+        "building_barracks",
+        "building_blacksmith",
+        "building_castle",
+        "building_church",
+        "building_home_A",
+        "building_home_B",
+        "building_lumbermill",
+        "building_market",
+        "building_mine",
+        "building_tavern",
+        "building_tower_A",
+        "building_tower_B",
+        "building_tower_base",
+        "building_tower_catapult",
+        "building_watermill",
+        "building_well",
+        "building_windmill"
+      ],
+      "faction_color_variants": [
+        "blue",
+        "green",
+        "red",
+        "yellow"
+      ],
+      "neutral_structures_and_walls_count": 21,
+      "neutral_list": [
+        "building_bridge_A.gltf",
+        "building_bridge_B.gltf",
+        "building_destroyed.gltf",
+        "building_dirt.gltf",
+        "building_grain.gltf",
+        "building_scaffolding.gltf",
+        "building_stage_A.gltf",
+        "building_stage_B.gltf",
+        "building_stage_C.gltf",
+        "fence_stone_straight.gltf",
+        "fence_stone_straight_gate.gltf",
+        "fence_wood_straight.gltf",
+        "fence_wood_straight_gate.gltf",
+        "projectile_catapult.gltf",
+        "wall_corner_A_gate.gltf",
+        "wall_corner_A_inside.gltf",
+        "wall_corner_A_outside.gltf",
+        "wall_corner_B_inside.gltf",
+        "wall_corner_B_outside.gltf",
+        "wall_straight.gltf",
+        "wall_straight_gate.gltf"
+      ],
+      "hex_terrain_tiles_count": 60,
+      "decoration_nature_count": 42,
+      "decoration_props_count": 26,
+      "scale_warning": "关键尺寸警告：Medieval-Hexagon-Pack 为战棋六角格微缩比例（六角底块宽 2.0m，建筑高仅 0.93m~1.46m，如酒馆 1.40m、铁匠铺 0.99m、风车 1.46m、民居 B 1.28m），远小于 2.18~2.31m 的角色身高！若用作第三人称可走入小镇建筑必须整体放大约 3.5~4.5 倍，且建筑无门窗内部细节精度（为策略缩微精度），或需改用旧版 Legacy Medieval Builder Pack（独立模块化墙屋顶组件）。"
+    },
+    "nature": {
+      "pack": "KayKit_Forest_Nature_Pack_1.0_FREE",
+      "total_assets": 105,
+      "counts": {
+        "trees": 14,
+        "bare_trees": 6,
+        "bushes": 22,
+        "rocks": 43,
+        "grass": 20,
+        "flowers": 0
+      },
+      "scale_note": "Tree_1_A 约 4.16m 高、Tree_2_A 约 4.67m 高、Tree_3_A 约 3.51m 高，与 2.2m 角色比例自然协调。FREE 版仅含 Color1 春夏绿配色（秋冬季变色与额外变体在 itch 付费 EXTRA 包），且不含花朵模型。"
+    },
+    "dungeon": {
+      "pack": "KayKit-Dungeon-Remastered-1.0",
+      "total_assets": 203,
+      "categories_covered": {
+        "walls_and_arches": 31,
+        "floors_and_foundations": 34,
+        "stairs": 8,
+        "chests": 2,
+        "pillars_and_columns": 3,
+        "traps_and_grates": 7,
+        "furniture_banners_props": 125
+      },
+      "door_and_trap_note": "含 wall_doorway、wall_arched、wall_gated、chest / chest_gold、floor_tile_big_spikes（地刺陷阱）、floor_tile_grate_open 等完整 4m×4m 模块化地牢组件，贴图内嵌 GLB，与角色比例（2.2m 人 vs 4m 墙高）非常匹配！"
+    }
+  },
+  "style_and_proportion_assessment": {
+    "same_author_consistency": "极高（5 套包全部由 Kay Lousberg 制作，统一采用 1024x1024 平涂渐变调色板 UV + 干净硬边/低多边形倒角造型，色温明快一致）。",
+    "head_to_body_ratio": "实测裸身高约 2.17m~2.31m，头高约 0.97m~1.10m，头身比约 2.0~2.25 头身（属于乐高/SD 超大头块面 Q 版，头比 3.0~4.0 头身的 DQ11/FF9 日系 Q 版更圆大且四肢更短粗块状）。",
+    "fits_3_to_4_head_chibi_target": false,
+    "proportion_note": "严格来说 KayKit 是 2.1~2.25 头身超级 SD 积木Q版，而非 3~4 头身日系比例；但其动作极丰富（76~95 个原生动作，7/7 核心动作全齐）、美术完成度与同作者统一性极佳。",
+    "pros": [
+      "7/7 核心动作原生全齐（含 76~95 剪辑：Idle/Walking_A/Running_A/1H_Melee_Attack_*/Spellcast_*/Hit_A/Death_A）",
+      "骨骼 Rig_Medium 41 骨高度统一，角色与骷髅完全共用骨架与挂点（handslot.l/r）",
+      "5 套包全部由同作者制作，palette 色彩和造型语言 100% 统一，1024x1024 贴图清脆无紫粉",
+      "地牢包（Dungeon Remastered）与森林包（Forest Nature）完成度极高、比例与角色完全匹配"
+    ],
+    "cons": [
+      "角色头身比偏 2.1~2.25 头身积木 Q 版，与 DQ11/FF9 式 3.5 头身有明显差异，且四肢呈方块圆柱分段",
+      "Medieval-Hexagon-Pack 城镇建筑为战棋微缩比例（1.0~1.46m 高），不可直接 1:1 当作可进入 RPG 小镇房屋",
+      "严重缺乏非人形怪物（无史莱姆/野兽/魔物，只有 4 个同骨架骷髅）与平民 NPC/村镇室内生活道具",
+      "原始 Adventures GLB 把多把武器盾牌同时挂在手上，直接加载会重影叠模，需按脚本过滤或隐藏子节点"
+    ]
+  },
+  "pack_compare_exports": {
+    "base_dir": "godot_project/assets/pack_compare/kaykit",
+    "total_exported_glbs": 23,
+    "primary_compare_selection": {
+      "characters_3": [
+        "characters/Knight.glb",
+        "characters/Mage.glb",
+        "characters/Rogue_Hooded.glb"
+      ],
+      "bonus_character": "characters/Barbarian.glb",
+      "monsters_2": [
+        "monsters/Skeleton_Warrior.glb",
+        "monsters/Skeleton_Mage.glb"
+      ],
+      "bonus_monster": "monsters/Skeleton_Minion.glb",
+      "buildings_3": [
+        "buildings/building_tavern_blue.glb",
+        "buildings/building_blacksmith_blue.glb",
+        "buildings/building_home_B_blue.glb"
+      ],
+      "bonus_building": "buildings/building_windmill_blue.glb",
+      "dungeon": [
+        "dungeon/dungeon_wall_arched.glb",
+        "dungeon/dungeon_wall_doorway.glb",
+        "dungeon/dungeon_chest_gold.glb",
+        "dungeon/dungeon_pillar_decorated.glb",
+        "dungeon/dungeon_floor_tile_large.glb"
+      ],
+      "nature": [
+        "nature/Tree_1_A_Color1.glb",
+        "nature/Tree_3_A_Color1.glb",
+        "nature/Rock_1_A_Color1.glb",
+        "nature/Rock_3_A_Color1.glb",
+        "nature/Bush_1_A_Color1.glb",
+        "nature/Bush_3_A_Color1.glb",
+        "nature/Grass_1_A_Color1.glb"
+      ]
+    },
+    "export_processing_notes": [
+      "Removed Blender glTF importer bone custom-shape helper 'Icosphere' so no stray sphere exports.",
+      "Filtered multi-weapon overlap on Adventurers (e.g. Knight holds 1H_Sword + Badge_Shield + Helmet + Cape; Mage holds 2H_Staff + Spellbook_open + Hat + Cape; Rogue_Hooded holds dual knives + Cape; Barbarian holds 1H_Axe + Round_Shield + Hat + Cape).",
+      "Attached official KayKit Skeleton weapons to handslot.r/handslot.l on Skeleton_Warrior (Skeleton_Blade + Skeleton_Shield_Large_A), Skeleton_Mage (Skeleton_Staff), and Skeleton_Minion (Skeleton_Axe).",
+      "Converted external-texture GLTFs (Medieval Hexagon buildings & Forest Nature trees/rocks/bushes/grass) via Blender 5.2.1 into self-contained GLBs with embedded 1024x1024 PNG textures and min_z shifted to 0.",
+      "Preserved all 76 (Adventurers) and 95 (Skeletons) embedded animation clips with 'Idle' set as active clip."
+    ],
+    "assets": [
+      {
+        "rel_path": "buildings/building_blacksmith_blue.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/buildings/building_blacksmith_blue.glb",
+        "bytes": 142212,
+        "mb": 0.1356,
+        "tris": 2410,
+        "bbox_xyz_m": [
+          1.2876,
+          1.2452,
+          0.9851
+        ],
+        "min_z_blender": 0.0,
+        "max_z_blender": 0.9851,
+        "embedded_images": [
+          "hexagons_medieval"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "buildings/building_home_B_blue.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/buildings/building_home_B_blue.glb",
+        "bytes": 100540,
+        "mb": 0.0959,
+        "tris": 1393,
+        "bbox_xyz_m": [
+          0.8749,
+          1.0987,
+          1.28
+        ],
+        "min_z_blender": -0.0,
+        "max_z_blender": 1.28,
+        "embedded_images": [
+          "hexagons_medieval"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "buildings/building_tavern_blue.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/buildings/building_tavern_blue.glb",
+        "bytes": 190072,
+        "mb": 0.1813,
+        "tris": 2992,
+        "bbox_xyz_m": [
+          1.1717,
+          1.3323,
+          1.3967
+        ],
+        "min_z_blender": -0.0,
+        "max_z_blender": 1.3966,
+        "embedded_images": [
+          "hexagons_medieval"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "buildings/building_windmill_blue.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/buildings/building_windmill_blue.glb",
+        "bytes": 161640,
+        "mb": 0.1542,
+        "tris": 2653,
+        "bbox_xyz_m": [
+          1.1258,
+          0.8165,
+          1.4579
+        ],
+        "min_z_blender": -0.0,
+        "max_z_blender": 1.4579,
+        "embedded_images": [
+          "hexagons_medieval"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "characters/Barbarian.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/characters/Barbarian.glb",
+        "bytes": 3058752,
+        "mb": 2.9171,
+        "tris": 5335,
+        "bbox_xyz_m": [
+          1.5579,
+          1.6284,
+          2.385
+        ],
+        "min_z_blender": -0.0008,
+        "max_z_blender": 2.3842,
+        "embedded_images": [
+          "barbarian_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 76,
+        "has_Idle": true
+      },
+      {
+        "rel_path": "characters/Knight.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/characters/Knight.glb",
+        "bytes": 3076912,
+        "mb": 2.9344,
+        "tris": 5274,
+        "bbox_xyz_m": [
+          1.5878,
+          2.1088,
+          2.4538
+        ],
+        "min_z_blender": -0.0009,
+        "max_z_blender": 2.453,
+        "embedded_images": [
+          "knight_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 76,
+        "has_Idle": true
+      },
+      {
+        "rel_path": "characters/Mage.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/characters/Mage.glb",
+        "bytes": 3066252,
+        "mb": 2.9242,
+        "tris": 5241,
+        "bbox_xyz_m": [
+          2.1026,
+          2.3701,
+          2.703
+        ],
+        "min_z_blender": -0.0009,
+        "max_z_blender": 2.702,
+        "embedded_images": [
+          "mage_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 76,
+        "has_Idle": true
+      },
+      {
+        "rel_path": "characters/Rogue_Hooded.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/characters/Rogue_Hooded.glb",
+        "bytes": 3020340,
+        "mb": 2.8804,
+        "tris": 4349,
+        "bbox_xyz_m": [
+          1.4172,
+          1.6437,
+          2.2385
+        ],
+        "min_z_blender": -0.0009,
+        "max_z_blender": 2.2376,
+        "embedded_images": [
+          "rogue_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 76,
+        "has_Idle": true
+      },
+      {
+        "rel_path": "dungeon/dungeon_chest_gold.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/dungeon/dungeon_chest_gold.glb",
+        "bytes": 101768,
+        "mb": 0.0971,
+        "tris": 1568,
+        "bbox_xyz_m": [
+          1.7,
+          1.4458,
+          1.3
+        ],
+        "min_z_blender": -0.0,
+        "max_z_blender": 1.3,
+        "embedded_images": [
+          "dungeon_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "dungeon/dungeon_floor_tile_large.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/dungeon/dungeon_floor_tile_large.glb",
+        "bytes": 28248,
+        "mb": 0.0269,
+        "tris": 188,
+        "bbox_xyz_m": [
+          4.0,
+          4.0,
+          0.15
+        ],
+        "min_z_blender": 0.0,
+        "max_z_blender": 0.15,
+        "embedded_images": [
+          "dungeon_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "dungeon/dungeon_pillar_decorated.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/dungeon/dungeon_pillar_decorated.glb",
+        "bytes": 62728,
+        "mb": 0.0598,
+        "tris": 761,
+        "bbox_xyz_m": [
+          2.232,
+          1.7102,
+          4.0
+        ],
+        "min_z_blender": 0.0,
+        "max_z_blender": 4.0,
+        "embedded_images": [
+          "dungeon_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "dungeon/dungeon_wall_arched.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/dungeon/dungeon_wall_arched.glb",
+        "bytes": 69296,
+        "mb": 0.0661,
+        "tris": 724,
+        "bbox_xyz_m": [
+          4.0,
+          1.0,
+          4.0
+        ],
+        "min_z_blender": 0.0,
+        "max_z_blender": 4.0,
+        "embedded_images": [
+          "dungeon_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "dungeon/dungeon_wall_doorway.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/dungeon/dungeon_wall_doorway.glb",
+        "bytes": 74376,
+        "mb": 0.0709,
+        "tris": 1068,
+        "bbox_xyz_m": [
+          4.0,
+          1.0,
+          4.0
+        ],
+        "min_z_blender": 0.0,
+        "max_z_blender": 4.0,
+        "embedded_images": [
+          "dungeon_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "monsters/Skeleton_Mage.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/monsters/Skeleton_Mage.glb",
+        "bytes": 4175420,
+        "mb": 3.982,
+        "tris": 6107,
+        "bbox_xyz_m": [
+          1.9014,
+          2.2531,
+          2.617
+        ],
+        "min_z_blender": -0.0004,
+        "max_z_blender": 2.6166,
+        "embedded_images": [
+          "skeleton_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 95,
+        "has_Idle": true
+      },
+      {
+        "rel_path": "monsters/Skeleton_Minion.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/monsters/Skeleton_Minion.glb",
+        "bytes": 4185728,
+        "mb": 3.9918,
+        "tris": 5822,
+        "bbox_xyz_m": [
+          1.4156,
+          1.5877,
+          2.1529
+        ],
+        "min_z_blender": -0.0004,
+        "max_z_blender": 2.1525,
+        "embedded_images": [
+          "skeleton_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 95,
+        "has_Idle": true
+      },
+      {
+        "rel_path": "monsters/Skeleton_Warrior.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/monsters/Skeleton_Warrior.glb",
+        "bytes": 4268268,
+        "mb": 4.0705,
+        "tris": 7017,
+        "bbox_xyz_m": [
+          1.6764,
+          2.0521,
+          2.5776
+        ],
+        "min_z_blender": -0.0007,
+        "max_z_blender": 2.5768,
+        "embedded_images": [
+          "skeleton_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 95,
+        "has_Idle": true
+      },
+      {
+        "rel_path": "nature/Bush_1_A_Color1.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/nature/Bush_1_A_Color1.glb",
+        "bytes": 52532,
+        "mb": 0.0501,
+        "tris": 72,
+        "bbox_xyz_m": [
+          0.2672,
+          0.2341,
+          0.2267
+        ],
+        "min_z_blender": 0.0,
+        "max_z_blender": 0.2267,
+        "embedded_images": [
+          "forest_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "nature/Bush_3_A_Color1.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/nature/Bush_3_A_Color1.glb",
+        "bytes": 55368,
+        "mb": 0.0528,
+        "tris": 208,
+        "bbox_xyz_m": [
+          1.0331,
+          1.0331,
+          0.4853
+        ],
+        "min_z_blender": 0.0,
+        "max_z_blender": 0.4853,
+        "embedded_images": [
+          "forest_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "nature/Grass_1_A_Color1.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/nature/Grass_1_A_Color1.glb",
+        "bytes": 52172,
+        "mb": 0.0498,
+        "tris": 44,
+        "bbox_xyz_m": [
+          0.3393,
+          0.1518,
+          0.5593
+        ],
+        "min_z_blender": 0.0,
+        "max_z_blender": 0.5593,
+        "embedded_images": [
+          "forest_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "nature/Rock_1_A_Color1.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/nature/Rock_1_A_Color1.glb",
+        "bytes": 52900,
+        "mb": 0.0504,
+        "tris": 48,
+        "bbox_xyz_m": [
+          0.578,
+          0.6078,
+          0.5403
+        ],
+        "min_z_blender": 0.0,
+        "max_z_blender": 0.5403,
+        "embedded_images": [
+          "forest_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "nature/Rock_3_A_Color1.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/nature/Rock_3_A_Color1.glb",
+        "bytes": 54776,
+        "mb": 0.0522,
+        "tris": 84,
+        "bbox_xyz_m": [
+          0.9563,
+          0.8075,
+          0.8589
+        ],
+        "min_z_blender": 0.0,
+        "max_z_blender": 0.8589,
+        "embedded_images": [
+          "forest_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "nature/Tree_1_A_Color1.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/nature/Tree_1_A_Color1.glb",
+        "bytes": 67764,
+        "mb": 0.0646,
+        "tris": 530,
+        "bbox_xyz_m": [
+          3.181,
+          3.2511,
+          4.1607
+        ],
+        "min_z_blender": 0.0,
+        "max_z_blender": 4.1607,
+        "embedded_images": [
+          "forest_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      },
+      {
+        "rel_path": "nature/Tree_3_A_Color1.glb",
+        "godot_res_path": "res://assets/pack_compare/kaykit/nature/Tree_3_A_Color1.glb",
+        "bytes": 80212,
+        "mb": 0.0765,
+        "tris": 978,
+        "bbox_xyz_m": [
+          3.0932,
+          3.0932,
+          3.5066
+        ],
+        "min_z_blender": 0.0,
+        "max_z_blender": 3.5066,
+        "embedded_images": [
+          "forest_texture"
+        ],
+        "external_images": [],
+        "material_verified_ok": true,
+        "animation_count": 0,
+        "has_Idle": false
+      }
+    ]
+  }
+}

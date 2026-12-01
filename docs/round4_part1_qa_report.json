@@ -1,0 +1,882 @@
+{
+  "module": "verifier-r4-p1",
+  "round": "Round 4 Part 1 (Morningwind Plaza FF9 Pre-Rendered Template)",
+  "verified_at": "2026-11-18T22:29:07+08:00",
+  "overall_status": "PASS",
+  "project_root": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice",
+  "godot_executable": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe",
+  "godot_version": "4.7.2.stable.official.ed1daf0bf",
+  "gpu_device": "NVIDIA GeForce RTX 3060 Laptop GPU (Vulkan 1.4.341 Forward+)",
+  "guardrails_check": {
+    "source_code_unmodified_by_verifier": true,
+    "dialogue_unmodified_by_verifier": true,
+    "用户要求清单.md_untouched": true,
+    "项目状态.md_untouched": true,
+    "notes": "Verifier remained strictly read-only on game scripts, dialogue, and state docs; only wrote docs/round4_part1_qa_report.json."
+  },
+  "section1_round3_backup_and_baseline": {
+    "status": "PASS",
+    "backup_dir": "backups/round3_snapshot_20261118/",
+    "backup_dir_exists": true,
+    "core_files_present": {
+      "project.godot": {
+        "path": "backups/round3_snapshot_20261118/godot_project/project.godot",
+        "exists": true,
+        "bytes": 4716
+      },
+      "town_controller.gd": {
+        "path": "backups/round3_snapshot_20261118/godot_project/scripts/town/town_controller.gd",
+        "exists": true,
+        "bytes": 42052
+      },
+      "battle_controller.gd": {
+        "path": "backups/round3_snapshot_20261118/godot_project/scripts/battle/battle_controller.gd",
+        "exists": true,
+        "bytes": 46021
+      },
+      "v2_aren.glb": {
+        "path": "backups/round3_snapshot_20261118/godot_project/assets/chars_v2/v2_aren.glb",
+        "exists": true,
+        "bytes": 4141512
+      },
+      "v3_aren_ai.glb": {
+        "path": "backups/round3_snapshot_20261118/godot_project/assets/chars_v3/v3_aren_ai.glb",
+        "exists": true,
+        "bytes": 5676568
+      }
+    },
+    "battle_controller_sha256": {
+      "current": "920fa7e2c11108e8c56b53fb8932226db4b4fe769b45f557d3ee84b24803db7c",
+      "backup": "920fa7e2c11108e8c56b53fb8932226db4b4fe769b45f557d3ee84b24803db7c",
+      "byte_identical": true
+    },
+    "town_controller_sha256_identical_to_backup": true,
+    "npc_dialogue_verbatim_match": {
+      "morris_count_current": 4,
+      "morris_count_backup": 4,
+      "morris_exact_match": true,
+      "mia_count_current": 4,
+      "mia_count_backup": 4,
+      "mia_exact_match": true,
+      "morris_lines": [
+        "欢迎回到晨风镇，艾伦！最近北门外聚集了不少魔物，镇里的商队都暂时停下来了。",
+        "你看广场周围——西南边是老酒馆，东北石阶高台上的镇长官邸与风车磨坊今天也在迎风运转呢。",
+        "你的同伴莉娜和巴隆已经在北门外先一步侦察了，出发前可以去东南角的面包杂货铺找米娅问问补给。",
+        "沿着中央喷泉往北直走穿过石城门就能迎战魔物，祝你们凯旋！"
+      ],
+      "mia_lines": [
+        "早安，艾伦！刚出炉的蜂蜜面包香气飘满整条街呢，你准备出北门巡逻吗？",
+        "我往你的行囊里放好了 4 份治疗草药和 3 瓶魔力以太，战斗中按【道具】就能立刻使用哦。",
+        "还有个小诀窍：战斗中全队共享一条【极限槽】，攻击和受伤都会攒满它，100% 时能发动金色合击必杀！",
+        "巴隆会用重盾守住前排，莉娜的星辉愈疗能同时治疗全队，快去北门外和他们汇合吧！"
+      ]
+    },
+    "main_scene_wiring": {
+      "project_godot_main_scene": "res://scenes/town_ff9_plaza.tscn",
+      "game_state_town_scene_path": "res://scenes/town_ff9_plaza.tscn",
+      "viewport_size": "1920x1080",
+      "project_msaa_3d": "2 (4x MSAA)",
+      "project_screen_space_aa": "1 (FXAA)",
+      "runtime_aa_script": "godot_project/scripts/visual/scene_environment.gd (Viewport.MSAA_4X + Viewport.SCREEN_SPACE_AA_FXAA, use_taa=false)"
+    }
+  },
+  "section2_godot_live_runs_1080p": {
+    "status": "PASS",
+    "benchmark": {
+      "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --path C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project -- --benchmark",
+      "exit_code": 0,
+      "error_count": 0,
+      "script_error_count": 0,
+      "resolution": "1920x1080",
+      "aa_mode": "4x MSAA + FXAA",
+      "town": {
+        "avg_fps": 387.1,
+        "draw_calls": 257,
+        "duration_s": 5.0,
+        "frames": 1936,
+        "max_fps": 541.7,
+        "min_fps": 263.4,
+        "primitives": 192233
+      },
+      "battle": {
+        "avg_fps": 244.1,
+        "draw_calls": 565,
+        "duration_s": 5.0,
+        "frames": 1221,
+        "max_fps": 293.4,
+        "min_fps": 171.2,
+        "primitives": 652958
+      },
+      "min_fps_ge_60_pass": true,
+      "avg_fps_ge_60_pass": true,
+      "key_logs": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU",
+        "[GameState] Mode = BENCHMARK",
+        "[FF9Plaza] Loaded pre-rendered background for cam_01_plaza_main",
+        "[FF9Plaza] Loaded pre-rendered background for cam_02_bakery_east",
+        "[FF9Plaza] Loaded pre-rendered background for cam_03_north_gate",
+        "[BENCHMARK] Starting 1080p real-time benchmark (Town 5s + Battle 5s, all Round 2 effects ON)...",
+        "[BENCHMARK] Town: min=263.4 avg=387.1 max=541.7 FPS | draw_calls=257 | tris=192233",
+        "[BENCHMARK] Battle: min=171.2 avg=244.1 max=293.4 FPS | draw_calls=565 | tris=652958",
+        "[BENCHMARK_JSON] {\"battle\":{\"avg_fps\":244.1,\"draw_calls\":565,\"duration_s\":5.0,\"frames\":1221,\"max_fps\":293.4,\"min_fps\":171.2,\"primitives\":652958},\"resolution\":\"1920x1080\",\"town\":{\"avg_fps\":387.1,\"draw_calls\":257,\"duration_s\":5.0,\"frames\":1936,\"max_fps\":541.7,\"min_fps\":263.4,\"primitives\":192233}}"
+      ]
+    },
+    "auto_demo": {
+      "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --path C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project -- --auto-demo",
+      "exit_code": 0,
+      "error_count": 0,
+      "script_error_count": 0,
+      "duration_sec": 32.53,
+      "flow_verified": [
+        "Morningwind FF9 Plaza spawn (cam_01_plaza_main)",
+        "Mayor Morris (2.4, 0, 1.4) 4 Chinese dialogue lines",
+        "Sprint East to Cam 02 Bakery Girl Mia (7.8, 0, 5.6) 4 Chinese dialogue lines",
+        "Climb central 4 stone steps into Cam 03 North Stone Gate",
+        "3v3 Grassland Battle (Aren Attack -> Lina 星辉愈疗 -> Baron 治疗草药 -> Limit Break 晨风合击 Victory)",
+        "Return to Morningwind Hamlet North Gate platform"
+      ],
+      "key_logs": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU",
+        "[GameState] Mode = AUTO-DEMO | capture_dir = ",
+        "[FF9Plaza] Loaded pre-rendered background for cam_01_plaza_main",
+        "[FF9Plaza] Loaded pre-rendered background for cam_02_bakery_east",
+        "[FF9Plaza] Loaded pre-rendered background for cam_03_north_gate",
+        "[AUTO-DEMO] Starting end-to-end 3D JRPG slice demonstration...",
+        "[AUTO-DEMO] Running FF9 Pre-Rendered Morningwind Plaza route...",
+        "[AUTO-DEMO] Step 2: Walking to Mayor Morris (2.4, 0, 1.4)",
+        "[AUTO-DEMO] Step 3: Running East to Cam 02 Bakery Girl Mia (7.8, 0, 5.6)",
+        "[AUTO-DEMO] Step 4: Climbing central 4 steps into Cam 03 North Stone Gate",
+        "[FF9Plaza] North Gate exit triggered -> entering Grassland Battle Scene",
+        "[AUTO-DEMO] Step 5: Entered Grassland 3v3 Turn-Based Battle",
+        "[AUTO-DEMO] Turn 1: Aren Attack",
+        "[AUTO-DEMO] Lina MP Skill: 星辉愈疗",
+        "[AUTO-DEMO] Baron Item: 治疗草药",
+        "[AUTO-DEMO] Triggering Limit Break: 晨风合击",
+        "[AUTO-DEMO] Step 6: Battle Victory -> Returning to Town North Gate",
+        "[BattleController] Returning to Morningwind Hamlet north gate (0, 0, -27)",
+        "[FF9Plaza] Loaded pre-rendered background for cam_01_plaza_main",
+        "[FF9Plaza] Loaded pre-rendered background for cam_02_bakery_east",
+        "[FF9Plaza] Loaded pre-rendered background for cam_03_north_gate",
+        "[AUTO-DEMO] COMPLETE in 32.53s"
+      ]
+    },
+    "verify_edge": {
+      "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --path C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project -- --verify-edge",
+      "exit_code": 0,
+      "error_count": 0,
+      "script_error_count": 0,
+      "edge_cases_verified": {
+        "ether_mp_restore": "Ether MP restored -> 45/45",
+        "defend_command": "Defend executed on 莉娜 -> defending=true mp_delta=0",
+        "defeat_settlement": "Defeat modal active -> battle_over=true",
+        "return_to_town": "Returned to town pos=(0.0, 0.6, -12.2) yaw=3.14159274101257"
+      },
+      "key_logs": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU",
+        "[FF9Plaza] Loaded pre-rendered background for cam_01_plaza_main",
+        "[FF9Plaza] Loaded pre-rendered background for cam_02_bakery_east",
+        "[FF9Plaza] Loaded pre-rendered background for cam_03_north_gate",
+        "[VERIFY-EDGE] Testing Battle Defend, Ether MP restore, Defeat settlement, Retry & Return...",
+        "[VERIFY-EDGE] Ether MP restored -> 45/45",
+        "[VERIFY-EDGE] Defend executed on 莉娜 -> defending=true mp_delta=0",
+        "[VERIFY-EDGE] Defeat modal active -> battle_over=true",
+        "[BattleController] Returning to Morningwind Hamlet north gate (0, 0, -27)",
+        "[FF9Plaza] Loaded pre-rendered background for cam_01_plaza_main",
+        "[FF9Plaza] Loaded pre-rendered background for cam_02_bakery_east",
+        "[FF9Plaza] Loaded pre-rendered background for cam_03_north_gate",
+        "[VERIFY-EDGE] Returned to town pos=(0.0, 0.6, -12.2) yaw=3.14159274101257"
+      ]
+    }
+  },
+  "section3_assets_and_deliverables": {
+    "status": "PASS",
+    "v3_aren_ai_character_audit": {
+      "glb_path": "godot_project/assets/chars_v3/v3_aren_ai.glb",
+      "exists": true,
+      "direct_glb_parse": {
+        "file_bytes": 5330420,
+        "version": 2,
+        "total_tris": 17500,
+        "skins_bone_counts": [
+          41
+        ],
+        "animations": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ],
+        "images": [
+          {
+            "name": "Aren_AI_Albedo_Native",
+            "width": 2048,
+            "height": 2048,
+            "mode": "RGB"
+          },
+          {
+            "name": "knight_texture",
+            "width": 1024,
+            "height": 1024,
+            "mode": "RGBA"
+          }
+        ],
+        "external_uris": []
+      },
+      "direct_albedo_skin_sample_near_F6D5BC": {
+        "target_hex": "#F6D5BC",
+        "target_srgb": [
+          246,
+          213,
+          188
+        ],
+        "pixels_euclidean_dist_lt_20": 407102,
+        "pixels_euclidean_dist_lt_5": 139297
+      },
+      "metrics_file": "docs/metrics_r4_part1_char.json",
+      "metrics_summary": {
+        "passed": true,
+        "total_tris": 17500,
+        "raw_body_tris": 17200,
+        "sword_tris": 300,
+        "bones": 41,
+        "anim_tracks_count": 14,
+        "skin_base_hex": "#F6D5BC",
+        "face_skin_before_srgb_mean": [
+          180.3,
+          140.5,
+          112.9
+        ],
+        "face_skin_after_srgb_mean": [
+          244.6,
+          210.1,
+          184.1
+        ],
+        "face_skin_after_srgb_median": [
+          246.7,
+          211.7,
+          185.5
+        ],
+        "protected_features_max_delta": 0.0,
+        "zero_weight_verts": 0,
+        "exploded": false
+      }
+    },
+    "background_alignment_audit": {
+      "metrics_file": "docs/metrics_r4_part1_bg.json",
+      "method": "Nano Banana (3-input multi-reference: clay + lineart + target style sheet) + Lanczos 1920x1080 upscale",
+      "sdxl_controlnet_fallback_used": false,
+      "cameras": {
+        "cam_01": {
+          "line_recall_3px": 0.9744,
+          "occluder_recall_3px": 0.9671,
+          "native_resolution": "1376x768",
+          "final_resolution": "1920x1080",
+          "bytes": 3631833
+        },
+        "cam_02": {
+          "line_recall_3px": 0.9527,
+          "occluder_recall_3px": 0.9509,
+          "native_resolution": "1376x768",
+          "final_resolution": "1920x1080",
+          "bytes": 3632294
+        },
+        "cam_03": {
+          "line_recall_3px": 0.9823,
+          "occluder_recall_3px": 0.9491,
+          "native_resolution": "1376x768",
+          "final_resolution": "1920x1080",
+          "bytes": 3856213
+        }
+      }
+    },
+    "deliverables_png_audit": {
+      "total_png_count": 29,
+      "expected_count": 29,
+      "category_counts": {
+        "whitebox_multipass_pngs": 15,
+        "alignment_overlay_pngs": 3,
+        "repainted_background_pngs": 3,
+        "target_art_pngs": 2,
+        "char_style_spec_sheet_png": 1,
+        "ingame_and_compare_pngs": 5
+      },
+      "all_1920x1080": true,
+      "all_non_black": true,
+      "all_uncorrupted": true,
+      "files": [
+        {
+          "path": "deliverables/round4_part1/backgrounds/cam_01_bg.png",
+          "bytes": 3631833,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            175.36,
+            147.5,
+            106.22
+          ],
+          "mean_luma": 151.13,
+          "mean_stddev": 57.73,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/backgrounds/cam_02_bg.png",
+          "bytes": 3632294,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            197.58,
+            172.18,
+            133.62
+          ],
+          "mean_luma": 175.38,
+          "mean_stddev": 59.74,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/backgrounds/cam_03_bg.png",
+          "bytes": 3856213,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            178.66,
+            151.77,
+            113.61
+          ],
+          "mean_luma": 155.46,
+          "mean_stddev": 58.51,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/r4_char_style_spec_sheet.png",
+          "bytes": 1077273,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            74.34,
+            65.99,
+            51.3
+          ],
+          "mean_luma": 66.81,
+          "mean_stddev": 71.23,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/r4_compare_target_vs_ingame.png",
+          "bytes": 2328498,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            127.24,
+            112.05,
+            90.6
+          ],
+          "mean_luma": 114.14,
+          "mean_stddev": 82.83,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/r4_ingame_cam01_open.png",
+          "bytes": 3554254,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            171.09,
+            144.27,
+            104.13
+          ],
+          "mean_luma": 147.72,
+          "mean_stddev": 58.4,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/r4_ingame_cam02_bakery.png",
+          "bytes": 3509751,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            194.03,
+            169.22,
+            130.83
+          ],
+          "mean_luma": 172.26,
+          "mean_stddev": 62.09,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/r4_ingame_cam03_north_stairs.png",
+          "bytes": 3753690,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            176.25,
+            149.02,
+            111.92
+          ],
+          "mean_luma": 152.93,
+          "mean_stddev": 57.94,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/r4_ingame_occlusion_proof.png",
+          "bytes": 2125639,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            120.29,
+            102.98,
+            72.87
+          ],
+          "mean_luma": 104.72,
+          "mean_stddev": 71.55,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/r4_target_01_morningwind_plaza.png",
+          "bytes": 3518526,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            154.26,
+            126.0,
+            93.62
+          ],
+          "mean_luma": 130.76,
+          "mean_stddev": 61.78,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/r4_target_02_grassland_battle.png",
+          "bytes": 2960927,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            118.37,
+            133.39,
+            86.5
+          ],
+          "mean_luma": 123.55,
+          "mean_stddev": 60.15,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_01_clay.png",
+          "bytes": 1472584,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            160.22,
+            178.29,
+            172.77
+          ],
+          "mean_luma": 172.26,
+          "mean_stddev": 40.5,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_01_depth.png",
+          "bytes": 87467,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            178.82,
+            178.82,
+            178.82
+          ],
+          "mean_luma": 178.82,
+          "mean_stddev": 63.39,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_01_lineart.png",
+          "bytes": 66948,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            245.37,
+            245.29,
+            245.29
+          ],
+          "mean_luma": 245.31,
+          "mean_stddev": 46.22,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_01_nb_v1_overlay.png",
+          "bytes": 3206027,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            148.09,
+            127.58,
+            96.65
+          ],
+          "mean_luma": 130.18,
+          "mean_stddev": 52.65,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_01_normal.png",
+          "bytes": 341130,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            130.96,
+            174.63,
+            198.03
+          ],
+          "mean_luma": 164.24,
+          "mean_stddev": 52.17,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_01_occluder.png",
+          "bytes": 24900,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            73.17,
+            58.55,
+            55.67
+          ],
+          "mean_luma": 62.59,
+          "mean_stddev": 77.62,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_02_clay.png",
+          "bytes": 1244574,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            151.13,
+            173.04,
+            172.25
+          ],
+          "mean_luma": 166.4,
+          "mean_stddev": 47.61,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_02_depth.png",
+          "bytes": 82080,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            180.57,
+            180.57,
+            180.57
+          ],
+          "mean_luma": 180.57,
+          "mean_stddev": 64.01,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_02_lineart.png",
+          "bytes": 52748,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            247.51,
+            247.45,
+            247.45
+          ],
+          "mean_luma": 247.47,
+          "mean_stddev": 40.79,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_02_nb_v1_overlay.png",
+          "bytes": 3223575,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            167.17,
+            148.4,
+            118.43
+          ],
+          "mean_luma": 150.59,
+          "mean_stddev": 51.18,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_02_normal.png",
+          "bytes": 162020,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            127.05,
+            175.65,
+            200.55
+          ],
+          "mean_luma": 163.96,
+          "mean_stddev": 50.78,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_02_occluder.png",
+          "bytes": 19110,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            104.8,
+            66.16,
+            48.41
+          ],
+          "mean_luma": 75.69,
+          "mean_stddev": 81.21,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_03_clay.png",
+          "bytes": 1275134,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            171.7,
+            185.24,
+            180.8
+          ],
+          "mean_luma": 180.68,
+          "mean_stddev": 32.71,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_03_depth.png",
+          "bytes": 72559,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            154.9,
+            154.9,
+            154.9
+          ],
+          "mean_luma": 154.9,
+          "mean_stddev": 53.0,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_03_lineart.png",
+          "bytes": 46793,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            247.06,
+            246.99,
+            246.99
+          ],
+          "mean_luma": 247.02,
+          "mean_stddev": 42.16,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_03_nb_v1_overlay.png",
+          "bytes": 3362406,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            149.93,
+            131.73,
+            101.86
+          ],
+          "mean_luma": 133.77,
+          "mean_stddev": 51.72,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_03_normal.png",
+          "bytes": 80279,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            134.01,
+            170.07,
+            205.02
+          ],
+          "mean_luma": 163.27,
+          "mean_stddev": 49.1,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        },
+        {
+          "path": "deliverables/round4_part1/whitebox_passes/cam_03_occluder.png",
+          "bytes": 14980,
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "mean_rgb": [
+            75.95,
+            25.06,
+            62.11
+          ],
+          "mean_luma": 44.5,
+          "mean_stddev": 53.42,
+          "is_1920x1080": true,
+          "non_black": true,
+          "corrupted": false
+        }
+      ]
+    },
+    "walk_demo_video_audit": {
+      "path": "deliverables/round4_part1/r4_plaza_walk_demo_20s.mp4",
+      "exists": true,
+      "bytes": 23485484,
+      "measured_via": "Blender 5.2.1 bpy.data.movieclips.load",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "frame_count": 646,
+      "duration_sec": 21.5333,
+      "duration_within_18_to_24s": true,
+      "frame_count_matches_646": true
+    },
+    "visual_read_file_spot_check": {
+      "walk_keyframes_checked": [
+        {
+          "path": "scratch/r4_walk_frames/kf_01.png",
+          "bytes": 3551251,
+          "width": 1920,
+          "height": 1080,
+          "mean_luma": 148.17
+        },
+        {
+          "path": "scratch/r4_walk_frames/kf_02.png",
+          "bytes": 3509351,
+          "width": 1920,
+          "height": 1080,
+          "mean_luma": 172.16
+        },
+        {
+          "path": "scratch/r4_walk_frames/kf_03.png",
+          "bytes": 3552480,
+          "width": 1920,
+          "height": 1080,
+          "mean_luma": 148.13
+        },
+        {
+          "path": "scratch/r4_walk_frames/kf_04.png",
+          "bytes": 3752530,
+          "width": 1920,
+          "height": 1080,
+          "mean_luma": 153.48
+        }
+      ],
+      "walk_keyframes_visual_notes": [
+        "kf_01.png: cam_01_plaza_main, Aren behind SW oak tree & foreground street lamp with clean Z-buffer occlusion",
+        "kf_02.png: cam_02_bakery_east, Aren near Mia & bakery, foreground street lamp occludes properly, [E / 空格] prompt legible",
+        "kf_03.png: cam_01_plaza_main, Aren walking north behind central fountain rim toward 4 stone steps with clean occlusion",
+        "kf_04.png: cam_03_north_gate, Aren atop 4 stone steps in front of north stone gate"
+      ],
+      "deliverable_images_checked_via_read_file": [
+        "deliverables/round4_part1/r4_ingame_cam01_open.png",
+        "deliverables/round4_part1/r4_ingame_cam02_bakery.png",
+        "deliverables/round4_part1/r4_ingame_cam03_north_stairs.png",
+        "deliverables/round4_part1/r4_ingame_occlusion_proof.png",
+        "deliverables/round4_part1/r4_compare_target_vs_ingame.png",
+        "deliverables/round4_part1/r4_char_style_spec_sheet.png",
+        "deliverables/round4_part1/r4_target_01_morningwind_plaza.png",
+        "deliverables/round4_part1/r4_target_02_grassland_battle.png",
+        "deliverables/round4_part1/whitebox_passes/cam_01_nb_v1_overlay.png",
+        "deliverables/round4_part1/whitebox_passes/cam_02_nb_v1_overlay.png",
+        "deliverables/round4_part1/whitebox_passes/cam_03_nb_v1_overlay.png"
+      ]
+    }
+  }
+}

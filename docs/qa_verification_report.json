@@ -1,0 +1,147 @@
+{
+  "module": "verifier",
+  "verified_at": "2026-11-18T12:23:30+0800",
+  "overall_status": "PASS",
+  "project_root": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice",
+  "mesh_audit": {
+    "tool": "tools/validate_meshes.py (Blender 5.2.1 LTS)",
+    "report_file": "docs/mesh_audit_report.json",
+    "total_assets": 24,
+    "passed_count": 24,
+    "failed_count": 0,
+    "all_passed": true,
+    "audit_elapsed_sec": 3.09,
+    "humanoid_characters": [
+      {"asset": "chars/char_aren.glb", "tris": 5540, "height_y_m": 1.54, "min_y": 0.0, "uv_stretch_p95": 1.497, "normals_valid": true, "has_vertex_color_normals": true, "glb_image_count": 1, "animations": ["idle", "walk", "run", "attack", "cast", "hit", "death"], "passed": true},
+      {"asset": "chars/char_baron.glb", "tris": 6048, "height_y_m": 1.62, "min_y": 0.0, "uv_stretch_p95": 1.438, "normals_valid": true, "has_vertex_color_normals": true, "glb_image_count": 1, "animations": ["idle", "walk", "run", "attack", "cast", "hit", "death"], "passed": true},
+      {"asset": "chars/char_lina.glb", "tris": 5792, "height_y_m": 1.48, "min_y": 0.0, "uv_stretch_p95": 1.623, "normals_valid": true, "has_vertex_color_normals": true, "glb_image_count": 1, "animations": ["idle", "walk", "run", "attack", "cast", "hit", "death"], "passed": true},
+      {"asset": "chars/npc_morris.glb", "tris": 4992, "height_y_m": 1.511, "min_y": -0.0006, "uv_stretch_p95": 1.505, "normals_valid": true, "has_vertex_color_normals": true, "glb_image_count": 1, "animations": ["idle", "walk", "run", "attack", "cast", "hit", "death"], "passed": true},
+      {"asset": "chars/npc_mia.glb", "tris": 4776, "height_y_m": 1.49, "min_y": 0.0, "uv_stretch_p95": 1.441, "normals_valid": true, "has_vertex_color_normals": true, "glb_image_count": 1, "animations": ["idle", "walk", "run", "attack", "cast", "hit", "death"], "passed": true},
+      {"asset": "chars/enemy_goblin.glb", "tris": 4444, "height_y_m": 1.45, "min_y": 0.0, "uv_stretch_p95": 2.0, "normals_valid": true, "has_vertex_color_normals": true, "glb_image_count": 1, "animations": ["idle", "walk", "run", "attack", "cast", "hit", "death"], "passed": true}
+    ],
+    "shared_anim_library": {
+      "asset": "chars/humanoid_anim_library.glb",
+      "animations": ["idle", "walk", "run", "attack", "cast", "hit", "death"],
+      "passed": true
+    },
+    "non_humanoid_monster": {
+      "asset": "chars/enemy_leaf_pulu.glb",
+      "tris": 2564,
+      "height_y_m": 0.85,
+      "min_y": 0.0,
+      "uv_stretch_p95": 1.654,
+      "normals_valid": true,
+      "has_vertex_color_normals": true,
+      "glb_image_count": 1,
+      "animations": ["idle", "walk", "attack", "hit", "death"],
+      "passed": true
+    },
+    "buildings": [
+      {"asset": "env/bld_01_inn.glb", "tris": 3128, "height_y_m": 6.995, "min_y": 0.0, "uv_stretch_p95": 1.278, "normals_valid": true, "has_vertex_color_normals": true, "glb_image_count": 1, "passed": true},
+      {"asset": "env/bld_02_blacksmith.glb", "tris": 2568, "height_y_m": 5.2, "min_y": 0.0, "uv_stretch_p95": 1.346, "normals_valid": true, "has_vertex_color_normals": true, "glb_image_count": 1, "passed": true},
+      {"asset": "env/bld_03_bakery.glb", "tris": 2956, "height_y_m": 4.895, "min_y": 0.0, "uv_stretch_p95": 1.298, "normals_valid": true, "has_vertex_color_normals": true, "glb_image_count": 1, "passed": true},
+      {"asset": "env/bld_04_mayor_house.glb", "tris": 3408, "height_y_m": 7.137, "min_y": 0.0, "uv_stretch_p95": 1.41, "normals_valid": true, "has_vertex_color_normals": true, "glb_image_count": 1, "passed": true},
+      {"asset": "env/bld_05_windmill.glb", "tris": 2504, "height_y_m": 9.2, "min_y": 0.0, "uv_stretch_p95": 1.414, "normals_valid": true, "has_vertex_color_normals": true, "glb_image_count": 1, "windmill_blades_node": true, "passed": true},
+      {"asset": "env/bld_06_cottage.glb", "tris": 2690, "height_y_m": 4.701, "min_y": 0.0, "uv_stretch_p95": 1.281, "normals_valid": true, "has_vertex_color_normals": true, "glb_image_count": 1, "passed": true}
+    ],
+    "env_props_summary": {
+      "count": 10,
+      "tri_range": [132, 1016],
+      "all_passed": true
+    }
+  },
+  "godot_realtime_benchmark": {
+    "engine": "Godot Engine v4.7.2.stable.official.ed1daf0bf",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU (Vulkan 1.4.341, Forward+)",
+    "resolution": "1920x1080",
+    "target_fps_min": 60.0,
+    "console_errors": 0,
+    "console_warnings": 0,
+    "town": {
+      "duration_s": 5.0,
+      "frames": 2636,
+      "min_fps": 329.9,
+      "avg_fps": 527.1,
+      "max_fps": 896.9,
+      "draw_calls": 335,
+      "render_primitives_in_frame": 238671,
+      "note": "render_primitives_in_frame includes multi-pass shadow cascades and outline next_pass"
+    },
+    "battle": {
+      "duration_s": 5.0,
+      "frames": 2530,
+      "min_fps": 347.3,
+      "avg_fps": 505.9,
+      "max_fps": 683.1,
+      "draw_calls": 274,
+      "render_primitives_in_frame": 336006
+    },
+    "passed": true
+  },
+  "functional_verification": {
+    "auto_demo_realtime": {
+      "duration_s": 39.22,
+      "console_errors": 0,
+      "console_warnings": 0,
+      "loop_verified": "South Ave -> Morris CN dialogue -> Mia supplies dialogue -> North Gate -> 3v3 Battle (Right Party) -> Attack/MP Skill/Item/Limit Break -> Victory -> North Gate return (0, 0, -27)",
+      "passed": true
+    },
+    "edge_tests": {
+      "ether_mp_restore": "45/45",
+      "defend_action": "defending=true (executed on Lina)",
+      "defeat_settlement_modal": "battle_over=true",
+      "north_gate_return": "pos=(0.0, 0.0, -27.0), yaw=3.141593",
+      "console_errors": 0,
+      "passed": true
+    }
+  },
+  "gameplay_video": {
+    "path": "deliverables/gameplay_slice_demo.mp4",
+    "capture_method": "Godot 4.7.2 Movie Maker (1920x1080 @ 60 FPS) + Blender 5.2.1 LTS VSE (MPEG4 H264)",
+    "resolution": "1920x1080",
+    "fps": 60.0,
+    "frames": 2309,
+    "duration_sec": 38.48,
+    "size_bytes": 37790046,
+    "duration_within_30_to_60s": true,
+    "sample_frames_inspected": ["15% (frame 346, Morris CN dialogue)", "95% (frame 2193, North Gate victory return)"],
+    "passed": true
+  },
+  "screenshots_visual_inspection": {
+    "all_inspected_via_read_file": true,
+    "resolution": "1920x1080",
+    "items": [
+      {
+        "file": "deliverables/screenshots/01_town_overview.png",
+        "size_bytes": 853240,
+        "checks": "All 6 buildings (inn, blacksmith, cottage, bakery, mayor_house, windmill), 5.2m fountain plaza, NE +0.6m stone terrace & steps, North Gate, Aren, Morris, Mia visible; unified cel-shading & #2A1E1B outlines; zero missing textures or floating geometry",
+        "passed": true
+      },
+      {
+        "file": "deliverables/screenshots/02_npc_dialogue_cn.png",
+        "size_bytes": 859338,
+        "checks": "Aren & Mayor Morris grounded in fountain plaza; walnut #241D1A + #E5AE3C dialogue box with crisp Noto Sans SC Chinese text and zero garbled glyphs",
+        "passed": true
+      },
+      {
+        "file": "deliverables/screenshots/03_town_north_exit.png",
+        "size_bytes": 802994,
+        "checks": "Aren heading north along cobble path toward full 6.16m stone gate archway and sandstone perimeter wall",
+        "passed": true
+      },
+      {
+        "file": "deliverables/screenshots/04_battle_right_party_hud.png",
+        "size_bytes": 676131,
+        "checks": "Party strictly fixed on right side (Baron, Aren, Lina) facing -X; enemies on left side (2x Leaf Pulu, 1x Goblin Scout) facing +X; turn order bar, Chinese commands, HP/MP/Limit Gauge HUD, floating -35 damage, hit flash & particles, town buildings & windmill behind wall",
+        "passed": true
+      },
+      {
+        "file": "deliverables/screenshots/05_limit_break_victory.png",
+        "size_bytes": 634875,
+        "checks": "Limit Break (晨风合击) burst particles, -175 floating numbers, all 3 enemies at 0 HP and defeated",
+        "passed": true
+      }
+    ],
+    "all_passed": true
+  }
+}

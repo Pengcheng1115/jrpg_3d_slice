@@ -1,0 +1,140 @@
+{
+  "id": "south_gate_vox",
+  "glb_file": "south_gate_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    210,
+    135,
+    55
+  ],
+  "voxel_count": 733363,
+  "quad_count": 9717,
+  "used_palette_indices": [
+    0,
+    3,
+    19,
+    20,
+    21,
+    22,
+    23,
+    28,
+    35,
+    36,
+    46,
+    47,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 38868,
+    "triangles": 19434,
+    "min": [
+      -4.2,
+      0.0,
+      -0.98
+    ],
+    "max": [
+      4.2,
+      5.4,
+      1.06
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -4.2,
+    0.0,
+    -0.98
+  ],
+  "aabb_max": [
+    4.2,
+    5.4,
+    1.06
+  ],
+  "size_m": [
+    8.4,
+    5.4,
+    2.04
+  ],
+  "category": "buildings",
+  "display_name": "迎宾石拱城门",
+  "glb_path": "res://assets/voxel_r11/buildings/south_gate_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "arch_clear_width_m": 3.6,
+  "arch_clear_height_m": 3.6,
+  "collider_boxes": [
+    {
+      "name": "left_wing",
+      "role": "left_wing",
+      "center": [
+        -3.0,
+        2.7,
+        0.0
+      ],
+      "size": [
+        2.4,
+        5.4,
+        1.8
+      ],
+      "min": [
+        -4.2,
+        0.0,
+        -0.9
+      ],
+      "max": [
+        -1.8,
+        5.4,
+        0.9
+      ]
+    },
+    {
+      "name": "right_wing",
+      "role": "right_wing",
+      "center": [
+        3.0,
+        2.7,
+        0.0
+      ],
+      "size": [
+        2.4,
+        5.4,
+        1.8
+      ],
+      "min": [
+        1.8,
+        0.0,
+        -0.9
+      ],
+      "max": [
+        4.2,
+        5.4,
+        0.9
+      ]
+    },
+    {
+      "name": "arch_lintel",
+      "role": "arch_lintel",
+      "center": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "size": [
+        3.6,
+        1.8,
+        1.8
+      ],
+      "min": [
+        -1.8,
+        3.6,
+        -0.9
+      ],
+      "max": [
+        1.8,
+        5.4,
+        0.9
+      ]
+    }
+  ],
+  "max_srgb": 227,
+  "build_time_s": 0.5962
+}

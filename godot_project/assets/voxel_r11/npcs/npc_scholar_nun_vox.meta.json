@@ -1,0 +1,96 @@
+{
+  "id": "npc_scholar_nun_vox",
+  "glb_file": "npc_scholar_nun_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    14,
+    41,
+    11
+  ],
+  "voxel_count": 2870,
+  "quad_count": 774,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8,
+    9,
+    17,
+    24,
+    25,
+    28,
+    33,
+    34,
+    36,
+    46,
+    47
+  ],
+  "mesh_stats": {
+    "vertices": 3096,
+    "triangles": 1548,
+    "min": [
+      -0.26,
+      0.0,
+      -0.22
+    ],
+    "max": [
+      0.3,
+      1.64,
+      0.22
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.26,
+    0.0,
+    -0.22
+  ],
+  "aabb_max": [
+    0.3,
+    1.64,
+    0.22
+  ],
+  "size_m": [
+    0.56,
+    1.64,
+    0.44
+  ],
+  "category": "npcs",
+  "glb_path": "res://assets/voxel_r11/npcs/npc_scholar_nun_vox.glb",
+  "meta_path": "res://assets/voxel_r11/npcs/npc_scholar_nun_vox.meta.json",
+  "facing": "+Z",
+  "rigged": false,
+  "collider_boxes": [
+    {
+      "name": "npc_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.82,
+        0.0
+      ],
+      "size": [
+        0.52,
+        1.64,
+        0.44
+      ],
+      "min": [
+        -0.26,
+        0.0,
+        -0.22
+      ],
+      "max": [
+        0.26,
+        1.64,
+        0.22
+      ]
+    }
+  ],
+  "display_name": "晨风大圣堂修女学者",
+  "role": "修女/图书学者",
+  "target_height_voxels": 41,
+  "max_srgb": 230,
+  "build_time_s": 0.0328
+}

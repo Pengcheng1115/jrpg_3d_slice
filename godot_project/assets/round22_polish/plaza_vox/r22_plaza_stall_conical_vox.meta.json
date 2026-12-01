@@ -1,0 +1,91 @@
+{
+  "id": "r22_plaza_stall_conical",
+  "glb_file": "r22_plaza_stall_conical_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    80,
+    85,
+    80
+  ],
+  "voxel_count": 136146,
+  "quad_count": 15850,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    3,
+    9,
+    10,
+    11,
+    13,
+    18,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    38,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46,
+    47,
+    48,
+    51
+  ],
+  "mesh_stats": {
+    "vertices": 63400,
+    "triangles": 31700,
+    "min": [
+      -1.6,
+      0.0,
+      -1.6
+    ],
+    "max": [
+      1.6,
+      3.4,
+      1.6
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.6,
+    0.0,
+    -1.6
+  ],
+  "aabb_max": [
+    1.6,
+    3.4,
+    1.6
+  ],
+  "size_m": [
+    3.2,
+    3.4,
+    3.2
+  ],
+  "group": "plaza",
+  "zh_name": "C2_03 四色圆锥彩棚大摊",
+  "source_glb": "scratch/round22_colab_raw/delit/hy3d_r22_plaza_stall_conical_delit.glb",
+  "yaw_fix_deg": 0.0,
+  "fill_bottom": false,
+  "target_size_m": [
+    3.2,
+    3.4,
+    3.2
+  ],
+  "exposed_voxels": 23525
+}

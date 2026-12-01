@@ -1,0 +1,171 @@
+{
+  "id": "int_tavern_bar_vox",
+  "glb_file": "int_tavern_bar_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    85,
+    32,
+    30
+  ],
+  "voxel_count": 39225,
+  "quad_count": 2951,
+  "used_palette_indices": [
+    2,
+    3,
+    17,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    41,
+    43,
+    44,
+    47,
+    50,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 11804,
+    "triangles": 5902,
+    "min": [
+      -1.66,
+      0.0,
+      -0.6
+    ],
+    "max": [
+      1.66,
+      1.28,
+      0.6
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.66,
+    0.0,
+    -0.6
+  ],
+  "aabb_max": [
+    1.66,
+    1.28,
+    0.6
+  ],
+  "size_m": [
+    3.32,
+    1.28,
+    1.2
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_tavern_bar_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_tavern_bar_vox.meta.json",
+  "display_name": "老酒馆橡木吧台与酒桶瓶架",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "bar_front_counter",
+      "role": "solid",
+      "center": [
+        -0.22,
+        0.5,
+        0.3
+      ],
+      "size": [
+        2.88,
+        1.0,
+        0.52
+      ],
+      "min": [
+        -1.66,
+        0.0,
+        0.04
+      ],
+      "max": [
+        1.22,
+        1.0,
+        0.56
+      ]
+    },
+    {
+      "name": "bar_right_barrel",
+      "role": "solid",
+      "center": [
+        1.42,
+        0.42,
+        0.32
+      ],
+      "size": [
+        0.4,
+        0.84,
+        0.4
+      ],
+      "min": [
+        1.22,
+        0.0,
+        0.12
+      ],
+      "max": [
+        1.62,
+        0.84,
+        0.52
+      ]
+    },
+    {
+      "name": "bar_left_wing",
+      "role": "solid",
+      "center": [
+        -1.3,
+        0.5,
+        0.0
+      ],
+      "size": [
+        0.72,
+        1.0,
+        1.12
+      ],
+      "min": [
+        -1.66,
+        0.0,
+        -0.56
+      ],
+      "max": [
+        -0.94,
+        1.0,
+        0.56
+      ]
+    },
+    {
+      "name": "bar_back_rack",
+      "role": "solid",
+      "center": [
+        0.44,
+        0.64,
+        -0.42
+      ],
+      "size": [
+        2.44,
+        1.28,
+        0.36
+      ],
+      "min": [
+        -0.78,
+        0.0,
+        -0.6
+      ],
+      "max": [
+        1.66,
+        1.28,
+        -0.24
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.0813
+}

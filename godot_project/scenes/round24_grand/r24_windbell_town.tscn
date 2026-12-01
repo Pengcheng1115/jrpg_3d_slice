@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/round24_grand/capture_r24_town.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/round24_grand/r24_windbell_town_builder.gd" id="2_builder"]
+[ext_resource type="Script" path="res://scripts/round24_grand/r24_golden_lighting_rig.gd" id="3_rig"]
+
+[node name="R24WindbellTown" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="R24WindbellTownBuilder" type="Node3D" parent="."]
+script = ExtResource("2_builder")
+
+[node name="R24GoldenLightingRig" type="Node3D" parent="."]
+script = ExtResource("3_rig")
+
+[node name="HeroCamera" type="Camera3D" parent="."]
+position = Vector3(-28.0, 48.0, 88.0)
+fov = 56.0
+near = 0.2
+far = 640.0
+current = true

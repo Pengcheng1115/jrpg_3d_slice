@@ -1,0 +1,178 @@
+{
+  "id": "guild_hall_vox",
+  "glb_file": "guild_hall_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    200,
+    145,
+    130
+  ],
+  "voxel_count": 1803702,
+  "quad_count": 93952,
+  "used_palette_indices": [
+    0,
+    3,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    38,
+    39,
+    46,
+    47,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 375808,
+    "triangles": 187904,
+    "min": [
+      -3.96,
+      0.0,
+      -2.44
+    ],
+    "max": [
+      3.96,
+      5.8,
+      2.48
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -3.96,
+    0.0,
+    -2.44
+  ],
+  "aabb_max": [
+    3.96,
+    5.8,
+    2.48
+  ],
+  "size_m": [
+    7.92,
+    5.8,
+    4.92
+  ],
+  "category": "buildings",
+  "display_name": "晨风冒险者行会大厅",
+  "glb_path": "res://assets/voxel_r11/buildings/guild_hall_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": [
+    1.96,
+    5.8,
+    -1.6
+  ],
+  "collider_boxes": [
+    {
+      "name": "guild_main_hall",
+      "role": "solid",
+      "center": [
+        0.0,
+        1.74,
+        -0.56
+      ],
+      "size": [
+        7.36,
+        3.48,
+        3.28
+      ],
+      "min": [
+        -3.68,
+        0.0,
+        -2.2
+      ],
+      "max": [
+        3.68,
+        3.48,
+        1.08
+      ]
+    },
+    {
+      "name": "guild_front_portico",
+      "role": "solid",
+      "center": [
+        -0.6,
+        1.44,
+        1.64
+      ],
+      "size": [
+        2.16,
+        2.88,
+        1.12
+      ],
+      "min": [
+        -1.68,
+        0.0,
+        1.08
+      ],
+      "max": [
+        0.48,
+        2.88,
+        2.2
+      ]
+    },
+    {
+      "name": "guild_notice_board",
+      "role": "solid",
+      "center": [
+        1.52,
+        0.88,
+        1.54
+      ],
+      "size": [
+        1.6,
+        1.76,
+        0.36
+      ],
+      "min": [
+        0.72,
+        0.0,
+        1.36
+      ],
+      "max": [
+        2.32,
+        1.76,
+        1.72
+      ]
+    },
+    {
+      "name": "guild_chimney",
+      "role": "solid",
+      "center": [
+        1.96,
+        2.9,
+        -1.6
+      ],
+      "size": [
+        0.56,
+        5.8,
+        0.56
+      ],
+      "min": [
+        1.68,
+        0.0,
+        -1.88
+      ],
+      "max": [
+        2.24,
+        5.8,
+        -1.32
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 3.6327
+}

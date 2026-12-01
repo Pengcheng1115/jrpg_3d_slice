@@ -1,0 +1,50 @@
+{
+  "id": "b_grand_tavern_r24_floor_2f_slab",
+  "glb_file": "floor_2f_slab.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    350,
+    260,
+    360
+  ],
+  "voxel_count": 503630,
+  "quad_count": 13190,
+  "used_palette_indices": [
+    18,
+    22,
+    26,
+    27,
+    28,
+    36
+  ],
+  "mesh_stats": {
+    "vertices": 52760,
+    "triangles": 26380,
+    "min": [
+      -6.6,
+      3.4,
+      -5.32
+    ],
+    "max": [
+      6.76,
+      4.68,
+      5.32
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -6.6,
+    3.4,
+    -5.32
+  ],
+  "aabb_max": [
+    6.76,
+    4.68,
+    5.32
+  ],
+  "size_m": [
+    13.36,
+    1.28,
+    10.64
+  ]
+}

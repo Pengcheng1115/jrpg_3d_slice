@@ -1,0 +1,54 @@
+{
+  "agent": "env-colab",
+  "blender_version": "5.2.1 LTS",
+  "started_at": "2026-11-18T11:22:35+08:00",
+  "completed_at": "2026-11-18T11:40:20+08:00",
+  "clean_rebuild_duration_sec": 26.51,
+  "build_env_sec": 24.57,
+  "validate_meshes_sec": 1.95,
+  "retries_and_iterations": {
+    "shader_node_socket_fix": 1,
+    "bake_material_index_restore_fix": 1,
+    "tri_budget_and_geometry_polish_passes": 2,
+    "total_iterations": 4
+  },
+  "deliverables": {
+    "buildings_count": 6,
+    "props_count": 10,
+    "total_env_glbs": 16,
+    "audit_passed": 16,
+    "audit_failed": 0,
+    "colab_notebook": "colab/jrpg_3d_hunyuan_trellis_pipeline.ipynb",
+    "colab_postprocess_script": "tools/blender/postprocess_colab_glb.py",
+    "rebuild_script": "tools/rebuild_all_assets.py",
+    "validate_script": "tools/validate_meshes.py",
+    "audit_report": "docs/mesh_audit_report.json"
+  },
+  "colab_postprocess_smoke_test": {
+    "passed": true,
+    "input_tris": 5120,
+    "output_tris": 3456,
+    "tex_size": 512,
+    "palette_blend": 0.78,
+    "elapsed_sec": 1.36,
+    "audit_passed_after_postprocess": true
+  },
+  "env_asset_summary": {
+    "bld_01_inn.glb": {"tris": 3128, "height_y_m": 6.995, "tex_size": 1024},
+    "bld_02_blacksmith.glb": {"tris": 2568, "height_y_m": 5.2, "tex_size": 1024},
+    "bld_03_bakery.glb": {"tris": 2956, "height_y_m": 4.895, "tex_size": 1024},
+    "bld_04_mayor_house.glb": {"tris": 3408, "height_y_m": 7.137, "tex_size": 1024},
+    "bld_05_windmill.glb": {"tris": 2504, "height_y_m": 9.2, "tex_size": 1024, "child_rotor_node": "WindmillBlades"},
+    "bld_06_cottage.glb": {"tris": 2690, "height_y_m": 4.701, "tex_size": 1024},
+    "prop_fountain.glb": {"tris": 1016, "width_x_m": 5.2, "tex_size": 1024},
+    "prop_north_archway.glb": {"tris": 684, "width_x_m": 6.62, "height_y_m": 6.16, "tex_size": 1024},
+    "prop_tree_oak.glb": {"tris": 584, "height_y_m": 5.33, "tex_size": 512},
+    "prop_tree_round.glb": {"tris": 348, "height_y_m": 3.782, "tex_size": 512},
+    "prop_streetlamp.glb": {"tris": 204, "height_y_m": 3.17, "tex_size": 512},
+    "prop_fence_wood.glb": {"tris": 132, "width_x_m": 2.42, "tex_size": 512},
+    "prop_bench.glb": {"tris": 180, "width_x_m": 1.92, "tex_size": 512},
+    "prop_barrel_crate.glb": {"tris": 282, "height_y_m": 1.062, "tex_size": 512},
+    "prop_flowerbed.glb": {"tris": 316, "width_x_m": 2.92, "tex_size": 512},
+    "prop_stone_steps.glb": {"tris": 168, "width_x_m": 4.94, "tex_size": 512}
+  }
+}

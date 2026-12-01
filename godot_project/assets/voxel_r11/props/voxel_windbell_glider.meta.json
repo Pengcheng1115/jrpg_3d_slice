@@ -1,0 +1,95 @@
+{
+  "id": "voxel_windbell_glider",
+  "glb_file": "voxel_windbell_glider.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    56,
+    19,
+    27
+  ],
+  "voxel_count": 1220,
+  "quad_count": 2309,
+  "used_palette_indices": [
+    17,
+    18,
+    24,
+    26,
+    27,
+    28,
+    34,
+    35,
+    36,
+    43,
+    44,
+    45,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 9236,
+    "triangles": 4618,
+    "min": [
+      -1.12,
+      -0.02,
+      -0.62
+    ],
+    "max": [
+      1.12,
+      0.66,
+      0.42
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.12,
+    -0.02,
+    -0.62
+  ],
+  "aabb_max": [
+    1.12,
+    0.66,
+    0.42
+  ],
+  "size_m": [
+    2.24,
+    0.68,
+    1.04
+  ],
+  "category": "props",
+  "glb_path": "res://assets/voxel_r11/props/voxel_windbell_glider.glb",
+  "meta_path": "res://assets/voxel_r11/props/voxel_windbell_glider.meta.json",
+  "name": "风铃镇木骨帆布滑翔翼",
+  "display_name": "风铃镇木骨帆布滑翔翼",
+  "grip_origin": "bar_center_at_0_0_0",
+  "grip_bar_span_m": 0.88,
+  "grip_hand_x_offsets_m": [
+    -0.36,
+    0.36
+  ],
+  "wing_underside_min_y_m": 0.48,
+  "wing_span_m": 2.24,
+  "wing_chord_m": 1.08,
+  "front_axis": "+Z (Godot) / -Y (Blender)",
+  "tail_axis": "-Z (Godot) / +Y (Blender)",
+  "hub_local_pos": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "chimney_top_pos": null,
+  "collider_boxes": [],
+  "max_srgb": 230,
+  "build_time_s": 0.0783,
+  "bounds_voxels": [
+    56,
+    19,
+    27
+  ],
+  "bounds_meters": [
+    2.24,
+    0.68,
+    1.04
+  ],
+  "triangle_count": 4618,
+  "vertex_count": 9236,
+  "out_of_palette": 0
+}

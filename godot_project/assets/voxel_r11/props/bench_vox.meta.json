@@ -1,0 +1,79 @@
+{
+  "id": "bench_vox",
+  "glb_file": "bench_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    40,
+    22,
+    17
+  ],
+  "voxel_count": 1652,
+  "quad_count": 525,
+  "used_palette_indices": [
+    0,
+    3,
+    26,
+    27
+  ],
+  "mesh_stats": {
+    "vertices": 2100,
+    "triangles": 1050,
+    "min": [
+      -0.76,
+      0.0,
+      -0.26
+    ],
+    "max": [
+      0.76,
+      0.88,
+      0.26
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.76,
+    0.0,
+    -0.26
+  ],
+  "aabb_max": [
+    0.76,
+    0.88,
+    0.26
+  ],
+  "size_m": [
+    1.52,
+    0.88,
+    0.52
+  ],
+  "category": "props",
+  "display_name": "广场木条长椅",
+  "glb_path": "res://assets/voxel_r11/props/bench_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "bench_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "size": [
+        1.52,
+        0.88,
+        0.52
+      ],
+      "min": [
+        -0.76,
+        0.0,
+        -0.26
+      ],
+      "max": [
+        0.76,
+        0.88,
+        0.26
+      ]
+    }
+  ]
+}

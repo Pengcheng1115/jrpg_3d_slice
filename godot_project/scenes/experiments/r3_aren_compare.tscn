@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/qa/r3_aren_compare.gd" id="1_r3_aren_compare"]
+
+[node name="R3ArenCompare" type="Node3D"]
+script = ExtResource("1_r3_aren_compare")

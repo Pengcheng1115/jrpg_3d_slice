@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dungeon/d1_old_mill_controller.gd" id="1_mill"]
+
+[node name="D1OldMill" type="Node3D"]
+script = ExtResource("1_mill")

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/jrpg_outline.gdshader" id="1_outline"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_outline")
+shader_parameter/outline_color = Color(0.1647, 0.1176, 0.1059, 1)
+shader_parameter/outline_width = 0.009
+shader_parameter/use_vertex_color_normals = false
+shader_parameter/distance_ref = 11.0

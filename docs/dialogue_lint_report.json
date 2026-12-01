@@ -1,0 +1,34 @@
+{
+  "overall_status": "PASS",
+  "blocking_errors_count": 0,
+  "warnings_count": 0,
+  "stats": {
+    "files_checked": [
+      "data\\dialogue\\act0_prologue.json",
+      "data\\dialogue\\act1_chapter1.json",
+      "data\\dialogue\\act2_chapter2.json",
+      "data\\dialogue\\act3_chapter3.json",
+      "data\\dialogue\\act4_chapter4.json",
+      "data\\dialogue\\act5_chapter5.json",
+      "data\\dialogue\\act6_chapter6.json",
+      "data\\dialogue\\act7_ending.json"
+    ],
+    "total_scenes": 56,
+    "total_nodes": 1674,
+    "total_lines": 1327,
+    "new_lines_count": 1319,
+    "new_lines_max_len": 36,
+    "new_lines_over_45": 0,
+    "legacy_lines_count": 8,
+    "max_consecutive_same_speaker": 3,
+    "term_violations": 0,
+    "address_violations": 0,
+    "catchphrase_violations": 0,
+    "ui_skill_violations": 0,
+    "chronology_violations": 0,
+    "graph_violations": 0,
+    "expr_violations": 0
+  },
+  "blocking_errors": [],
+  "warnings": []
+}

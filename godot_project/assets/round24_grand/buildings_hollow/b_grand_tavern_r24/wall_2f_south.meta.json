@@ -1,0 +1,47 @@
+{
+  "id": "b_grand_tavern_r24_wall_2f_south",
+  "glb_file": "wall_2f_south.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    350,
+    260,
+    360
+  ],
+  "voxel_count": 79558,
+  "quad_count": 1075,
+  "used_palette_indices": [
+    17,
+    27,
+    28
+  ],
+  "mesh_stats": {
+    "vertices": 4300,
+    "triangles": 2150,
+    "min": [
+      -6.6,
+      3.96,
+      5.0
+    ],
+    "max": [
+      6.6,
+      7.08,
+      5.4
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -6.6,
+    3.96,
+    5.0
+  ],
+  "aabb_max": [
+    6.6,
+    7.08,
+    5.4
+  ],
+  "size_m": [
+    13.2,
+    3.12,
+    0.4
+  ]
+}

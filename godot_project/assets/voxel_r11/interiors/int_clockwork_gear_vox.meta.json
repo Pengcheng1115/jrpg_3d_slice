@@ -1,0 +1,70 @@
+{
+  "id": "int_clockwork_gear_vox",
+  "glb_file": "int_clockwork_gear_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    55,
+    55,
+    8
+  ],
+  "voxel_count": 8992,
+  "quad_count": 4168,
+  "used_palette_indices": [
+    3,
+    12,
+    26,
+    27,
+    28,
+    36,
+    50
+  ],
+  "mesh_stats": {
+    "vertices": 16672,
+    "triangles": 8336,
+    "min": [
+      -1.1,
+      -1.1,
+      -0.16
+    ],
+    "max": [
+      1.1,
+      1.1,
+      0.16
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.1,
+    -1.1,
+    -0.16
+  ],
+  "aabb_max": [
+    1.1,
+    1.1,
+    0.16
+  ],
+  "size_m": [
+    2.2,
+    2.2,
+    0.32
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_clockwork_gear_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_clockwork_gear_vox.meta.json",
+  "display_name": "巨型木铜咬合钟楼大齿轮",
+  "facing": "+Z",
+  "hub_centered": true,
+  "hub_local_pos": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation_axis": "Z",
+  "wheel_plane": "XY",
+  "radius_m": 1.1,
+  "tooth_count": 16,
+  "chimney_top_pos": null,
+  "collider_boxes": [],
+  "max_srgb": 230,
+  "build_time_s": 0.0624
+}

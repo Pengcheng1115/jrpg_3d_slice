@@ -1,0 +1,80 @@
+{
+  "id": "street_lamp_vox",
+  "glb_file": "street_lamp_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    22,
+    65,
+    22
+  ],
+  "voxel_count": 1236,
+  "quad_count": 264,
+  "used_palette_indices": [
+    0,
+    3,
+    35,
+    36,
+    51
+  ],
+  "mesh_stats": {
+    "vertices": 1056,
+    "triangles": 528,
+    "min": [
+      -0.2,
+      0.0,
+      -0.16
+    ],
+    "max": [
+      0.2,
+      2.6,
+      0.16
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.2,
+    0.0,
+    -0.16
+  ],
+  "aabb_max": [
+    0.2,
+    2.6,
+    0.16
+  ],
+  "size_m": [
+    0.4,
+    2.6,
+    0.32
+  ],
+  "category": "props",
+  "display_name": "铁艺暖光路灯",
+  "glb_path": "res://assets/voxel_r11/props/street_lamp_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "lamp_post",
+      "role": "solid",
+      "center": [
+        0.0,
+        1.04,
+        0.0
+      ],
+      "size": [
+        0.32,
+        2.08,
+        0.32
+      ],
+      "min": [
+        -0.16,
+        0.0,
+        -0.16
+      ],
+      "max": [
+        0.16,
+        2.08,
+        0.16
+      ]
+    }
+  ]
+}

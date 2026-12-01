@@ -1,0 +1,70 @@
+{
+  "project_name": "jrpg_3d_slice",
+  "codename": "晨风镇物语 (Windbell Hamlet)",
+  "project_start_time": "2026-11-18T10:54:19+08:00",
+  "environment": {
+    "os": "Windows",
+    "target_hardware": "RTX 3060 Laptop (16GB RAM), 1920x1080 @ 60fps",
+    "godot_version": "4.7.2.stable.official.ed1daf0bf",
+    "godot_gui_path": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64.exe",
+    "godot_console_path": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe",
+    "blender_version": "5.2.1 LTS",
+    "blender_path": "E:/Blender/blender-5.2.1-windows-x64/blender.exe"
+  },
+  "phases": {
+    "phase_1_style_guide_and_concept_art": {
+      "status": "completed",
+      "started_at": "2026-11-18T10:54:19+08:00",
+      "completed_at": "2026-11-18T11:21:30+08:00",
+      "concept_art_generation_attempts": {
+        "concept_01_protagonist": 1,
+        "concept_02_town": 2,
+        "concept_03_battle": 3
+      },
+      "concept_art_retries": 2,
+      "revision_notes": "v1.1: expanded town to 84m x 78m multi-district layout and reversed battle formation so party is fixed on the right side",
+      "visual_qa_passed": true
+    },
+    "phase_2_swarm_production": {
+      "status": "completed",
+      "started_at": "2026-11-18T11:22:00+08:00",
+      "completed_at": "2026-11-18T12:24:10+08:00",
+      "total_elapsed_minutes": 92,
+      "mesh_audit_passed": "24/24",
+      "benchmark_1080p_avg_fps": {
+        "town": 527.1,
+        "battle": 505.9
+      },
+      "video_duration_sec": 38.48,
+      "screenshots_verified": 5
+    },
+    "round_2_phase_1_asset_selection": {
+      "status": "completed",
+      "started_at": "2026-11-18T13:06:06+08:00",
+      "godot_extension_associated": true,
+      "completed_at": "2026-11-18T13:48:00+08:00",
+      "qa_passed": true
+    },
+    "round_2_phase_2_remake": {
+      "status": "completed",
+      "started_at": "2026-11-18T14:00:00+08:00",
+      "completed_at": "2026-11-18T16:53:00+08:00",
+      "total_elapsed_minutes": 173,
+      "chosen_pack": "KayKit (free CC0) + Tiny Treats (free CC0) + Quaternius Legacy CC0 + Hunyuan3D-2.1 Colab L4",
+      "free_packs_downloaded": 37,
+      "kaykit_library_glbs": 602,
+      "before_screenshots_captured": 4,
+      "compare_before_after_screenshots": 4,
+      "experiment_screenshots": 3,
+      "ai_concept_images_generated": 5,
+      "benchmark_1080p_fps": {
+        "town_min": 178.6,
+        "town_avg": 322.1,
+        "battle_min": 161.0,
+        "battle_avg": 227.4
+      },
+      "video_duration_sec": 38.47,
+      "qa_passed": true
+    }
+  }
+}

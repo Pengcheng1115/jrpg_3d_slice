@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/town/ff9_plaza_controller.gd" id="1_ff9_plaza"]
+
+[node name="TownFF9Plaza" type="Node3D"]
+script = ExtResource("1_ff9_plaza")

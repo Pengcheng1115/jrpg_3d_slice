@@ -1,0 +1,139 @@
+{
+  "id": "int_millstone_gear_vox",
+  "glb_file": "int_millstone_gear_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    60,
+    50,
+    50
+  ],
+  "voxel_count": 19488,
+  "quad_count": 4362,
+  "used_palette_indices": [
+    3,
+    14,
+    19,
+    20,
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    36,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 17448,
+    "triangles": 8724,
+    "min": [
+      -1.12,
+      0.0,
+      -0.76
+    ],
+    "max": [
+      1.16,
+      1.96,
+      0.96
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.12,
+    0.0,
+    -0.76
+  ],
+  "aabb_max": [
+    1.16,
+    1.96,
+    0.96
+  ],
+  "size_m": [
+    2.28,
+    1.96,
+    1.72
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_millstone_gear_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_millstone_gear_vox.meta.json",
+  "display_name": "水畔磨坊双石磨盘与木齿轮机",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "millstone_tower",
+      "role": "solid",
+      "center": [
+        -0.4,
+        0.98,
+        0.0
+      ],
+      "size": [
+        1.2,
+        1.96,
+        1.36
+      ],
+      "min": [
+        -1.0,
+        0.0,
+        -0.68
+      ],
+      "max": [
+        0.2,
+        1.96,
+        0.68
+      ]
+    },
+    {
+      "name": "mill_gear_bay",
+      "role": "solid",
+      "center": [
+        0.62,
+        0.64,
+        0.0
+      ],
+      "size": [
+        0.84,
+        1.28,
+        1.36
+      ],
+      "min": [
+        0.2,
+        0.0,
+        -0.68
+      ],
+      "max": [
+        1.04,
+        1.28,
+        0.68
+      ]
+    },
+    {
+      "name": "flour_trough",
+      "role": "solid",
+      "center": [
+        -0.4,
+        0.28,
+        0.76
+      ],
+      "size": [
+        0.8,
+        0.56,
+        0.4
+      ],
+      "min": [
+        -0.8,
+        0.0,
+        0.56
+      ],
+      "max": [
+        0.0,
+        0.56,
+        0.96
+      ]
+    }
+  ],
+  "max_srgb": 227,
+  "build_time_s": 0.1412
+}

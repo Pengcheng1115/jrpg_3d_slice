@@ -1,0 +1,147 @@
+{
+  "palette_cache": "tools/blender/round2_ai_cleanup/kaykit_palette_32.json",
+  "processed": [
+    {
+      "category": "building",
+      "raw_input": "third_party_packs/ai_generated_raw/hunyuan21_01_building_raw.glb",
+      "output_glb": "godot_project/assets/ai_v2/ai_building_clean.glb",
+      "clean_texture_png": "tools/blender/round2_ai_cleanup/cleaned_textures/ai_building_clean.png",
+      "raw_tris": 721071,
+      "final_tris": 4199,
+      "max_tris_budget": 4500,
+      "within_tri_budget": true,
+      "dimensions_godot_m": {
+        "width_x": 4.496,
+        "depth_z": 4.114,
+        "height_y": 4.6,
+        "min_y": 0.0
+      },
+      "concept_projected": true,
+      "delight_metrics": {
+        "orig_lum_p05": 0.3918,
+        "orig_lum_std": 0.1343,
+        "delit_lum_p05": 0.4481,
+        "delit_lum_std": 0.1075
+      },
+      "rig_metrics": {
+        "rig_type": "none"
+      },
+      "cleanup_rig_sec": 24.35,
+      "file_bytes": 628332
+    },
+    {
+      "category": "tree",
+      "raw_input": "third_party_packs/ai_generated_raw/hunyuan21_02_tree_raw.glb",
+      "output_glb": "godot_project/assets/ai_v2/ai_tree_clean.glb",
+      "clean_texture_png": "tools/blender/round2_ai_cleanup/cleaned_textures/ai_tree_clean.png",
+      "raw_tris": 428926,
+      "final_tris": 2550,
+      "max_tris_budget": 2800,
+      "within_tri_budget": true,
+      "dimensions_godot_m": {
+        "width_x": 3.727,
+        "depth_z": 2.817,
+        "height_y": 4.16,
+        "min_y": 0.0
+      },
+      "concept_projected": true,
+      "delight_metrics": {
+        "orig_lum_p05": 0.2205,
+        "orig_lum_std": 0.1485,
+        "delit_lum_p05": 0.3659,
+        "delit_lum_std": 0.099
+      },
+      "rig_metrics": {
+        "rig_type": "none"
+      },
+      "cleanup_rig_sec": 20.8,
+      "file_bytes": 998152
+    },
+    {
+      "category": "slime",
+      "raw_input": "third_party_packs/ai_generated_raw/hunyuan21_03_slime_raw.glb",
+      "output_glb": "godot_project/assets/ai_v2/ai_slime_clean.glb",
+      "clean_texture_png": "tools/blender/round2_ai_cleanup/cleaned_textures/ai_slime_clean.png",
+      "raw_tris": 557532,
+      "final_tris": 2550,
+      "max_tris_budget": 2800,
+      "within_tri_budget": true,
+      "dimensions_godot_m": {
+        "width_x": 0.877,
+        "depth_z": 0.865,
+        "height_y": 0.9,
+        "min_y": 0.0
+      },
+      "concept_projected": true,
+      "delight_metrics": {
+        "orig_lum_p05": 0.4657,
+        "orig_lum_std": 0.0931,
+        "delit_lum_p05": 0.4835,
+        "delit_lum_std": 0.0803
+      },
+      "rig_metrics": {
+        "rig_type": "slime_4bone",
+        "bones": [
+          "Root",
+          "SquashBase",
+          "BodyTop",
+          "LeafTip"
+        ],
+        "animations": [
+          "idle",
+          "walk",
+          "attack",
+          "hit",
+          "death"
+        ]
+      },
+      "cleanup_rig_sec": 25.4,
+      "file_bytes": 992616
+    },
+    {
+      "category": "humanoid",
+      "raw_input": "third_party_packs/ai_generated_raw/hunyuan21_04_humanoid_raw.glb",
+      "output_glb": "godot_project/assets/ai_v2/ai_humanoid_clean.glb",
+      "clean_texture_png": "tools/blender/round2_ai_cleanup/cleaned_textures/ai_humanoid_clean.png",
+      "raw_tris": 368477,
+      "final_tris": 5299,
+      "max_tris_budget": 5800,
+      "within_tri_budget": true,
+      "dimensions_godot_m": {
+        "width_x": 1.724,
+        "depth_z": 1.451,
+        "height_y": 2.28,
+        "min_y": 0.0
+      },
+      "concept_projected": true,
+      "delight_metrics": {
+        "orig_lum_p05": 0.2574,
+        "orig_lum_std": 0.1283,
+        "delit_lum_p05": 0.3835,
+        "delit_lum_std": 0.0898
+      },
+      "rig_metrics": {
+        "rig_type": "kaykit_41bone",
+        "bone_count": 41,
+        "landmarks_h": 2.28,
+        "max_anim_bbox_ratio": 1.015,
+        "exploded": false,
+        "tracks": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ]
+      },
+      "cleanup_rig_sec": 23.19,
+      "file_bytes": 1741528
+    }
+  ],
+  "missing_categories": []
+}

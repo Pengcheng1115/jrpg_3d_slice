@@ -1,0 +1,89 @@
+{
+  "id": "barrel_flowers_vox",
+  "glb_file": "barrel_flowers_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    36,
+    25,
+    24
+  ],
+  "voxel_count": 7705,
+  "quad_count": 2043,
+  "used_palette_indices": [
+    3,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    28,
+    37,
+    38,
+    39,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 8172,
+    "triangles": 4086,
+    "min": [
+      -0.64,
+      0.0,
+      -0.36
+    ],
+    "max": [
+      0.68,
+      0.88,
+      0.36
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.64,
+    0.0,
+    -0.36
+  ],
+  "aabb_max": [
+    0.68,
+    0.88,
+    0.36
+  ],
+  "size_m": [
+    1.32,
+    0.88,
+    0.72
+  ],
+  "category": "props",
+  "display_name": "橡木桶与石砌花坛",
+  "glb_path": "res://assets/voxel_r11/props/barrel_flowers_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "barrel_flowers_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "size": [
+        1.36,
+        0.88,
+        0.72
+      ],
+      "min": [
+        -0.68,
+        0.0,
+        -0.36
+      ],
+      "max": [
+        0.68,
+        0.88,
+        0.36
+      ]
+    }
+  ]
+}

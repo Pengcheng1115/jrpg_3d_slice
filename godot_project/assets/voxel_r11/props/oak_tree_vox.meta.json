@@ -1,0 +1,82 @@
+{
+  "id": "oak_tree_vox",
+  "glb_file": "oak_tree_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    74,
+    105,
+    74
+  ],
+  "voxel_count": 82819,
+  "quad_count": 31965,
+  "used_palette_indices": [
+    27,
+    28,
+    37,
+    38,
+    39,
+    40,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 127860,
+    "triangles": 63930,
+    "min": [
+      -1.32,
+      0.0,
+      -1.24
+    ],
+    "max": [
+      1.36,
+      4.2,
+      1.28
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.32,
+    0.0,
+    -1.24
+  ],
+  "aabb_max": [
+    1.36,
+    4.2,
+    1.28
+  ],
+  "size_m": [
+    2.68,
+    4.2,
+    2.52
+  ],
+  "category": "props",
+  "display_name": "广场大橡树",
+  "glb_path": "res://assets/voxel_r11/props/oak_tree_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "oak_trunk",
+      "role": "trunk",
+      "center": [
+        0.0,
+        1.12,
+        0.0
+      ],
+      "size": [
+        0.56,
+        2.24,
+        0.56
+      ],
+      "min": [
+        -0.28,
+        0.0,
+        -0.28
+      ],
+      "max": [
+        0.28,
+        2.24,
+        0.28
+      ]
+    }
+  ]
+}

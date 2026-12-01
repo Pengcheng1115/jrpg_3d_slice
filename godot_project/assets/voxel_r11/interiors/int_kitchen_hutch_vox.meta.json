@@ -1,0 +1,130 @@
+{
+  "id": "int_kitchen_hutch_vox",
+  "glb_file": "int_kitchen_hutch_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    50,
+    55,
+    18
+  ],
+  "voxel_count": 22253,
+  "quad_count": 2344,
+  "used_palette_indices": [
+    3,
+    10,
+    11,
+    17,
+    19,
+    20,
+    21,
+    24,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    39,
+    43,
+    44,
+    46,
+    47,
+    49,
+    50,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 9376,
+    "triangles": 4688,
+    "min": [
+      -1.0,
+      0.0,
+      -0.36
+    ],
+    "max": [
+      1.0,
+      2.2,
+      0.36
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.0,
+    0.0,
+    -0.36
+  ],
+  "aabb_max": [
+    1.0,
+    2.2,
+    0.36
+  ],
+  "size_m": [
+    2.0,
+    2.2,
+    0.72
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_kitchen_hutch_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_kitchen_hutch_vox.meta.json",
+  "display_name": "民居温馨橡木餐具碗橱",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "kitchen_hutch_lower",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.44,
+        0.02
+      ],
+      "size": [
+        2.0,
+        0.88,
+        0.68
+      ],
+      "min": [
+        -1.0,
+        0.0,
+        -0.32
+      ],
+      "max": [
+        1.0,
+        0.88,
+        0.36
+      ]
+    },
+    {
+      "name": "kitchen_hutch_upper",
+      "role": "solid",
+      "center": [
+        0.0,
+        1.54,
+        -0.12
+      ],
+      "size": [
+        1.84,
+        1.32,
+        0.4
+      ],
+      "min": [
+        -0.92,
+        0.88,
+        -0.32
+      ],
+      "max": [
+        0.92,
+        2.2,
+        0.08
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.0649
+}

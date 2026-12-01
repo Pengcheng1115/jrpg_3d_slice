@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/round25_hd2d_xc2/r25_hd2d_town_scene.gd" id="1_scene"]
+
+[node name="R25HD2DTown" type="Node3D"]
+script = ExtResource("1_scene")
+
+[node name="HeroCamera" type="Camera3D" parent="."]
+position = Vector3(0.0, 5.2, 39.5)
+fov = 48.0
+near = 0.15
+far = 680.0
+current = true

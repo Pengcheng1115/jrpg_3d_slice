@@ -1,0 +1,159 @@
+{
+  "module": "aren-ai-v3",
+  "section": "Round 3 Section 3: High-Poly AI Aren (15k-20k tris, native 2048x2048 texture)",
+  "overall_passed": true,
+  "colab_generation": {
+    "source_metrics": "third_party_packs/round3_ai_raw/metrics_round3_ai_aren.json",
+    "engine": "Hunyuan3D-2.1 (Python 3.10 /content/hy310 native hy3dpaint)",
+    "hf_token_configured": false,
+    "trellis2_skipped_reason": "Colab Secret HF_TOKEN not configured (dinov3 HTTP 401 Restricted)",
+    "timings_s": {
+      "env_setup_s": 5.43,
+      "shape_s": 195.85,
+      "decimate_s": 10.6,
+      "paint_s": 126.63,
+      "total_s": 140.93
+    },
+    "raw_mesh": {
+      "dense_faces": 517232,
+      "decimated_faces": 17200,
+      "final_glb_verts": 12498
+    },
+    "native_texture": {
+      "baseColorTexture": [2048, 2048],
+      "metallicRoughnessTexture": [2048, 2048]
+    }
+  },
+  "blender_rigging": {
+    "script": "tools/blender/round3_ai_aren/rig_ai_aren.py",
+    "command": "E:/Blender/blender-5.2.1-windows-x64/blender.exe --background --python tools/blender/round3_ai_aren/rig_ai_aren.py -- --input third_party_packs/round3_ai_raw/hunyuan21_aren_2048_raw.glb --out godot_project/assets/chars_v3/v3_aren_ai.glb --shadow-lift 0.22 --sword-scale 0.82 --report docs/metrics_r3_ai_aren.json",
+    "raw_input_glb": "third_party_packs/round3_ai_raw/hunyuan21_aren_2048_raw.glb",
+    "output_glb": "godot_project/assets/chars_v3/v3_aren_ai.glb",
+    "elapsed_sec": 10.67,
+    "orientation_diagnostics": {
+      "span_x_raw": 1.2208,
+      "span_y_raw": 0.7958,
+      "foot_neg_y": 0.3167,
+      "foot_pos_y": 0.1037,
+      "face_neg_y": 0.3979,
+      "face_pos_y": 0.3979,
+      "chosen_yaw_deg": 0.0
+    },
+    "texture_preservation": {
+      "native_image_width": 2048,
+      "native_image_height": 2048,
+      "is_2048x2048": true,
+      "uv_layer_count": 1,
+      "blender_2d_projection_used": false,
+      "shadow_lifted": true,
+      "shadow_lift_strength": 0.22
+    },
+    "raw_body_tris": 17200,
+    "final_body_tris": 17200,
+    "sword_tris": 300,
+    "sword_scale": 0.82,
+    "total_tris": 17500,
+    "tri_budget": [15000, 20000],
+    "rig_metrics": {
+      "bone_count": 41,
+      "landmarks_m": {
+        "height": 2.357,
+        "neck_z": 1.4201,
+        "shoulder_z": 1.2669,
+        "crotch_z": 0.66,
+        "skirt_z": 0.4714,
+        "leg_x": 0.2204,
+        "hand_r": [-0.6089, -0.1165, 0.737],
+        "hand_l": [0.6063, -0.1208, 0.7409]
+      },
+      "weight_stats": {
+        "total_verts": 8597,
+        "head_locked_verts": 3342,
+        "zone_repaired_verts": 43,
+        "zero_weight_verts": 0
+      },
+      "max_anim_bbox_ratio": 1.0102,
+      "max_anim_bbox_with_sword_ratio": 1.0365,
+      "exploded": false,
+      "tracks": [
+        "Idle", "idle",
+        "Walking_A", "walk",
+        "Running_A", "run",
+        "1H_Melee_Attack_Chop", "attack",
+        "Spellcast_Shoot", "cast",
+        "Hit_A", "hit",
+        "Death_A", "death"
+      ]
+    },
+    "glb_audit": {
+      "file": "godot_project/assets/chars_v3/v3_aren_ai.glb",
+      "file_bytes": 5676568,
+      "total_tris": 17500,
+      "within_tri_budget_15k_20k": true,
+      "bones": 41,
+      "animations": [
+        "Idle", "idle",
+        "Walking_A", "walk",
+        "Running_A", "run",
+        "1H_Melee_Attack_Chop", "attack",
+        "Spellcast_Shoot", "cast",
+        "Hit_A", "hit",
+        "Death_A", "death"
+      ],
+      "missing_required_anims": [],
+      "embedded_images": [
+        {"name": "Aren_AI_Albedo_Native", "width": 2048, "height": 2048},
+        {"name": "knight_texture", "width": 1024, "height": 1024}
+      ],
+      "has_2048x2048_embedded": true,
+      "external_uris": [],
+      "body_bbox_godot_m": [1.4426, 2.357, 0.9404],
+      "body_min_y_godot_m": 0.0
+    },
+    "blender_rig_passed": true
+  },
+  "godot_deliverables": {
+    "scene": "godot_project/scenes/experiments/r3_aren_compare.tscn",
+    "script": "godot_project/scripts/qa/r3_aren_compare.gd",
+    "rendering_environment": "Morningwind Hamlet SunLight + SceneEnvironmentHelper (4x MSAA + FXAA, SSAO, Glow, ACES) + MaterialStylizer (3-band character toon, 0.0032m outline, rim 3.3/0.36) + Terrain3D plaza",
+    "gameplay_cam_compare": {
+      "file": "deliverables/round3/r3_sec3_aren_gameplay_cam_compare.png",
+      "resolution": "1920x1080",
+      "size_bytes": 2496737,
+      "camera": "distance=8.0m, pitch=-28deg, fov=40deg"
+    },
+    "dialogue_closeup_compare": {
+      "file": "deliverables/round3/r3_sec3_aren_dialogue_closeup_compare.png",
+      "resolution": "1920x1080",
+      "size_bytes": 1960304,
+      "camera": "distance=2.30m, fov=34deg"
+    },
+    "walk_attack_demo_mp4": {
+      "file": "deliverables/round3/r3_sec3_aren_walk_attack_demo.mp4",
+      "capture_method": "Godot 4.7.2 Movie Maker (--write-movie --fixed-fps 60 -- --video) + Blender 5.2.1 VSE H.264",
+      "resolution": "1920x1080",
+      "fps": 60.0,
+      "frames": 600,
+      "duration_sec": 10.0,
+      "size_bytes": 19516049
+    }
+  },
+  "visual_self_checks": {
+    "inspected_via_read_file": [
+      "deliverables/round3/r3_sec3_aren_gameplay_cam_compare.png",
+      "deliverables/round3/r3_sec3_aren_dialogue_closeup_compare.png",
+      "scratch/r3_aren_checks/check_walk.png",
+      "scratch/r3_aren_checks/check_attack.png",
+      "scratch/r3_aren_checks/check_back.png",
+      "scratch/r3_aren_video_frames/frame00000179.png",
+      "scratch/r3_aren_video_frames/frame00000379.png",
+      "scratch/r3_aren_video_frames/frame00000579.png"
+    ],
+    "fixes_caught_and_resolved": [
+      "Welded closed-manifold reference normal check instead of open-UV recalc_face_normals eliminated inside-out left eye and arm UV islands",
+      "Watertight welded Bone Heat + arm_floor_z guard + 4-pass Laplacian weight smoothing + spatial UV-seam weight sync eliminated boot/thigh/elbow skinning spikes",
+      "Hue-preserving sRGB shadow toe lift (--shadow-lift 0.22) + tone_profile='ai' resolved double-shadow darkness without altering 2048x2048 resolution or UV layout"
+    ],
+    "passed": true
+  }
+}

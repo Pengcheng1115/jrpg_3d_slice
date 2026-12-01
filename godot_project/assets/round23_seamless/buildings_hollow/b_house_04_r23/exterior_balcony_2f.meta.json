@@ -1,0 +1,50 @@
+{
+  "id": "b_house_04_r23_exterior_balcony_2f",
+  "glb_file": "exterior_balcony_2f.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    210,
+    195,
+    186
+  ],
+  "voxel_count": 83144,
+  "quad_count": 2204,
+  "used_palette_indices": [
+    9,
+    10,
+    27,
+    28
+  ],
+  "mesh_stats": {
+    "vertices": 8816,
+    "triangles": 4408,
+    "min": [
+      -4.2,
+      0.08,
+      -3.68
+    ],
+    "max": [
+      3.08,
+      3.88,
+      3.4
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -4.2,
+    0.08,
+    -3.68
+  ],
+  "aabb_max": [
+    3.08,
+    3.88,
+    3.4
+  ],
+  "size_m": [
+    7.28,
+    3.8,
+    7.08
+  ],
+  "building_id": "plaza_house_04",
+  "part_name": "exterior_balcony_2f"
+}

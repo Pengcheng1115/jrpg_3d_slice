@@ -1,0 +1,75 @@
+{
+  "id": "r22_tav_barrel_rack",
+  "glb_file": "r22_tav_barrel_rack_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    47,
+    51,
+    24
+  ],
+  "voxel_count": 41139,
+  "quad_count": 7715,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    6,
+    9,
+    10,
+    11,
+    12,
+    13,
+    20,
+    21,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35
+  ],
+  "mesh_stats": {
+    "vertices": 30860,
+    "triangles": 15430,
+    "min": [
+      -0.94,
+      0.0,
+      -0.48
+    ],
+    "max": [
+      0.94,
+      2.04,
+      0.48
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.94,
+    0.0,
+    -0.48
+  ],
+  "aabb_max": [
+    0.94,
+    2.04,
+    0.48
+  ],
+  "size_m": [
+    1.88,
+    2.04,
+    0.96
+  ],
+  "group": "tavern",
+  "zh_name": "三层橡木酒桶架",
+  "source_glb": "scratch/round22_colab_raw/delit/hy3d_r22_tav_barrel_rack_delit.glb",
+  "yaw_fix_deg": 0.0,
+  "fill_bottom": false,
+  "target_size_m": [
+    1.88,
+    2.04,
+    0.96
+  ],
+  "exposed_voxels": 9415
+}

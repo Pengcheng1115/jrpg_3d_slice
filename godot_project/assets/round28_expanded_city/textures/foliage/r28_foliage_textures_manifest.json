@@ -1,0 +1,64 @@
+{
+  "textures": [
+    {
+      "name": "r28_oak_leaves",
+      "size": [
+        256,
+        256
+      ],
+      "opaque": false,
+      "alpha_coverage": 0.4289,
+      "opaque_luma_mean": 0.4968,
+      "opaque_luma_min": 0.2455,
+      "opaque_luma_max": 0.7722
+    },
+    {
+      "name": "r28_pine_needles",
+      "size": [
+        256,
+        256
+      ],
+      "opaque": false,
+      "alpha_coverage": 0.418,
+      "opaque_luma_mean": 0.4608,
+      "opaque_luma_min": 0.2692,
+      "opaque_luma_max": 0.6675
+    },
+    {
+      "name": "r28_cypress_leaves",
+      "size": [
+        256,
+        256
+      ],
+      "opaque": false,
+      "alpha_coverage": 0.4171,
+      "opaque_luma_mean": 0.417,
+      "opaque_luma_min": 0.2741,
+      "opaque_luma_max": 0.5484
+    },
+    {
+      "name": "r28_shrub_blossoms",
+      "size": [
+        256,
+        256
+      ],
+      "opaque": false,
+      "alpha_coverage": 0.3832,
+      "opaque_luma_mean": 0.5884,
+      "opaque_luma_min": 0.2544,
+      "opaque_luma_max": 0.9777
+    },
+    {
+      "name": "r28_tree_bark",
+      "size": [
+        256,
+        256
+      ],
+      "opaque": true,
+      "alpha_coverage": 1.0,
+      "opaque_luma_mean": 0.4072,
+      "opaque_luma_min": 0.2878,
+      "opaque_luma_max": 0.5156
+    }
+  ]
+}

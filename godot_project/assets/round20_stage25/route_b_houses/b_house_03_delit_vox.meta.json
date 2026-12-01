@@ -1,0 +1,86 @@
+{
+  "id": "b_house_03_delit_vox",
+  "glb_file": "b_house_03_delit_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    93,
+    115,
+    101
+  ],
+  "voxel_count": 476764,
+  "quad_count": 32093,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    16,
+    18,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    42,
+    48,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 128372,
+    "triangles": 64186,
+    "min": [
+      -1.86,
+      0.0,
+      -2.02
+    ],
+    "max": [
+      1.86,
+      4.6,
+      2.02
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.86,
+    0.0,
+    -2.02
+  ],
+  "aabb_max": [
+    1.86,
+    4.6,
+    2.02
+  ],
+  "size_m": [
+    3.72,
+    4.6,
+    4.04
+  ],
+  "source_glb": "scratch/round20_stage25_colab_raw/hy3d_house_03_delit.glb",
+  "rigged": false,
+  "timings_sec": {
+    "voxelization_sec": 37.865,
+    "mesh_export_sec": 0.0,
+    "total_sec": 37.866
+  }
+}

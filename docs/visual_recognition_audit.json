@@ -1,0 +1,221 @@
+{
+  "module": "colab-3d-r4",
+  "rule": "Rule 3: Visual Recognition Audit (2D Concept Art vs 3D Render Side-by-Side)",
+  "preview_collage": "deliverables/round4_part2/r4_p2_concept_vs_3d_visual_audit.png",
+  "completed_6_all_passed": true,
+  "pending_3_status": {
+    "skeleton_warrior": [],
+    "skeleton_mage": [],
+    "slime": []
+  },
+  "all_9_passed": true,
+  "models": {
+    "aren": {
+      "name": "aren",
+      "label": "艾伦 Aren (Hero)",
+      "category": "character",
+      "concept_art": "assets/concept_art/round3_aren_3view/aren_front.png",
+      "model_glb": "godot_project/assets/chars_v3/v3_aren_ai.glb",
+      "glb_kind": "v3_rigged",
+      "version_tag": "v3_final_rigged",
+      "stale_vs_concept": false,
+      "evaluated_tris": 17500,
+      "file_bytes": 5330420,
+      "blender_world_spans_xyz": [
+        1.5508,
+        1.6922,
+        2.3588
+      ],
+      "depth_to_height_ratio": 0.717,
+      "front_silhouette_iou_info": 0.2855,
+      "warnings": [],
+      "auto_geometry_ok": true,
+      "recognizable_at_a_glance": true,
+      "visual_audit_note": "PASS: Spiky chestnut hair, amber eyes, silver breastplate, blue cape/tunic & 1H sword match concept at a glance."
+    },
+    "lina": {
+      "name": "lina",
+      "label": "莉娜 Lina (Hero)",
+      "category": "character",
+      "concept_art": "assets/concept_art/round4_part2/3d_refs/lina_front.png",
+      "model_glb": "godot_project/assets/chars_v3/v3_lina_ai.glb",
+      "glb_kind": "v3_rigged",
+      "version_tag": "v3_final_rigged",
+      "stale_vs_concept": false,
+      "evaluated_tris": 17640,
+      "file_bytes": 4872944,
+      "blender_world_spans_xyz": [
+        1.5988,
+        1.1365,
+        2.281
+      ],
+      "depth_to_height_ratio": 0.498,
+      "front_silhouette_iou_info": 0.41,
+      "warnings": [],
+      "auto_geometry_ok": true,
+      "recognizable_at_a_glance": true,
+      "visual_audit_note": "PASS: Twin golden pigtails with red ribbons, blue eyes, red-trimmed white cloak & staff match concept at a glance."
+    },
+    "baron": {
+      "name": "baron",
+      "label": "巴隆 Baron (Hero)",
+      "category": "character",
+      "concept_art": "assets/concept_art/round4_part2/3d_refs/baron_front.png",
+      "model_glb": "godot_project/assets/chars_v3/v3_baron_ai.glb",
+      "glb_kind": "v3_rigged",
+      "version_tag": "v3_final_rigged",
+      "stale_vs_concept": false,
+      "evaluated_tris": 17758,
+      "file_bytes": 5365272,
+      "blender_world_spans_xyz": [
+        2.3107,
+        1.4888,
+        2.4759
+      ],
+      "depth_to_height_ratio": 0.601,
+      "front_silhouette_iou_info": 0.3682,
+      "warnings": [],
+      "auto_geometry_ok": true,
+      "recognizable_at_a_glance": true,
+      "visual_audit_note": "PASS: Open-face green/steel helmet, brown beard, green armor, 1H axe & round shield match concept at a glance."
+    },
+    "morris": {
+      "name": "morris",
+      "label": "莫里斯 Morris (NPC)",
+      "category": "character",
+      "concept_art": "assets/concept_art/round4_part2/3d_refs/morris_front.png",
+      "model_glb": "godot_project/assets/chars_v3/v3_morris_ai.glb",
+      "glb_kind": "v3_rigged",
+      "version_tag": "v3_final_rigged",
+      "stale_vs_concept": false,
+      "evaluated_tris": 17200,
+      "file_bytes": 4712912,
+      "blender_world_spans_xyz": [
+        1.743,
+        0.8315,
+        2.3242
+      ],
+      "depth_to_height_ratio": 0.358,
+      "front_silhouette_iou_info": 0.3151,
+      "warnings": [],
+      "auto_geometry_ok": true,
+      "recognizable_at_a_glance": true,
+      "visual_audit_note": "PASS: White hair & mustache/beard (clean forehead), blue eyes, olive-green mayor coat, cream vest & brown sash match concept at a glance."
+    },
+    "mia": {
+      "name": "mia",
+      "label": "米娅 Mia (NPC)",
+      "category": "character",
+      "concept_art": "assets/concept_art/round4_part2/3d_refs/mia_front.png",
+      "model_glb": "godot_project/assets/chars_v3/v3_mia_ai.glb",
+      "glb_kind": "v3_rigged",
+      "version_tag": "v3_final_rigged",
+      "stale_vs_concept": false,
+      "evaluated_tris": 17200,
+      "file_bytes": 4917644,
+      "blender_world_spans_xyz": [
+        1.3125,
+        0.8121,
+        2.2398
+      ],
+      "depth_to_height_ratio": 0.363,
+      "front_silhouette_iou_info": 0.2863,
+      "warnings": [],
+      "auto_geometry_ok": true,
+      "recognizable_at_a_glance": true,
+      "visual_audit_note": "PASS: Auburn double-buns, amber eyes, sky-blue dress & golden striped apron match concept at a glance."
+    },
+    "wolf": {
+      "name": "wolf",
+      "label": "荒原狼 Wolf (Monster)",
+      "category": "monster",
+      "concept_art": "assets/concept_art/round4_part2/3d_refs/wolf_front.png",
+      "model_glb": "godot_project/assets/monsters_v3/v3_wolf_ai.glb",
+      "glb_kind": "v3_rigged",
+      "version_tag": "v3_final_rigged",
+      "stale_vs_concept": false,
+      "evaluated_tris": 17200,
+      "file_bytes": 5496980,
+      "blender_world_spans_xyz": [
+        0.6584,
+        2.1964,
+        1.1482
+      ],
+      "depth_to_height_ratio": 1.913,
+      "front_silhouette_iou_info": 0.4287,
+      "warnings": [],
+      "auto_geometry_ok": true,
+      "recognizable_at_a_glance": true,
+      "visual_audit_note": "PASS: Brightened silver-gray direwolf with amber eyes, ruff & bushy tail; all 4 legs cleanly separated in Front & Side +90 views."
+    },
+    "skeleton_warrior": {
+      "name": "skeleton_warrior",
+      "label": "骷髅战士 Skeleton Warrior",
+      "category": "monster",
+      "concept_art": "assets/concept_art/round4_part2/3d_refs/skeleton_warrior_front.png",
+      "model_glb": "godot_project/assets/monsters_v3/v3_skeleton_warrior_ai.glb",
+      "glb_kind": "v3_rigged",
+      "version_tag": "v3_final_rigged",
+      "stale_vs_concept": false,
+      "evaluated_tris": 18157,
+      "file_bytes": 5965924,
+      "blender_world_spans_xyz": [
+        1.86,
+        1.4254,
+        2.3558
+      ],
+      "depth_to_height_ratio": 0.605,
+      "front_silhouette_iou_info": 0.1867,
+      "warnings": [],
+      "auto_geometry_ok": true,
+      "recognizable_at_a_glance": true,
+      "visual_audit_note": "PASS (v3 rigged): Hollow dark eye sockets, crested helmet, exposed ivory ribcage/spine, bone limbs & mounted blade+shield match v2 concept at a glance."
+    },
+    "skeleton_mage": {
+      "name": "skeleton_mage",
+      "label": "骷髅法师 Skeleton Mage",
+      "category": "monster",
+      "concept_art": "assets/concept_art/round4_part2/3d_refs/skeleton_mage_front.png",
+      "model_glb": "godot_project/assets/monsters_v3/v3_skeleton_mage_ai.glb",
+      "glb_kind": "v3_rigged",
+      "version_tag": "v3_final_rigged",
+      "stale_vs_concept": false,
+      "evaluated_tris": 18719,
+      "file_bytes": 5384200,
+      "blender_world_spans_xyz": [
+        1.8519,
+        1.7493,
+        2.4024
+      ],
+      "depth_to_height_ratio": 0.728,
+      "front_silhouette_iou_info": 0.241,
+      "warnings": [],
+      "auto_geometry_ok": true,
+      "recognizable_at_a_glance": true,
+      "visual_audit_note": "PASS (v3 rigged): Hollow dark eye sockets, purple wizard hat, open robe revealing ivory ribcage/pelvis, bone limbs & mounted skull staff match v2 concept at a glance."
+    },
+    "slime": {
+      "name": "slime",
+      "label": "史莱姆 Slime (Monster)",
+      "category": "monster",
+      "concept_art": "assets/concept_art/round4_part2/3d_refs/slime_front_ortho.png",
+      "model_glb": "godot_project/assets/monsters_v3/v3_slime_ai.glb",
+      "glb_kind": "v3_rigged",
+      "version_tag": "v3_final_rigged",
+      "stale_vs_concept": false,
+      "evaluated_tris": 13500,
+      "file_bytes": 2972096,
+      "blender_world_spans_xyz": [
+        0.8664,
+        0.8552,
+        0.8895
+      ],
+      "depth_to_height_ratio": 0.961,
+      "front_silhouette_iou_info": 0.5521,
+      "warnings": [],
+      "auto_geometry_ok": true,
+      "recognizable_at_a_glance": true,
+      "visual_audit_note": "PASS (v3 rigged): Symmetrical upright droplet (depth/height=0.961x, no tail) with straight-up top leaf sprout matches v2 concept in Front & Side +90."
+    }
+  }
+}

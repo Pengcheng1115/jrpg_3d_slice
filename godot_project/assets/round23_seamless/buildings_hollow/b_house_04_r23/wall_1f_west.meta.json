@@ -1,0 +1,60 @@
+{
+  "id": "b_house_04_r23_wall_1f_west",
+  "glb_file": "wall_1f_west.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    210,
+    195,
+    186
+  ],
+  "voxel_count": 42770,
+  "quad_count": 680,
+  "used_palette_indices": [
+    9,
+    10,
+    18,
+    21,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34
+  ],
+  "mesh_stats": {
+    "vertices": 2720,
+    "triangles": 1360,
+    "min": [
+      -3.44,
+      0.44,
+      -2.56
+    ],
+    "max": [
+      -3.16,
+      3.08,
+      2.4
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -3.44,
+    0.44,
+    -2.56
+  ],
+  "aabb_max": [
+    -3.16,
+    3.08,
+    2.4
+  ],
+  "size_m": [
+    0.28,
+    2.64,
+    4.96
+  ],
+  "building_id": "plaza_house_04",
+  "part_name": "wall_1f_west"
+}

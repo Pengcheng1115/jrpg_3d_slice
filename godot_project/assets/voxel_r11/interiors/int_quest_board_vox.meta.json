@@ -1,0 +1,98 @@
+{
+  "id": "int_quest_board_vox",
+  "glb_file": "int_quest_board_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    65,
+    53,
+    11
+  ],
+  "voxel_count": 12513,
+  "quad_count": 1485,
+  "used_palette_indices": [
+    2,
+    17,
+    18,
+    19,
+    21,
+    22,
+    24,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    34,
+    35,
+    36,
+    43,
+    47,
+    54
+  ],
+  "mesh_stats": {
+    "vertices": 5940,
+    "triangles": 2970,
+    "min": [
+      -1.3,
+      0.0,
+      -0.22
+    ],
+    "max": [
+      1.3,
+      2.12,
+      0.22
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.3,
+    0.0,
+    -0.22
+  ],
+  "aabb_max": [
+    1.3,
+    2.12,
+    0.22
+  ],
+  "size_m": [
+    2.6,
+    2.12,
+    0.44
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_quest_board_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_quest_board_vox.meta.json",
+  "display_name": "冒险者行会委托告示板",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "quest_board_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        1.06,
+        0.0
+      ],
+      "size": [
+        2.36,
+        2.12,
+        0.44
+      ],
+      "min": [
+        -1.18,
+        0.0,
+        -0.22
+      ],
+      "max": [
+        1.18,
+        2.12,
+        0.22
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.0699
+}

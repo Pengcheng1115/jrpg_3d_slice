@@ -1,0 +1,100 @@
+{
+  "id": "r22_plaza_stall_weapon",
+  "glb_file": "r22_plaza_stall_weapon_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    83,
+    73,
+    59
+  ],
+  "voxel_count": 89050,
+  "quad_count": 17226,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35,
+    36,
+    39,
+    40,
+    41,
+    42,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53
+  ],
+  "mesh_stats": {
+    "vertices": 68904,
+    "triangles": 34452,
+    "min": [
+      -1.66,
+      0.0,
+      -1.18
+    ],
+    "max": [
+      1.66,
+      2.92,
+      1.18
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.66,
+    0.0,
+    -1.18
+  ],
+  "aabb_max": [
+    1.66,
+    2.92,
+    1.18
+  ],
+  "size_m": [
+    3.32,
+    2.92,
+    2.36
+  ],
+  "group": "plaza",
+  "zh_name": "青绿米白武器防具摊",
+  "source_glb": "scratch/round22_colab_raw/delit/hy3d_r22_plaza_stall_weapon_delit.glb",
+  "yaw_fix_deg": 0.0,
+  "fill_bottom": false,
+  "target_size_m": [
+    3.32,
+    2.92,
+    2.36
+  ],
+  "exposed_voxels": 34769
+}

@@ -1,0 +1,51 @@
+Windbell Hamlet (晨风镇物语) Round 6 — BGM Assets & Licenses
+================================================================
+
+[title] bgm_title.wav
+  Title: A Tale of Wind (RPG Orchestral Essentials)
+  Author: Jonathan Shaw (InspectorJ)
+  License: CC-BY-3.0
+  Source URL: https://opengameart.org/content/a-tale-of-wind-and-water-rpg-orchestral-essentials-peace-music
+  Attribution: "A Tale of Wind" Composed by Jonathan Shaw (www.jshaw.co.uk)
+
+[town] bgm_town.wav
+  Title: Town Theme RPG
+  Author: cynicmusic (pixelsphere.org)
+  License: CC0-1.0
+  Source URL: https://opengameart.org/content/town-theme-rpg
+  Attribution: Town Theme RPG by cynicmusic (CC0 Public Domain)
+
+[field] bgm_field.wav
+  Title: Woodland Fantasy
+  Author: Matthew Pablo
+  License: CC-BY-3.0
+  Source URL: https://opengameart.org/content/woodland-fantasy
+  Attribution: "Woodland Fantasy" by Matthew Pablo (https://opengameart.org/content/woodland-fantasy)
+
+[battle_normal] bgm_battle_normal.wav
+  Title: A Fight in the Fields (RPG Orchestral Essentials)
+  Author: Jonathan Shaw (InspectorJ)
+  License: CC-BY-3.0
+  Source URL: https://opengameart.org/content/a-fight-in-the-fields-rpg-orchestral-essentials-combat-music
+  Attribution: "A Fight in the Fields" Composed by Jonathan Shaw (www.jshaw.co.uk)
+
+[battle_boss] bgm_battle_boss.wav
+  Title: Colossal Boss Battle Theme (Blackmoor Colossus)
+  Author: Matthew Pablo
+  License: CC-BY-3.0
+  Source URL: https://opengameart.org/content/colossal-boss-battle-theme
+  Attribution: "Colossal Boss Battle Theme" by Matthew Pablo (https://opengameart.org/content/colossal-boss-battle-theme)
+
+[victory] bgm_victory.wav
+  Title: Lively Meadow (Victory Fanfare)
+  Author: Matthew Pablo
+  License: CC-BY-3.0
+  Source URL: https://opengameart.org/content/lively-meadow-victory-fanfare-and-song
+  Attribution: "Lively Meadow (Victory Fanfare)" by Matthew Pablo (https://opengameart.org/content/lively-meadow-victory-fanfare-and-song)
+
+[game_over] bgm_game_over.wav
+  Title: Game Over Theme (No Hope)
+  Author: Cleyton Kauffman
+  License: CC0-1.0
+  Source URL: https://opengameart.org/content/game-over-theme
+  Attribution: Music by Cleyton Kauffman - https://soundcloud.com/cleytonkauffman (CC0)

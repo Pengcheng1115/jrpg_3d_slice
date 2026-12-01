@@ -1,0 +1,81 @@
+{
+  "id": "stone_balustrade_vox",
+  "glb_file": "stone_balustrade_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    60,
+    22,
+    10
+  ],
+  "voxel_count": 6516,
+  "quad_count": 831,
+  "used_palette_indices": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "mesh_stats": {
+    "vertices": 3324,
+    "triangles": 1662,
+    "min": [
+      -1.2,
+      0.0,
+      -0.2
+    ],
+    "max": [
+      1.2,
+      0.88,
+      0.2
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.2,
+    0.0,
+    -0.2
+  ],
+  "aabb_max": [
+    1.2,
+    0.88,
+    0.2
+  ],
+  "size_m": [
+    2.4,
+    0.88,
+    0.4
+  ],
+  "category": "props",
+  "display_name": "高台石护栏分段",
+  "glb_path": "res://assets/voxel_r11/props/stone_balustrade_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "balustrade_rail",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "size": [
+        2.4,
+        0.88,
+        0.4
+      ],
+      "min": [
+        -1.2,
+        0.0,
+        -0.2
+      ],
+      "max": [
+        1.2,
+        0.88,
+        0.2
+      ]
+    }
+  ]
+}

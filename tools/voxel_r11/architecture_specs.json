@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "voxel_size_m": 0.04,
+  "palette_file": "tools/voxel_r11/palette_v5.json",
+  "output_root": "godot_project/assets/voxel_r11",
+  "manifest_path": "godot_project/assets/voxel_r11/voxel_manifest.json",
+  "audit_image_path": "deliverables/round11_voxel_validation/voxel_architecture_audit.png",
+  "srgb_cap_max": 230,
+  "palettes": {
+    "stone_wall": ["plaster_warm", "paver_light", "paver_mid", "sandstone_warm"],
+    "stone_plinth": ["stone_cool_mid", "sandstone_warm", "paver_mid", "stone_grout_dark"],
+    "plaster": ["plaster_cream", "plaster_warm"],
+    "timber": ["walnut_timber", "oak_mid", "oak_light"],
+    "terracotta": ["terracotta_bright", "terracotta_mid", "terracotta_dark"],
+    "foliage": ["pine_deep", "leaf_forest", "meadow_mid", "meadow_light"],
+    "flowers": ["flower_pink", "sunflower_yellow"],
+    "water": ["slime_teal_dark", "slime_teal", "wind_cyan_bright", "sky_dress_blue"]
+  },
+  "assets": [
+    {
+      "id": "windmill_tower_vox",
+      "category": "buildings",
+      "generator": "windmill_tower",
+      "display_name": "晨风镇风车塔",
+      "seed": 1101,
+      "params": {
+        "base_diameter_vox": 100,
+        "top_diameter_vox": 70,
+        "height_vox": 155,
+        "plinth_h_vox": 15,
+        "balcony_y_vox": 94,
+        "roof_base_y_vox": 106,
+        "roof_top_y_vox": 146,
+        "roof_eave_radius_vox": 43,
+        "hub_y_vox": 114,
+        "hub_front_z_vox": 52,
+        "door_width_vox": 22,
+        "door_height_vox": 40,
+        "porthole_radius_vox": 7
+      }
+    },
+    {
+      "id": "windmill_blades_vox",
+      "category": "buildings",
+      "generator": "windmill_blades",
+      "display_name": "风车四翼扇叶",
+      "seed": 1102,
+      "params": {
+        "diameter_vox": 96,
+        "blade_width_vox": 15,
+        "sail_start_r_vox": 11,
+        "sail_end_r_vox": 47,
+        "lattice_step_vox": 6,
+        "hub_radius_vox": 7,
+        "hub_cap_protrude_vox": 5
+      }
+    },
+    {
+      "id": "bakery_vox",
+      "category": "buildings",
+      "generator": "bakery",
+      "display_name": "米娅面包杂货铺",
+      "seed": 1103,
+      "params": {
+        "width_vox": 120,
+        "height_vox": 110,
+        "depth_vox": 88,
+        "body_width_vox": 112,
+        "body_depth_vox": 70,
+        "plinth_h_vox": 10,
+        "ground_floor_h_vox": 54,
+        "upper_wall_top_vox": 80,
+        "roof_ridge_y_vox": 106,
+        "awning_stripe_vox": 6,
+        "awning_proj_vox": 14,
+        "chimney_x_side": -1,
+        "chimney_top_y_vox": 110
+      }
+    },
+    {
+      "id": "west_house_vox",
+      "category": "buildings",
+      "generator": "west_house",
+      "display_name": "广场西侧双坡民居",
+      "seed": 1104,
+      "params": {
+        "width_vox": 110,
+        "height_vox": 110,
+        "depth_vox": 85,
+        "plinth_h_vox": 10,
+        "eave_y_vox": 74,
+        "ridge_y_vox": 108,
+        "flowerbed_depth_vox": 14
+      }
+    },
+    {
+      "id": "bg_cottage_vox",
+      "category": "buildings",
+      "generator": "bg_cottage",
+      "display_name": "背景暖顶石墙小屋",
+      "seed": 1105,
+      "params": {
+        "width_vox": 90,
+        "height_vox": 90,
+        "depth_vox": 75,
+        "stone_h_vox": 32,
+        "eave_y_vox": 60,
+        "ridge_y_vox": 88
+      }
+    },
+    {
+      "id": "north_gate_vox",
+      "category": "buildings",
+      "generator": "north_gate",
+      "display_name": "晨风镇北门石拱城墙",
+      "seed": 1106,
+      "params": {
+        "width_vox": 170,
+        "height_vox": 120,
+        "wall_depth_vox": 35,
+        "pier_depth_vox": 41,
+        "arch_clear_width_vox": 70,
+        "arch_clear_height_vox": 85,
+        "arch_spring_y_vox": 50,
+        "deck_y_vox": 98,
+        "merlon_width_vox": 16,
+        "embrasure_width_vox": 12
+      }
+    },
+    {
+      "id": "fountain_vox",
+      "category": "buildings",
+      "generator": "fountain",
+      "display_name": "风铃喷泉",
+      "seed": 1107,
+      "params": {
+        "diameter_vox": 80,
+        "height_vox": 56,
+        "basin_rim_y_vox": 14,
+        "mid_bowl_y_vox": 24,
+        "mid_bowl_radius_vox": 20,
+        "upper_bowl_y_vox": 38,
+        "upper_bowl_radius_vox": 11
+      }
+    },
+    {
+      "id": "oak_tree_vox",
+      "category": "props",
+      "generator": "oak_tree",
+      "display_name": "广场大橡树",
+      "seed": 1201,
+      "params": {
+        "height_vox": 105,
+        "canopy_width_vox": 68,
+        "trunk_radius_vox": 6
+      }
+    },
+    {
+      "id": "pine_tree_vox",
+      "category": "props",
+      "generator": "pine_tree",
+      "display_name": "草原苍松",
+      "seed": 1202,
+      "params": {
+        "height_vox": 110,
+        "base_radius_vox": 27,
+        "tiers": 4
+      }
+    },
+    {
+      "id": "street_lamp_vox",
+      "category": "props",
+      "generator": "street_lamp",
+      "display_name": "铁艺暖光路灯",
+      "seed": 1203,
+      "params": {
+        "height_vox": 65,
+        "lantern_y_vox": 48
+      }
+    },
+    {
+      "id": "bench_vox",
+      "category": "props",
+      "generator": "bench",
+      "display_name": "广场木条长椅",
+      "seed": 1204,
+      "params": {
+        "width_vox": 40,
+        "height_vox": 22,
+        "depth_vox": 17
+      }
+    },
+    {
+      "id": "bakery_sign_vox",
+      "category": "props",
+      "generator": "bakery_sign",
+      "display_name": "面包店像素木立牌",
+      "seed": 1205,
+      "params": {
+        "width_vox": 26,
+        "height_vox": 36,
+        "depth_vox": 9
+      }
+    },
+    {
+      "id": "barrel_flowers_vox",
+      "category": "props",
+      "generator": "barrel_flowers",
+      "display_name": "橡木桶与石砌花坛",
+      "seed": 1206,
+      "params": {
+        "width_vox": 36,
+        "height_vox": 25,
+        "depth_vox": 24
+      }
+    },
+    {
+      "id": "stone_balustrade_vox",
+      "category": "props",
+      "generator": "stone_balustrade",
+      "display_name": "高台石护栏分段",
+      "seed": 1207,
+      "params": {
+        "width_vox": 60,
+        "height_vox": 22,
+        "depth_vox": 10
+      }
+    },
+    {
+      "id": "wood_fence_vox",
+      "category": "props",
+      "generator": "wood_fence",
+      "display_name": "草原木栅栏分段",
+      "seed": 1208,
+      "params": {
+        "width_vox": 60,
+        "height_vox": 25,
+        "depth_vox": 7
+      }
+    },
+    {
+      "id": "plaza_paver_tile_vox",
+      "category": "props",
+      "generator": "plaza_paver_tile",
+      "display_name": "错缝拼花广场地砖",
+      "seed": 1209,
+      "params": {
+        "width_vox": 48,
+        "height_vox": 2,
+        "depth_vox": 48
+      }
+    },
+    {
+      "id": "grass_patch_vox",
+      "category": "props",
+      "generator": "grass_patch",
+      "display_name": "野草与野花簇",
+      "seed": 1210,
+      "params": {
+        "width_vox": 20,
+        "height_vox": 12,
+        "depth_vox": 20
+      }
+    }
+  ]
+}

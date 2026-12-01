@@ -1,0 +1,52 @@
+{
+  "id": "b_house_02_r23_floor_2f_slab",
+  "glb_file": "floor_2f_slab.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    224,
+    220,
+    198
+  ],
+  "voxel_count": 100178,
+  "quad_count": 782,
+  "used_palette_indices": [
+    9,
+    10,
+    17,
+    26,
+    27,
+    28
+  ],
+  "mesh_stats": {
+    "vertices": 3128,
+    "triangles": 1564,
+    "min": [
+      -3.32,
+      2.88,
+      -2.72
+    ],
+    "max": [
+      3.32,
+      3.96,
+      2.68
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -3.32,
+    2.88,
+    -2.72
+  ],
+  "aabb_max": [
+    3.32,
+    3.96,
+    2.68
+  ],
+  "size_m": [
+    6.64,
+    1.08,
+    5.4
+  ],
+  "building_id": "plaza_house_02",
+  "part_name": "floor_2f_slab"
+}

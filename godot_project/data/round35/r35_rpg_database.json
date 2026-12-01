@@ -1,0 +1,3306 @@
+{
+  "schema_version": "r35_xc_systems_v1",
+  "level_cap": 30,
+  "xp_table": [
+    0,
+    115,
+    205,
+    315,
+    450,
+    620,
+    830,
+    1080,
+    1370,
+    1700,
+    2070,
+    2480,
+    2930,
+    3420,
+    3950,
+    4520,
+    5130,
+    5780,
+    6470,
+    7200,
+    7970,
+    8780,
+    9630,
+    10520,
+    11450,
+    12420,
+    13430,
+    14480,
+    15570,
+    16700,
+    0
+  ],
+  "combat_config": {
+    "def_k": 100.0,
+    "variance": 0.08,
+    "base_crit_mult": 1.60,
+    "wind_cancel_window_sec": 0.55,
+    "wind_cancel_dmg_mult": 1.35,
+    "wind_cancel_concert_bonus": 14.0,
+    "perfect_dodge_window_sec": 0.34,
+    "perfect_dodge_slowmo_sec": 0.42,
+    "perfect_dodge_concert_bonus": 30.0,
+    "action_gcd_sec": 0.68,
+    "guard_duration_sec": 0.58,
+    "perfect_parry_window_sec": 0.28,
+    "guard_cd_sec": 1.45,
+    "interrupt_vuln_sec": 4.5,
+    "interrupt_dmg_mult": 1.40,
+    "flank_dmg_mult": 1.25,
+    "rear_dmg_mult": 1.35,
+    "combo_stage_durations": {
+      "break": 8.0,
+      "topple": 5.5,
+      "gale_shatter": 2.0
+    },
+    "leash_radius_m": 18.0,
+    "respawn_sec": 120.0
+  },
+  "equip_slots": [
+    "weapon",
+    "offhand",
+    "head",
+    "body",
+    "hands",
+    "feet",
+    "acc1",
+    "acc2"
+  ],
+  "equip_slot_labels_zh": {
+    "weapon": "主手武器",
+    "offhand": "副手 / 盾牌",
+    "head": "头部护具",
+    "body": "胸甲服饰",
+    "hands": "护腕手套",
+    "feet": "战靴鞋履",
+    "acc1": "饰品槽 I",
+    "acc2": "饰品槽 II"
+  },
+  "heroes": {
+    "aren": {
+      "id": "aren",
+      "name_zh": "艾伦",
+      "title_zh": "疾风剑士",
+      "role": "attacker",
+      "role_zh": "疾风主攻",
+      "sprite_key": "aren",
+      "portrait_key": "aren",
+      "start_level": 1,
+      "base_stats": {
+        "max_hp": 130,
+        "atk": 24,
+        "mag": 10,
+        "def": 12,
+        "agi": 16,
+        "crit": 0.10
+      },
+      "growth_per_level": {
+        "max_hp": 24,
+        "atk": 6,
+        "mag": 2,
+        "def": 3,
+        "agi": 3,
+        "crit": 0.006
+      },
+      "default_equipment": {
+        "weapon": "eq_wpn_wind_blade",
+        "offhand": "eq_off_parry_dagger",
+        "head": "eq_head_traveler_band",
+        "body": "eq_body_teal_tunic",
+        "hands": "eq_hand_leather_bracer",
+        "feet": "eq_feet_travel_boots",
+        "acc1": "eq_acc_copper_bell",
+        "acc2": "eq_acc_lucky_charm"
+      },
+      "default_gems": [
+        "gem_gale_fang",
+        "gem_cancel_echo"
+      ],
+      "default_active_arts": [
+        "art_aren_gale_slash",
+        "art_aren_break_thrust",
+        "art_aren_back_fang",
+        "art_aren_flame_whirl"
+      ],
+      "talent_art_id": "art_aren_talent_tempest",
+      "unlockable_arts": [
+        "art_aren_gale_slash",
+        "art_aren_break_thrust",
+        "art_aren_back_fang",
+        "art_aren_flame_whirl",
+        "art_aren_windstep",
+        "art_aren_sky_cleave"
+      ],
+      "passive_branches": [
+        {
+          "id": "aren_branch_gale",
+          "name_zh": "疾风斩击",
+          "nodes": [
+            {
+              "id": "aren_node_gale_1",
+              "name_zh": "迎风刃锋",
+              "tier": 1,
+              "sp_cost": 15,
+              "desc_zh": "基础物攻 +6，疾风剑意初醒。",
+              "mods": [
+                { "stat": "atk", "kind": "flat", "value": 6 }
+              ]
+            },
+            {
+              "id": "aren_node_gale_2",
+              "name_zh": "连斩节奏",
+              "tier": 2,
+              "sp_cost": 35,
+              "desc_zh": "攻击 +8%，敏捷 +4，提升输出频率。",
+              "mods": [
+                { "stat": "atk", "kind": "pct", "value": 0.08 },
+                { "stat": "agi", "kind": "flat", "value": 4 }
+              ]
+            },
+            {
+              "id": "aren_node_gale_3",
+              "name_zh": "苍风绝意",
+              "tier": 3,
+              "sp_cost": 60,
+              "desc_zh": "攻击 +12%，暴击率 +6%。",
+              "mods": [
+                { "stat": "atk", "kind": "pct", "value": 0.12 },
+                { "stat": "crit", "kind": "flat", "value": 0.06 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aren_branch_flank",
+          "name_zh": "侧背穿刺",
+          "nodes": [
+            {
+              "id": "aren_node_flank_1",
+              "name_zh": "寻隙身法",
+              "tier": 1,
+              "sp_cost": 15,
+              "desc_zh": "敏捷 +5，暴击率 +3%。",
+              "mods": [
+                { "stat": "agi", "kind": "flat", "value": 5 },
+                { "stat": "crit", "kind": "flat", "value": 0.03 }
+              ]
+            },
+            {
+              "id": "aren_node_flank_2",
+              "name_zh": "锐目弱点",
+              "tier": 2,
+              "sp_cost": 35,
+              "desc_zh": "暴击率 +5%，魔攻 +6，强化风鸣火焰混伤。",
+              "mods": [
+                { "stat": "crit", "kind": "flat", "value": 0.05 },
+                { "stat": "mag", "kind": "flat", "value": 6 }
+              ]
+            },
+            {
+              "id": "aren_node_flank_3",
+              "name_zh": "影步追风",
+              "tier": 3,
+              "sp_cost": 60,
+              "desc_zh": "敏捷 +12%，攻击 +12。",
+              "mods": [
+                { "stat": "agi", "kind": "pct", "value": 0.12 },
+                { "stat": "atk", "kind": "flat", "value": 12 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aren_branch_vital",
+          "name_zh": "晨风旅心",
+          "nodes": [
+            {
+              "id": "aren_node_vital_1",
+              "name_zh": "强健体魄",
+              "tier": 1,
+              "sp_cost": 15,
+              "desc_zh": "最大生命 +30，防御 +3。",
+              "mods": [
+                { "stat": "max_hp", "kind": "flat", "value": 30 },
+                { "stat": "def", "kind": "flat", "value": 3 }
+              ]
+            },
+            {
+              "id": "aren_node_vital_2",
+              "name_zh": "坚韧行旅",
+              "tier": 2,
+              "sp_cost": 35,
+              "desc_zh": "最大生命 +10%，防御 +5。",
+              "mods": [
+                { "stat": "max_hp", "kind": "pct", "value": 0.10 },
+                { "stat": "def", "kind": "flat", "value": 5 }
+              ]
+            },
+            {
+              "id": "aren_node_vital_3",
+              "name_zh": "风钟共鸣",
+              "tier": 3,
+              "sp_cost": 60,
+              "desc_zh": "最大生命 +70，攻击 +8，防御 +6。",
+              "mods": [
+                { "stat": "max_hp", "kind": "flat", "value": 70 },
+                { "stat": "atk", "kind": "flat", "value": 8 },
+                { "stat": "def", "kind": "flat", "value": 6 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "baron": {
+      "id": "baron",
+      "name_zh": "巴隆",
+      "title_zh": "晨风铁卫",
+      "role": "defender",
+      "role_zh": "重盾铁卫",
+      "sprite_key": "baron",
+      "portrait_key": "baron",
+      "start_level": 1,
+      "base_stats": {
+        "max_hp": 185,
+        "atk": 20,
+        "mag": 8,
+        "def": 20,
+        "agi": 10,
+        "crit": 0.06
+      },
+      "growth_per_level": {
+        "max_hp": 36,
+        "atk": 4,
+        "mag": 2,
+        "def": 6,
+        "agi": 2,
+        "crit": 0.004
+      },
+      "default_equipment": {
+        "weapon": "eq_wpn_oak_warhammer",
+        "offhand": "eq_off_wood_kite",
+        "head": "eq_head_iron_helm",
+        "body": "eq_body_guard_plate",
+        "hands": "eq_hand_leather_bracer",
+        "feet": "eq_feet_travel_boots",
+        "acc1": "eq_acc_copper_bell",
+        "acc2": "eq_acc_lucky_charm"
+      },
+      "default_gems": [
+        "gem_iron_bell",
+        "gem_bulwark_gold"
+      ],
+      "default_active_arts": [
+        "art_baron_war_cry",
+        "art_baron_shield_bash",
+        "art_baron_quake_hammer",
+        "art_baron_aegis_vow"
+      ],
+      "talent_art_id": "art_baron_talent_citadel",
+      "unlockable_arts": [
+        "art_baron_war_cry",
+        "art_baron_shield_bash",
+        "art_baron_quake_hammer",
+        "art_baron_aegis_vow",
+        "art_baron_guard_crush",
+        "art_baron_bastion_slam"
+      ],
+      "passive_branches": [
+        {
+          "id": "baron_branch_bulwark",
+          "name_zh": "不动铁壁",
+          "nodes": [
+            {
+              "id": "baron_node_bulwark_1",
+              "name_zh": "重盾架势",
+              "tier": 1,
+              "sp_cost": 15,
+              "desc_zh": "防御 +6，最大生命 +35。",
+              "mods": [
+                { "stat": "def", "kind": "flat", "value": 6 },
+                { "stat": "max_hp", "kind": "flat", "value": 35 }
+              ]
+            },
+            {
+              "id": "baron_node_bulwark_2",
+              "name_zh": "城墙意志",
+              "tier": 2,
+              "sp_cost": 35,
+              "desc_zh": "防御 +12%，最大生命 +60。",
+              "mods": [
+                { "stat": "def", "kind": "pct", "value": 0.12 },
+                { "stat": "max_hp", "kind": "flat", "value": 60 }
+              ]
+            },
+            {
+              "id": "baron_node_bulwark_3",
+              "name_zh": "风钟守护",
+              "tier": 3,
+              "sp_cost": 60,
+              "desc_zh": "最大生命 +15%，防御 +14。",
+              "mods": [
+                { "stat": "max_hp", "kind": "pct", "value": 0.15 },
+                { "stat": "def", "kind": "flat", "value": 14 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "baron_branch_hammer",
+          "name_zh": "震岳重锤",
+          "nodes": [
+            {
+              "id": "baron_node_hammer_1",
+              "name_zh": "沉稳臂力",
+              "tier": 1,
+              "sp_cost": 15,
+              "desc_zh": "攻击 +5，防御 +3。",
+              "mods": [
+                { "stat": "atk", "kind": "flat", "value": 5 },
+                { "stat": "def", "kind": "flat", "value": 3 }
+              ]
+            },
+            {
+              "id": "baron_node_hammer_2",
+              "name_zh": "破甲重击",
+              "tier": 2,
+              "sp_cost": 35,
+              "desc_zh": "攻击 +10%，暴击率 +3%。",
+              "mods": [
+                { "stat": "atk", "kind": "pct", "value": 0.10 },
+                { "stat": "crit", "kind": "flat", "value": 0.03 }
+              ]
+            },
+            {
+              "id": "baron_node_hammer_3",
+              "name_zh": "雷霆落锤",
+              "tier": 3,
+              "sp_cost": 60,
+              "desc_zh": "攻击 +14，最大生命 +70。",
+              "mods": [
+                { "stat": "atk", "kind": "flat", "value": 14 },
+                { "stat": "max_hp", "kind": "flat", "value": 70 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "baron_branch_vanguard",
+          "name_zh": "先锋威慑",
+          "nodes": [
+            {
+              "id": "baron_node_vanguard_1",
+              "name_zh": "盾步稳进",
+              "tier": 1,
+              "sp_cost": 15,
+              "desc_zh": "敏捷 +4，最大生命 +25。",
+              "mods": [
+                { "stat": "agi", "kind": "flat", "value": 4 },
+                { "stat": "max_hp", "kind": "flat", "value": 25 }
+              ]
+            },
+            {
+              "id": "baron_node_vanguard_2",
+              "name_zh": "号令整肃",
+              "tier": 2,
+              "sp_cost": 35,
+              "desc_zh": "防御 +8，敏捷 +5。",
+              "mods": [
+                { "stat": "def", "kind": "flat", "value": 8 },
+                { "stat": "agi", "kind": "flat", "value": 5 }
+              ]
+            },
+            {
+              "id": "baron_node_vanguard_3",
+              "name_zh": "不屈誓言",
+              "tier": 3,
+              "sp_cost": 60,
+              "desc_zh": "防御 +12%，最大生命 +10%。",
+              "mods": [
+                { "stat": "def", "kind": "pct", "value": 0.12 },
+                { "stat": "max_hp", "kind": "pct", "value": 0.10 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "lina": {
+      "id": "lina",
+      "name_zh": "莉娜",
+      "title_zh": "星辉白魔",
+      "role": "healer",
+      "role_zh": "星辉医者",
+      "sprite_key": "lina",
+      "portrait_key": "lina",
+      "start_level": 1,
+      "base_stats": {
+        "max_hp": 118,
+        "atk": 12,
+        "mag": 26,
+        "def": 11,
+        "agi": 14,
+        "crit": 0.08
+      },
+      "growth_per_level": {
+        "max_hp": 21,
+        "atk": 2,
+        "mag": 7,
+        "def": 3,
+        "agi": 3,
+        "crit": 0.005
+      },
+      "default_equipment": {
+        "weapon": "eq_wpn_star_staff",
+        "offhand": "eq_off_prayer_tome",
+        "head": "eq_head_traveler_band",
+        "body": "eq_body_chapel_robe",
+        "hands": "eq_hand_leather_bracer",
+        "feet": "eq_feet_travel_boots",
+        "acc1": "eq_acc_copper_bell",
+        "acc2": "eq_acc_lucky_charm"
+      },
+      "default_gems": [
+        "gem_star_dew",
+        "gem_vital_heart"
+      ],
+      "default_active_arts": [
+        "art_lina_star_heal",
+        "art_lina_wind_grace",
+        "art_lina_holy_lance",
+        "art_lina_sanctuary_bell"
+      ],
+      "talent_art_id": "art_lina_talent_chorale",
+      "unlockable_arts": [
+        "art_lina_star_heal",
+        "art_lina_wind_grace",
+        "art_lina_holy_lance",
+        "art_lina_sanctuary_bell",
+        "art_lina_sunfire_verse",
+        "art_lina_purge_chime"
+      ],
+      "passive_branches": [
+        {
+          "id": "lina_branch_starlight",
+          "name_zh": "星辉祷言",
+          "nodes": [
+            {
+              "id": "lina_node_star_1",
+              "name_zh": "澄澈灵思",
+              "tier": 1,
+              "sp_cost": 15,
+              "desc_zh": "魔攻 +7，提升治疗与圣光威力。",
+              "mods": [
+                { "stat": "mag", "kind": "flat", "value": 7 }
+              ]
+            },
+            {
+              "id": "lina_node_star_2",
+              "name_zh": "月露加护",
+              "tier": 2,
+              "sp_cost": 35,
+              "desc_zh": "魔攻 +10%，最大生命 +35。",
+              "mods": [
+                { "stat": "mag", "kind": "pct", "value": 0.10 },
+                { "stat": "max_hp", "kind": "flat", "value": 35 }
+              ]
+            },
+            {
+              "id": "lina_node_star_3",
+              "name_zh": "大圣堂咏唱",
+              "tier": 3,
+              "sp_cost": 60,
+              "desc_zh": "魔攻 +14%，暴击率 +5%。",
+              "mods": [
+                { "stat": "mag", "kind": "pct", "value": 0.14 },
+                { "stat": "crit", "kind": "flat", "value": 0.05 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lina_branch_breeze",
+          "name_zh": "圣风庇护",
+          "nodes": [
+            {
+              "id": "lina_node_breeze_1",
+              "name_zh": "圣袍织护",
+              "tier": 1,
+              "sp_cost": 15,
+              "desc_zh": "防御 +4，最大生命 +28。",
+              "mods": [
+                { "stat": "def", "kind": "flat", "value": 4 },
+                { "stat": "max_hp", "kind": "flat", "value": 28 }
+              ]
+            },
+            {
+              "id": "lina_node_breeze_2",
+              "name_zh": "风钟灵韵",
+              "tier": 2,
+              "sp_cost": 35,
+              "desc_zh": "敏捷 +5，防御 +5。",
+              "mods": [
+                { "stat": "agi", "kind": "flat", "value": 5 },
+                { "stat": "def", "kind": "flat", "value": 5 }
+              ]
+            },
+            {
+              "id": "lina_node_breeze_3",
+              "name_zh": "祈愿不熄",
+              "tier": 3,
+              "sp_cost": 60,
+              "desc_zh": "最大生命 +14%，防御 +8。",
+              "mods": [
+                { "stat": "max_hp", "kind": "pct", "value": 0.14 },
+                { "stat": "def", "kind": "flat", "value": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lina_branch_sunfire",
+          "name_zh": "晨曦圣光",
+          "nodes": [
+            {
+              "id": "lina_node_sun_1",
+              "name_zh": "星辉射线",
+              "tier": 1,
+              "sp_cost": 15,
+              "desc_zh": "魔攻 +5，暴击率 +3%。",
+              "mods": [
+                { "stat": "mag", "kind": "flat", "value": 5 },
+                { "stat": "crit", "kind": "flat", "value": 0.03 }
+              ]
+            },
+            {
+              "id": "lina_node_sun_2",
+              "name_zh": "炽光韵律",
+              "tier": 2,
+              "sp_cost": 35,
+              "desc_zh": "敏捷 +6，魔攻 +8。",
+              "mods": [
+                { "stat": "agi", "kind": "flat", "value": 6 },
+                { "stat": "mag", "kind": "flat", "value": 8 }
+              ]
+            },
+            {
+              "id": "lina_node_sun_3",
+              "name_zh": "晨风圣咏",
+              "tier": 3,
+              "sp_cost": 60,
+              "desc_zh": "魔攻 +15，敏捷 +8%。",
+              "mods": [
+                { "stat": "mag", "kind": "flat", "value": 15 },
+                { "stat": "agi", "kind": "pct", "value": 0.08 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mia": {
+      "id": "mia",
+      "name_zh": "米娅",
+      "title_zh": "风铃游侠",
+      "role": "support",
+      "role_zh": "游侠辅攻",
+      "sprite_key": "mia",
+      "portrait_key": "mia",
+      "start_level": 1,
+      "base_stats": {
+        "max_hp": 124,
+        "atk": 21,
+        "mag": 18,
+        "def": 11,
+        "agi": 19,
+        "crit": 0.11
+      },
+      "growth_per_level": {
+        "max_hp": 22,
+        "atk": 5,
+        "mag": 4,
+        "def": 3,
+        "agi": 4,
+        "crit": 0.007
+      },
+      "default_equipment": {
+        "weapon": "eq_wpn_wind_bow",
+        "offhand": "eq_off_bell_quiver",
+        "head": "eq_head_traveler_band",
+        "body": "eq_body_teal_tunic",
+        "hands": "eq_hand_leather_bracer",
+        "feet": "eq_feet_travel_boots",
+        "acc1": "eq_acc_copper_bell",
+        "acc2": "eq_acc_lucky_charm"
+      },
+      "default_gems": [
+        "gem_swift_breeze",
+        "gem_concert_dawn"
+      ],
+      "default_active_arts": [
+        "art_mia_gale_arrow",
+        "art_mia_shatter_shot",
+        "art_mia_honey_cheer",
+        "art_mia_spark_trap"
+      ],
+      "talent_art_id": "art_mia_talent_hurricane",
+      "unlockable_arts": [
+        "art_mia_gale_arrow",
+        "art_mia_shatter_shot",
+        "art_mia_honey_cheer",
+        "art_mia_spark_trap",
+        "art_mia_pin_volley",
+        "art_mia_herbal_mist"
+      ],
+      "passive_branches": [
+        {
+          "id": "mia_branch_ranger",
+          "name_zh": "迅羽弓术",
+          "nodes": [
+            {
+              "id": "mia_node_ranger_1",
+              "name_zh": "风向校矢",
+              "tier": 1,
+              "sp_cost": 15,
+              "desc_zh": "攻击 +5，暴击率 +3%。",
+              "mods": [
+                { "stat": "atk", "kind": "flat", "value": 5 },
+                { "stat": "crit", "kind": "flat", "value": 0.03 }
+              ]
+            },
+            {
+              "id": "mia_node_ranger_2",
+              "name_zh": "疾风连射",
+              "tier": 2,
+              "sp_cost": 35,
+              "desc_zh": "敏捷 +10%，攻击 +7。",
+              "mods": [
+                { "stat": "agi", "kind": "pct", "value": 0.10 },
+                { "stat": "atk", "kind": "flat", "value": 7 }
+              ]
+            },
+            {
+              "id": "mia_node_ranger_3",
+              "name_zh": "暴风绝矢",
+              "tier": 3,
+              "sp_cost": 60,
+              "desc_zh": "攻击 +12%，暴击率 +7%。",
+              "mods": [
+                { "stat": "atk", "kind": "pct", "value": 0.12 },
+                { "stat": "crit", "kind": "flat", "value": 0.07 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mia_branch_bakery",
+          "name_zh": "蜂蜜茶艺",
+          "nodes": [
+            {
+              "id": "mia_node_bakery_1",
+              "name_zh": "暖炉活力",
+              "tier": 1,
+              "sp_cost": 15,
+              "desc_zh": "最大生命 +30，魔攻 +5。",
+              "mods": [
+                { "stat": "max_hp", "kind": "flat", "value": 30 },
+                { "stat": "mag", "kind": "flat", "value": 5 }
+              ]
+            },
+            {
+              "id": "mia_node_bakery_2",
+              "name_zh": "香料调制",
+              "tier": 2,
+              "sp_cost": 35,
+              "desc_zh": "魔攻 +10%，防御 +5。",
+              "mods": [
+                { "stat": "mag", "kind": "pct", "value": 0.10 },
+                { "stat": "def", "kind": "flat", "value": 5 }
+              ]
+            },
+            {
+              "id": "mia_node_bakery_3",
+              "name_zh": "元气大餐",
+              "tier": 3,
+              "sp_cost": 60,
+              "desc_zh": "最大生命 +12%，魔攻 +12。",
+              "mods": [
+                { "stat": "max_hp", "kind": "pct", "value": 0.12 },
+                { "stat": "mag", "kind": "flat", "value": 12 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mia_branch_wind",
+          "name_zh": "风铃谐振",
+          "nodes": [
+            {
+              "id": "mia_node_wind_1",
+              "name_zh": "轻盈步履",
+              "tier": 1,
+              "sp_cost": 15,
+              "desc_zh": "敏捷 +6，防御 +3。",
+              "mods": [
+                { "stat": "agi", "kind": "flat", "value": 6 },
+                { "stat": "def", "kind": "flat", "value": 3 }
+              ]
+            },
+            {
+              "id": "mia_node_wind_2",
+              "name_zh": "共鸣铃音",
+              "tier": 2,
+              "sp_cost": 35,
+              "desc_zh": "暴击率 +5%，敏捷 +7。",
+              "mods": [
+                { "stat": "crit", "kind": "flat", "value": 0.05 },
+                { "stat": "agi", "kind": "flat", "value": 7 }
+              ]
+            },
+            {
+              "id": "mia_node_wind_3",
+              "name_zh": "苍穹合奏",
+              "tier": 3,
+              "sp_cost": 60,
+              "desc_zh": "敏捷 +15%，攻击 +10，魔攻 +10。",
+              "mods": [
+                { "stat": "agi", "kind": "pct", "value": 0.15 },
+                { "stat": "atk", "kind": "flat", "value": 10 },
+                { "stat": "mag", "kind": "flat", "value": 10 }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "equipment_sets": {
+    "set_windwatch": {
+      "id": "set_windwatch",
+      "name_zh": "晨风守望套装",
+      "bonuses": {
+        "2": {
+          "desc_zh": "2件套：最大生命 +35，防御 +5",
+          "mods": [
+            { "stat": "max_hp", "kind": "flat", "value": 35 },
+            { "stat": "def", "kind": "flat", "value": 5 }
+          ]
+        },
+        "4": {
+          "desc_zh": "4件套：攻击 +8%，防御 +8%，最大生命 +60",
+          "mods": [
+            { "stat": "atk", "kind": "pct", "value": 0.08 },
+            { "stat": "def", "kind": "pct", "value": 0.08 },
+            { "stat": "max_hp", "kind": "flat", "value": 60 }
+          ]
+        }
+      }
+    },
+    "set_starmithril": {
+      "id": "set_starmithril",
+      "name_zh": "星辉秘银套装",
+      "bonuses": {
+        "2": {
+          "desc_zh": "2件套：魔攻 +10，最大生命 +32",
+          "mods": [
+            { "stat": "mag", "kind": "flat", "value": 10 },
+            { "stat": "max_hp", "kind": "flat", "value": 32 }
+          ]
+        },
+        "4": {
+          "desc_zh": "4件套：魔攻 +12%，敏捷 +6，暴击率 +4%",
+          "mods": [
+            { "stat": "mag", "kind": "pct", "value": 0.12 },
+            { "stat": "agi", "kind": "flat", "value": 6 },
+            { "stat": "crit", "kind": "flat", "value": 0.04 }
+          ]
+        }
+      }
+    },
+    "set_harbor_trader": {
+      "id": "set_harbor_trader",
+      "name_zh": "海港商旅套装",
+      "bonuses": {
+        "2": {
+          "desc_zh": "2件套：敏捷 +6，暴击率 +3%",
+          "mods": [
+            { "stat": "agi", "kind": "flat", "value": 6 },
+            { "stat": "crit", "kind": "flat", "value": 0.03 }
+          ]
+        },
+        "4": {
+          "desc_zh": "4件套：敏捷 +12%，攻击 +8%，暴击率 +6%",
+          "mods": [
+            { "stat": "agi", "kind": "pct", "value": 0.12 },
+            { "stat": "atk", "kind": "pct", "value": 0.08 },
+            { "stat": "crit", "kind": "flat", "value": 0.06 }
+          ]
+        }
+      }
+    },
+    "set_ruin_gale": {
+      "id": "set_ruin_gale",
+      "name_zh": "古碑疾风套装",
+      "bonuses": {
+        "2": {
+          "desc_zh": "2件套：攻击 +10，防御 +7，暴击率 +3%",
+          "mods": [
+            { "stat": "atk", "kind": "flat", "value": 10 },
+            { "stat": "def", "kind": "flat", "value": 7 },
+            { "stat": "crit", "kind": "flat", "value": 0.03 }
+          ]
+        },
+        "4": {
+          "desc_zh": "4件套：攻击 +12%，防御 +10%，最大生命 +90，暴击率 +6%",
+          "mods": [
+            { "stat": "atk", "kind": "pct", "value": 0.12 },
+            { "stat": "def", "kind": "pct", "value": 0.10 },
+            { "stat": "max_hp", "kind": "flat", "value": 90 },
+            { "stat": "crit", "kind": "flat", "value": 0.06 }
+          ]
+        }
+      }
+    }
+  },
+  "equipment": {
+    "eq_wpn_wind_blade": {
+      "id": "eq_wpn_wind_blade",
+      "name_zh": "晨风青铜长剑",
+      "slot": "weapon",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 60,
+      "set_id": "",
+      "usable_by": ["aren", "baron"],
+      "shop_id": "",
+      "max_enhance": 5,
+      "enhance_per_level": { "atk": 3 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 6 }
+      ],
+      "desc_zh": "艾伦随身佩带的轻巧青铜骑士剑，挥斩带起清脆风声。"
+    },
+    "eq_wpn_oak_warhammer": {
+      "id": "eq_wpn_oak_warhammer",
+      "name_zh": "铁木重战锤",
+      "slot": "weapon",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 65,
+      "set_id": "",
+      "usable_by": ["baron"],
+      "shop_id": "",
+      "max_enhance": 5,
+      "enhance_per_level": { "atk": 3, "def": 1 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 5 },
+        { "stat": "def", "kind": "flat", "value": 2 }
+      ],
+      "desc_zh": "以包铁硬橡木柄与棱瓣锤头锻造的铁卫制式战锤。"
+    },
+    "eq_wpn_star_staff": {
+      "id": "eq_wpn_star_staff",
+      "name_zh": "星辉祈祷手杖",
+      "slot": "weapon",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 65,
+      "set_id": "",
+      "usable_by": ["lina"],
+      "shop_id": "",
+      "max_enhance": 5,
+      "enhance_per_level": { "mag": 3 },
+      "mods": [
+        { "stat": "mag", "kind": "flat", "value": 7 },
+        { "stat": "atk", "kind": "flat", "value": 2 }
+      ],
+      "desc_zh": "晨风大圣堂授予见习白魔导士的星辉水晶短杖。"
+    },
+    "eq_wpn_wind_bow": {
+      "id": "eq_wpn_wind_bow",
+      "name_zh": "轻风短弓",
+      "slot": "weapon",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 60,
+      "set_id": "",
+      "usable_by": ["mia"],
+      "shop_id": "",
+      "max_enhance": 5,
+      "enhance_per_level": { "atk": 3, "agi": 1 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 5 },
+        { "stat": "agi", "kind": "flat", "value": 3 }
+      ],
+      "desc_zh": "弹力柔韧的白蜡木复合短弓，适合灵巧游侠中近距速射。"
+    },
+    "eq_off_parry_dagger": {
+      "id": "eq_off_parry_dagger",
+      "name_zh": "旅者格挡匕首",
+      "slot": "offhand",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 50,
+      "set_id": "",
+      "usable_by": ["aren", "mia"],
+      "shop_id": "",
+      "max_enhance": 5,
+      "enhance_per_level": { "atk": 2 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 3 },
+        { "stat": "crit", "kind": "flat", "value": 0.03 }
+      ],
+      "desc_zh": "双刃剑士与游侠常用的精钢副手短匕，利于侧翼补刀。"
+    },
+    "eq_off_wood_kite": {
+      "id": "eq_off_wood_kite",
+      "name_zh": "橡木镶铁鸢盾",
+      "slot": "offhand",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 55,
+      "set_id": "",
+      "usable_by": ["baron", "aren"],
+      "shop_id": "",
+      "max_enhance": 5,
+      "enhance_per_level": { "def": 2, "max_hp": 10 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 5 },
+        { "stat": "max_hp", "kind": "flat", "value": 18 }
+      ],
+      "desc_zh": "盾面绘有金色风铃徽章的厚实鸢盾，稳固可靠。"
+    },
+    "eq_off_prayer_tome": {
+      "id": "eq_off_prayer_tome",
+      "name_zh": "微光圣堂典籍",
+      "slot": "offhand",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 55,
+      "set_id": "",
+      "usable_by": ["lina"],
+      "shop_id": "",
+      "max_enhance": 5,
+      "enhance_per_level": { "mag": 2, "max_hp": 8 },
+      "mods": [
+        { "stat": "mag", "kind": "flat", "value": 4 },
+        { "stat": "max_hp", "kind": "flat", "value": 12 }
+      ],
+      "desc_zh": "手抄晨风风铃祷词的羊皮魔导典籍，引导圣风共鸣。"
+    },
+    "eq_off_bell_quiver": {
+      "id": "eq_off_bell_quiver",
+      "name_zh": "蜂蜜皮质箭囊",
+      "slot": "offhand",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 50,
+      "set_id": "",
+      "usable_by": ["mia", "aren"],
+      "shop_id": "",
+      "max_enhance": 5,
+      "enhance_per_level": { "atk": 2, "agi": 1 },
+      "mods": [
+        { "stat": "agi", "kind": "flat", "value": 3 },
+        { "stat": "atk", "kind": "flat", "value": 2 }
+      ],
+      "desc_zh": "挂有小小铜铃的软革箭囊，让取箭抽矢如风行水。"
+    },
+    "eq_head_traveler_band": {
+      "id": "eq_head_traveler_band",
+      "name_zh": "旅者亚麻头带",
+      "slot": "head",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 45,
+      "set_id": "",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "harbor_market",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 1, "max_hp": 5 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 2 },
+        { "stat": "agi", "kind": "flat", "value": 1 }
+      ],
+      "desc_zh": "透气耐磨的粗织亚麻护额，遮挡海风与日晒。"
+    },
+    "eq_head_iron_helm": {
+      "id": "eq_head_iron_helm",
+      "name_zh": "巡逻铁护额盔",
+      "slot": "head",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 70,
+      "set_id": "",
+      "usable_by": ["baron", "aren"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 2, "max_hp": 6 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 4 },
+        { "stat": "max_hp", "kind": "flat", "value": 12 }
+      ],
+      "desc_zh": "保留清晰视野的铁质护额半盔，适合前线近战。"
+    },
+    "eq_body_teal_tunic": {
+      "id": "eq_body_teal_tunic",
+      "name_zh": "翠风旅者轻甲",
+      "slot": "body",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 80,
+      "set_id": "",
+      "usable_by": ["aren", "mia", "baron"],
+      "shop_id": "",
+      "max_enhance": 5,
+      "enhance_per_level": { "def": 2, "max_hp": 8 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 4 },
+        { "stat": "max_hp", "kind": "flat", "value": 16 }
+      ],
+      "desc_zh": "内衬熟皮的青绿短袍轻甲，行动敏捷无碍。"
+    },
+    "eq_body_guard_plate": {
+      "id": "eq_body_guard_plate",
+      "name_zh": "晨风卫兵胸甲",
+      "slot": "body",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 95,
+      "set_id": "",
+      "usable_by": ["baron", "aren"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 5,
+      "enhance_per_level": { "def": 2, "max_hp": 12 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 7 },
+        { "stat": "max_hp", "kind": "flat", "value": 28 }
+      ],
+      "desc_zh": "钢蓝烤漆与暖金镶边相间的卫队半身板甲。"
+    },
+    "eq_body_chapel_robe": {
+      "id": "eq_body_chapel_robe",
+      "name_zh": "圣堂素雅长袍",
+      "slot": "body",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 80,
+      "set_id": "",
+      "usable_by": ["lina", "mia"],
+      "shop_id": "",
+      "max_enhance": 5,
+      "enhance_per_level": { "def": 1, "mag": 2, "max_hp": 8 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 3 },
+        { "stat": "mag", "kind": "flat", "value": 3 },
+        { "stat": "max_hp", "kind": "flat", "value": 14 }
+      ],
+      "desc_zh": "织入微光银线的乳白祭袍，温和凝聚周身星辉。"
+    },
+    "eq_hand_leather_bracer": {
+      "id": "eq_hand_leather_bracer",
+      "name_zh": "鞣革冒险护腕",
+      "slot": "hands",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 45,
+      "set_id": "",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "harbor_market",
+      "max_enhance": 3,
+      "enhance_per_level": { "atk": 1, "def": 1 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 2 },
+        { "stat": "def", "kind": "flat", "value": 2 }
+      ],
+      "desc_zh": "霍克工坊赶制的牛皮铆钉护腕，稳固腕力。"
+    },
+    "eq_feet_travel_boots": {
+      "id": "eq_feet_travel_boots",
+      "name_zh": "软底行旅长靴",
+      "slot": "feet",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 45,
+      "set_id": "",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "harbor_market",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 1, "max_hp": 4 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 2 },
+        { "stat": "agi", "kind": "flat", "value": 2 }
+      ],
+      "desc_zh": "耐踩石阶与郊野草坡的防滑皮靴。"
+    },
+    "eq_acc_copper_bell": {
+      "id": "eq_acc_copper_bell",
+      "name_zh": "铜制小风铃",
+      "slot": "acc1",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 50,
+      "set_id": "",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "harbor_market",
+      "max_enhance": 3,
+      "enhance_per_level": { "max_hp": 6 },
+      "mods": [
+        { "stat": "max_hp", "kind": "flat", "value": 12 },
+        { "stat": "agi", "kind": "flat", "value": 1 }
+      ],
+      "desc_zh": "晨风镇居民佩戴的随身铜铃，清音令人心安。"
+    },
+    "eq_acc_lucky_charm": {
+      "id": "eq_acc_lucky_charm",
+      "name_zh": "麦穗平安符",
+      "slot": "acc2",
+      "rarity": "common",
+      "level_req": 1,
+      "price": 50,
+      "set_id": "",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "harbor_market",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 1, "max_hp": 5 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 2 },
+        { "stat": "crit", "kind": "flat", "value": 0.02 }
+      ],
+      "desc_zh": "北郊麦农编织的金色麦穗护身结。"
+    },
+    "eq_wpn_windwatch_sword": {
+      "id": "eq_wpn_windwatch_sword",
+      "name_zh": "守望风钢长剑",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 220,
+      "set_id": "set_windwatch",
+      "usable_by": ["aren", "baron"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 5,
+      "enhance_per_level": { "atk": 4 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 16 },
+        { "stat": "agi", "kind": "flat", "value": 3 }
+      ],
+      "desc_zh": "霍克大师淬入翠风矿石打造的守望骑士剑，挥舞轻盈凌厉。"
+    },
+    "eq_wpn_windwatch_maul": {
+      "id": "eq_wpn_windwatch_maul",
+      "name_zh": "守望金钟重锤",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 230,
+      "set_id": "set_windwatch",
+      "usable_by": ["baron"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 5,
+      "enhance_per_level": { "atk": 3, "def": 2 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 14 },
+        { "stat": "def", "kind": "flat", "value": 6 },
+        { "stat": "max_hp", "kind": "flat", "value": 25 }
+      ],
+      "desc_zh": "锤首铸有守望钟纹的精钢战锤，冲击力十足。"
+    },
+    "eq_off_windwatch_shield": {
+      "id": "eq_off_windwatch_shield",
+      "name_zh": "守望风铃大盾",
+      "slot": "offhand",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 195,
+      "set_id": "set_windwatch",
+      "usable_by": ["baron", "aren"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 5,
+      "enhance_per_level": { "def": 3, "max_hp": 12 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 12 },
+        { "stat": "max_hp", "kind": "flat", "value": 45 }
+      ],
+      "desc_zh": "精钢锻边、蓝底金徽的重型骑士鸢盾，可正面架开狼群猛扑。"
+    },
+    "eq_head_windwatch_circlet": {
+      "id": "eq_head_windwatch_circlet",
+      "name_zh": "守望钢羽额冠",
+      "slot": "head",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 150,
+      "set_id": "set_windwatch",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 2, "max_hp": 8 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 6 },
+        { "stat": "atk", "kind": "flat", "value": 3 },
+        { "stat": "max_hp", "kind": "flat", "value": 20 }
+      ],
+      "desc_zh": "刻有风翼浮雕的守望卫队金属额冠。"
+    },
+    "eq_body_windwatch_mail": {
+      "id": "eq_body_windwatch_mail",
+      "name_zh": "守望锁链重铠",
+      "slot": "body",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 240,
+      "set_id": "set_windwatch",
+      "usable_by": ["aren", "baron", "mia"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 5,
+      "enhance_per_level": { "def": 3, "max_hp": 14 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 14 },
+        { "stat": "max_hp", "kind": "flat", "value": 55 }
+      ],
+      "desc_zh": "内外双层锁环拼接护胸，兼具护体韧性与闪避灵活度。"
+    },
+    "eq_feet_windwatch_greaves": {
+      "id": "eq_feet_windwatch_greaves",
+      "name_zh": "守望护胫战靴",
+      "slot": "feet",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 145,
+      "set_id": "set_windwatch",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 2, "max_hp": 6 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 6 },
+        { "stat": "agi", "kind": "flat", "value": 4 }
+      ],
+      "desc_zh": "包覆精铁护胫的重装长靴，踏步如钟稳重。"
+    },
+    "eq_wpn_starmithril_rod": {
+      "id": "eq_wpn_starmithril_rod",
+      "name_zh": "星辉秘银圣杖",
+      "slot": "weapon",
+      "rarity": "rare",
+      "level_req": 5,
+      "price": 340,
+      "set_id": "set_starmithril",
+      "usable_by": ["lina"],
+      "shop_id": "alchemy_atelier",
+      "max_enhance": 5,
+      "enhance_per_level": { "mag": 5 },
+      "mods": [
+        { "stat": "mag", "kind": "flat", "value": 24 },
+        { "stat": "atk", "kind": "flat", "value": 6 },
+        { "stat": "max_hp", "kind": "flat", "value": 20 }
+      ],
+      "desc_zh": "秘银镶星晶的圣堂名杖，大幅增幅星辉愈疗与风铃圣咏。"
+    },
+    "eq_off_starmithril_grimoire": {
+      "id": "eq_off_starmithril_grimoire",
+      "name_zh": "秘银天象圣典",
+      "slot": "offhand",
+      "rarity": "rare",
+      "level_req": 5,
+      "price": 290,
+      "set_id": "set_starmithril",
+      "usable_by": ["lina"],
+      "shop_id": "alchemy_atelier",
+      "max_enhance": 5,
+      "enhance_per_level": { "mag": 3, "max_hp": 10 },
+      "mods": [
+        { "stat": "mag", "kind": "flat", "value": 15 },
+        { "stat": "max_hp", "kind": "flat", "value": 35 }
+      ],
+      "desc_zh": "镶银扣的蓝绒祈祷书，内页记有古代星象风歌。"
+    },
+    "eq_head_starmithril_tiara": {
+      "id": "eq_head_starmithril_tiara",
+      "name_zh": "星辉银羽冠",
+      "slot": "head",
+      "rarity": "rare",
+      "level_req": 5,
+      "price": 230,
+      "set_id": "set_starmithril",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "alchemy_atelier",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 2, "max_hp": 8 },
+      "mods": [
+        { "stat": "mag", "kind": "flat", "value": 9 },
+        { "stat": "def", "kind": "flat", "value": 6 }
+      ],
+      "desc_zh": "点缀细碎星露石的银丝发冠。"
+    },
+    "eq_body_starmithril_vestment": {
+      "id": "eq_body_starmithril_vestment",
+      "name_zh": "星辉秘银法袍",
+      "slot": "body",
+      "rarity": "rare",
+      "level_req": 5,
+      "price": 320,
+      "set_id": "set_starmithril",
+      "usable_by": ["lina", "mia", "aren"],
+      "shop_id": "alchemy_atelier",
+      "max_enhance": 5,
+      "enhance_per_level": { "def": 2, "mag": 3, "max_hp": 12 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 12 },
+        { "stat": "mag", "kind": "flat", "value": 11 },
+        { "stat": "max_hp", "kind": "flat", "value": 45 }
+      ],
+      "desc_zh": "以星辉银线织成的晨风圣袍，轻若薄雾却坚抵刀剑。"
+    },
+    "eq_hand_starmithril_cuffs": {
+      "id": "eq_hand_starmithril_cuffs",
+      "name_zh": "秘银织袖护腕",
+      "slot": "hands",
+      "rarity": "rare",
+      "level_req": 5,
+      "price": 195,
+      "set_id": "set_starmithril",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "alchemy_atelier",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 2, "max_hp": 6 },
+      "mods": [
+        { "stat": "mag", "kind": "flat", "value": 8 },
+        { "stat": "agi", "kind": "flat", "value": 4 }
+      ],
+      "desc_zh": "刺绣金铃草花纹的秘银丝护腕。"
+    },
+    "eq_wpn_harbor_twinbow": {
+      "id": "eq_wpn_harbor_twinbow",
+      "name_zh": "海鸥双弧猎弓",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 215,
+      "set_id": "set_harbor_trader",
+      "usable_by": ["mia"],
+      "shop_id": "harbor_market",
+      "max_enhance": 5,
+      "enhance_per_level": { "atk": 4, "agi": 1 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 15 },
+        { "stat": "agi", "kind": "flat", "value": 6 },
+        { "stat": "crit", "kind": "flat", "value": 0.05 }
+      ],
+      "desc_zh": "海港木匠以海湾风干紫杉削制的双弧猎弓，射程极佳。"
+    },
+    "eq_off_harbor_compass": {
+      "id": "eq_off_harbor_compass",
+      "name_zh": "远航黄铜罗盘匕",
+      "slot": "offhand",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 175,
+      "set_id": "set_harbor_trader",
+      "usable_by": ["mia", "aren", "lina"],
+      "shop_id": "harbor_market",
+      "max_enhance": 5,
+      "enhance_per_level": { "atk": 2, "max_hp": 8 },
+      "mods": [
+        { "stat": "agi", "kind": "flat", "value": 6 },
+        { "stat": "atk", "kind": "flat", "value": 6 },
+        { "stat": "crit", "kind": "flat", "value": 0.05 }
+      ],
+      "desc_zh": "柄尾嵌有微缩海图罗盘的精巧短匕，令步法快逾海风。"
+    },
+    "eq_head_harbor_tricorn": {
+      "id": "eq_head_harbor_tricorn",
+      "name_zh": "晴风航海皮帽",
+      "slot": "head",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 140,
+      "set_id": "set_harbor_trader",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "harbor_market",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 2, "max_hp": 6 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 5 },
+        { "stat": "agi", "kind": "flat", "value": 5 }
+      ],
+      "desc_zh": "插着海鸥白羽的防水麂皮软帽，海港游侠们的最爱。"
+    },
+    "eq_body_harbor_coat": {
+      "id": "eq_body_harbor_coat",
+      "name_zh": "商旅防风大衣",
+      "slot": "body",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 210,
+      "set_id": "set_harbor_trader",
+      "usable_by": ["mia", "aren", "lina"],
+      "shop_id": "harbor_market",
+      "max_enhance": 5,
+      "enhance_per_level": { "def": 2, "max_hp": 10 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 11 },
+        { "stat": "agi", "kind": "flat", "value": 5 },
+        { "stat": "max_hp", "kind": "flat", "value": 40 }
+      ],
+      "desc_zh": "涂蜡防潮的海蓝色商旅披风大衣，兼顾保暖与敏捷。"
+    },
+    "eq_feet_harbor_deckboots": {
+      "id": "eq_feet_harbor_deckboots",
+      "name_zh": "海港甲板疾靴",
+      "slot": "feet",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 150,
+      "set_id": "set_harbor_trader",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "harbor_market",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 2, "max_hp": 5 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 5 },
+        { "stat": "agi", "kind": "flat", "value": 6 }
+      ],
+      "desc_zh": "在湿滑石桥与木甲板上依然稳健抓地的轻便短靴。"
+    },
+    "eq_wpn_ruin_galeblade": {
+      "id": "eq_wpn_ruin_galeblade",
+      "name_zh": "古碑疾风重剑",
+      "slot": "weapon",
+      "rarity": "epic",
+      "level_req": 7,
+      "price": 520,
+      "set_id": "set_ruin_gale",
+      "usable_by": ["aren", "baron"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 5,
+      "enhance_per_level": { "atk": 6 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 30 },
+        { "stat": "agi", "kind": "flat", "value": 6 },
+        { "stat": "crit", "kind": "flat", "value": 0.06 }
+      ],
+      "desc_zh": "蚀刻古代疾风符文的翠铜长剑，斩击如狂岚撕裂长空。"
+    },
+    "eq_wpn_ruin_hammer": {
+      "id": "eq_wpn_ruin_hammer",
+      "name_zh": "阿尔瓦破碑巨锤",
+      "slot": "weapon",
+      "rarity": "epic",
+      "level_req": 7,
+      "price": 540,
+      "set_id": "set_ruin_gale",
+      "usable_by": ["baron"],
+      "shop_id": "",
+      "max_enhance": 5,
+      "enhance_per_level": { "atk": 5, "def": 2 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 28 },
+        { "stat": "def", "kind": "flat", "value": 8 },
+        { "stat": "max_hp", "kind": "flat", "value": 65 }
+      ],
+      "desc_zh": "镇守北郊古碑的风蚀青铜巨锤，每一击皆带千钧回响。"
+    },
+    "eq_off_ruin_aegis": {
+      "id": "eq_off_ruin_aegis",
+      "name_zh": "古碑青铜符文盾",
+      "slot": "offhand",
+      "rarity": "epic",
+      "level_req": 7,
+      "price": 460,
+      "set_id": "set_ruin_gale",
+      "usable_by": ["baron", "aren"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 5,
+      "enhance_per_level": { "def": 4, "max_hp": 16 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 20 },
+        { "stat": "max_hp", "kind": "flat", "value": 85 }
+      ],
+      "desc_zh": "闪耀微弱青金色符文光辉的古代哨兵塔盾。"
+    },
+    "eq_head_ruin_crest": {
+      "id": "eq_head_ruin_crest",
+      "name_zh": "疾风符文战盔",
+      "slot": "head",
+      "rarity": "epic",
+      "level_req": 7,
+      "price": 360,
+      "set_id": "set_ruin_gale",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 3, "max_hp": 12 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 12 },
+        { "stat": "atk", "kind": "flat", "value": 6 },
+        { "stat": "mag", "kind": "flat", "value": 6 }
+      ],
+      "desc_zh": "蕴含古碑疾风骑士余威的青铜护额冠。"
+    },
+    "eq_body_ruin_cuirass": {
+      "id": "eq_body_ruin_cuirass",
+      "name_zh": "古碑青铜胸铠",
+      "slot": "body",
+      "rarity": "epic",
+      "level_req": 7,
+      "price": 480,
+      "set_id": "set_ruin_gale",
+      "usable_by": ["baron", "aren", "mia"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 5,
+      "enhance_per_level": { "def": 4, "max_hp": 18 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 24 },
+        { "stat": "max_hp", "kind": "flat", "value": 100 }
+      ],
+      "desc_zh": "历经风霜却依旧坚不可摧的翡翠青铜符文胸甲。"
+    },
+    "eq_hand_ruin_gauntlets": {
+      "id": "eq_hand_ruin_gauntlets",
+      "name_zh": "古碑狂岚臂铠",
+      "slot": "hands",
+      "rarity": "epic",
+      "level_req": 7,
+      "price": 340,
+      "set_id": "set_ruin_gale",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "",
+      "max_enhance": 3,
+      "enhance_per_level": { "atk": 3, "def": 2 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 10 },
+        { "stat": "def", "kind": "flat", "value": 8 },
+        { "stat": "crit", "kind": "flat", "value": 0.04 }
+      ],
+      "desc_zh": "由古碑符文锻造的嵌金护手，握持武器稳如磐石。"
+    },
+    "eq_wpn_mythril_edge": {
+      "id": "eq_wpn_mythril_edge",
+      "name_zh": "晨风秘银细剑",
+      "slot": "weapon",
+      "rarity": "rare",
+      "level_req": 5,
+      "price": 330,
+      "set_id": "",
+      "usable_by": ["aren", "mia"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 5,
+      "enhance_per_level": { "atk": 5 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 24 },
+        { "stat": "crit", "kind": "flat", "value": 0.05 }
+      ],
+      "desc_zh": "以高纯度晨风秘银锻成的细长快剑，冷光冽冽。"
+    },
+    "eq_hand_iron_vanguard": {
+      "id": "eq_hand_iron_vanguard",
+      "name_zh": "精铁重盾护手",
+      "slot": "hands",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 135,
+      "set_id": "",
+      "usable_by": ["baron", "aren"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 2, "atk": 1 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 7 },
+        { "stat": "atk", "kind": "flat", "value": 4 }
+      ],
+      "desc_zh": "关节处装有防撞钢片的前排铁手甲。"
+    },
+    "eq_hand_linen_wraps": {
+      "id": "eq_hand_linen_wraps",
+      "name_zh": "清风丝织指套",
+      "slot": "hands",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 130,
+      "set_id": "",
+      "usable_by": ["mia", "lina", "aren"],
+      "shop_id": "harbor_market",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 1, "max_hp": 6 },
+      "mods": [
+        { "stat": "agi", "kind": "flat", "value": 5 },
+        { "stat": "mag", "kind": "flat", "value": 5 }
+      ],
+      "desc_zh": "柔滑防磨的射手与施法者专用露指护腕。"
+    },
+    "eq_feet_steel_sabatons": {
+      "id": "eq_feet_steel_sabatons",
+      "name_zh": "铁卫钢甲战靴",
+      "slot": "feet",
+      "rarity": "rare",
+      "level_req": 5,
+      "price": 225,
+      "set_id": "",
+      "usable_by": ["baron", "aren"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 3, "max_hp": 10 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 10 },
+        { "stat": "max_hp", "kind": "flat", "value": 30 }
+      ],
+      "desc_zh": "铆接厚钢鞋面的重型战靴，屹立不倒。"
+    },
+    "eq_acc_gale_feather": {
+      "id": "eq_acc_gale_feather",
+      "name_zh": "苍翠疾风尾羽",
+      "slot": "acc1",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 165,
+      "set_id": "",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "harbor_market",
+      "max_enhance": 3,
+      "enhance_per_level": { "max_hp": 8 },
+      "mods": [
+        { "stat": "agi", "kind": "flat", "value": 6 },
+        { "stat": "crit", "kind": "flat", "value": 0.05 }
+      ],
+      "desc_zh": "悬崖风隼遗落的翡翠翎羽，佩戴后身轻如燕。"
+    },
+    "eq_acc_taunt_emblem": {
+      "id": "eq_acc_taunt_emblem",
+      "name_zh": "铁狮守护徽章",
+      "slot": "acc1",
+      "rarity": "rare",
+      "level_req": 4,
+      "price": 210,
+      "set_id": "",
+      "usable_by": ["baron", "aren"],
+      "shop_id": "hawk_smithy",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 2, "max_hp": 12 },
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 8 },
+        { "stat": "max_hp", "kind": "flat", "value": 45 }
+      ],
+      "desc_zh": "晨风镇前代守备队长佩带的狮徽，威严震慑强敌。"
+    },
+    "eq_acc_ruby_brooch": {
+      "id": "eq_acc_ruby_brooch",
+      "name_zh": "星露红玉胸针",
+      "slot": "acc1",
+      "rarity": "rare",
+      "level_req": 5,
+      "price": 260,
+      "set_id": "",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "alchemy_atelier",
+      "max_enhance": 3,
+      "enhance_per_level": { "max_hp": 10 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 8 },
+        { "stat": "mag", "kind": "flat", "value": 8 }
+      ],
+      "desc_zh": "蕴含魔力温热的绯红宝石饰针，双攻兼修。"
+    },
+    "eq_acc_jade_windbell": {
+      "id": "eq_acc_jade_windbell",
+      "name_zh": "碧玉祈愿风铃",
+      "slot": "acc2",
+      "rarity": "rare",
+      "level_req": 4,
+      "price": 230,
+      "set_id": "",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "alchemy_atelier",
+      "max_enhance": 3,
+      "enhance_per_level": { "max_hp": 10 },
+      "mods": [
+        { "stat": "mag", "kind": "flat", "value": 10 },
+        { "stat": "max_hp", "kind": "flat", "value": 38 }
+      ],
+      "desc_zh": "炼金馆细心雕琢的碧玉小铃，抚平创伤与倦意。"
+    },
+    "eq_acc_seabreeze_ring": {
+      "id": "eq_acc_seabreeze_ring",
+      "name_zh": "海蓝宝水手戒",
+      "slot": "acc2",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 175,
+      "set_id": "",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "harbor_market",
+      "max_enhance": 3,
+      "enhance_per_level": { "max_hp": 8 },
+      "mods": [
+        { "stat": "agi", "kind": "flat", "value": 5 },
+        { "stat": "max_hp", "kind": "flat", "value": 30 },
+        { "stat": "crit", "kind": "flat", "value": 0.04 }
+      ],
+      "desc_zh": "南港老船长收藏的海蓝宝银戒，随风潮闪耀。"
+    },
+    "eq_acc_vital_anklet": {
+      "id": "eq_acc_vital_anklet",
+      "name_zh": "黄金麦穗脚环",
+      "slot": "acc2",
+      "rarity": "uncommon",
+      "level_req": 3,
+      "price": 160,
+      "set_id": "",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "harbor_market",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 1, "max_hp": 12 },
+      "mods": [
+        { "stat": "max_hp", "kind": "flat", "value": 55 },
+        { "stat": "def", "kind": "flat", "value": 4 }
+      ],
+      "desc_zh": "赐予行旅丰沛体力的金丝细链饰环。"
+    },
+    "eq_acc_sentinel_seal": {
+      "id": "eq_acc_sentinel_seal",
+      "name_zh": "古碑疾风印章",
+      "slot": "acc2",
+      "rarity": "epic",
+      "level_req": 7,
+      "price": 420,
+      "set_id": "",
+      "usable_by": ["aren", "baron", "lina", "mia"],
+      "shop_id": "",
+      "max_enhance": 3,
+      "enhance_per_level": { "def": 2, "max_hp": 15 },
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 10 },
+        { "stat": "def", "kind": "flat", "value": 10 },
+        { "stat": "max_hp", "kind": "flat", "value": 70 }
+      ],
+      "desc_zh": "击败冠名精英阿尔瓦后取得的古代青铜风钟印记。"
+    }
+  },
+  "chime_gems": {
+    "gem_gale_fang": {
+      "id": "gem_gale_fang",
+      "name_zh": "疾风尖牙晶石",
+      "rarity": "uncommon",
+      "color_hex": "#4DD2B8",
+      "price": 140,
+      "shop_id": "harbor_market",
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 5 }
+      ],
+      "combat_effect": { "back_crit": 0.20 },
+      "desc_zh": "攻击 +5；背击敌人时暴击率额外 +20%。"
+    },
+    "gem_iron_bell": {
+      "id": "gem_iron_bell",
+      "name_zh": "铁卫镇魂晶石",
+      "rarity": "uncommon",
+      "color_hex": "#5C92D6",
+      "price": 150,
+      "shop_id": "hawk_smithy",
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 6 },
+        { "stat": "max_hp", "kind": "flat", "value": 30 }
+      ],
+      "combat_effect": { "aggro_mult": 0.35 },
+      "desc_zh": "防御 +6、生命 +30；战斗中自身产生仇恨额外 +35%。"
+    },
+    "gem_star_dew": {
+      "id": "gem_star_dew",
+      "name_zh": "星露圣辉晶石",
+      "rarity": "uncommon",
+      "color_hex": "#F2D06B",
+      "price": 155,
+      "shop_id": "alchemy_atelier",
+      "mods": [
+        { "stat": "mag", "kind": "flat", "value": 6 }
+      ],
+      "combat_effect": { "heal_boost": 0.22 },
+      "desc_zh": "魔攻 +6；施放愈疗战技时的回复量额外 +22%。"
+    },
+    "gem_crimson_drain": {
+      "id": "gem_crimson_drain",
+      "name_zh": "绯红汲取晶石",
+      "rarity": "rare",
+      "color_hex": "#E05A5A",
+      "price": 240,
+      "shop_id": "alchemy_atelier",
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 4 },
+        { "stat": "max_hp", "kind": "flat", "value": 20 }
+      ],
+      "combat_effect": { "lifesteal": 0.08 },
+      "desc_zh": "攻击 +4、生命 +20；普通攻击与战技伤害的 8% 转化为生命回复。"
+    },
+    "gem_break_chisel": {
+      "id": "gem_break_chisel",
+      "name_zh": "破衡音叉晶石",
+      "rarity": "rare",
+      "color_hex": "#E88C3A",
+      "price": 220,
+      "shop_id": "hawk_smithy",
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 4 },
+        { "stat": "agi", "kind": "flat", "value": 3 }
+      ],
+      "combat_effect": { "break_rate": 0.25 },
+      "desc_zh": "攻击 +4、敏捷 +3；施加破衡与倾覆连携的判定成功率 +25%。"
+    },
+    "gem_concert_dawn": {
+      "id": "gem_concert_dawn",
+      "name_zh": "晨鸣初奏晶石",
+      "rarity": "rare",
+      "color_hex": "#54B8E8",
+      "price": 230,
+      "shop_id": "harbor_market",
+      "mods": [
+        { "stat": "agi", "kind": "flat", "value": 4 }
+      ],
+      "combat_effect": { "start_concert": 45.0 },
+      "desc_zh": "敏捷 +4；开战时风鸣协奏槽初始额外充能 45 点。"
+    },
+    "gem_swift_breeze": {
+      "id": "gem_swift_breeze",
+      "name_zh": "轻风羽翼晶石",
+      "rarity": "uncommon",
+      "color_hex": "#7CE09B",
+      "price": 160,
+      "shop_id": "harbor_market",
+      "mods": [
+        { "stat": "agi", "kind": "flat", "value": 6 },
+        { "stat": "crit", "kind": "flat", "value": 0.03 }
+      ],
+      "combat_effect": { "dodge_cd_reduce": 0.15 },
+      "desc_zh": "敏捷 +6、暴击 +3%；闪避冷却缩短 15%。"
+    },
+    "gem_flank_hawkeye": {
+      "id": "gem_flank_hawkeye",
+      "name_zh": "侧翼鹰眼晶石",
+      "rarity": "rare",
+      "color_hex": "#F5A642",
+      "price": 210,
+      "shop_id": "hawk_smithy",
+      "mods": [
+        { "stat": "crit", "kind": "flat", "value": 0.05 }
+      ],
+      "combat_effect": { "flank_dmg": 0.18 },
+      "desc_zh": "暴击 +5%；侧翼攻击伤害额外提高 18%。"
+    },
+    "gem_cancel_echo": {
+      "id": "gem_cancel_echo",
+      "name_zh": "接技回响晶石",
+      "rarity": "rare",
+      "color_hex": "#3AC7D8",
+      "price": 225,
+      "shop_id": "alchemy_atelier",
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 3 },
+        { "stat": "mag", "kind": "flat", "value": 3 }
+      ],
+      "combat_effect": { "cancel_dmg": 0.15 },
+      "desc_zh": "攻击 +3、魔攻 +3；触发风鸣接技时的伤害额外 +15%。"
+    },
+    "gem_bulwark_gold": {
+      "id": "gem_bulwark_gold",
+      "name_zh": "金钟护佑晶石",
+      "rarity": "uncommon",
+      "color_hex": "#D6AE5A",
+      "price": 165,
+      "shop_id": "hawk_smithy",
+      "mods": [
+        { "stat": "def", "kind": "flat", "value": 8 }
+      ],
+      "combat_effect": { "dmg_taken_reduce": 0.08 },
+      "desc_zh": "防御 +8；受到的所有直接伤害降低 8%。"
+    },
+    "gem_vital_heart": {
+      "id": "gem_vital_heart",
+      "name_zh": "丰饶琥珀晶石",
+      "rarity": "rare",
+      "color_hex": "#63C476",
+      "price": 235,
+      "shop_id": "alchemy_atelier",
+      "mods": [
+        { "stat": "max_hp", "kind": "flat", "value": 65 }
+      ],
+      "combat_effect": { "regen_per_sec": 4.0 },
+      "desc_zh": "最大生命 +65；战斗中每秒自动恢复 4 点生命。"
+    },
+    "gem_ruin_tempest": {
+      "id": "gem_ruin_tempest",
+      "name_zh": "古碑狂岚晶石",
+      "rarity": "epic",
+      "color_hex": "#3DE0C6",
+      "price": 420,
+      "shop_id": "",
+      "mods": [
+        { "stat": "atk", "kind": "flat", "value": 8 },
+        { "stat": "mag", "kind": "flat", "value": 8 },
+        { "stat": "crit", "kind": "flat", "value": 0.05 }
+      ],
+      "combat_effect": { "gale_shatter_dmg": 0.28 },
+      "desc_zh": "攻击 +8、魔攻 +8、暴击 +5%；暴风终结连携伤害额外 +28%。"
+    }
+  },
+  "arts": {
+    "art_aren_gale_slash": {
+      "id": "art_aren_gale_slash",
+      "hero_id": "aren",
+      "name_zh": "烈风斩",
+      "is_talent": false,
+      "element": "wind",
+      "kind": "attack",
+      "power_mult": 1.55,
+      "cd_sec": 7.0,
+      "range_m": 2.8,
+      "aoe_radius_m": 0.0,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 1.0,
+      "resonance_gain": 12.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.14,
+      "level_cd_step": 0.25,
+      "desc_zh": "顺势挥出迅捷风刃斩击单体，冷却短，适合风鸣接技起手。"
+    },
+    "art_aren_break_thrust": {
+      "id": "art_aren_break_thrust",
+      "hero_id": "aren",
+      "name_zh": "破衡突刺",
+      "is_talent": false,
+      "element": "phys",
+      "kind": "attack",
+      "power_mult": 1.45,
+      "cd_sec": 9.5,
+      "range_m": 2.9,
+      "aoe_radius_m": 0.0,
+      "positional": "flank",
+      "positional_bonus_mult": 1.35,
+      "combo_apply": "break",
+      "aggro_mult": 1.0,
+      "resonance_gain": 15.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.13,
+      "level_cd_step": 0.30,
+      "desc_zh": "侧翼突刺打击敌方破绽并施加【破衡】，侧击时威力提升 35%。"
+    },
+    "art_aren_back_fang": {
+      "id": "art_aren_back_fang",
+      "hero_id": "aren",
+      "name_zh": "背影绝杀",
+      "is_talent": false,
+      "element": "phys",
+      "kind": "attack",
+      "power_mult": 1.75,
+      "cd_sec": 10.5,
+      "range_m": 2.8,
+      "aoe_radius_m": 0.0,
+      "positional": "rear",
+      "positional_bonus_mult": 1.50,
+      "combo_apply": "",
+      "aggro_mult": 0.85,
+      "resonance_gain": 16.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.16,
+      "level_cd_step": 0.30,
+      "desc_zh": "绕至敌人背后发动双段重劈，背击命中造成 150% 高额爆发。"
+    },
+    "art_aren_flame_whirl": {
+      "id": "art_aren_flame_whirl",
+      "hero_id": "aren",
+      "name_zh": "炽风旋刃",
+      "is_talent": false,
+      "element": "flame",
+      "kind": "attack",
+      "power_mult": 1.65,
+      "cd_sec": 11.2,
+      "range_m": 2.8,
+      "aoe_radius_m": 3.2,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 1.15,
+      "resonance_gain": 15.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.15,
+      "level_cd_step": 0.35,
+      "desc_zh": "环身斩出炽热火环扫击周围敌人，接续风属性可触发烈风灼爆。"
+    },
+    "art_aren_windstep": {
+      "id": "art_aren_windstep",
+      "hero_id": "aren",
+      "name_zh": "疾风迅步",
+      "is_talent": false,
+      "element": "wind",
+      "kind": "buff",
+      "power_mult": 0.22,
+      "cd_sec": 14.5,
+      "range_m": 0.0,
+      "aoe_radius_m": 4.5,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 0.75,
+      "resonance_gain": 14.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.04,
+      "level_cd_step": 0.45,
+      "desc_zh": "为己方提升攻速与攻击节奏，并小幅降低自身仇恨。"
+    },
+    "art_aren_sky_cleave": {
+      "id": "art_aren_sky_cleave",
+      "hero_id": "aren",
+      "name_zh": "苍穹裂风斩",
+      "is_talent": false,
+      "element": "wind",
+      "kind": "attack",
+      "power_mult": 2.05,
+      "cd_sec": 13.0,
+      "range_m": 3.0,
+      "aoe_radius_m": 2.4,
+      "positional": "flank",
+      "positional_bonus_mult": 1.35,
+      "combo_apply": "gale_shatter",
+      "aggro_mult": 1.20,
+      "resonance_gain": 18.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.18,
+      "level_cd_step": 0.35,
+      "desc_zh": "跃起斩落聚风剑压，可对倾覆敌人触发【暴风终结】。"
+    },
+    "art_aren_talent_tempest": {
+      "id": "art_aren_talent_tempest",
+      "hero_id": "aren",
+      "name_zh": "苍风绝鸣剑",
+      "is_talent": true,
+      "element": "wind",
+      "kind": "attack",
+      "power_mult": 2.85,
+      "cd_sec": 16.0,
+      "range_m": 3.4,
+      "aoe_radius_m": 3.6,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "gale_shatter",
+      "aggro_mult": 1.30,
+      "resonance_gain": 26.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.24,
+      "level_cd_step": 0.50,
+      "desc_zh": "艾伦的王牌天赋技：汇聚全城风鸣剑气席卷敌群并触发暴风终结。"
+    },
+    "art_baron_war_cry": {
+      "id": "art_baron_war_cry",
+      "hero_id": "baron",
+      "name_zh": "震岳战吼",
+      "is_talent": false,
+      "element": "earth",
+      "kind": "taunt",
+      "power_mult": 0.90,
+      "cd_sec": 8.8,
+      "range_m": 4.5,
+      "aoe_radius_m": 5.0,
+      "positional": "front",
+      "positional_bonus_mult": 1.25,
+      "combo_apply": "",
+      "aggro_mult": 3.50,
+      "resonance_gain": 14.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.10,
+      "level_cd_step": 0.30,
+      "desc_zh": "敲击大盾发出洪钟战吼，强力吸引周围所有敌人的仇恨。"
+    },
+    "art_baron_shield_bash": {
+      "id": "art_baron_shield_bash",
+      "hero_id": "baron",
+      "name_zh": "铁盾倾击",
+      "is_talent": false,
+      "element": "phys",
+      "kind": "attack",
+      "power_mult": 1.40,
+      "cd_sec": 9.5,
+      "range_m": 2.6,
+      "aoe_radius_m": 0.0,
+      "positional": "front",
+      "positional_bonus_mult": 1.30,
+      "combo_apply": "topple",
+      "aggro_mult": 2.40,
+      "resonance_gain": 16.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.14,
+      "level_cd_step": 0.30,
+      "desc_zh": "正面冲撞敌躯，可将处于【破衡】的敌人震倒进入【倾覆】。"
+    },
+    "art_baron_quake_hammer": {
+      "id": "art_baron_quake_hammer",
+      "hero_id": "baron",
+      "name_zh": "裂地重锤",
+      "is_talent": false,
+      "element": "earth",
+      "kind": "attack",
+      "power_mult": 1.70,
+      "cd_sec": 11.2,
+      "range_m": 2.8,
+      "aoe_radius_m": 3.0,
+      "positional": "front",
+      "positional_bonus_mult": 1.25,
+      "combo_apply": "",
+      "aggro_mult": 2.20,
+      "resonance_gain": 15.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.16,
+      "level_cd_step": 0.35,
+      "desc_zh": "双手重锤砸击地面掀动岩浪，对正前方敌群造成大地重创。"
+    },
+    "art_baron_aegis_vow": {
+      "id": "art_baron_aegis_vow",
+      "hero_id": "baron",
+      "name_zh": "晨风守护壁垒",
+      "is_talent": false,
+      "element": "holy",
+      "kind": "buff",
+      "power_mult": 0.30,
+      "cd_sec": 15.0,
+      "range_m": 0.0,
+      "aoe_radius_m": 5.5,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 2.00,
+      "resonance_gain": 15.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.05,
+      "level_cd_step": 0.45,
+      "desc_zh": "撑起守护风钟结界，提升全队防御力并稳固自身前排仇恨。"
+    },
+    "art_baron_guard_crush": {
+      "id": "art_baron_guard_crush",
+      "hero_id": "baron",
+      "name_zh": "碎甲震击",
+      "is_talent": false,
+      "element": "phys",
+      "kind": "debuff",
+      "power_mult": 1.35,
+      "cd_sec": 11.8,
+      "range_m": 2.7,
+      "aoe_radius_m": 0.0,
+      "positional": "front",
+      "positional_bonus_mult": 1.25,
+      "combo_apply": "",
+      "aggro_mult": 2.00,
+      "resonance_gain": 14.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.13,
+      "level_cd_step": 0.35,
+      "desc_zh": "重击震松敌方甲胄，降低目标防御并大幅累积仇恨。"
+    },
+    "art_baron_bastion_slam": {
+      "id": "art_baron_bastion_slam",
+      "hero_id": "baron",
+      "name_zh": "镇岳飞锤",
+      "is_talent": false,
+      "element": "earth",
+      "kind": "attack",
+      "power_mult": 1.90,
+      "cd_sec": 13.5,
+      "range_m": 3.0,
+      "aoe_radius_m": 2.5,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "topple",
+      "aggro_mult": 2.80,
+      "resonance_gain": 18.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.17,
+      "level_cd_step": 0.40,
+      "desc_zh": "旋身奋力挥出高威力锤击，对破衡目标追加强力倾覆。"
+    },
+    "art_baron_talent_citadel": {
+      "id": "art_baron_talent_citadel",
+      "hero_id": "baron",
+      "name_zh": "不动风钟壁",
+      "is_talent": true,
+      "element": "earth",
+      "kind": "taunt",
+      "power_mult": 2.45,
+      "cd_sec": 17.0,
+      "range_m": 3.5,
+      "aoe_radius_m": 4.5,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "topple",
+      "aggro_mult": 4.50,
+      "resonance_gain": 25.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.22,
+      "level_cd_step": 0.50,
+      "desc_zh": "巴隆的王牌天赋技：全场范围强力嘲讽震击并触发倾覆。"
+    },
+    "art_lina_star_heal": {
+      "id": "art_lina_star_heal",
+      "hero_id": "lina",
+      "name_zh": "星辉群愈",
+      "is_talent": false,
+      "element": "holy",
+      "kind": "heal",
+      "power_mult": 1.65,
+      "cd_sec": 9.5,
+      "range_m": 9.0,
+      "aoe_radius_m": 6.5,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 0.65,
+      "resonance_gain": 16.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.15,
+      "level_cd_step": 0.30,
+      "desc_zh": "洒下星辉光雨回复小队全员生命，并温和积攒协奏能量。"
+    },
+    "art_lina_wind_grace": {
+      "id": "art_lina_wind_grace",
+      "hero_id": "lina",
+      "name_zh": "澄风祈愿",
+      "is_talent": false,
+      "element": "wind",
+      "kind": "heal",
+      "power_mult": 1.35,
+      "cd_sec": 7.5,
+      "range_m": 9.0,
+      "aoe_radius_m": 4.5,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 0.55,
+      "resonance_gain": 14.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.13,
+      "level_cd_step": 0.25,
+      "desc_zh": "快速施放的翠风祝福，精准抢救伤重队友并刷新风属性共鸣。"
+    },
+    "art_lina_holy_lance": {
+      "id": "art_lina_holy_lance",
+      "hero_id": "lina",
+      "name_zh": "圣光星枪",
+      "is_talent": false,
+      "element": "holy",
+      "kind": "attack",
+      "power_mult": 1.55,
+      "cd_sec": 8.8,
+      "range_m": 8.5,
+      "aoe_radius_m": 0.0,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 0.80,
+      "resonance_gain": 14.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.14,
+      "level_cd_step": 0.25,
+      "desc_zh": "凝结圣堂星辉射出光枪打击远距离敌人，接续风系触发澄风愈浪。"
+    },
+    "art_lina_sanctuary_bell": {
+      "id": "art_lina_sanctuary_bell",
+      "hero_id": "lina",
+      "name_zh": "圣风庇佑颂",
+      "is_talent": false,
+      "element": "holy",
+      "kind": "buff",
+      "power_mult": 0.25,
+      "cd_sec": 14.5,
+      "range_m": 9.0,
+      "aoe_radius_m": 7.0,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 0.60,
+      "resonance_gain": 15.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.04,
+      "level_cd_step": 0.45,
+      "desc_zh": "摇响大圣堂祈福圣音，提高小队攻击与抗打能力。"
+    },
+    "art_lina_sunfire_verse": {
+      "id": "art_lina_sunfire_verse",
+      "hero_id": "lina",
+      "name_zh": "晨曦炽咏",
+      "is_talent": false,
+      "element": "flame",
+      "kind": "attack",
+      "power_mult": 1.70,
+      "cd_sec": 10.5,
+      "range_m": 8.5,
+      "aoe_radius_m": 2.8,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 0.85,
+      "resonance_gain": 16.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.15,
+      "level_cd_step": 0.30,
+      "desc_zh": "唤落炽热晨曦光柱轰击敌阵，适合触发炽焰风爆。"
+    },
+    "art_lina_purge_chime": {
+      "id": "art_lina_purge_chime",
+      "hero_id": "lina",
+      "name_zh": "破邪风铃咒",
+      "is_talent": false,
+      "element": "holy",
+      "kind": "debuff",
+      "power_mult": 1.40,
+      "cd_sec": 11.8,
+      "range_m": 8.5,
+      "aoe_radius_m": 2.5,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "break",
+      "aggro_mult": 0.85,
+      "resonance_gain": 16.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.13,
+      "level_cd_step": 0.35,
+      "desc_zh": "以神圣铃音扰乱敌方重心，造成伤害并施加【破衡】。"
+    },
+    "art_lina_talent_chorale": {
+      "id": "art_lina_talent_chorale",
+      "hero_id": "lina",
+      "name_zh": "圣风大协奏曲",
+      "is_talent": true,
+      "element": "holy",
+      "kind": "heal",
+      "power_mult": 2.75,
+      "cd_sec": 16.5,
+      "range_m": 10.0,
+      "aoe_radius_m": 8.5,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 0.50,
+      "resonance_gain": 28.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.24,
+      "level_cd_step": 0.50,
+      "desc_zh": "莉娜的王牌天赋技：大幅治愈全队并回复危机队友。"
+    },
+    "art_mia_gale_arrow": {
+      "id": "art_mia_gale_arrow",
+      "hero_id": "mia",
+      "name_zh": "疾风穿羽箭",
+      "is_talent": false,
+      "element": "wind",
+      "kind": "attack",
+      "power_mult": 1.50,
+      "cd_sec": 7.0,
+      "range_m": 8.5,
+      "aoe_radius_m": 0.0,
+      "positional": "flank",
+      "positional_bonus_mult": 1.30,
+      "combo_apply": "break",
+      "aggro_mult": 0.90,
+      "resonance_gain": 15.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.14,
+      "level_cd_step": 0.25,
+      "desc_zh": "远程穿风疾射，侧翼命中可稳定为全队打开【破衡】先手。"
+    },
+    "art_mia_shatter_shot": {
+      "id": "art_mia_shatter_shot",
+      "hero_id": "mia",
+      "name_zh": "暴风终结矢",
+      "is_talent": false,
+      "element": "wind",
+      "kind": "attack",
+      "power_mult": 1.85,
+      "cd_sec": 11.2,
+      "range_m": 8.0,
+      "aoe_radius_m": 2.4,
+      "positional": "rear",
+      "positional_bonus_mult": 1.35,
+      "combo_apply": "gale_shatter",
+      "aggro_mult": 0.95,
+      "resonance_gain": 18.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.17,
+      "level_cd_step": 0.35,
+      "desc_zh": "强弓拉满射出狂风矢，对倾覆中的敌人完成【暴风终结】。"
+    },
+    "art_mia_honey_cheer": {
+      "id": "art_mia_honey_cheer",
+      "hero_id": "mia",
+      "name_zh": "蜂蜜茶香鼓舞",
+      "is_talent": false,
+      "element": "wind",
+      "kind": "buff",
+      "power_mult": 0.26,
+      "cd_sec": 13.5,
+      "range_m": 9.0,
+      "aoe_radius_m": 7.5,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 0.65,
+      "resonance_gain": 16.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.04,
+      "level_cd_step": 0.40,
+      "desc_zh": "分送暖心烘焙点心与风铃号子，提升全队攻击与暴击气势。"
+    },
+    "art_mia_spark_trap": {
+      "id": "art_mia_spark_trap",
+      "hero_id": "mia",
+      "name_zh": "炽焰响箭",
+      "is_talent": false,
+      "element": "flame",
+      "kind": "attack",
+      "power_mult": 1.60,
+      "cd_sec": 10.0,
+      "range_m": 7.5,
+      "aoe_radius_m": 3.0,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 0.90,
+      "resonance_gain": 15.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.15,
+      "level_cd_step": 0.30,
+      "desc_zh": "射出炸裂星火的炼金响箭，与风属性共鸣引爆烈风灼爆。"
+    },
+    "art_mia_pin_volley": {
+      "id": "art_mia_pin_volley",
+      "hero_id": "mia",
+      "name_zh": "牵制散射箭雨",
+      "is_talent": false,
+      "element": "phys",
+      "kind": "debuff",
+      "power_mult": 1.45,
+      "cd_sec": 10.5,
+      "range_m": 8.5,
+      "aoe_radius_m": 3.5,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 0.85,
+      "resonance_gain": 15.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.14,
+      "level_cd_step": 0.30,
+      "desc_zh": "扇形箭雨覆盖敌群，迟滞目标动作并削弱其攻势。"
+    },
+    "art_mia_herbal_mist": {
+      "id": "art_mia_herbal_mist",
+      "hero_id": "mia",
+      "name_zh": "蜜草微风雾",
+      "is_talent": false,
+      "element": "wind",
+      "kind": "heal",
+      "power_mult": 1.15,
+      "cd_sec": 12.5,
+      "range_m": 8.5,
+      "aoe_radius_m": 6.0,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "",
+      "aggro_mult": 0.55,
+      "resonance_gain": 15.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.12,
+      "level_cd_step": 0.35,
+      "desc_zh": "撒出芳香薄荷粉雾借风扩散，轻柔恢复队友体力。"
+    },
+    "art_mia_talent_hurricane": {
+      "id": "art_mia_talent_hurricane",
+      "hero_id": "mia",
+      "name_zh": "鸣风骤雨矢",
+      "is_talent": true,
+      "element": "wind",
+      "kind": "attack",
+      "power_mult": 2.75,
+      "cd_sec": 15.5,
+      "range_m": 9.0,
+      "aoe_radius_m": 4.2,
+      "positional": "any",
+      "positional_bonus_mult": 1.0,
+      "combo_apply": "gale_shatter",
+      "aggro_mult": 1.00,
+      "resonance_gain": 28.0,
+      "upgrade_wp_costs": [0, 30, 60, 100, 150],
+      "level_power_step": 0.24,
+      "level_cd_step": 0.50,
+      "desc_zh": "米娅的王牌天赋技：十数支翠风响箭倾泻而下，完成暴风终结。"
+    }
+  },
+  "items": {
+    "item_herb": {
+      "id": "item_herb",
+      "name_zh": "治疗草药",
+      "category": "consumable",
+      "rarity": "common",
+      "price": 40,
+      "shop_id": "alchemy_atelier",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "single_ally",
+      "effect": { "heal_hp": 95 },
+      "desc_zh": "晨风山坡采摘的鲜嫩药草，恢复单体队友 95 点生命。"
+    },
+    "item_honey_bread": {
+      "id": "item_honey_bread",
+      "name_zh": "蜂蜜烤面包",
+      "category": "consumable",
+      "rarity": "common",
+      "price": 55,
+      "shop_id": "harbor_market",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "all_allies",
+      "effect": { "heal_hp": 80 },
+      "desc_zh": "米娅面包坊现烤的温热甜面包，全队恢复 80 点生命。"
+    },
+    "item_hi_potion": {
+      "id": "item_hi_potion",
+      "name_zh": "星露回春药",
+      "category": "consumable",
+      "rarity": "uncommon",
+      "price": 95,
+      "shop_id": "alchemy_atelier",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "single_ally",
+      "effect": { "heal_hp": 230 },
+      "desc_zh": "星露炼金馆精制的浓郁疗伤药剂，恢复单体 230 点生命。"
+    },
+    "item_revive_bell": {
+      "id": "item_revive_bell",
+      "name_zh": "苏生风铃香",
+      "category": "consumable",
+      "rarity": "rare",
+      "price": 160,
+      "shop_id": "alchemy_atelier",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "single_ally",
+      "effect": { "revive": true, "heal_hp": 150, "heal_pct": 0.40 },
+      "desc_zh": "散发清新铃兰香气的圣堂熏香，唤醒倒下队友并恢复 40% 生命。"
+    },
+    "item_mint_salve": {
+      "id": "item_mint_salve",
+      "name_zh": "薄荷舒缓膏",
+      "category": "consumable",
+      "rarity": "common",
+      "price": 70,
+      "shop_id": "alchemy_atelier",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "single_ally",
+      "effect": { "heal_hp": 125, "cleanse": true },
+      "desc_zh": "清凉镇痛的薄荷草药膏，恢复单体 125 点生命并解除异常。"
+    },
+    "item_sea_breeze_tea": {
+      "id": "item_sea_breeze_tea",
+      "name_zh": "海风薄荷茶",
+      "category": "consumable",
+      "rarity": "uncommon",
+      "price": 90,
+      "shop_id": "harbor_market",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "all_allies",
+      "effect": { "heal_hp": 105, "concert_gain": 22 },
+      "desc_zh": "令人神清气爽的港口冰茶，全队回复 105 生命并充能 22 点协奏。"
+    },
+    "item_gold_honey_elixir": {
+      "id": "item_gold_honey_elixir",
+      "name_zh": "金蜜圣水",
+      "category": "consumable",
+      "rarity": "rare",
+      "price": 185,
+      "shop_id": "",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "all_allies",
+      "effect": { "heal_hp": 195, "heal_pct": 0.25 },
+      "desc_zh": "炼金合制的金色蜜露灵药，全队大幅恢复生命。"
+    },
+    "item_star_nectar": {
+      "id": "item_star_nectar",
+      "name_zh": "星辉琼浆",
+      "category": "consumable",
+      "rarity": "epic",
+      "price": 260,
+      "shop_id": "",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "single_ally",
+      "effect": { "revive": true, "heal_pct": 1.00 },
+      "desc_zh": "珍贵无比的圣露琼浆，令单个队友起死回生并完全恢复。"
+    },
+    "item_flame_flask": {
+      "id": "item_flame_flask",
+      "name_zh": "烈焰投掷瓶",
+      "category": "tactical",
+      "rarity": "uncommon",
+      "price": 75,
+      "shop_id": "alchemy_atelier",
+      "usable_in_field": false,
+      "usable_in_combat": true,
+      "target_scope": "single_enemy",
+      "effect": { "element": "flame", "power": 115, "concert_gain": 10 },
+      "desc_zh": "投向敌人后爆开赤焰火海，造成火属性伤害并引动炽风共鸣。"
+    },
+    "item_gale_bomb": {
+      "id": "item_gale_bomb",
+      "name_zh": "翠风音爆弹",
+      "category": "tactical",
+      "rarity": "uncommon",
+      "price": 90,
+      "shop_id": "alchemy_atelier",
+      "usable_in_field": false,
+      "usable_in_combat": true,
+      "target_scope": "all_enemies",
+      "effect": { "element": "wind", "power": 85, "combo_apply": "break", "concert_gain": 12 },
+      "desc_zh": "释放高速回旋气浪轰击全场敌人，可稳定施加【破衡】。"
+    },
+    "item_frost_crystal": {
+      "id": "item_frost_crystal",
+      "name_zh": "海雾冰晶弹",
+      "category": "tactical",
+      "rarity": "uncommon",
+      "price": 95,
+      "shop_id": "harbor_market",
+      "usable_in_field": false,
+      "usable_in_combat": true,
+      "target_scope": "all_enemies",
+      "effect": { "element": "wind", "power": 92, "slow_pct": 0.25 },
+      "desc_zh": "在敌阵中凝结海雾寒霜，造成风寒伤害并减缓敌人攻速。"
+    },
+    "item_thunder_chime": {
+      "id": "item_thunder_chime",
+      "name_zh": "鸣雷破甲符",
+      "category": "tactical",
+      "rarity": "rare",
+      "price": 130,
+      "shop_id": "",
+      "usable_in_field": false,
+      "usable_in_combat": true,
+      "target_scope": "single_enemy",
+      "effect": { "element": "holy", "power": 155, "def_down_pct": 0.20, "concert_gain": 15 },
+      "desc_zh": "击中目标后引发金属震鸣，削弱甲胄并造成高额伤害。"
+    },
+    "item_smoke_bell": {
+      "id": "item_smoke_bell",
+      "name_zh": "烟雾退敌铃",
+      "category": "tactical",
+      "rarity": "common",
+      "price": 50,
+      "shop_id": "harbor_market",
+      "usable_in_field": false,
+      "usable_in_combat": true,
+      "target_scope": "all_allies",
+      "effect": { "buff_atk_pct": 0.15, "concert_gain": 18 },
+      "desc_zh": "振奋士气的战斗信号铃，短暂提升全队战力并充能 18 点协奏。"
+    },
+    "item_ruin_seal_scroll": {
+      "id": "item_ruin_seal_scroll",
+      "name_zh": "古碑破邪卷轴",
+      "category": "tactical",
+      "rarity": "epic",
+      "price": 195,
+      "shop_id": "",
+      "usable_in_field": false,
+      "usable_in_combat": true,
+      "target_scope": "all_enemies",
+      "effect": { "element": "holy", "power": 185, "combo_apply": "gale_shatter", "concert_gain": 32 },
+      "desc_zh": "铭刻风铃圣言的古老卷轴，对敌群倾泻圣风洗礼并触发暴风终结。"
+    },
+    "item_pouch_cinnamon_roll": {
+      "id": "item_pouch_cinnamon_roll",
+      "name_zh": "米娅肉桂蜂蜜卷",
+      "category": "pouch",
+      "rarity": "common",
+      "price": 65,
+      "shop_id": "harbor_market",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "squad_pouch",
+      "effect": {},
+      "pouch_duration_sec": 180.0,
+      "pouch_mods": [
+        { "stat": "atk", "kind": "pct", "value": 0.10 },
+        { "stat": "crit", "kind": "flat", "value": 0.03 }
+      ],
+      "desc_zh": "随身袋点心（持续 180 秒）：甜香松软，全队攻击 +10%、暴击 +3%。"
+    },
+    "item_pouch_harbor_skewer": {
+      "id": "item_pouch_harbor_skewer",
+      "name_zh": "海港炭烤海鲜串",
+      "category": "pouch",
+      "rarity": "uncommon",
+      "price": 75,
+      "shop_id": "harbor_market",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "squad_pouch",
+      "effect": {},
+      "pouch_duration_sec": 210.0,
+      "pouch_mods": [
+        { "stat": "atk", "kind": "pct", "value": 0.12 },
+        { "stat": "max_hp", "kind": "pct", "value": 0.08 }
+      ],
+      "desc_zh": "随身袋美食（持续 210 秒）：海港炭火鲜串，全队攻击 +12%、最大生命 +8%。"
+    },
+    "item_pouch_saffron_bun": {
+      "id": "item_pouch_saffron_bun",
+      "name_zh": "番红花海盐面包",
+      "category": "pouch",
+      "rarity": "uncommon",
+      "price": 80,
+      "shop_id": "harbor_market",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "squad_pouch",
+      "effect": {},
+      "pouch_duration_sec": 240.0,
+      "pouch_mods": [
+        { "stat": "mag", "kind": "pct", "value": 0.14 },
+        { "stat": "agi", "kind": "flat", "value": 4 }
+      ],
+      "desc_zh": "随身袋点心（持续 240 秒）：外酥内韧，全队魔攻 +14%、敏捷 +4。"
+    },
+    "item_pouch_herb_cheese": {
+      "id": "item_pouch_herb_cheese",
+      "name_zh": "晨风香草奶酪饼",
+      "category": "pouch",
+      "rarity": "uncommon",
+      "price": 70,
+      "shop_id": "harbor_market",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "squad_pouch",
+      "effect": {},
+      "pouch_duration_sec": 210.0,
+      "pouch_mods": [
+        { "stat": "def", "kind": "pct", "value": 0.15 },
+        { "stat": "max_hp", "kind": "pct", "value": 0.10 }
+      ],
+      "desc_zh": "随身袋干粮（持续 210 秒）：浓郁乳香，全队防御 +15%、最大生命 +10%。"
+    },
+    "item_pouch_roasted_chestnut": {
+      "id": "item_pouch_roasted_chestnut",
+      "name_zh": "糖炒暖心板栗",
+      "category": "pouch",
+      "rarity": "common",
+      "price": 60,
+      "shop_id": "harbor_market",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "squad_pouch",
+      "effect": {},
+      "pouch_duration_sec": 180.0,
+      "pouch_mods": [
+        { "stat": "agi", "kind": "pct", "value": 0.12 },
+        { "stat": "crit", "kind": "flat", "value": 0.04 }
+      ],
+      "desc_zh": "随身袋零嘴（持续 180 秒）：焦糖酥香，全队敏捷 +12%、暴击 +4%。"
+    },
+    "item_pouch_starlight_tart": {
+      "id": "item_pouch_starlight_tart",
+      "name_zh": "星辉莓果蛋挞",
+      "category": "pouch",
+      "rarity": "rare",
+      "price": 135,
+      "shop_id": "",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "squad_pouch",
+      "effect": {},
+      "pouch_duration_sec": 300.0,
+      "pouch_mods": [
+        { "stat": "atk", "kind": "pct", "value": 0.12 },
+        { "stat": "mag", "kind": "pct", "value": 0.12 },
+        { "stat": "crit", "kind": "flat", "value": 0.05 }
+      ],
+      "desc_zh": "随身袋珍品（持续 300 秒）：全队攻魔 +12%、暴击 +5%。"
+    },
+    "item_pouch_captain_feast": {
+      "id": "item_pouch_captain_feast",
+      "name_zh": "远航船长烤肉拼盘",
+      "category": "pouch",
+      "rarity": "epic",
+      "price": 165,
+      "shop_id": "",
+      "usable_in_field": true,
+      "usable_in_combat": true,
+      "target_scope": "squad_pouch",
+      "effect": {},
+      "pouch_duration_sec": 300.0,
+      "pouch_mods": [
+        { "stat": "atk", "kind": "pct", "value": 0.15 },
+        { "stat": "def", "kind": "pct", "value": 0.15 },
+        { "stat": "max_hp", "kind": "pct", "value": 0.12 }
+      ],
+      "desc_zh": "随身袋大餐（持续 300 秒）：全队攻防 +15%、最大生命 +12%。"
+    },
+    "item_mat_slime_gel": {
+      "id": "item_mat_slime_gel",
+      "name_zh": "翠芽凝胶",
+      "category": "material",
+      "rarity": "common",
+      "price": 18,
+      "shop_id": "",
+      "usable_in_field": false,
+      "usable_in_combat": false,
+      "target_scope": "none",
+      "effect": {},
+      "desc_zh": "草原史莱姆留下的清透汁液，常作炼金药基与凝固剂。"
+    },
+    "item_mat_wolf_fang": {
+      "id": "item_mat_wolf_fang",
+      "name_zh": "灰鬃利齿",
+      "category": "material",
+      "rarity": "common",
+      "price": 28,
+      "shop_id": "",
+      "usable_in_field": false,
+      "usable_in_combat": false,
+      "target_scope": "none",
+      "effect": {},
+      "desc_zh": "北郊灰鬃野狼的锐利犬齿，可用于研磨投掷火粉或晶石。"
+    },
+    "item_mat_iron_ore": {
+      "id": "item_mat_iron_ore",
+      "name_zh": "晨风精铁矿",
+      "category": "material",
+      "rarity": "common",
+      "price": 35,
+      "shop_id": "hawk_smithy",
+      "usable_in_field": false,
+      "usable_in_combat": false,
+      "target_scope": "none",
+      "effect": {},
+      "desc_zh": "霍克工坊用于初阶与二阶兵器防具锻造强化（+1/+2）的精矿。"
+    },
+    "item_mat_ancient_bone": {
+      "id": "item_mat_ancient_bone",
+      "name_zh": "古碑骨片",
+      "category": "material",
+      "rarity": "uncommon",
+      "price": 46,
+      "shop_id": "",
+      "usable_in_field": false,
+      "usable_in_combat": false,
+      "target_scope": "none",
+      "effect": {},
+      "desc_zh": "浸润古代魔力的石环骷髅残骨，炼制高级战术卷轴的素材。"
+    },
+    "item_mat_wind_crystal": {
+      "id": "item_mat_wind_crystal",
+      "name_zh": "风鸣原石",
+      "category": "material",
+      "rarity": "rare",
+      "price": 90,
+      "shop_id": "alchemy_atelier",
+      "usable_in_field": false,
+      "usable_in_combat": false,
+      "target_scope": "none",
+      "effect": {},
+      "desc_zh": "轻敲便会传出悠长风铃声的高纯度晶矿，三四阶锻造强化必备。"
+    },
+    "item_mat_sun_wheat": {
+      "id": "item_mat_sun_wheat",
+      "name_zh": "黄金晨麦穗",
+      "category": "material",
+      "rarity": "common",
+      "price": 22,
+      "shop_id": "harbor_market",
+      "usable_in_field": false,
+      "usable_in_combat": false,
+      "target_scope": "none",
+      "effect": {},
+      "desc_zh": "北郊麦田风车坊研磨出的饱满金麦，烘焙随身袋大餐的原料。"
+    },
+    "item_mat_ruin_core": {
+      "id": "item_mat_ruin_core",
+      "name_zh": "疾风石碑核心",
+      "category": "material",
+      "rarity": "epic",
+      "price": 240,
+      "shop_id": "",
+      "usable_in_field": false,
+      "usable_in_combat": false,
+      "target_scope": "none",
+      "effect": {},
+      "desc_zh": "古碑疾风骑士体内共鸣的青铜风核，最高阶 +5 锻造与传说晶石材料。"
+    },
+    "item_key_windbell_badge": {
+      "id": "item_key_windbell_badge",
+      "name_zh": "晨风见习徽章",
+      "category": "key",
+      "rarity": "rare",
+      "price": 0,
+      "shop_id": "",
+      "usable_in_field": false,
+      "usable_in_combat": false,
+      "target_scope": "none",
+      "effect": {},
+      "desc_zh": "冒险者总行会颁发的青铜风铃徽章，可在各城镇驿站享受优惠。"
+    },
+    "item_key_north_pass_permit": {
+      "id": "item_key_north_pass_permit",
+      "name_zh": "北郊哨所通行印记",
+      "category": "key",
+      "rarity": "rare",
+      "price": 0,
+      "shop_id": "",
+      "usable_in_field": false,
+      "usable_in_combat": false,
+      "target_scope": "none",
+      "effect": {},
+      "desc_zh": "莫里斯镇长签署的北门跨海石桥勘察手令。"
+    },
+    "item_key_harbor_manifest": {
+      "id": "item_key_harbor_manifest",
+      "name_zh": "海港商船货单",
+      "category": "key",
+      "rarity": "uncommon",
+      "price": 0,
+      "shop_id": "",
+      "usable_in_field": false,
+      "usable_in_combat": false,
+      "target_scope": "none",
+      "effect": {},
+      "desc_zh": "记录晨风港远航货物与北郊麦田补给清单的蜡封账册。"
+    },
+    "item_key_ruin_tablet": {
+      "id": "item_key_ruin_tablet",
+      "name_zh": "古碑疾风石板残片",
+      "category": "key",
+      "rarity": "epic",
+      "price": 0,
+      "shop_id": "",
+      "usable_in_field": false,
+      "usable_in_combat": false,
+      "target_scope": "none",
+      "effect": {},
+      "desc_zh": "讨伐古碑疾风骑士阿尔瓦后获得的古代铭文石板，证明了北郊守护之力。"
+    }
+  },
+  "alchemy_recipes": [
+    {
+      "id": "rec_hi_potion",
+      "name_zh": "精炼星露回春药",
+      "result_type": "item",
+      "result_id": "item_hi_potion",
+      "result_qty": 1,
+      "gold_cost": 20,
+      "ingredients": [
+        { "item_id": "item_herb", "qty": 1 },
+        { "item_id": "item_mat_slime_gel", "qty": 2 }
+      ],
+      "desc_zh": "以翠芽凝胶浓缩治疗草药，调出高效单体回春剂。"
+    },
+    {
+      "id": "rec_gold_honey_elixir",
+      "name_zh": "调和金蜜圣水",
+      "result_type": "item",
+      "result_id": "item_gold_honey_elixir",
+      "result_qty": 1,
+      "gold_cost": 40,
+      "ingredients": [
+        { "item_id": "item_honey_bread", "qty": 1 },
+        { "item_id": "item_mat_slime_gel", "qty": 2 },
+        { "item_id": "item_mat_sun_wheat", "qty": 1 }
+      ],
+      "desc_zh": "蒸馏金麦蜜汁与星露药基，制成全队群疗圣水。"
+    },
+    {
+      "id": "rec_flame_flask",
+      "name_zh": "调配烈焰投掷瓶",
+      "result_type": "item",
+      "result_id": "item_flame_flask",
+      "result_qty": 1,
+      "gold_cost": 25,
+      "ingredients": [
+        { "item_id": "item_mat_wolf_fang", "qty": 2 },
+        { "item_id": "item_mat_slime_gel", "qty": 1 }
+      ],
+      "desc_zh": "研磨狼牙火石粉封入玻璃瓶，战斗中投掷引发炽焰爆炸。"
+    },
+    {
+      "id": "rec_gale_bomb",
+      "name_zh": "调配翠风音爆弹",
+      "result_type": "item",
+      "result_id": "item_gale_bomb",
+      "result_qty": 1,
+      "gold_cost": 35,
+      "ingredients": [
+        { "item_id": "item_mat_wind_crystal", "qty": 1 },
+        { "item_id": "item_mat_wolf_fang", "qty": 1 }
+      ],
+      "desc_zh": "将风鸣碎屑封进共鸣弹壳，一击打破全场敌人平衡。"
+    },
+    {
+      "id": "rec_pouch_starlight_tart",
+      "name_zh": "烘焙星辉莓果蛋挞",
+      "result_type": "item",
+      "result_id": "item_pouch_starlight_tart",
+      "result_qty": 1,
+      "gold_cost": 35,
+      "ingredients": [
+        { "item_id": "item_mat_sun_wheat", "qty": 2 },
+        { "item_id": "item_honey_bread", "qty": 1 }
+      ],
+      "desc_zh": "米娅精选麦穗与甜浆烘焙的随身袋全能增幅甜点。"
+    },
+    {
+      "id": "rec_ruin_seal_scroll",
+      "name_zh": "抄录古碑破邪卷轴",
+      "result_type": "item",
+      "result_id": "item_ruin_seal_scroll",
+      "result_qty": 1,
+      "gold_cost": 65,
+      "ingredients": [
+        { "item_id": "item_mat_ancient_bone", "qty": 2 },
+        { "item_id": "item_mat_wind_crystal", "qty": 1 }
+      ],
+      "desc_zh": "用古碑骨粉与风鸣晶墨绘成高阶圣风讨伐卷轴。"
+    },
+    {
+      "id": "rec_gem_crimson_drain",
+      "name_zh": "晶炼绯红汲取晶石",
+      "result_type": "gem",
+      "result_id": "gem_crimson_drain",
+      "result_qty": 1,
+      "gold_cost": 90,
+      "ingredients": [
+        { "item_id": "item_mat_wolf_fang", "qty": 2 },
+        { "item_id": "item_mat_ancient_bone", "qty": 1 },
+        { "item_id": "item_mat_wind_crystal", "qty": 1 }
+      ],
+      "desc_zh": "熔合嗜血兽牙与风鸣原石，炼成自带吸血共鸣的风铃晶石。"
+    },
+    {
+      "id": "rec_gem_ruin_tempest",
+      "name_zh": "晶炼古碑狂岚晶石",
+      "result_type": "gem",
+      "result_id": "gem_ruin_tempest",
+      "result_qty": 1,
+      "gold_cost": 160,
+      "ingredients": [
+        { "item_id": "item_mat_ruin_core", "qty": 1 },
+        { "item_id": "item_mat_wind_crystal", "qty": 2 },
+        { "item_id": "item_mat_ancient_bone", "qty": 2 }
+      ],
+      "desc_zh": "以古碑疾风核心为核心淬炼出的传说级终结晶石。"
+    }
+  ],
+  "forge_enhance_costs": [
+    {
+      "from_level": 0,
+      "to_level": 1,
+      "gold": 50,
+      "material_id": "item_mat_iron_ore",
+      "material_qty": 1
+    },
+    {
+      "from_level": 1,
+      "to_level": 2,
+      "gold": 110,
+      "material_id": "item_mat_iron_ore",
+      "material_qty": 2
+    },
+    {
+      "from_level": 2,
+      "to_level": 3,
+      "gold": 190,
+      "material_id": "item_mat_wind_crystal",
+      "material_qty": 1
+    },
+    {
+      "from_level": 3,
+      "to_level": 4,
+      "gold": 300,
+      "material_id": "item_mat_wind_crystal",
+      "material_qty": 2
+    },
+    {
+      "from_level": 4,
+      "to_level": 5,
+      "gold": 460,
+      "material_id": "item_mat_ruin_core",
+      "material_qty": 1
+    }
+  ],
+  "enemies": {
+    "mon_slime": {
+      "id": "mon_slime",
+      "name_zh": "草原绿芽史莱姆",
+      "title_zh": "北郊初阶魔物",
+      "is_unique": false,
+      "sprite_key": "mon_slime",
+      "base_level": 2,
+      "base_stats": {
+        "max_hp": 820,
+        "atk": 30,
+        "mag": 18,
+        "def": 22,
+        "agi": 10
+      },
+      "per_level": {
+        "max_hp": 185,
+        "atk": 7,
+        "mag": 5,
+        "def": 4
+      },
+      "exp_reward": 42,
+      "bonus_exp_reward": 18,
+      "wp_reward": 10,
+      "sp_reward": 8,
+      "gold_reward": 28,
+      "attack_interval_sec": 3.1,
+      "attack_range_m": 2.1,
+      "telegraph_interval_sec": 9.0,
+      "telegraph_cast_sec": 1.95,
+      "telegraph_radius_m": 2.8,
+      "telegraph_mult": 1.45,
+      "telegraph_name_zh": "嫩芽弹跳撞击",
+      "loot_table": [
+        { "item_id": "item_mat_slime_gel", "chance": 0.90, "min_qty": 1, "max_qty": 2 },
+        { "item_id": "item_herb", "chance": 0.35, "min_qty": 1, "max_qty": 1 }
+      ],
+      "equip_drops": [
+        { "eq_id": "eq_acc_copper_bell", "chance": 0.10 }
+      ]
+    },
+    "mon_wolf": {
+      "id": "mon_wolf",
+      "name_zh": "晨风灰鬃野狼",
+      "title_zh": "翠溪林地巡猎者",
+      "is_unique": false,
+      "sprite_key": "mon_wolf",
+      "base_level": 4,
+      "base_stats": {
+        "max_hp": 1850,
+        "atk": 56,
+        "mag": 18,
+        "def": 40,
+        "agi": 18
+      },
+      "per_level": {
+        "max_hp": 310,
+        "atk": 11,
+        "mag": 4,
+        "def": 6
+      },
+      "exp_reward": 84,
+      "bonus_exp_reward": 32,
+      "wp_reward": 16,
+      "sp_reward": 14,
+      "gold_reward": 54,
+      "attack_interval_sec": 2.8,
+      "attack_range_m": 2.4,
+      "telegraph_interval_sec": 8.5,
+      "telegraph_cast_sec": 1.90,
+      "telegraph_radius_m": 3.2,
+      "telegraph_mult": 1.60,
+      "telegraph_name_zh": "狂风扑袭撕咬",
+      "loot_table": [
+        { "item_id": "item_mat_wolf_fang", "chance": 0.85, "min_qty": 1, "max_qty": 2 },
+        { "item_id": "item_mat_iron_ore", "chance": 0.25, "min_qty": 1, "max_qty": 1 }
+      ],
+      "equip_drops": [
+        { "eq_id": "eq_acc_gale_feather", "chance": 0.14 }
+      ]
+    },
+    "mon_skeleton": {
+      "id": "mon_skeleton",
+      "name_zh": "古遗迹哨兵骷髅",
+      "title_zh": "石环旧卫士",
+      "is_unique": false,
+      "sprite_key": "mon_skeleton",
+      "base_level": 6,
+      "base_stats": {
+        "max_hp": 3600,
+        "atk": 90,
+        "mag": 28,
+        "def": 64,
+        "agi": 16
+      },
+      "per_level": {
+        "max_hp": 520,
+        "atk": 18,
+        "mag": 6,
+        "def": 10
+      },
+      "exp_reward": 155,
+      "bonus_exp_reward": 58,
+      "wp_reward": 24,
+      "sp_reward": 22,
+      "gold_reward": 96,
+      "attack_interval_sec": 3.0,
+      "attack_range_m": 2.6,
+      "telegraph_interval_sec": 8.5,
+      "telegraph_cast_sec": 2.00,
+      "telegraph_radius_m": 3.4,
+      "telegraph_mult": 1.65,
+      "telegraph_name_zh": "哨兵重剑横扫",
+      "loot_table": [
+        { "item_id": "item_mat_ancient_bone", "chance": 0.90, "min_qty": 1, "max_qty": 2 },
+        { "item_id": "item_mat_wind_crystal", "chance": 0.30, "min_qty": 1, "max_qty": 1 }
+      ],
+      "equip_drops": [
+        { "eq_id": "eq_head_ruin_crest", "chance": 0.16 },
+        { "eq_id": "eq_hand_ruin_gauntlets", "chance": 0.14 }
+      ]
+    },
+    "mon_ruin_knight": {
+      "id": "mon_ruin_knight",
+      "name_zh": "古碑疾风骑士 · 阿尔瓦",
+      "title_zh": "冠名精英",
+      "is_unique": true,
+      "sprite_key": "mon_ruin_knight",
+      "base_level": 9,
+      "base_stats": {
+        "max_hp": 10800,
+        "atk": 160,
+        "mag": 75,
+        "def": 96,
+        "agi": 22
+      },
+      "per_level": {
+        "max_hp": 980,
+        "atk": 22,
+        "mag": 10,
+        "def": 12
+      },
+      "exp_reward": 380,
+      "bonus_exp_reward": 170,
+      "wp_reward": 65,
+      "sp_reward": 60,
+      "gold_reward": 320,
+      "attack_interval_sec": 2.75,
+      "attack_range_m": 3.2,
+      "telegraph_interval_sec": 8.0,
+      "telegraph_cast_sec": 2.20,
+      "telegraph_radius_m": 4.5,
+      "telegraph_mult": 1.75,
+      "telegraph_name_zh": "古碑狂岚断罪斩",
+      "loot_table": [
+        { "item_id": "item_mat_ruin_core", "chance": 1.00, "min_qty": 1, "max_qty": 2 },
+        { "item_id": "item_mat_wind_crystal", "chance": 1.00, "min_qty": 1, "max_qty": 2 },
+        { "item_id": "item_key_ruin_tablet", "chance": 1.00, "min_qty": 1, "max_qty": 1 }
+      ],
+      "equip_drops": [
+        { "eq_id": "eq_wpn_ruin_galeblade", "chance": 0.65 },
+        { "eq_id": "eq_wpn_ruin_hammer", "chance": 0.55 },
+        { "eq_id": "eq_acc_sentinel_seal", "chance": 1.00 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "id": "grand_cathedral_vox",
+  "glb_file": "grand_cathedral_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    290,
+    340,
+    230
+  ],
+  "voxel_count": 6898352,
+  "quad_count": 118685,
+  "used_palette_indices": [
+    3,
+    19,
+    20,
+    21,
+    22,
+    24,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    35,
+    36,
+    43,
+    44,
+    45,
+    46,
+    47,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 474740,
+    "triangles": 237370,
+    "min": [
+      -5.36,
+      0.0,
+      -4.4
+    ],
+    "max": [
+      5.4,
+      13.6,
+      4.52
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -5.36,
+    0.0,
+    -4.4
+  ],
+  "aabb_max": [
+    5.4,
+    13.6,
+    4.52
+  ],
+  "size_m": [
+    10.76,
+    13.6,
+    8.92
+  ],
+  "category": "buildings",
+  "display_name": "晨风大圣堂",
+  "glb_path": "res://assets/voxel_r11/buildings/grand_cathedral_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "door_local_pos": [
+    0.0,
+    0.0,
+    4.7
+  ],
+  "collider_boxes": [
+    {
+      "name": "cathedral_main_nave",
+      "role": "solid",
+      "center": [
+        0.0,
+        2.96,
+        0.56
+      ],
+      "size": [
+        4.08,
+        5.92,
+        6.0
+      ],
+      "min": [
+        -2.04,
+        0.0,
+        -2.44
+      ],
+      "max": [
+        2.04,
+        5.92,
+        3.56
+      ]
+    },
+    {
+      "name": "cathedral_rear_apse",
+      "role": "solid",
+      "center": [
+        0.0,
+        2.04,
+        -3.38
+      ],
+      "size": [
+        3.76,
+        4.08,
+        1.88
+      ],
+      "min": [
+        -1.88,
+        0.0,
+        -4.32
+      ],
+      "max": [
+        1.88,
+        4.08,
+        -2.44
+      ]
+    },
+    {
+      "name": "cathedral_transept",
+      "role": "solid",
+      "center": [
+        0.0,
+        2.72,
+        -0.76
+      ],
+      "size": [
+        8.72,
+        5.44,
+        1.76
+      ],
+      "min": [
+        -4.36,
+        0.0,
+        -1.64
+      ],
+      "max": [
+        4.36,
+        5.44,
+        0.12
+      ]
+    },
+    {
+      "name": "cathedral_left_aisle",
+      "role": "solid",
+      "center": [
+        -2.78,
+        1.68,
+        -0.36
+      ],
+      "size": [
+        1.56,
+        3.36,
+        4.16
+      ],
+      "min": [
+        -3.56,
+        0.0,
+        -2.44
+      ],
+      "max": [
+        -2.0,
+        3.36,
+        1.72
+      ]
+    },
+    {
+      "name": "cathedral_right_aisle",
+      "role": "solid",
+      "center": [
+        2.78,
+        1.68,
+        -0.36
+      ],
+      "size": [
+        1.56,
+        3.36,
+        4.16
+      ],
+      "min": [
+        2.0,
+        0.0,
+        -2.44
+      ],
+      "max": [
+        3.56,
+        3.36,
+        1.72
+      ]
+    },
+    {
+      "name": "cathedral_left_tower",
+      "role": "solid",
+      "center": [
+        -3.4,
+        4.48,
+        3.04
+      ],
+      "size": [
+        3.04,
+        8.96,
+        2.96
+      ],
+      "min": [
+        -4.92,
+        0.0,
+        1.56
+      ],
+      "max": [
+        -1.88,
+        8.96,
+        4.52
+      ]
+    },
+    {
+      "name": "cathedral_right_tower",
+      "role": "solid",
+      "center": [
+        3.4,
+        4.48,
+        3.04
+      ],
+      "size": [
+        3.04,
+        8.96,
+        2.96
+      ],
+      "min": [
+        1.88,
+        0.0,
+        1.56
+      ],
+      "max": [
+        4.92,
+        8.96,
+        4.52
+      ]
+    },
+    {
+      "name": "cathedral_central_steps",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.24,
+        3.9
+      ],
+      "size": [
+        2.08,
+        0.48,
+        0.68
+      ],
+      "min": [
+        -1.04,
+        0.0,
+        3.56
+      ],
+      "max": [
+        1.04,
+        0.48,
+        4.24
+      ]
+    }
+  ],
+  "max_srgb": 227,
+  "build_time_s": 12.9809
+}

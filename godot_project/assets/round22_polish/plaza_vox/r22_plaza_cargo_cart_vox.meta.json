@@ -1,0 +1,84 @@
+{
+  "id": "r22_plaza_cargo_cart",
+  "glb_file": "r22_plaza_cargo_cart_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    60,
+    37,
+    35
+  ],
+  "voxel_count": 22355,
+  "quad_count": 5314,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    9,
+    10,
+    11,
+    13,
+    16,
+    21,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    38,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45
+  ],
+  "mesh_stats": {
+    "vertices": 21256,
+    "triangles": 10628,
+    "min": [
+      -1.2,
+      0.0,
+      -0.7
+    ],
+    "max": [
+      1.2,
+      1.48,
+      0.7
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.2,
+    0.0,
+    -0.7
+  ],
+  "aabb_max": [
+    1.2,
+    1.48,
+    0.7
+  ],
+  "size_m": [
+    2.4,
+    1.48,
+    1.4
+  ],
+  "group": "plaza",
+  "zh_name": "双轮木质商队手推货车",
+  "source_glb": "scratch/round22_colab_raw/delit/hy3d_r22_plaza_cargo_cart_delit.glb",
+  "yaw_fix_deg": 0.0,
+  "fill_bottom": false,
+  "target_size_m": [
+    2.4,
+    1.48,
+    1.4
+  ],
+  "exposed_voxels": 6497
+}

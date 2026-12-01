@@ -1,0 +1,192 @@
+{
+  "module": "verifier-r2",
+  "verified_at": "2026-11-18T16:50:00+08:00",
+  "overall_status": "PASS",
+  "project_root": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice",
+  "godot_import_verification": {
+    "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --headless --path godot_project --import --quit",
+    "exit_code": 0,
+    "console_errors": 0,
+    "console_warnings": 0,
+    "terrain3d_addon_version": "Terrain3D v1.1.0-stable (compatible with Godot 4.7.2)",
+    "passed": true
+  },
+  "godot_realtime_benchmark_1080p": {
+    "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --benchmark",
+    "engine": "Godot Engine v4.7.2.stable.official.ed1daf0bf",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU (Vulkan 1.4.341, Forward+)",
+    "resolution": "1920x1080",
+    "active_effects": [
+      "SSAO (radius=1.15, intensity=1.35)",
+      "Glow (intensity=0.26, bloom=0.05)",
+      "TONE_MAPPER_ACES",
+      "Depth Fog (#D6EEF9)",
+      "Battle Camera Far DoF",
+      "Terrain3D v1.1.0 4-Layer Shader",
+      "MultiMesh 6-blade Grass Sea with Trampling & Wind"
+    ],
+    "target_fps_min": 60.0,
+    "console_errors": 0,
+    "console_warnings": 0,
+    "town": {
+      "duration_s": 5.0,
+      "frames": 1611,
+      "min_fps": 178.6,
+      "avg_fps": 322.1,
+      "max_fps": 758.2,
+      "draw_calls": 576,
+      "primitives": 527882
+    },
+    "battle": {
+      "duration_s": 5.0,
+      "frames": 1138,
+      "min_fps": 161.0,
+      "avg_fps": 227.4,
+      "max_fps": 308.0,
+      "draw_calls": 559,
+      "primitives": 647114
+    },
+    "passed": true
+  },
+  "functional_verification": {
+    "auto_demo_realtime": {
+      "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --auto-demo",
+      "exit_code": 0,
+      "duration_s": 44.23,
+      "console_errors": 0,
+      "console_warnings": 0,
+      "loop_verified": "South Ave -> Grass meadow flattening -> Mayor Morris 4-line CN dialogue -> Bakery Girl Mia 4-line CN dialogue -> North Gate exit -> Independent Grassland 3v3 Battle (Baron/Aren/Lina right vs Skeleton_Warrior/Skeleton_Mage/ai_slime_clean left) -> Attack/Skill/Item/Limit Break -> Victory return to North Gate",
+      "passed": true
+    },
+    "verify_edge": {
+      "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --verify-edge",
+      "exit_code": 0,
+      "console_errors": 0,
+      "console_warnings": 0,
+      "ether_mp_restore": "45/45",
+      "defend_action": "defending=true, mp_delta=0 (executed on 莉娜)",
+      "defeat_settlement_modal": "battle_over=true",
+      "north_gate_return": "pos=(0.0, 0.0165, -27.0), yaw=3.14159274101257",
+      "passed": true
+    }
+  },
+  "free_packs_and_manifest_audit": {
+    "free_packs_manifest_json": "docs/free_packs_manifest.json",
+    "master_manifest_json": "docs/master_asset_manifest_round2.json",
+    "master_manifest_md": "docs/master_asset_manifest_round2.md",
+    "kaykit_free_packs": 27,
+    "tinytreats_free_packs": 9,
+    "quaternius_legacy_free_packs": 1,
+    "total_free_zip_count": 37,
+    "total_free_zip_bytes": 339186480,
+    "kaykit_library_glbs": 602,
+    "kaykit_library_bytes": 35786540,
+    "zero_paid_packs_purchased": true,
+    "passed": true
+  },
+  "deliverables_visual_inspection": {
+    "all_inspected_via_read_file": true,
+    "before_after_locked_cameras_json": "deliverables/round2_final/locked_before_after_cameras.json",
+    "capture_after_command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --capture-after",
+    "four_comparison_images": [
+      {
+        "file": "deliverables/round2_final/compare_01_town_overview_before_after.png",
+        "before_source": "deliverables/round2_final/before_01_town_overview.png (1920x1080, 947276 B)",
+        "after_source": "deliverables/round2_final/after_01_town_overview.png (1920x1080, 2339291 B)",
+        "resolution": "2628x874",
+        "size_bytes": 1934398,
+        "visual_checks": "Locked overview camera matches Round 1; rolling Terrain3D grass hills around town; 6 KayKit/Tiny Treats buildings, fountain plaza, northeast terrace & windmill, north dungeon gate grounded cleanly; zero grass inside plaza/buildings; zero missing textures or inverted normals",
+        "passed": true
+      },
+      {
+        "file": "deliverables/round2_final/compare_02_grass_closeup_before_after.png",
+        "before_source": "deliverables/round2_final/before_02_grass_closeup.png (1920x1080, 576381 B)",
+        "after_source": "deliverables/round2_final/after_02_grass_closeup.png (1920x1080, 1878265 B)",
+        "resolution": "2628x874",
+        "size_bytes": 1474692,
+        "visual_checks": "MultiMesh grass roots match terrain color and gradient upward cleanly; obvious radial grass flattening around Aren's boots; Aren's face/mouth closed cleanly with zero dark cavity tear; flowers/bushes/fence grounded",
+        "passed": true
+      },
+      {
+        "file": "deliverables/round2_final/compare_03_char_closeup_before_after.png",
+        "before_source": "deliverables/round2_final/before_03_char_closeup.png (1920x1080, 846661 B)",
+        "after_source": "deliverables/round2_final/after_03_char_closeup.png (1920x1080, 2152113 B)",
+        "resolution": "2628x874",
+        "size_bytes": 1801781,
+        "visual_checks": "Locked close-up framing showcases KayKit ~2.1 chibi proportions for Aren and Mayor Morris vs Round 1 primitive models, with unified cel shading and #2A1E1B outlines; gameplay town camera zoomed from 13.5m to 6.2m (screen height 0.1527 -> 0.3864, 2.53x)",
+        "passed": true
+      },
+      {
+        "file": "deliverables/round2_final/compare_04_battle_before_after.png",
+        "before_source": "deliverables/round2_final/before_04_battle.png (1920x1080, 738697 B)",
+        "after_source": "deliverables/round2_final/after_04_battle.png (1920x1080, 1699528 B)",
+        "resolution": "2628x874",
+        "size_bytes": 1531942,
+        "visual_checks": "Completely independent undulating grassland battle arena (zero town walls/houses); distant hills with fog and mild far DoF; right allies Baron/Aren/Lina facing -X (~1/4 screen height, avg 25.29%); left enemies Skeleton Warrior/Skeleton Mage/Hunyuan3D-2.1 AI Slime facing +X; all Chinese battle HUD panels crisp and unobstructed",
+        "passed": true
+      }
+    ],
+    "three_experiment_images": [
+      {
+        "file": "deliverables/round2_final/exp_01_five_character_variants.png",
+        "resolution": "1920x1080",
+        "size_bytes": 1089954,
+        "visual_checks": "Original KayKit Knight reference + 5 distinct variants (v2_aren, v2_lina, v2_baron, v2_npc_morris, v2_npc_mia) demonstrating recolor, equipment/prop kitbash, and scripted hair/beard/apron + repainted faces; mouth/nose topology seams closed cleanly; grounded min_y=0; crisp Chinese labels",
+        "passed": true
+      },
+      {
+        "file": "deliverables/round2_final/exp_02_ai_vs_kaykit_side_by_side.png",
+        "resolution": "1920x1080",
+        "size_bytes": 1217795,
+        "visual_checks": "AI building, AI tree, AI slime (4-bone walk), and AI humanoid (41-bone Rig_Medium Walking_A) generated via Hunyuan3D-2.1 Shape + Blender 2D concept projection/de-lighting/32-color quantization rendered side-by-side with KayKit counterparts under unified toon shader; zero muddy dark spots, zero mesh explosion (max_anim_bbox_ratio=1.015), grounded min_y=0",
+        "passed": true
+      },
+      {
+        "file": "deliverables/round2_final/exp_03_quaternius_legacy_monsters_mix.png",
+        "resolution": "1920x1080",
+        "size_bytes": 1000738,
+        "visual_checks": "Quaternius legacy CC0 Slime (0.90m) and Bat (1.05m) with opaque material fix, Bat EyeArmature merged, and KayKit palette alignment rendered alongside v2_aren, v2_skeleton_warrior, and v2_skeleton_mage under unified toon shader; visually cohesive and grounded",
+        "passed": true
+      }
+    ]
+  },
+  "gameplay_video": {
+    "path": "deliverables/round2_final/gameplay_round2_demo.mp4",
+    "capture_method": "Godot 4.7.2 Movie Maker (1920x1080 @ 60 FPS --auto-demo) + Blender 5.2.1 LTS VSE (MPEG4 H.264)",
+    "resolution": "1920x1080",
+    "fps": 60.0,
+    "frames": 2308,
+    "duration_sec": 38.47,
+    "size_bytes": 43004497,
+    "duration_within_30_to_60s": true,
+    "sample_frames_inspected": [
+      "8% (frame 184: plaza entry)",
+      "15% (frame 340: Mayor Morris CN dialogue 1/4)",
+      "21% (frame 480: Mayor Morris CN dialogue 3/4)",
+      "24% (frame 560: Mayor Morris CN dialogue 4/4)",
+      "28% (frame 645/660: transit past SE fence toward Mia)",
+      "33% (frame 760: Bakery Girl Mia CN dialogue 2/4)",
+      "37% (frame 860: Bakery Girl Mia CN dialogue 4/4)",
+      "48% (frame 1107: sprinting north along cobble path)",
+      "68% (frame 1568: grassland 3v3 battle Skeleton Warrior attack -24 on Lina)",
+      "85% (frame 1960: Limit Break 晨风合击 with Skeletons & AI Slime)",
+      "96% (frame 2214: victory return at North Gate 胜场: 1)"
+    ],
+    "minor_observation": "Around 28% (frames 645-660, ~0.25s), Aren briefly brushes past the SE wooden fence corner on the direct vector from Morris to Mia before clearing cleanly to Mia by frame 760; non-blocking and completes full flow smoothly.",
+    "passed": true
+  },
+  "ai_generation_honesty_audit": {
+    "metrics_file": "docs/metrics_ai_generation.json",
+    "trellis2_status": "Blocked without HF_TOKEN (facebook/dinov3-vitl16-pretrain-lvd1689m HTTP 401 gated repo; microsoft/TRELLIS.2 Space ZeroGPU anonymous quota limit)",
+    "hunyuan3d21_status": "Colab Pro+ NVIDIA L4 generated 4/4 high-res meshes (184.96s total shape time); hy3dpaint failed on Colab Python 3.13 (missing bpy/basicsr wheels and relative cfgs path -> partial_shape_only)",
+    "completion_fallback": "Automated Blender 5.2.1 orthographic 2D concept art projection + de-lighting + 32-color KayKit palette soft quantization + 4-bone slime / 41-bone Rig_Medium auto-rigging (93.74s total cleanup/rig time)",
+    "honestly_documented": true
+  },
+  "summary_metrics_cross_check": {
+    "char_expansion_total_export_sec": 150.38,
+    "char_expansion_avg_per_character_sec": 21.06,
+    "ai_pipeline_total_sec": 278.7,
+    "town_camera_zoom_ratio_vs_round1": 2.53,
+    "battle_humanoid_avg_screen_height_fraction": 0.2529
+  }
+}

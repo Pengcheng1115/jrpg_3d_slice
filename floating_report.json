@@ -1,0 +1,4799 @@
+{
+  "asset_load_status": {
+    "AlleyWallBarrel_0": {
+      "id": "r22_plaza_barrel_crate_a",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_barrel_crate_a_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.56,
+        0.92,
+        1.56
+      ]
+    },
+    "H04_1F_Fireplace": {
+      "id": "r22_tav_fireplace",
+      "loaded": true,
+      "path": "res://assets/round22_polish/tavern_vox/r22_tav_fireplace_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "H04_2F_Bed": {
+      "id": "r22_tav_guest_bed",
+      "loaded": true,
+      "path": "res://assets/round22_polish/tavern_vox/r22_tav_guest_bed_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "H04_2F_Desk": {
+      "id": "r22_tav_nightstand_desk",
+      "loaded": true,
+      "path": "res://assets/round22_polish/tavern_vox/r22_tav_nightstand_desk_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "HarborSailboat_0": true,
+    "HarborSailboat_1": true,
+    "HarborSailboat_2": true,
+    "PlazaBarrelCrate_0": {
+      "id": "r22_plaza_barrel_crate_a",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_barrel_crate_a_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.56,
+        0.92,
+        1.56
+      ]
+    },
+    "PlazaBarrelCrate_1": {
+      "id": "r22_plaza_barrel_crate_a",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_barrel_crate_a_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.56,
+        0.92,
+        1.56
+      ]
+    },
+    "PlazaBarrelCrate_2": {
+      "id": "r22_plaza_barrel_crate_a",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_barrel_crate_a_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.56,
+        0.92,
+        1.56
+      ]
+    },
+    "PlazaBarrelCrate_3": {
+      "id": "r22_plaza_barrel_crate_a",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_barrel_crate_a_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.56,
+        0.92,
+        1.56
+      ]
+    },
+    "PlazaBarrelCrate_4": {
+      "id": "r22_plaza_barrel_crate_a",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_barrel_crate_a_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.56,
+        0.92,
+        1.56
+      ]
+    },
+    "PlazaBarrelCrate_5": {
+      "id": "r22_plaza_barrel_crate_a",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_barrel_crate_a_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.56,
+        0.92,
+        1.56
+      ]
+    },
+    "PlazaBarrelCrate_6": {
+      "id": "r22_plaza_barrel_crate_a",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_barrel_crate_a_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.56,
+        0.92,
+        1.56
+      ]
+    },
+    "PlazaBarrelCrate_7": {
+      "id": "r22_plaza_barrel_crate_a",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_barrel_crate_a_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.56,
+        0.92,
+        1.56
+      ]
+    },
+    "PlazaBarrelCrate_8": {
+      "id": "r22_plaza_barrel_crate_a",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_barrel_crate_a_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.56,
+        0.92,
+        1.56
+      ]
+    },
+    "PlazaBarrelCrate_9": {
+      "id": "r22_plaza_barrel_crate_a",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_barrel_crate_a_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.56,
+        0.92,
+        1.56
+      ]
+    },
+    "PlazaCargoCart_0": {
+      "id": "r22_plaza_cargo_cart",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_cargo_cart_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        2.4,
+        1.48,
+        1.4
+      ]
+    },
+    "PlazaCargoCart_1": {
+      "id": "r22_plaza_cargo_cart",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_cargo_cart_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        2.4,
+        1.48,
+        1.4
+      ]
+    },
+    "PlazaCargoCart_2": {
+      "id": "r22_plaza_cargo_cart",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_cargo_cart_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        2.4,
+        1.48,
+        1.4
+      ]
+    },
+    "PlazaNoticeBoard_0": {
+      "id": "r22_plaza_notice_board",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_notice_board_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.92,
+        2.48,
+        0.96
+      ]
+    },
+    "PlazaNoticeBoard_1": {
+      "id": "r22_plaza_notice_board",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_notice_board_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.92,
+        2.48,
+        0.96
+      ]
+    },
+    "PlazaParkBench_0": {
+      "id": "r22_plaza_park_bench",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_park_bench_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.84,
+        1.12,
+        0.92
+      ]
+    },
+    "PlazaParkBench_1": {
+      "id": "r22_plaza_park_bench",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_park_bench_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.84,
+        1.12,
+        0.92
+      ]
+    },
+    "PlazaParkBench_2": {
+      "id": "r22_plaza_park_bench",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_park_bench_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.84,
+        1.12,
+        0.92
+      ]
+    },
+    "PlazaParkBench_3": {
+      "id": "r22_plaza_park_bench",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_park_bench_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.84,
+        1.12,
+        0.92
+      ]
+    },
+    "PlazaParkBench_4": {
+      "id": "r22_plaza_park_bench",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_park_bench_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.84,
+        1.12,
+        0.92
+      ]
+    },
+    "PlazaParkBench_5": {
+      "id": "r22_plaza_park_bench",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_park_bench_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        1.84,
+        1.12,
+        0.92
+      ]
+    },
+    "PlazaStoneFlowerbed_0": {
+      "id": "r22_plaza_stone_flowerbed",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stone_flowerbed_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        2.08,
+        1.0,
+        1.76
+      ]
+    },
+    "PlazaStoneFlowerbed_1": {
+      "id": "r22_plaza_stone_flowerbed",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stone_flowerbed_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        2.08,
+        1.0,
+        1.76
+      ]
+    },
+    "PlazaStoneFlowerbed_2": {
+      "id": "r22_plaza_stone_flowerbed",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stone_flowerbed_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        2.08,
+        1.0,
+        1.76
+      ]
+    },
+    "PlazaStoneFlowerbed_3": {
+      "id": "r22_plaza_stone_flowerbed",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stone_flowerbed_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        2.08,
+        1.0,
+        1.76
+      ]
+    },
+    "PlazaStoneFlowerbed_4": {
+      "id": "r22_plaza_stone_flowerbed",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stone_flowerbed_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        2.08,
+        1.0,
+        1.76
+      ]
+    },
+    "PlazaStoneFlowerbed_5": {
+      "id": "r22_plaza_stone_flowerbed",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stone_flowerbed_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        2.08,
+        1.0,
+        1.76
+      ]
+    },
+    "PlazaStoneFlowerbed_6": {
+      "id": "r22_plaza_stone_flowerbed",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stone_flowerbed_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        2.08,
+        1.0,
+        1.76
+      ]
+    },
+    "PlazaStoneFlowerbed_7": {
+      "id": "r22_plaza_stone_flowerbed",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stone_flowerbed_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        2.08,
+        1.0,
+        1.76
+      ]
+    },
+    "Stall_plaza_cart7_item": {
+      "id": "r22_plaza_stall_striped_item",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stall_striped_item_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        3.4,
+        3.2,
+        2.8
+      ]
+    },
+    "Stall_plaza_stall5_weapon": {
+      "id": "r22_plaza_stall_weapon",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stall_weapon_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        3.32,
+        2.92,
+        2.36
+      ]
+    },
+    "Stall_plaza_stall_conical_ne": {
+      "id": "r22_plaza_stall_conical",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stall_conical_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        3.2,
+        3.4,
+        3.2
+      ]
+    },
+    "Stall_plaza_stall_conical_nw": {
+      "id": "r22_plaza_stall_conical",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stall_conical_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        3.2,
+        3.4,
+        3.2
+      ]
+    },
+    "Stall_plaza_stall_conical_se": {
+      "id": "r22_plaza_stall_conical",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stall_conical_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        3.2,
+        3.4,
+        3.2
+      ]
+    },
+    "Stall_plaza_stall_striped_midsw": {
+      "id": "r22_plaza_stall_striped_item",
+      "loaded": true,
+      "min_y": 24.0,
+      "path": "res://assets/round22_polish/plaza_vox/r22_plaza_stall_striped_item_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size": [
+        3.4,
+        3.2,
+        2.8
+      ]
+    },
+    "Tav1F_BanquetTable": {
+      "id": "r22_tav_banquet_table",
+      "loaded": true,
+      "path": "res://assets/round22_polish/tavern_vox/r22_tav_banquet_table_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Tav1F_BarCounter": {
+      "id": "r22_tav_bar_counter",
+      "loaded": true,
+      "path": "res://assets/round22_polish/tavern_vox/r22_tav_bar_counter_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Tav1F_BarrelRack": {
+      "id": "r22_tav_barrel_rack",
+      "loaded": true,
+      "path": "res://assets/round22_polish/tavern_vox/r22_tav_barrel_rack_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Tav1F_BottleShelf": {
+      "id": "r22_tav_bottle_shelf",
+      "loaded": true,
+      "path": "res://assets/round22_polish/tavern_vox/r22_tav_bottle_shelf_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Tav1F_Fireplace": {
+      "id": "r22_tav_fireplace",
+      "loaded": true,
+      "path": "res://assets/round22_polish/tavern_vox/r22_tav_fireplace_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Tav2F_Desk": {
+      "id": "r22_tav_nightstand_desk",
+      "loaded": true,
+      "path": "res://assets/round22_polish/tavern_vox/r22_tav_nightstand_desk_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Tav2F_NW_Bed": {
+      "id": "r22_tav_guest_bed",
+      "loaded": true,
+      "path": "res://assets/round22_polish/tavern_vox/r22_tav_guest_bed_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Tav2F_SW_Bed": {
+      "id": "r22_tav_guest_bed",
+      "loaded": true,
+      "path": "res://assets/round22_polish/tavern_vox/r22_tav_guest_bed_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Tav2F_Wardrobe": {
+      "id": "r22_tav_wardrobe_chest",
+      "loaded": true,
+      "path": "res://assets/round22_polish/tavern_vox/r22_tav_wardrobe_chest_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_exterior_stair_balcony": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/exterior_stair_balcony.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_floor_1f_base": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/floor_1f_base.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_floor_2f_slab": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/floor_2f_slab.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_interior_stair": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/interior_stair.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_roof": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/roof.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_wall_1f_east": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_1f_east.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_wall_1f_north": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_1f_north.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_wall_1f_south": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_1f_south.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_wall_1f_stub": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_1f_stub.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_wall_1f_west": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_1f_west.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_wall_2f_east": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_2f_east.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_wall_2f_north": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_2f_north.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_wall_2f_south": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_2f_south.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_wall_2f_stub": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_2f_stub.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_02_r23_wall_2f_west": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_2f_west.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_exterior_balcony_2f": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/exterior_balcony_2f.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_exterior_stair": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/exterior_stair.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_floor_1f_base": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/floor_1f_base.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_floor_2f_slab": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/floor_2f_slab.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_interior_stair": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/interior_stair.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_roof": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/roof.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_wall_1f_east": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_1f_east.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_wall_1f_north": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_1f_north.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_wall_1f_south": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_1f_south.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_wall_1f_stub": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_1f_stub.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_wall_1f_west": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_1f_west.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_wall_2f_east": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_2f_east.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_wall_2f_north": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_2f_north.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_wall_2f_south": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_2f_south.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_wall_2f_stub": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_2f_stub.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b_house_04_r23_wall_2f_west": {
+      "loaded": true,
+      "path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_2f_west.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "bld_cliff_gatehouse": {
+      "loaded": true,
+      "path": "res://assets/round21_expanded/buildings_vox/b_cliff_gatehouse_c_r21_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "bld_mid_east_carved": {
+      "loaded": true,
+      "path": "res://assets/round22_polish/buildings_vox/b_cliff_carved_b_r22_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "bld_mid_east_ne_house": {
+      "loaded": true,
+      "path": "res://assets/round21_expanded/buildings_vox/b_house_06_r21_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "bld_mid_east_stilt": {
+      "loaded": true,
+      "path": "res://assets/round21_expanded/buildings_vox/b_cliff_stilt_a_r21_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "bld_mid_west_stilt": {
+      "loaded": true,
+      "path": "res://assets/round21_expanded/buildings_vox/b_cliff_stilt_a_r21_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "bld_plaza_house_01": {
+      "loaded": true,
+      "path": "res://assets/round21_expanded/buildings_vox/b_house_01_r21_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "bld_plaza_house_03": {
+      "loaded": true,
+      "path": "res://assets/round21_expanded/buildings_vox/b_house_03_r21_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "bld_plaza_house_05": {
+      "loaded": true,
+      "path": "res://assets/round21_expanded/buildings_vox/b_house_05_r21_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "bld_plaza_house_06": {
+      "loaded": true,
+      "path": "res://assets/round21_expanded/buildings_vox/b_house_06_r21_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "bld_summit_chapel": {
+      "loaded": true,
+      "path": "res://assets/round21_expanded/buildings_vox/b_chapel_summit_r21_vox.glb",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "cliffside_elevator": true,
+    "harbor_corner_shop": true,
+    "harbor_mill": true,
+    "harbor_warehouse_east": true,
+    "harbor_west_inn": true,
+    "horizon_panorama": {
+      "loaded": true,
+      "path": "res://assets/round20_stage3/backdrop/s3_horizon_panorama.png"
+    },
+    "links_stairs_10": true
+  },
+  "buildings_checked": 16,
+  "collision_stats": {
+    "building_camera_blockers": 96,
+    "building_concave_bevels": 87,
+    "building_wall_colliders": 77,
+    "buildings_covered": 14,
+    "guardrail_colliders": 245,
+    "guardrail_concave_bevels": 54,
+    "guardrail_convex_caps": 29,
+    "occluder_groups": 12,
+    "prop_colliders": 168,
+    "solid_colliders": 98,
+    "stair_step_colliders": 10,
+    "walkable_colliders": 64,
+    "walkable_decks_after_merge": 39,
+    "walkable_decks_before_merge": 46,
+    "walkable_merge_per_tier": {
+      "1250": {
+        "after": 10,
+        "before": 11
+      },
+      "1825": {
+        "after": 2,
+        "before": 2
+      },
+      "188": {
+        "after": 1,
+        "before": 2
+      },
+      "2400": {
+        "after": 10,
+        "before": 14
+      },
+      "25": {
+        "after": 9,
+        "before": 10
+      },
+      "2900": {
+        "after": 1,
+        "before": 1
+      },
+      "3400": {
+        "after": 2,
+        "before": 2
+      },
+      "4000": {
+        "after": 2,
+        "before": 2
+      },
+      "4600": {
+        "after": 1,
+        "before": 1
+      },
+      "625": {
+        "after": 1,
+        "before": 1
+      }
+    },
+    "walkable_total_after_merge": 64,
+    "walkable_total_before_merge": 71,
+    "water_audit_colliders": 1
+  },
+  "floating_count": 0,
+  "floating_items": [],
+  "items": [
+    {
+      "category": "landmark",
+      "id": "landmark_giant_windmill",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        0.0,
+        26.8,
+        -36.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "landmark",
+      "id": "landmark_fountain",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        0.0,
+        24.0,
+        -4.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "building",
+      "id": "bld_plaza_house_01",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -13.0,
+        24.0,
+        -25.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "building",
+      "id": "bld_plaza_house_03",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        11.0,
+        24.0,
+        -25.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "building",
+      "id": "bld_plaza_house_06",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        25.0,
+        24.0,
+        -24.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "building",
+      "id": "bld_plaza_house_05",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        23.5,
+        24.0,
+        0.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "building",
+      "id": "bld_summit_chapel",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        26.5,
+        34.0,
+        -43.5
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "shop_awning",
+      "id": "plaza_cart7_item",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -14.8,
+        24.0,
+        7.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "shop_awning",
+      "id": "plaza_stall_striped_midsw",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -9.5,
+        24.0,
+        -10.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "shop_awning",
+      "id": "plaza_stall5_weapon",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        16.5,
+        24.0,
+        3.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "decor_tent",
+      "id": "plaza_stall_conical_nw",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -15.5,
+        24.0,
+        -9.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "decor_tent",
+      "id": "plaza_stall_conical_ne",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        13.8,
+        24.0,
+        -12.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "decor_tent",
+      "id": "plaza_stall_conical_se",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        8.2,
+        24.0,
+        6.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "plaza_barrel_crate_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -18.6,
+        24.0,
+        4.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "plaza_barrel_crate_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -19.2,
+        24.0,
+        -4.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "plaza_barrel_crate_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -18.2,
+        24.0,
+        -15.6
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "plaza_barrel_crate_3",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -17.8,
+        24.0,
+        -20.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "plaza_barrel_crate_4",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -6.8,
+        24.0,
+        -21.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "plaza_barrel_crate_5",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        5.8,
+        24.0,
+        -21.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "plaza_barrel_crate_6",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        17.2,
+        24.0,
+        -16.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "plaza_barrel_crate_7",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        18.0,
+        24.0,
+        -3.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "plaza_barrel_crate_8",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        14.2,
+        24.0,
+        8.6
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "plaza_barrel_crate_9",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        28.8,
+        24.0,
+        -16.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "cargo_cart",
+      "id": "plaza_cargo_cart_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -11.2,
+        24.0,
+        1.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "cargo_cart",
+      "id": "plaza_cargo_cart_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        11.8,
+        24.0,
+        -4.6
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "cargo_cart",
+      "id": "plaza_cargo_cart_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        2.2,
+        24.0,
+        8.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "flowerbed",
+      "id": "plaza_flowerbed_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -5.6,
+        24.0,
+        -9.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "flowerbed",
+      "id": "plaza_flowerbed_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        5.6,
+        24.0,
+        -9.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "flowerbed",
+      "id": "plaza_flowerbed_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -7.6,
+        24.0,
+        -1.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "flowerbed",
+      "id": "plaza_flowerbed_3",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        5.8,
+        24.0,
+        1.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "flowerbed",
+      "id": "plaza_flowerbed_4",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -19.8,
+        24.0,
+        -1.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "flowerbed",
+      "id": "plaza_flowerbed_5",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -19.8,
+        24.0,
+        -12.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "flowerbed",
+      "id": "plaza_flowerbed_6",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -19.6,
+        24.0,
+        -23.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "flowerbed",
+      "id": "plaza_flowerbed_7",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -10.5,
+        24.0,
+        10.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "bench",
+      "id": "plaza_park_bench_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -19.9,
+        24.0,
+        2.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "bench",
+      "id": "plaza_park_bench_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -19.6,
+        24.0,
+        -6.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "bench",
+      "id": "plaza_park_bench_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        5.8,
+        24.0,
+        -14.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "bench",
+      "id": "plaza_park_bench_3",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -5.2,
+        24.0,
+        -14.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "bench",
+      "id": "plaza_park_bench_4",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        0.0,
+        24.0,
+        10.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "bench",
+      "id": "plaza_park_bench_5",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        12.8,
+        24.0,
+        10.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "notice_board",
+      "id": "plaza_notice_board_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -16.2,
+        24.0,
+        11.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "notice_board",
+      "id": "plaza_notice_board_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        16.1,
+        24.0,
+        -27.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "upper_flower_barrel34_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        21.2,
+        34.0,
+        -37.2
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "upper_flower_barrel34_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        29.8,
+        34.0,
+        -36.5
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "bench",
+      "id": "upper_bench_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        17.2,
+        34.0,
+        -40.5
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "bench",
+      "id": "upper_bench_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        13.5,
+        46.0,
+        -52.5
+      ],
+      "tier": "+46m"
+    },
+    {
+      "category": "tree",
+      "id": "oak_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -18.5,
+        24.0,
+        -27.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "tree",
+      "id": "oak_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        17.5,
+        24.0,
+        -27.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "tree",
+      "id": "oak_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        36.5,
+        34.0,
+        -48.5
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "tree",
+      "id": "oak_3",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        17.5,
+        34.0,
+        -50.5
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -20.4,
+        24.0,
+        9.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -20.2,
+        24.0,
+        4.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -19.9,
+        24.0,
+        -3.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_3",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -19.9,
+        24.0,
+        -8.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_4",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -19.8,
+        24.0,
+        -13.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_5",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -19.6,
+        24.0,
+        -22.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_6",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -6.2,
+        24.0,
+        -19.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_7",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        5.8,
+        24.0,
+        -19.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_8",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        17.8,
+        24.0,
+        -15.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_9",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        18.0,
+        24.0,
+        -7.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_10",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        17.8,
+        24.0,
+        -1.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_11",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        26.5,
+        24.0,
+        8.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_12",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -13.5,
+        24.0,
+        11.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_13",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        11.5,
+        24.0,
+        11.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_14",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        19.5,
+        34.0,
+        -34.5
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_15",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        34.5,
+        34.0,
+        -34.5
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "lamp",
+      "id": "UpperLamp_16",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        15.8,
+        46.0,
+        -49.0
+      ],
+      "tier": "+46m"
+    },
+    {
+      "category": "summit_prop",
+      "id": "summit_spyglass",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        11.4,
+        46.0,
+        -49.1
+      ],
+      "tier": "+46m"
+    },
+    {
+      "category": "summit_prop",
+      "id": "summit_banner_pole",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        6.4,
+        46.0,
+        -56.4
+      ],
+      "tier": "+46m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "SummitCrateCluster",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        15.8,
+        46.0,
+        -56.8
+      ],
+      "tier": "+46m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "summit_flower_barrel",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        15.8,
+        46.0,
+        -51.5
+      ],
+      "tier": "+46m"
+    },
+    {
+      "category": "lamp",
+      "id": "BridgePostLamp_1_-1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -61.69,
+        13.51,
+        7.69
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "BridgePostLamp_1_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -57.31,
+        13.51,
+        13.45
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "BridgePostLamp_2_-1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -57.19,
+        13.58,
+        4.26
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "BridgePostLamp_2_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -52.81,
+        13.58,
+        10.02
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "BridgePostLamp_3_-1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -52.69,
+        13.65,
+        0.83
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "BridgePostLamp_3_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -48.31,
+        13.65,
+        6.59
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "BridgePostLamp_4_-1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -48.19,
+        13.73,
+        -2.59
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "BridgePostLamp_4_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -43.81,
+        13.73,
+        3.17
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "BridgePostLamp_5_-1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -43.69,
+        13.8,
+        -6.02
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "BridgePostLamp_5_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -39.31,
+        13.8,
+        -0.26
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "BridgePostLamp_6_-1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -39.19,
+        13.87,
+        -9.45
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "BridgePostLamp_6_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -34.81,
+        13.87,
+        -3.69
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "wagon",
+      "id": "bridge_wagon_-57_6",
+      "is_floating": false,
+      "max_gap_m": 0.012,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -57.14,
+        12.13,
+        6.01
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "wagon",
+      "id": "bridge_wagon_-43_1",
+      "is_floating": false,
+      "max_gap_m": 0.016,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -43.14,
+        12.31,
+        0.87
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "building",
+      "id": "bld_cliff_gatehouse",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -32.5,
+        12.5,
+        -10.0
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "building",
+      "id": "bld_mid_west_stilt",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -37.0,
+        12.5,
+        4.5
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "building",
+      "id": "bld_mid_east_ne_house",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        43.5,
+        12.5,
+        -1.5
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "building",
+      "id": "bld_mid_east_stilt",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        43.5,
+        12.5,
+        9.5
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "building",
+      "id": "bld_mid_east_carved",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        43.5,
+        12.5,
+        20.5
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "MidCrate_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -25.5,
+        12.5,
+        -17.5
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "mid_flower_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -26.35,
+        12.5,
+        -17.85
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "MidCrate_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -40.6,
+        12.5,
+        -14.2
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "mid_flower_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -41.45,
+        12.5,
+        -14.55
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "MidCrate_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -39.5,
+        12.5,
+        12.5
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "mid_flower_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -40.35,
+        12.5,
+        12.15
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "MidCrate_3",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -20.0,
+        12.5,
+        20.4
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "mid_flower_3",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -20.85,
+        12.5,
+        20.05
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "MidCrate_4",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        2.0,
+        12.5,
+        20.4
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "mid_flower_4",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        1.15,
+        12.5,
+        20.05
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "MidCrate_5",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        24.0,
+        12.5,
+        20.4
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "mid_flower_5",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        23.15,
+        12.5,
+        20.05
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "MidCrate_6",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        34.5,
+        12.5,
+        23.5
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "mid_flower_6",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        33.65,
+        12.5,
+        23.15
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "MidCrate_7",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        36.0,
+        12.5,
+        -4.0
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "mid_flower_7",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        35.15,
+        12.5,
+        -4.35
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "MidLamp_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -26.0,
+        12.5,
+        -5.0
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "MidLamp_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -40.8,
+        12.5,
+        14.2
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "MidLamp_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -18.0,
+        12.5,
+        21.0
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "MidLamp_3",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        1.5,
+        12.5,
+        21.0
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "MidLamp_4",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        16.0,
+        12.5,
+        21.0
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "MidLamp_5",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        29.8,
+        12.5,
+        24.5
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "MidLamp_6",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        37.5,
+        12.5,
+        4.5
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "lamp",
+      "id": "MidLamp_7",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        38.0,
+        12.5,
+        16.5
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "deck_0m",
+      "id": "WestWharfMain",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -43.5,
+        0.25,
+        34.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "deck_0m",
+      "id": "WestWharfMillTerrace",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -45.0,
+        0.25,
+        19.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "deck_0m",
+      "id": "ArchBridge0mApronW",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -28.0,
+        0.25,
+        35.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "deck_0m",
+      "id": "ArchBridge0mApronE",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -14.0,
+        0.25,
+        35.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "deck_0m",
+      "id": "EastQuayMainPlaza",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        3.0,
+        0.25,
+        34.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "deck_0m",
+      "id": "EastQuayWaterfrontSE",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        29.5,
+        0.25,
+        26.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "deck_0m",
+      "id": "Causeway0mElev",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        34.0,
+        0.25,
+        17.25
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "bridge_0m",
+      "id": "ArchBridge0mSeg_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -27.5,
+        0.43,
+        35.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "bridge_0m",
+      "id": "ArchBridge0mSeg_4",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -23.5,
+        1.64,
+        35.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "bridge_0m",
+      "id": "ArchBridge0mSeg_7",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -20.5,
+        1.88,
+        35.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "bridge_0m",
+      "id": "ArchBridge0mSeg_10",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -17.5,
+        1.41,
+        35.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "bridge_0m",
+      "id": "ArchBridge0mSeg_13",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -14.5,
+        0.43,
+        35.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "bridge_0m_abut",
+      "id": "Bridge0mAbut_W",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -28.4,
+        -2.75,
+        35.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "bridge_0m_abut",
+      "id": "Bridge0mAbut_E",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -13.6,
+        -2.75,
+        35.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "landmark_support",
+      "id": "WaterwheelOuterPier",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -28.15,
+        -2.6,
+        19.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "landmark",
+      "id": "waterwheel_0m",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -29.8,
+        -0.25,
+        19.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "building",
+      "id": "bld_harbor_mill",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -38.5,
+        0.25,
+        19.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "building",
+      "id": "bld_harbor_west_inn",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -51.5,
+        0.25,
+        24.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "building",
+      "id": "bld_harbor_corner_shop",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -1.5,
+        0.25,
+        27.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "building",
+      "id": "bld_harbor_warehouse_east",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        11.5,
+        0.25,
+        29.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "shop_awning",
+      "id": "stall_harbor_awning0_item",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        2.8,
+        0.25,
+        34.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "HarborCrate_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -44.5,
+        0.25,
+        29.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "HarborCrate_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -34.8,
+        0.25,
+        27.8
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "HarborCrate_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -33.5,
+        0.25,
+        39.2
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "HarborCrate_3",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -9.8,
+        0.25,
+        41.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "HarborCrate_4",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        6.8,
+        0.25,
+        39.8
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "HarborCrate_5",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        17.2,
+        0.25,
+        39.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "HarborCrate_6",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        24.5,
+        0.25,
+        27.8
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "crate_barrel",
+      "id": "HarborCrate_7",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        35.8,
+        0.25,
+        27.2
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "harbor_flower_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -47.4,
+        0.25,
+        28.1
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "harbor_flower_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -56.8,
+        0.25,
+        29.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "harbor_flower_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -6.2,
+        0.25,
+        31.8
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "harbor_flower_3",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        3.4,
+        0.25,
+        30.8
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "harbor_flower_4",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        16.2,
+        0.25,
+        24.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "flower_barrel",
+      "id": "harbor_flower_5",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        28.5,
+        0.25,
+        21.8
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "bench",
+      "id": "harbor_bench_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -40.0,
+        0.25,
+        42.2
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "bench",
+      "id": "harbor_bench_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -4.5,
+        0.25,
+        43.2
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "bench",
+      "id": "harbor_bench_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        12.0,
+        0.25,
+        43.2
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "bench",
+      "id": "harbor_bench_3",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        31.2,
+        0.25,
+        30.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "sailboat",
+      "id": "HarborSailboat_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -24.0,
+        -0.25,
+        51.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "sailboat",
+      "id": "HarborSailboat_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -4.5,
+        -0.25,
+        53.8
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "sailboat",
+      "id": "HarborSailboat_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        26.5,
+        -0.25,
+        41.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "tree",
+      "id": "harbor_pine_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -63.5,
+        2.05,
+        16.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "tree",
+      "id": "harbor_pine_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        44.0,
+        2.35,
+        24.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "tree",
+      "id": "harbor_pine_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        42.5,
+        3.25,
+        12.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "lamp",
+      "id": "HarborLamp_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -56.2,
+        0.25,
+        36.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "lamp",
+      "id": "HarborLamp_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -42.5,
+        0.25,
+        38.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "lamp",
+      "id": "HarborLamp_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -30.5,
+        0.25,
+        32.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "lamp",
+      "id": "HarborLamp_3",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -12.0,
+        0.25,
+        32.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "lamp",
+      "id": "HarborLamp_4",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -1.5,
+        0.25,
+        39.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "lamp",
+      "id": "HarborLamp_5",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        12.5,
+        0.25,
+        39.8
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "lamp",
+      "id": "HarborLamp_6",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        24.0,
+        0.25,
+        29.8
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "lamp",
+      "id": "HarborLamp_7",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        35.4,
+        0.25,
+        21.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "lamp",
+      "id": "HarborLamp_8",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        35.4,
+        0.25,
+        15.6
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "landing_pier",
+      "id": "Landing_6m",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -26.0,
+        -2.9,
+        24.6
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "stair",
+      "id": "Stair_0m_6m",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -19.0,
+        -3.25,
+        26.2
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "stair",
+      "id": "Stair_6m_12m",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -18.75,
+        -3.25,
+        23.0
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "stair",
+      "id": "Stair_12m_18m_S",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        2.25,
+        10.8,
+        14.0
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "stair",
+      "id": "Stair_18m_24m_S",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -12.25,
+        10.8,
+        14.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "stair",
+      "id": "Stair_12m_18m_NW",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -29.0,
+        9.85,
+        -25.25
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "stair",
+      "id": "Stair_18m_24m_NW",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -24.5,
+        9.85,
+        -25.25
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "stair",
+      "id": "Stair_24m_29m",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        23.75,
+        21.95,
+        -31.0
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "stair",
+      "id": "Stair_29m_34m",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        36.25,
+        21.95,
+        -31.0
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "stair",
+      "id": "Stair_34m_40m",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        9.0,
+        22.35,
+        -45.0
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "stair",
+      "id": "Stair_40m_46m",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        0.1,
+        25.79,
+        -52.2
+      ],
+      "tier": "+46m"
+    },
+    {
+      "category": "elevator_tower",
+      "id": "CliffsideMechanicalElevator_Tower",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        34.0,
+        -2.68,
+        12.0
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "elevator_call_post",
+      "id": "elev_call_0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        32.1,
+        0.25,
+        15.8
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "elevator_call_post",
+      "id": "elev_call_1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        30.2,
+        12.5,
+        13.6
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "elevator_call_post",
+      "id": "elev_call_2",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        30.2,
+        24.0,
+        13.7
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "exterior_stair",
+      "id": "S12",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -48.64,
+        1.55,
+        23.9
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "exterior_stair",
+      "id": "harbor_west_inn_landing_rr",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -49.56,
+        2.61,
+        21.68
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "exterior_stair",
+      "id": "harbor_west_inn_balc_back",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -53.31,
+        3.21,
+        22.38
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "exterior_stair",
+      "id": "harbor_west_inn_balc_left",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -54.66,
+        3.21,
+        25.31
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "exterior_stair",
+      "id": "harbor_west_inn_balc_front",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -51.4,
+        3.21,
+        27.02
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "exterior_stair",
+      "id": "harbor_west_inn_balc_right",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -49.3,
+        3.21,
+        24.66
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "exterior_stair",
+      "id": "S13",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        42.8,
+        13.66,
+        17.72
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "exterior_stair",
+      "id": "mid_east_carved_cliff_landing",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        44.22,
+        14.54,
+        18.24
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "exterior_stair",
+      "id": "mid_east_carved_balc_entry_neck",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        43.64,
+        14.54,
+        18.72
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "exterior_stair",
+      "id": "mid_east_carved_balc_covered_2f",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        42.64,
+        14.54,
+        18.74
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "exterior_stair",
+      "id": "mid_east_carved_stoop_threshold",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        41.62,
+        13.02,
+        20.5
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "exterior_stair",
+      "id": "Chapel_Plinth",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        25.08,
+        34.24,
+        -38.19
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "exterior_stair",
+      "id": "summit_chapel_chapel_threshold",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        25.24,
+        34.48,
+        -38.81
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "balcony_pad",
+      "id": "plaza_house_02_balc_2f_front",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -0.65,
+        27.08,
+        -22.06
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "exterior_ramp_end",
+      "id": "plaza_house_02_front_doorstep_ramp_p0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -0.66,
+        24.0,
+        -22.16
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "exterior_ramp_end",
+      "id": "plaza_house_02_front_doorstep_ramp_p1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -0.7,
+        24.12,
+        -22.52
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "interior_furniture",
+      "id": "furn_Tav1F_Fireplace",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -3.89,
+        24.12,
+        -26.72
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "interior_furniture",
+      "id": "furn_Tav1F_BottleShelf",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -2.12,
+        24.12,
+        -27.66
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "interior_furniture",
+      "id": "furn_Tav1F_BarrelRack",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -0.2,
+        24.12,
+        -27.74
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "interior_furniture",
+      "id": "furn_Tav1F_BarCounter",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -1.72,
+        24.12,
+        -26.35
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "interior_furniture",
+      "id": "furn_Tav1F_BanquetTable",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -2.99,
+        24.12,
+        -23.48
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "indoor_npc_innkeeper_marta",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -2.03,
+        24.12,
+        -27.08
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "indoor_npc_tavern_patron_gray",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -2.49,
+        24.12,
+        -24.74
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "interior_furniture",
+      "id": "furn_Tav2F_NW_Bed",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -3.68,
+        27.08,
+        -26.79
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "interior_furniture",
+      "id": "furn_Tav2F_SW_Bed",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -3.05,
+        27.08,
+        -23.31
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "interior_furniture",
+      "id": "furn_Tav2F_Desk",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -3.78,
+        27.08,
+        -24.89
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "interior_furniture",
+      "id": "furn_Tav2F_Wardrobe",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        0.05,
+        27.08,
+        -25.63
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "building",
+      "id": "bld_plaza_house_02",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -1.0,
+        24.0,
+        -25.4
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "balcony_pad",
+      "id": "plaza_house_04_landing_rr",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        26.81,
+        26.48,
+        -8.83
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "balcony_pad",
+      "id": "plaza_house_04_balc_2f_back",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        26.67,
+        27.08,
+        -13.3
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "balcony_pad",
+      "id": "plaza_house_04_balc_2f_left",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        23.42,
+        27.08,
+        -15.34
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "balcony_pad",
+      "id": "plaza_house_04_balc_2f_front",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        20.89,
+        27.08,
+        -11.76
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "balcony_pad",
+      "id": "plaza_house_04_balc_2f_right",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        23.0,
+        27.08,
+        -8.82
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "exterior_ramp_end",
+      "id": "plaza_house_04_front_doorstep_ramp_p0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        20.97,
+        24.0,
+        -11.77
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "exterior_ramp_end",
+      "id": "plaza_house_04_front_doorstep_ramp_p1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        21.33,
+        24.12,
+        -11.82
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "exterior_ramp_end",
+      "id": "plaza_house_04_ext_entry_apron_p0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        21.68,
+        24.0,
+        -7.71
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "exterior_ramp_end",
+      "id": "plaza_house_04_ext_entry_apron_p1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        22.04,
+        24.24,
+        -7.76
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "exterior_ramp_end",
+      "id": "plaza_house_04_ext_right_main_stair_p0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        22.04,
+        24.24,
+        -7.76
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "exterior_ramp_end",
+      "id": "plaza_house_04_ext_right_main_stair_p1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        25.92,
+        26.48,
+        -8.3
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "exterior_ramp_end",
+      "id": "plaza_house_04_ext_turn_back_balc_p0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        27.18,
+        26.48,
+        -9.69
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "exterior_ramp_end",
+      "id": "plaza_house_04_ext_turn_back_balc_p1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        27.06,
+        27.08,
+        -10.52
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "exterior_ramp_end",
+      "id": "plaza_house_04_ext_turn_right_balc_p0",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        25.83,
+        26.48,
+        -9.22
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "exterior_ramp_end",
+      "id": "plaza_house_04_ext_turn_right_balc_p1",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        25.04,
+        27.08,
+        -9.11
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "interior_furniture",
+      "id": "furn_H04_1F_Fireplace",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        23.03,
+        24.12,
+        -10.02
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "indoor_npc_house04_resident",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        23.38,
+        24.12,
+        -11.39
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "interior_furniture",
+      "id": "furn_H04_2F_Bed",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        22.59,
+        27.08,
+        -10.42
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "interior_furniture",
+      "id": "furn_H04_2F_Desk",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        25.91,
+        27.08,
+        -10.36
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "building",
+      "id": "bld_plaza_house_04",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        23.8,
+        24.0,
+        -11.6
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "locked_door",
+      "id": "locked_plaza_house_01",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -13.15,
+        24.0,
+        -22.48
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "locked_door",
+      "id": "locked_plaza_house_05",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        20.88,
+        24.0,
+        1.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "locked_door",
+      "id": "locked_plaza_house_06",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        23.37,
+        24.0,
+        -22.17
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "locked_door",
+      "id": "locked_harbor_mill",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -38.7,
+        0.25,
+        22.25
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "locked_door",
+      "id": "locked_harbor_west_inn",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -51.23,
+        0.25,
+        27.07
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "locked_door",
+      "id": "locked_harbor_corner_shop",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -1.65,
+        0.25,
+        30.15
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "locked_door",
+      "id": "locked_mid_west_stilt",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -34.45,
+        12.5,
+        4.55
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "locked_door",
+      "id": "locked_mid_east_ne_house",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        41.1,
+        12.5,
+        -2.0
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "locked_door",
+      "id": "locked_mid_east_stilt",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        40.95,
+        12.5,
+        9.45
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "locked_door",
+      "id": "locked_mid_east_carved",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        41.0,
+        12.5,
+        20.35
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "locked_door",
+      "id": "locked_summit_chapel",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        25.09,
+        34.0,
+        -38.24
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_morris",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -3.2,
+        24.0,
+        0.4
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_mia",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -11.5,
+        24.0,
+        -19.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_guard_rain",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -9.0,
+        24.0,
+        -17.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_merchant_buck",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -16.0,
+        12.5,
+        18.8
+      ],
+      "tier": "+12m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_sailor_owen",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -8.0,
+        0.25,
+        38.5
+      ],
+      "tier": "0m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_smith_glenn",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        15.4,
+        24.0,
+        -19.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_sister_clara",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        23.0,
+        34.0,
+        -36.0
+      ],
+      "tier": "+34m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_watcher_harold",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        11.2,
+        46.0,
+        -50.2
+      ],
+      "tier": "+46m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_plaza_traveler_elias",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -3.2,
+        24.0,
+        -9.6
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_plaza_florist_iris",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -16.8,
+        24.0,
+        4.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_plaza_child_timo",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -2.5,
+        24.0,
+        8.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_plaza_housewife_claire",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -12.2,
+        24.0,
+        -6.5
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_plaza_artisan_bram",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        18.7,
+        24.0,
+        -18.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_plaza_baker_martha",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        10.5,
+        24.0,
+        9.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_plaza_vendor_hugo",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -14.2,
+        24.0,
+        -7.2
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_plaza_vendor_nora",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        5.6,
+        24.0,
+        3.8
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_plaza_viewer_finn",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        -18.5,
+        24.0,
+        -7.0
+      ],
+      "tier": "+24m"
+    },
+    {
+      "category": "npc",
+      "id": "npc_plaza_scholar_adele",
+      "is_floating": false,
+      "max_gap_m": 0.0,
+      "min_gap_m": 0.0,
+      "note": "",
+      "pos": [
+        15.0,
+        24.0,
+        -25.4
+      ],
+      "tier": "+24m"
+    }
+  ],
+  "items_checked": 260,
+  "max_gap_m": 0.016,
+  "round": 21,
+  "scale_violation_count": 0,
+  "scale_violations": [],
+  "threshold_m": 0.1,
+  "unloaded_building_assets": [],
+  "windmill_blade_clearance": {
+    "closest_feature": "ChapelBastionPlateau34m",
+    "min_clearance_m": 6.75
+  }
+}

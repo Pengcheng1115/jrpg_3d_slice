@@ -1,0 +1,52 @@
+{
+  "id": "b_grand_tavern_r24_exterior_porch_balcony",
+  "glb_file": "exterior_porch_balcony.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    350,
+    260,
+    360
+  ],
+  "voxel_count": 143736,
+  "quad_count": 6307,
+  "used_palette_indices": [
+    22,
+    26,
+    27,
+    28,
+    36,
+    39,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 25228,
+    "triangles": 12614,
+    "min": [
+      -5.8,
+      0.12,
+      -6.68
+    ],
+    "max": [
+      6.0,
+      4.64,
+      6.44
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -5.8,
+    0.12,
+    -6.68
+  ],
+  "aabb_max": [
+    6.0,
+    4.64,
+    6.44
+  ],
+  "size_m": [
+    11.8,
+    4.52,
+    13.12
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "windbell_monument_vox",
+  "glb_file": "windbell_monument_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    130,
+    220,
+    130
+  ],
+  "voxel_count": 392928,
+  "quad_count": 17400,
+  "used_palette_indices": [
+    3,
+    17,
+    19,
+    20,
+    21,
+    24,
+    26,
+    31,
+    32,
+    35,
+    36,
+    38,
+    43,
+    44,
+    46,
+    47,
+    49,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 69600,
+    "triangles": 34800,
+    "min": [
+      -2.56,
+      0.0,
+      -2.56
+    ],
+    "max": [
+      2.56,
+      8.8,
+      2.56
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -2.56,
+    0.0,
+    -2.56
+  ],
+  "aabb_max": [
+    2.56,
+    8.8,
+    2.56
+  ],
+  "size_m": [
+    5.12,
+    8.8,
+    5.12
+  ],
+  "category": "buildings",
+  "display_name": "风铃守望纪念碑",
+  "glb_path": "res://assets/voxel_r11/buildings/windbell_monument_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "monument_plaza_tier1",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "size": [
+        4.8,
+        0.32,
+        4.8
+      ],
+      "min": [
+        -2.4,
+        0.0,
+        -2.4
+      ],
+      "max": [
+        2.4,
+        0.32,
+        2.4
+      ]
+    },
+    {
+      "name": "monument_altar_core",
+      "role": "solid",
+      "center": [
+        0.0,
+        2.72,
+        0.0
+      ],
+      "size": [
+        2.8,
+        4.8,
+        2.8
+      ],
+      "min": [
+        -1.4,
+        0.32,
+        -1.4
+      ],
+      "max": [
+        1.4,
+        5.12,
+        1.4
+      ]
+    },
+    {
+      "name": "monument_brazier_fl",
+      "role": "solid",
+      "center": [
+        -1.44,
+        1.16,
+        1.44
+      ],
+      "size": [
+        0.48,
+        1.68,
+        0.48
+      ],
+      "min": [
+        -1.68,
+        0.32,
+        1.2
+      ],
+      "max": [
+        -1.2,
+        2.0,
+        1.68
+      ]
+    },
+    {
+      "name": "monument_brazier_fr",
+      "role": "solid",
+      "center": [
+        1.44,
+        1.16,
+        1.44
+      ],
+      "size": [
+        0.48,
+        1.68,
+        0.48
+      ],
+      "min": [
+        1.2,
+        0.32,
+        1.2
+      ],
+      "max": [
+        1.68,
+        2.0,
+        1.68
+      ]
+    },
+    {
+      "name": "monument_brazier_bl",
+      "role": "solid",
+      "center": [
+        -1.44,
+        1.16,
+        -1.44
+      ],
+      "size": [
+        0.48,
+        1.68,
+        0.48
+      ],
+      "min": [
+        -1.68,
+        0.32,
+        -1.68
+      ],
+      "max": [
+        -1.2,
+        2.0,
+        -1.2
+      ]
+    },
+    {
+      "name": "monument_brazier_br",
+      "role": "solid",
+      "center": [
+        1.44,
+        1.16,
+        -1.44
+      ],
+      "size": [
+        0.48,
+        1.68,
+        0.48
+      ],
+      "min": [
+        1.2,
+        0.32,
+        -1.68
+      ],
+      "max": [
+        1.68,
+        2.0,
+        -1.2
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 1.7936
+}

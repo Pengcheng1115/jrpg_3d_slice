@@ -1,0 +1,74 @@
+{
+  "total_sec": 0.307,
+  "characters": [
+    {
+      "id": "aren",
+      "glb_file": "voxel_aren_chibi_rigged.glb",
+      "total_h_vox": 39,
+      "total_h_m": 1.56,
+      "head_h_vox": 15,
+      "head_share_pct": 38.5,
+      "head_body_ratio": 2.6,
+      "out_of_palette": 0,
+      "min_y": -0.0,
+      "part_count": 11,
+      "weapon_part": "Part_weapon_r",
+      "animations": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "jump",
+        "climb",
+        "glide"
+      ],
+      "triangles": 3814
+    },
+    {
+      "id": "lina",
+      "glb_file": "voxel_lina_chibi.glb",
+      "total_h_vox": 36,
+      "total_h_m": 1.44,
+      "head_h_vox": 14,
+      "head_share_pct": 38.9,
+      "head_body_ratio": 2.571,
+      "out_of_palette": 0,
+      "min_y": -0.0,
+      "part_count": 11,
+      "weapon_part": "Part_weapon_l",
+      "animations": [
+        "idle",
+        "walk",
+        "run",
+        "attack",
+        "hit",
+        "jump",
+        "glide"
+      ],
+      "triangles": 4224
+    },
+    {
+      "id": "mia",
+      "glb_file": "voxel_mia_chibi.glb",
+      "total_h_vox": 37,
+      "total_h_m": 1.48,
+      "head_h_vox": 14,
+      "head_share_pct": 37.8,
+      "head_body_ratio": 2.643,
+      "out_of_palette": 0,
+      "min_y": -0.0,
+      "part_count": 11,
+      "weapon_part": "Part_weapon_l",
+      "animations": [
+        "idle",
+        "walk",
+        "run",
+        "attack",
+        "hit",
+        "jump",
+        "glide"
+      ],
+      "triangles": 3452
+    }
+  ]
+}

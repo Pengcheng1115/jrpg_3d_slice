@@ -1,0 +1,124 @@
+{
+  "id": "int_display_counter_vox",
+  "glb_file": "int_display_counter_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    65,
+    29,
+    25
+  ],
+  "voxel_count": 25777,
+  "quad_count": 1657,
+  "used_palette_indices": [
+    0,
+    2,
+    3,
+    11,
+    12,
+    17,
+    26,
+    27,
+    28,
+    29,
+    31,
+    34,
+    35,
+    36,
+    37,
+    38,
+    43,
+    44,
+    49,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 6628,
+    "triangles": 3314,
+    "min": [
+      -1.26,
+      0.0,
+      -0.42
+    ],
+    "max": [
+      1.3,
+      1.16,
+      0.42
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.26,
+    0.0,
+    -0.42
+  ],
+  "aabb_max": [
+    1.3,
+    1.16,
+    0.42
+  ],
+  "size_m": [
+    2.56,
+    1.16,
+    0.84
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_display_counter_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_display_counter_vox.meta.json",
+  "display_name": "蜂蜜面包陈列柜台",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "display_counter_base",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "size": [
+        2.52,
+        0.76,
+        0.84
+      ],
+      "min": [
+        -1.26,
+        0.0,
+        -0.42
+      ],
+      "max": [
+        1.26,
+        0.76,
+        0.42
+      ]
+    },
+    {
+      "name": "display_glass_case",
+      "role": "solid",
+      "center": [
+        -0.32,
+        0.96,
+        0.02
+      ],
+      "size": [
+        1.72,
+        0.4,
+        0.64
+      ],
+      "min": [
+        -1.18,
+        0.76,
+        -0.3
+      ],
+      "max": [
+        0.54,
+        1.16,
+        0.34
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.0507
+}

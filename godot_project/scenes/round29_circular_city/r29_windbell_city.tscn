@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/round29_circular_city/r29_windbell_city_scene.gd" id="1_scene"]
+
+[node name="R29WindbellCity" type="Node3D"]
+script = ExtResource("1_scene")
+
+[node name="HeroCamera" type="Camera3D" parent="."]
+position = Vector3(0.0, 22.0, 32.0)
+fov = 48.0
+near = 0.45
+far = 1200.0
+current = true

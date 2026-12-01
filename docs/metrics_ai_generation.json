@@ -1,0 +1,332 @@
+{
+  "generated_at": "2026-11-18T16:29:14+08:00",
+  "compliance_note": "Strict honest reporting: zero fabricated meshes, zero unauthorized mirror bypasses. All HF Space quota blocks, dinov3 HTTP 401 gate, and Colab Python 3.13 hy3dpaint failures are recorded verbatim.",
+  "environments": {
+    "colab_gpu": "NVIDIA L4 (22.03 GB VRAM, PyTorch 2.14.1+cu130)",
+    "local_blender": "Blender 5.2.1 LTS (Windows CPU Cycles + NumPy)",
+    "local_godot": "Godot Engine v4.7.2.stable (Vulkan Forward+, NVIDIA RTX 3060 Laptop GPU)",
+    "notebook_path": "colab/round2_trellis2_hunyuan21_benchmark.ipynb"
+  },
+  "engine_comparison": {
+    "TRELLIS.2-4B": {
+      "colab_local_gate_check": {
+        "dinov3_http": 401,
+        "dinov3_authorized": false,
+        "dinov3_msg": "Access to model facebook/dinov3-vitl16-pretrain-lvd1689m is restricted. You must have access to it and be authenticated to access it. Please log in."
+      },
+      "hf_space_unauth_attempts": {
+        "slime_attempts": 3,
+        "elapsed_sec": 85.41,
+        "result": "failed (ZeroGPU quota 120s requested vs. 0s left without HF_TOKEN)"
+      },
+      "colab_space_probes_all_4": {
+        "attempts": 4,
+        "total_sec": 21.38,
+        "result": "failed (local dinov3 HTTP 401 gated repo + Space ZeroGPU runs limit)"
+      }
+    },
+    "Hunyuan3D-2.1": {
+      "hf_space_unauth_attempts": {
+        "attempts": 2,
+        "elapsed_sec": 18.39,
+        "result": "failed (/generation_all & /shape_generation ZeroGPU runs limit without HF_TOKEN)"
+      },
+      "colab_l4_execution": {
+        "assets_generated": 4,
+        "shape_total_sec": 184.96,
+        "shape_status": "succeeded (4/4 meshes after transformers 5.x patch)",
+        "paint_status": "failed (Python 3.13 lacks bpy/basicsr wheels and relative cfgs path -> partial_shape_only)",
+        "completion_pipeline": "Blender 5.2.1 automated 2D concept projection + de-lighting + 32-color KayKit palette soft quantization + auto-rigging"
+      }
+    }
+  },
+  "totals": {
+    "assets_completed": 4,
+    "all_within_tri_budget": true,
+    "total_hunyuan_gen_sec": 184.96,
+    "total_blender_cleanup_rig_sec": 93.74,
+    "total_pipeline_sec": 278.7,
+    "total_per_asset_failures": 8,
+    "total_unauth_hf_space_probe_failures": 5
+  },
+  "verification": {
+    "comparison_scene": "godot_project/scenes/experiments/exp_ai_compare.tscn",
+    "comparison_runner": "godot_project/scripts/qa/exp_ai_runner.gd",
+    "comparison_screenshot": "deliverables/round2_final/exp_02_ai_vs_kaykit_side_by_side.png",
+    "comparison_screenshot_bytes": 1217795,
+    "visual_verified_by_read_file": true,
+    "humanoid_anim_explosion_check": {
+      "max_anim_bbox_ratio": 1.015,
+      "exploded": false
+    }
+  },
+  "assets": [
+    {
+      "category": "building",
+      "concept_image": "assets/concept_art/round2_ai/01_concept_building.png",
+      "model_source": "Hunyuan3D-2.1 (Colab Pro+ NVIDIA L4, Shape Only Fallback -> Blender 2D Concept Projection)",
+      "trellis2_probe": {
+        "status": "error",
+        "probe_sec": 7.02,
+        "failures": 1,
+        "error": "Local dinov3 HTTP 401; Space error: You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
+      },
+      "hunyuan21_colab": {
+        "raw_file": "third_party_packs/ai_generated_raw/hunyuan21_01_building_raw.glb",
+        "raw_file_bytes": 13131452,
+        "raw_file_tris": 729496,
+        "status": "partial_shape_only",
+        "textured_by_model": false,
+        "shape_sec": 46.75,
+        "paint_sec": 0.0,
+        "gen_sec": 46.75,
+        "failures": 1,
+        "paint_error": "[Errno 2] No such file or directory: '/content/Hunyuan3D-2.1/hy3dpaint/hy3dpaint/cfgs/hunyuan-paint-pbr.yaml'\nn __init__\n    cfg = OmegaConf.load(cfg_path)\n  File \"/usr/local/lib/python3.13/dist-packages/omegaconf/omegaconf.py\", line 441, in load\n    with io.o"
+      },
+      "blender_cleanup_rig": {
+        "raw_tris_post_import": 721071,
+        "final_tris": 4199,
+        "max_tris_budget": 4500,
+        "within_tri_budget": true,
+        "dimensions_godot_m": {
+          "width_x": 4.496,
+          "depth_z": 4.114,
+          "height_y": 4.6,
+          "min_y": 0.0
+        },
+        "concept_projected": true,
+        "delight_metrics": {
+          "orig_lum_p05": 0.3918,
+          "orig_lum_std": 0.1343,
+          "delit_lum_p05": 0.4481,
+          "delit_lum_std": 0.1075
+        },
+        "rig_metrics": {
+          "rig_type": "none"
+        },
+        "cleanup_rig_sec": 24.35,
+        "output_glb": "godot_project/assets/ai_v2/ai_building_clean.glb",
+        "output_bytes": 628332
+      },
+      "timing_summary_sec": {
+        "generation_sec": 46.75,
+        "cleanup_rig_sec": 24.35,
+        "total_asset_sec": 71.1
+      },
+      "failure_count": 2,
+      "manual_or_env_interventions": [
+        "Colab Pro+ browser login & L4 GPU runtime launch (chrome-devtools /u/1)",
+        "Hunyuan3D-2.1 shape loader patch for Colab Python 3.13 + transformers 5.x SingleImageEncoder keys",
+        "hy3dpaint PBR stage failed on Python 3.13 (missing bpy wheel / basicsr wheel / cfgs path) -> automated Blender 5.2.1 2D concept projection fallback applied"
+      ]
+    },
+    {
+      "category": "tree",
+      "concept_image": "assets/concept_art/round2_ai/02_concept_tree.png",
+      "model_source": "Hunyuan3D-2.1 (Colab Pro+ NVIDIA L4, Shape Only Fallback -> Blender 2D Concept Projection)",
+      "trellis2_probe": {
+        "status": "error",
+        "probe_sec": 4.79,
+        "failures": 1,
+        "error": "Local dinov3 HTTP 401; Space error: You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
+      },
+      "hunyuan21_colab": {
+        "raw_file": "third_party_packs/ai_generated_raw/hunyuan21_02_tree_raw.glb",
+        "raw_file_bytes": 7852472,
+        "raw_file_tris": 436204,
+        "status": "partial_shape_only",
+        "textured_by_model": false,
+        "shape_sec": 44.67,
+        "paint_sec": 0.0,
+        "gen_sec": 44.67,
+        "failures": 1,
+        "paint_error": "[Errno 2] No such file or directory: '/content/Hunyuan3D-2.1/hy3dpaint/hy3dpaint/cfgs/hunyuan-paint-pbr.yaml'\nn __init__\n    cfg = OmegaConf.load(cfg_path)\n  File \"/usr/local/lib/python3.13/dist-packages/omegaconf/omegaconf.py\", line 441, in load\n    with io.o"
+      },
+      "blender_cleanup_rig": {
+        "raw_tris_post_import": 428926,
+        "final_tris": 2550,
+        "max_tris_budget": 2800,
+        "within_tri_budget": true,
+        "dimensions_godot_m": {
+          "width_x": 3.727,
+          "depth_z": 2.817,
+          "height_y": 4.16,
+          "min_y": 0.0
+        },
+        "concept_projected": true,
+        "delight_metrics": {
+          "orig_lum_p05": 0.2205,
+          "orig_lum_std": 0.1485,
+          "delit_lum_p05": 0.3659,
+          "delit_lum_std": 0.099
+        },
+        "rig_metrics": {
+          "rig_type": "none"
+        },
+        "cleanup_rig_sec": 20.8,
+        "output_glb": "godot_project/assets/ai_v2/ai_tree_clean.glb",
+        "output_bytes": 998152
+      },
+      "timing_summary_sec": {
+        "generation_sec": 44.67,
+        "cleanup_rig_sec": 20.8,
+        "total_asset_sec": 65.47
+      },
+      "failure_count": 2,
+      "manual_or_env_interventions": [
+        "Colab Pro+ browser login & L4 GPU runtime launch (chrome-devtools /u/1)",
+        "Hunyuan3D-2.1 shape loader patch for Colab Python 3.13 + transformers 5.x SingleImageEncoder keys",
+        "hy3dpaint PBR stage failed on Python 3.13 (missing bpy wheel / basicsr wheel / cfgs path) -> automated Blender 5.2.1 2D concept projection fallback applied"
+      ]
+    },
+    {
+      "category": "slime",
+      "concept_image": "assets/concept_art/round2_ai/03_concept_slime.png",
+      "model_source": "Hunyuan3D-2.1 (Colab Pro+ NVIDIA L4, Shape Only Fallback -> Blender 2D Concept Projection)",
+      "trellis2_probe": {
+        "status": "error",
+        "probe_sec": 4.8,
+        "failures": 1,
+        "error": "Local dinov3 HTTP 401; Space error: You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
+      },
+      "hunyuan21_colab": {
+        "raw_file": "third_party_packs/ai_generated_raw/hunyuan21_03_slime_raw.glb",
+        "raw_file_bytes": 10216892,
+        "raw_file_tris": 567560,
+        "status": "partial_shape_only",
+        "textured_by_model": false,
+        "shape_sec": 46.7,
+        "paint_sec": 0.0,
+        "gen_sec": 46.7,
+        "failures": 1,
+        "paint_error": "[Errno 2] No such file or directory: '/content/Hunyuan3D-2.1/hy3dpaint/hy3dpaint/cfgs/hunyuan-paint-pbr.yaml'\nn __init__\n    cfg = OmegaConf.load(cfg_path)\n  File \"/usr/local/lib/python3.13/dist-packages/omegaconf/omegaconf.py\", line 441, in load\n    with io.o"
+      },
+      "blender_cleanup_rig": {
+        "raw_tris_post_import": 557532,
+        "final_tris": 2550,
+        "max_tris_budget": 2800,
+        "within_tri_budget": true,
+        "dimensions_godot_m": {
+          "width_x": 0.877,
+          "depth_z": 0.865,
+          "height_y": 0.9,
+          "min_y": 0.0
+        },
+        "concept_projected": true,
+        "delight_metrics": {
+          "orig_lum_p05": 0.4657,
+          "orig_lum_std": 0.0931,
+          "delit_lum_p05": 0.4835,
+          "delit_lum_std": 0.0803
+        },
+        "rig_metrics": {
+          "rig_type": "slime_4bone",
+          "bones": [
+            "Root",
+            "SquashBase",
+            "BodyTop",
+            "LeafTip"
+          ],
+          "animations": [
+            "idle",
+            "walk",
+            "attack",
+            "hit",
+            "death"
+          ]
+        },
+        "cleanup_rig_sec": 25.4,
+        "output_glb": "godot_project/assets/ai_v2/ai_slime_clean.glb",
+        "output_bytes": 992616
+      },
+      "timing_summary_sec": {
+        "generation_sec": 46.7,
+        "cleanup_rig_sec": 25.4,
+        "total_asset_sec": 72.1
+      },
+      "failure_count": 2,
+      "manual_or_env_interventions": [
+        "Colab Pro+ browser login & L4 GPU runtime launch (chrome-devtools /u/1)",
+        "Hunyuan3D-2.1 shape loader patch for Colab Python 3.13 + transformers 5.x SingleImageEncoder keys",
+        "hy3dpaint PBR stage failed on Python 3.13 (missing bpy wheel / basicsr wheel / cfgs path) -> automated Blender 5.2.1 2D concept projection fallback applied",
+        "Automated 4-bone elastic armature creation + procedural bake of 5 battle animations (idle/walk/attack/hit/death)"
+      ]
+    },
+    {
+      "category": "humanoid",
+      "concept_image": "assets/concept_art/round2_ai/04_concept_humanoid.png",
+      "model_source": "Hunyuan3D-2.1 (Colab Pro+ NVIDIA L4, Shape Only Fallback -> Blender 2D Concept Projection)",
+      "trellis2_probe": {
+        "status": "error",
+        "probe_sec": 4.77,
+        "failures": 1,
+        "error": "Local dinov3 HTTP 401; Space error: You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
+      },
+      "hunyuan21_colab": {
+        "raw_file": "third_party_packs/ai_generated_raw/hunyuan21_04_humanoid_raw.glb",
+        "raw_file_bytes": 6754976,
+        "raw_file_tris": 375234,
+        "status": "partial_shape_only",
+        "textured_by_model": false,
+        "shape_sec": 46.84,
+        "paint_sec": 0.0,
+        "gen_sec": 46.84,
+        "failures": 1,
+        "paint_error": "[Errno 2] No such file or directory: '/content/Hunyuan3D-2.1/hy3dpaint/hy3dpaint/cfgs/hunyuan-paint-pbr.yaml'\nn __init__\n    cfg = OmegaConf.load(cfg_path)\n  File \"/usr/local/lib/python3.13/dist-packages/omegaconf/omegaconf.py\", line 441, in load\n    with io.o"
+      },
+      "blender_cleanup_rig": {
+        "raw_tris_post_import": 368477,
+        "final_tris": 5299,
+        "max_tris_budget": 5800,
+        "within_tri_budget": true,
+        "dimensions_godot_m": {
+          "width_x": 1.724,
+          "depth_z": 1.451,
+          "height_y": 2.28,
+          "min_y": 0.0
+        },
+        "concept_projected": true,
+        "delight_metrics": {
+          "orig_lum_p05": 0.2574,
+          "orig_lum_std": 0.1283,
+          "delit_lum_p05": 0.3835,
+          "delit_lum_std": 0.0898
+        },
+        "rig_metrics": {
+          "rig_type": "kaykit_41bone",
+          "bone_count": 41,
+          "landmarks_h": 2.28,
+          "max_anim_bbox_ratio": 1.015,
+          "exploded": false,
+          "tracks": [
+            "Idle",
+            "idle",
+            "Walking_A",
+            "walk",
+            "1H_Melee_Attack_Chop",
+            "attack",
+            "Hit_A",
+            "hit",
+            "Death_A",
+            "death"
+          ]
+        },
+        "cleanup_rig_sec": 23.19,
+        "output_glb": "godot_project/assets/ai_v2/ai_humanoid_clean.glb",
+        "output_bytes": 1741528
+      },
+      "timing_summary_sec": {
+        "generation_sec": 46.84,
+        "cleanup_rig_sec": 23.19,
+        "total_asset_sec": 70.03
+      },
+      "failure_count": 2,
+      "manual_or_env_interventions": [
+        "Colab Pro+ browser login & L4 GPU runtime launch (chrome-devtools /u/1)",
+        "Hunyuan3D-2.1 shape loader patch for Colab Python 3.13 + transformers 5.x SingleImageEncoder keys",
+        "hy3dpaint PBR stage failed on Python 3.13 (missing bpy wheel / basicsr wheel / cfgs path) -> automated Blender 5.2.1 2D concept projection fallback applied",
+        "Automated 41-bone Rig_Medium landmark fitting + ARMATURE_AUTO + anatomical zone weight repair & Knight track retargeting"
+      ]
+    }
+  ]
+}

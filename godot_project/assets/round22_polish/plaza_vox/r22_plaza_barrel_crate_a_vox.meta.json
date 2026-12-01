@@ -1,0 +1,71 @@
+{
+  "id": "r22_plaza_barrel_crate_a",
+  "glb_file": "r22_plaza_barrel_crate_a_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    42,
+    24,
+    42
+  ],
+  "voxel_count": 10353,
+  "quad_count": 4385,
+  "used_palette_indices": [
+    1,
+    2,
+    3,
+    17,
+    18,
+    19,
+    20,
+    26,
+    27,
+    28,
+    31,
+    33,
+    34,
+    35,
+    36,
+    38,
+    39,
+    51,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 17540,
+    "triangles": 8770,
+    "min": [
+      -0.76,
+      0.0,
+      -0.8
+    ],
+    "max": [
+      0.8,
+      0.92,
+      0.76
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.76,
+    0.0,
+    -0.8
+  ],
+  "aabb_max": [
+    0.8,
+    0.92,
+    0.76
+  ],
+  "size_m": [
+    1.56,
+    0.92,
+    1.56
+  ],
+  "group": "plaza",
+  "zh_name": "酒桶果箱面粉袋堆叠组",
+  "repair_note": "handcrafted_0.04m_open_slatted_crates_barrels_sacks",
+  "target_size_m": [
+    1.68,
+    0.96,
+    1.68
+  ]
+}

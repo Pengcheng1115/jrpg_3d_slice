@@ -1,0 +1,67 @@
+{
+  "id": "wheat_field_vox",
+  "glb_file": "wheat_field_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    60,
+    18,
+    60
+  ],
+  "voxel_count": 16765,
+  "quad_count": 11994,
+  "used_palette_indices": [
+    12,
+    26,
+    28,
+    29,
+    30,
+    35,
+    37,
+    38,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 47976,
+    "triangles": 23988,
+    "min": [
+      -1.2,
+      0.0,
+      -1.2
+    ],
+    "max": [
+      1.2,
+      0.72,
+      1.2
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.2,
+    0.0,
+    -1.2
+  ],
+  "aabb_max": [
+    1.2,
+    0.72,
+    1.2
+  ],
+  "size_m": [
+    2.4,
+    0.72,
+    2.4
+  ],
+  "category": "props",
+  "glb_path": "res://assets/voxel_r11/props/wheat_field_vox.glb",
+  "meta_path": "res://assets/voxel_r11/props/wheat_field_vox.meta.json",
+  "display_name": "城北金黄体素麦田块",
+  "tile_size_m": [
+    2.4,
+    2.4
+  ],
+  "seamless_tiling": true,
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [],
+  "max_srgb": 230,
+  "build_time_s": 0.1416
+}

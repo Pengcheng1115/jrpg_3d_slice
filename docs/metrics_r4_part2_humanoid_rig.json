@@ -1,0 +1,1100 @@
+{
+  "module": "rig-delight-r4",
+  "section": "Round 4 Part 2: Humanoid Characters & Skeletons Delighting + 41-Bone KayKit Rigging",
+  "passed": true,
+  "batch_elapsed_sec": 93.23,
+  "shadow_lift_cli_arg": 0.0,
+  "blender_2d_projection_used": false,
+  "pending_colab_v2_refresh": [],
+  "skin_palette_srgb": {
+    "SKIN_BASE": {
+      "hex": "#F6D5BC",
+      "srgb": [
+        246,
+        213,
+        188
+      ]
+    },
+    "SKIN_WARM": {
+      "hex": "#ECC0A3",
+      "srgb": [
+        236,
+        192,
+        163
+      ]
+    },
+    "SKIN_MIN": {
+      "hex": "#DFB193",
+      "srgb": [
+        223,
+        177,
+        147
+      ]
+    }
+  },
+  "skeleton_bone_palette_srgb": {
+    "BONE_BASE": {
+      "hex": "#EFE9DB",
+      "srgb": [
+        239,
+        233,
+        218
+      ]
+    },
+    "BONE_MIN": {
+      "hex": "#CFC6B2",
+      "srgb": [
+        207,
+        198,
+        178
+      ]
+    }
+  },
+  "characters": {
+    "lina": {
+      "char_id": "lina",
+      "category": "character",
+      "passed": true,
+      "height_m": 2.28,
+      "town_scale_074_height_m": 1.6872,
+      "raw_input_glb": "third_party_packs/round4_ai_raw/hunyuan21_lina_2048_raw.glb",
+      "output_glb": "godot_project/assets/chars_v3/v3_lina_ai.glb",
+      "shadow_lift_cli_arg": 0.0,
+      "blender_2d_projection_used": false,
+      "elapsed_sec": 51.96,
+      "weapons_mounted": [
+        {
+          "name": "Lina_Staff",
+          "bone": "handslot.r",
+          "scale": 0.76,
+          "kind": "staff"
+        }
+      ],
+      "orientation_diagnostics": {
+        "span_x_raw": 1.3608,
+        "span_y_raw": 0.7338,
+        "foot_neg_y": 0.2892,
+        "foot_pos_y": 0.1294,
+        "face_neg_y": 0.3669,
+        "face_pos_y": 0.3532,
+        "chosen_yaw_deg": 0.0
+      },
+      "texture_info": {
+        "native_image_width": 2048,
+        "native_image_height": 2048,
+        "is_2048x2048": true,
+        "uv_layer_count": 1,
+        "shadow_lifted": false,
+        "round4_retinex_delighted": true,
+        "rasterize_sec": 1.46,
+        "delight_sec": 40.55
+      },
+      "delight_stats": {
+        "mode": "human_skin",
+        "target_tone_hex": "#F6D5BC",
+        "uv_covered_pixels": 2477153,
+        "uv_coverage_pct": 59.06,
+        "sigma_skin_px": 36.0,
+        "feather_px": 3.0,
+        "uv_dilation_px": 16,
+        "mask_counts": {
+          "face_neck_skin_px": 69243,
+          "hand_skin_px": 86355,
+          "protected_total_px": 13103,
+          "other_hair_cloth_armor_px": 2308452
+        },
+        "protected_features_max_delta": 0.0,
+        "face_skin_before_srgb_mean": [
+          176.0,
+          129.3,
+          100.1
+        ],
+        "face_skin_before_srgb_p10": [
+          142.0,
+          95.0,
+          69.0
+        ],
+        "face_skin_after_srgb_mean": [
+          243.5,
+          209.0,
+          183.4
+        ],
+        "face_skin_after_srgb_median": [
+          245.3,
+          210.9,
+          184.9
+        ],
+        "face_skin_after_srgb_p05": [
+          231.2,
+          195.9,
+          169.6
+        ],
+        "hand_skin_after_srgb_mean": [
+          243.5,
+          208.5,
+          182.8
+        ]
+      },
+      "raw_body_tris": 17200,
+      "final_body_tris": 17200,
+      "weapon_tris": 440,
+      "total_tris": 17640,
+      "rig_metrics": {
+        "bone_count": 41,
+        "landmarks_m": {
+          "height": 2.28,
+          "neck_z": 1.393,
+          "shoulder_z": 1.2448,
+          "crotch_z": 0.6384,
+          "skirt_z": 0.456,
+          "leg_x": 0.2034,
+          "hand_r": [
+            -0.5103,
+            -0.0594,
+            0.6444
+          ],
+          "hand_l": [
+            0.5087,
+            -0.055,
+            0.6427
+          ]
+        },
+        "weight_stats": {
+          "total_verts": 8584,
+          "head_locked_verts": 3653,
+          "zone_repaired_verts": 344,
+          "zero_weight_verts": 0
+        },
+        "max_anim_bbox_ratio": 1.0162,
+        "max_anim_bbox_with_sword_ratio": 1.0162,
+        "exploded": false,
+        "tracks": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ]
+      },
+      "glb_audit": {
+        "file": "godot_project/assets/chars_v3/v3_lina_ai.glb",
+        "file_bytes": 4872944,
+        "total_tris": 17640,
+        "within_tri_budget_15k_20k": true,
+        "bones": 41,
+        "animations": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ],
+        "missing_required_anims": [],
+        "embedded_images": [
+          {
+            "name": "Lina_AI_Albedo_Native",
+            "width": 2048,
+            "height": 2048
+          },
+          {
+            "name": "mage_texture",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "has_2048x2048_embedded": true,
+        "external_uris": [],
+        "body_bbox_godot_m": [
+          1.5557,
+          2.28,
+          0.8389
+        ],
+        "body_min_y_godot_m": 0
+      }
+    },
+    "baron": {
+      "char_id": "baron",
+      "category": "character",
+      "passed": true,
+      "height_m": 2.45,
+      "town_scale_074_height_m": 1.813,
+      "raw_input_glb": "third_party_packs/round4_ai_raw/hunyuan21_baron_2048_raw.glb",
+      "output_glb": "godot_project/assets/chars_v3/v3_baron_ai.glb",
+      "shadow_lift_cli_arg": 0.0,
+      "blender_2d_projection_used": false,
+      "elapsed_sec": 54.83,
+      "weapons_mounted": [
+        {
+          "name": "Baron_1H_Axe",
+          "bone": "handslot.r",
+          "scale": 0.84,
+          "kind": "1h_axe"
+        },
+        {
+          "name": "Baron_Round_Shield",
+          "bone": "handslot.l",
+          "scale": 0.85,
+          "kind": "shield"
+        }
+      ],
+      "orientation_diagnostics": {
+        "span_x_raw": 1.6587,
+        "span_y_raw": 0.6878,
+        "foot_neg_y": 0.2949,
+        "foot_pos_y": 0.2248,
+        "face_neg_y": 0.33,
+        "face_pos_y": 0.2943,
+        "chosen_yaw_deg": 0.0
+      },
+      "texture_info": {
+        "native_image_width": 2048,
+        "native_image_height": 2048,
+        "is_2048x2048": true,
+        "uv_layer_count": 1,
+        "shadow_lifted": false,
+        "round4_retinex_delighted": true,
+        "rasterize_sec": 1.37,
+        "delight_sec": 43.08
+      },
+      "delight_stats": {
+        "mode": "human_skin",
+        "target_tone_hex": "#F6D5BC",
+        "uv_covered_pixels": 2481551,
+        "uv_coverage_pct": 59.16,
+        "sigma_skin_px": 36.0,
+        "feather_px": 3.0,
+        "uv_dilation_px": 16,
+        "mask_counts": {
+          "face_neck_skin_px": 25816,
+          "hand_skin_px": 0,
+          "protected_total_px": 6820,
+          "other_hair_cloth_armor_px": 2448915
+        },
+        "protected_features_max_delta": 0.0,
+        "face_skin_before_srgb_mean": [
+          187.2,
+          122.0,
+          65.6
+        ],
+        "face_skin_before_srgb_p10": [
+          126.0,
+          94.0,
+          28.0
+        ],
+        "face_skin_after_srgb_mean": [
+          239.8,
+          203.3,
+          175.6
+        ],
+        "face_skin_after_srgb_median": [
+          244.4,
+          207.2,
+          176.6
+        ],
+        "face_skin_after_srgb_p05": [
+          207.6,
+          167.9,
+          132.4
+        ],
+        "hand_skin_after_srgb_mean": []
+      },
+      "raw_body_tris": 17200,
+      "final_body_tris": 17200,
+      "weapon_tris": 558,
+      "total_tris": 17758,
+      "rig_metrics": {
+        "bone_count": 41,
+        "landmarks_m": {
+          "height": 2.45,
+          "neck_z": 1.6423,
+          "shoulder_z": 1.4831,
+          "crotch_z": 0.686,
+          "skirt_z": 0.49,
+          "leg_x": 0.2841,
+          "hand_r": [
+            -0.8921,
+            -0.029,
+            0.7944
+          ],
+          "hand_l": [
+            0.8877,
+            -0.0225,
+            0.8004
+          ]
+        },
+        "weight_stats": {
+          "total_verts": 8570,
+          "head_locked_verts": 1317,
+          "zone_repaired_verts": 41,
+          "zero_weight_verts": 0
+        },
+        "max_anim_bbox_ratio": 1.0077,
+        "max_anim_bbox_with_sword_ratio": 1.0077,
+        "exploded": false,
+        "tracks": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ]
+      },
+      "glb_audit": {
+        "file": "godot_project/assets/chars_v3/v3_baron_ai.glb",
+        "file_bytes": 5365272,
+        "total_tris": 17758,
+        "within_tri_budget_15k_20k": true,
+        "bones": 41,
+        "animations": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ],
+        "missing_required_anims": [],
+        "embedded_images": [
+          {
+            "name": "barbarian_texture",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "Baron_AI_Albedo_Native",
+            "width": 2048,
+            "height": 2048
+          },
+          {
+            "name": "knight_texture",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "has_2048x2048_embedded": true,
+        "external_uris": [],
+        "body_bbox_godot_m": [
+          2.0373,
+          2.45,
+          0.8448
+        ],
+        "body_min_y_godot_m": 0
+      }
+    },
+    "morris": {
+      "char_id": "morris",
+      "category": "character",
+      "passed": true,
+      "height_m": 2.32,
+      "town_scale_074_height_m": 1.7168,
+      "raw_input_glb": "third_party_packs/round4_ai_raw/hunyuan21_morris_2048_raw.glb",
+      "output_glb": "godot_project/assets/chars_v3/v3_morris_ai.glb",
+      "shadow_lift_cli_arg": 0.0,
+      "blender_2d_projection_used": false,
+      "elapsed_sec": 48.39,
+      "weapons_mounted": [],
+      "orientation_diagnostics": {
+        "span_x_raw": 1.3458,
+        "span_y_raw": 0.7139,
+        "foot_neg_y": 0.3365,
+        "foot_pos_y": 0.0721,
+        "face_neg_y": 0.3569,
+        "face_pos_y": 0.3569,
+        "chosen_yaw_deg": 0.0
+      },
+      "texture_info": {
+        "native_image_width": 2048,
+        "native_image_height": 2048,
+        "is_2048x2048": true,
+        "uv_layer_count": 1,
+        "shadow_lifted": false,
+        "round4_retinex_delighted": true,
+        "rasterize_sec": 2.23,
+        "delight_sec": 36.11
+      },
+      "delight_stats": {
+        "mode": "human_skin",
+        "target_tone_hex": "#F6D5BC",
+        "uv_covered_pixels": 2368368,
+        "uv_coverage_pct": 56.47,
+        "sigma_skin_px": 36.0,
+        "feather_px": 3.0,
+        "uv_dilation_px": 16,
+        "mask_counts": {
+          "face_neck_skin_px": 111785,
+          "hand_skin_px": 103881,
+          "protected_total_px": 6739,
+          "other_hair_cloth_armor_px": 2145963
+        },
+        "protected_features_max_delta": 0.0,
+        "face_skin_before_srgb_mean": [
+          194.1,
+          121.2,
+          67.0
+        ],
+        "face_skin_before_srgb_p10": [
+          170.0,
+          98.0,
+          44.0
+        ],
+        "face_skin_after_srgb_mean": [
+          244.5,
+          209.4,
+          182.8
+        ],
+        "face_skin_after_srgb_median": [
+          247.1,
+          212.1,
+          184.5
+        ],
+        "face_skin_after_srgb_p05": [
+          231.2,
+          198.4,
+          173.7
+        ],
+        "hand_skin_after_srgb_mean": [
+          244.2,
+          209.2,
+          182.9
+        ]
+      },
+      "raw_body_tris": 17200,
+      "final_body_tris": 17200,
+      "weapon_tris": 0,
+      "total_tris": 17200,
+      "rig_metrics": {
+        "bone_count": 41,
+        "landmarks_m": {
+          "height": 2.32,
+          "neck_z": 1.4674,
+          "shoulder_z": 1.3166,
+          "crotch_z": 0.6496,
+          "skirt_z": 0.464,
+          "leg_x": 0.2066,
+          "hand_r": [
+            -0.5693,
+            -0.1094,
+            0.7193
+          ],
+          "hand_l": [
+            0.5688,
+            -0.1029,
+            0.7154
+          ]
+        },
+        "weight_stats": {
+          "total_verts": 8575,
+          "head_locked_verts": 2591,
+          "zone_repaired_verts": 38,
+          "zero_weight_verts": 0
+        },
+        "max_anim_bbox_ratio": 1.0111,
+        "max_anim_bbox_with_sword_ratio": 1.0111,
+        "exploded": false,
+        "tracks": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ]
+      },
+      "glb_audit": {
+        "file": "godot_project/assets/chars_v3/v3_morris_ai.glb",
+        "file_bytes": 4712912,
+        "total_tris": 17200,
+        "within_tri_budget_15k_20k": true,
+        "bones": 41,
+        "animations": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ],
+        "missing_required_anims": [],
+        "embedded_images": [
+          {
+            "name": "Morris_AI_Albedo_Native",
+            "width": 2048,
+            "height": 2048
+          }
+        ],
+        "has_2048x2048_embedded": true,
+        "external_uris": [],
+        "body_bbox_godot_m": [
+          1.5654,
+          2.32,
+          0.8304
+        ],
+        "body_min_y_godot_m": 0
+      }
+    },
+    "mia": {
+      "char_id": "mia",
+      "category": "character",
+      "passed": true,
+      "height_m": 2.25,
+      "town_scale_074_height_m": 1.665,
+      "raw_input_glb": "third_party_packs/round4_ai_raw/hunyuan21_mia_2048_raw.glb",
+      "output_glb": "godot_project/assets/chars_v3/v3_mia_ai.glb",
+      "shadow_lift_cli_arg": 0.0,
+      "blender_2d_projection_used": false,
+      "elapsed_sec": 49.49,
+      "weapons_mounted": [],
+      "orientation_diagnostics": {
+        "span_x_raw": 1.1964,
+        "span_y_raw": 0.7122,
+        "foot_neg_y": 0.2446,
+        "foot_pos_y": 0.1083,
+        "face_neg_y": 0.3561,
+        "face_pos_y": 0.3214,
+        "chosen_yaw_deg": 0.0
+      },
+      "texture_info": {
+        "native_image_width": 2048,
+        "native_image_height": 2048,
+        "is_2048x2048": true,
+        "uv_layer_count": 1,
+        "shadow_lifted": false,
+        "round4_retinex_delighted": true,
+        "rasterize_sec": 2.38,
+        "delight_sec": 37.57
+      },
+      "delight_stats": {
+        "mode": "human_skin",
+        "target_tone_hex": "#F6D5BC",
+        "uv_covered_pixels": 2473756,
+        "uv_coverage_pct": 58.98,
+        "sigma_skin_px": 36.0,
+        "feather_px": 3.0,
+        "uv_dilation_px": 16,
+        "mask_counts": {
+          "face_neck_skin_px": 106875,
+          "hand_skin_px": 162831,
+          "protected_total_px": 9439,
+          "other_hair_cloth_armor_px": 2194611
+        },
+        "protected_features_max_delta": 0.0,
+        "face_skin_before_srgb_mean": [
+          182.7,
+          138.3,
+          110.6
+        ],
+        "face_skin_before_srgb_p10": [
+          157.0,
+          114.0,
+          91.0
+        ],
+        "face_skin_after_srgb_mean": [
+          243.5,
+          209.3,
+          183.7
+        ],
+        "face_skin_after_srgb_median": [
+          245.0,
+          210.8,
+          185.4
+        ],
+        "face_skin_after_srgb_p05": [
+          233.6,
+          199.4,
+          172.7
+        ],
+        "hand_skin_after_srgb_mean": [
+          244.5,
+          209.7,
+          183.9
+        ]
+      },
+      "raw_body_tris": 17200,
+      "final_body_tris": 17200,
+      "weapon_tris": 0,
+      "total_tris": 17200,
+      "rig_metrics": {
+        "bone_count": 41,
+        "landmarks_m": {
+          "height": 2.25,
+          "neck_z": 1.4006,
+          "shoulder_z": 1.2544,
+          "crotch_z": 0.63,
+          "skirt_z": 0.45,
+          "leg_x": 0.1924,
+          "hand_r": [
+            -0.5301,
+            -0.0524,
+            0.7883
+          ],
+          "hand_l": [
+            0.5187,
+            -0.0527,
+            0.78
+          ]
+        },
+        "weight_stats": {
+          "total_verts": 8602,
+          "head_locked_verts": 3489,
+          "zone_repaired_verts": 19,
+          "zero_weight_verts": 0
+        },
+        "max_anim_bbox_ratio": 1.0037,
+        "max_anim_bbox_with_sword_ratio": 1.0037,
+        "exploded": false,
+        "tracks": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ]
+      },
+      "glb_audit": {
+        "file": "godot_project/assets/chars_v3/v3_mia_ai.glb",
+        "file_bytes": 4917644,
+        "total_tris": 17200,
+        "within_tri_budget_15k_20k": true,
+        "bones": 41,
+        "animations": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ],
+        "missing_required_anims": [],
+        "embedded_images": [
+          {
+            "name": "Mia_AI_Albedo_Native",
+            "width": 2048,
+            "height": 2048
+          }
+        ],
+        "has_2048x2048_embedded": true,
+        "external_uris": [],
+        "body_bbox_godot_m": [
+          1.3496,
+          2.25,
+          0.8034
+        ],
+        "body_min_y_godot_m": 0
+      }
+    },
+    "skeleton_warrior": {
+      "char_id": "skeleton_warrior",
+      "category": "monster",
+      "passed": true,
+      "height_m": 2.38,
+      "town_scale_074_height_m": 1.7612,
+      "raw_input_glb": "third_party_packs/round4_ai_raw/hunyuan21_skeleton_warrior_2048_raw.glb",
+      "output_glb": "godot_project/assets/monsters_v3/v3_skeleton_warrior_ai.glb",
+      "shadow_lift_cli_arg": 0.0,
+      "blender_2d_projection_used": false,
+      "elapsed_sec": 44.94,
+      "weapons_mounted": [
+        {
+          "name": "Skeleton_Blade",
+          "bone": "handslot.r",
+          "scale": 0.82,
+          "kind": "1h_axe"
+        },
+        {
+          "name": "Skeleton_Round_Shield",
+          "bone": "handslot.l",
+          "scale": 0.88,
+          "kind": "shield"
+        }
+      ],
+      "orientation_diagnostics": {
+        "span_x_raw": 1.3555,
+        "span_y_raw": 0.7102,
+        "foot_neg_y": 0.2022,
+        "foot_pos_y": 0.1447,
+        "face_neg_y": 0.3551,
+        "face_pos_y": 0.3393,
+        "chosen_yaw_deg": 0.0
+      },
+      "texture_info": {
+        "native_image_width": 2048,
+        "native_image_height": 2048,
+        "is_2048x2048": true,
+        "uv_layer_count": 1,
+        "shadow_lifted": false,
+        "round4_retinex_delighted": true,
+        "rasterize_sec": 1.44,
+        "delight_sec": 33.96
+      },
+      "delight_stats": {
+        "mode": "skeleton_bone",
+        "target_tone_hex": "#EFE9DB",
+        "uv_covered_pixels": 2387328,
+        "uv_coverage_pct": 56.92,
+        "sigma_px": 32.0,
+        "feather_px": 3.0,
+        "uv_dilation_px": 16,
+        "mask_counts": {
+          "bone_px": 973528,
+          "protected_total_px": 130946,
+          "other_cloth_armor_px": 1227244
+        },
+        "protected_features_max_delta": 0.0,
+        "face_skin_before_srgb_mean": [
+          160.0,
+          149.3,
+          133.3
+        ],
+        "face_skin_after_srgb_mean": [
+          234.3,
+          227.9,
+          213.6
+        ],
+        "face_skin_after_srgb_median": [
+          238.4,
+          232.5,
+          218.3
+        ],
+        "face_skin_after_srgb_p05": [
+          204.9,
+          196.6,
+          181.5
+        ],
+        "neck_skin_after_srgb_mean": [],
+        "hand_skin_after_srgb_mean": []
+      },
+      "raw_body_tris": 17200,
+      "final_body_tris": 17200,
+      "weapon_tris": 957,
+      "total_tris": 18157,
+      "rig_metrics": {
+        "bone_count": 41,
+        "landmarks_m": {
+          "height": 2.38,
+          "neck_z": 1.555,
+          "shoulder_z": 1.4003,
+          "crotch_z": 0.6664,
+          "skirt_z": 0.5474,
+          "leg_x": 0.2041,
+          "hand_r": [
+            -0.7019,
+            0.0241,
+            0.8114
+          ],
+          "hand_l": [
+            0.7068,
+            0.0248,
+            0.8057
+          ]
+        },
+        "weight_stats": {
+          "total_verts": 8534,
+          "head_locked_verts": 2117,
+          "zone_repaired_verts": 47,
+          "zero_weight_verts": 0
+        },
+        "max_anim_bbox_ratio": 1.0,
+        "max_anim_bbox_with_sword_ratio": 1.0061,
+        "exploded": false,
+        "tracks": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ]
+      },
+      "glb_audit": {
+        "file": "godot_project/assets/monsters_v3/v3_skeleton_warrior_ai.glb",
+        "file_bytes": 5965924,
+        "total_tris": 18157,
+        "within_tri_budget_15k_20k": true,
+        "bones": 41,
+        "animations": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ],
+        "missing_required_anims": [],
+        "embedded_images": [
+          {
+            "name": "skeleton_texture",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "SkeletonWarrior_AI_Albedo_Native",
+            "width": 2048,
+            "height": 2048
+          }
+        ],
+        "has_2048x2048_embedded": true,
+        "external_uris": [],
+        "body_bbox_godot_m": [
+          1.6181,
+          2.38,
+          0.8477
+        ],
+        "body_min_y_godot_m": 0
+      }
+    },
+    "skeleton_mage": {
+      "char_id": "skeleton_mage",
+      "category": "monster",
+      "passed": true,
+      "height_m": 2.42,
+      "town_scale_074_height_m": 1.7908,
+      "raw_input_glb": "third_party_packs/round4_ai_raw/hunyuan21_skeleton_mage_2048_raw.glb",
+      "output_glb": "godot_project/assets/monsters_v3/v3_skeleton_mage_ai.glb",
+      "shadow_lift_cli_arg": 0.0,
+      "blender_2d_projection_used": false,
+      "elapsed_sec": 47.01,
+      "weapons_mounted": [
+        {
+          "name": "Skeleton_Staff",
+          "bone": "handslot.r",
+          "scale": 0.76,
+          "kind": "staff"
+        }
+      ],
+      "orientation_diagnostics": {
+        "span_x_raw": 1.3198,
+        "span_y_raw": 1.1825,
+        "foot_neg_y": 0.4617,
+        "foot_pos_y": 0.1068,
+        "face_neg_y": 0.5913,
+        "face_pos_y": 0.5913,
+        "chosen_yaw_deg": 0.0
+      },
+      "texture_info": {
+        "native_image_width": 2048,
+        "native_image_height": 2048,
+        "is_2048x2048": true,
+        "uv_layer_count": 1,
+        "shadow_lifted": false,
+        "round4_retinex_delighted": true,
+        "rasterize_sec": 2.09,
+        "delight_sec": 34.67
+      },
+      "delight_stats": {
+        "mode": "skeleton_bone",
+        "target_tone_hex": "#EFE9DB",
+        "uv_covered_pixels": 2515815,
+        "uv_coverage_pct": 59.98,
+        "sigma_px": 32.0,
+        "feather_px": 3.0,
+        "uv_dilation_px": 16,
+        "mask_counts": {
+          "bone_px": 599803,
+          "protected_total_px": 86208,
+          "other_cloth_armor_px": 1721661
+        },
+        "protected_features_max_delta": 0.0,
+        "face_skin_before_srgb_mean": [
+          176.4,
+          162.2,
+          141.4
+        ],
+        "face_skin_after_srgb_mean": [
+          235.4,
+          228.9,
+          214.4
+        ],
+        "face_skin_after_srgb_median": [
+          239.3,
+          233.3,
+          218.9
+        ],
+        "face_skin_after_srgb_p05": [
+          210.0,
+          202.3,
+          188.0
+        ],
+        "neck_skin_after_srgb_mean": [],
+        "hand_skin_after_srgb_mean": []
+      },
+      "raw_body_tris": 17200,
+      "final_body_tris": 17200,
+      "weapon_tris": 1519,
+      "total_tris": 18719,
+      "rig_metrics": {
+        "bone_count": 41,
+        "landmarks_m": {
+          "height": 2.42,
+          "neck_z": 1.4581,
+          "shoulder_z": 1.3008,
+          "crotch_z": 0.6776,
+          "skirt_z": 0.484,
+          "leg_x": 0.2066,
+          "hand_r": [
+            -0.5727,
+            0.05,
+            0.6881
+          ],
+          "hand_l": [
+            0.559,
+            0.0453,
+            0.6807
+          ]
+        },
+        "weight_stats": {
+          "total_verts": 8525,
+          "head_locked_verts": 2298,
+          "zone_repaired_verts": 447,
+          "zero_weight_verts": 0
+        },
+        "max_anim_bbox_ratio": 1.0384,
+        "max_anim_bbox_with_sword_ratio": 1.0384,
+        "exploded": false,
+        "tracks": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ]
+      },
+      "glb_audit": {
+        "file": "godot_project/assets/monsters_v3/v3_skeleton_mage_ai.glb",
+        "file_bytes": 5384200,
+        "total_tris": 18719,
+        "within_tri_budget_15k_20k": true,
+        "bones": 41,
+        "animations": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ],
+        "missing_required_anims": [],
+        "embedded_images": [
+          {
+            "name": "skeleton_texture",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "SkeletonMage_AI_Albedo_Native",
+            "width": 2048,
+            "height": 2048
+          }
+        ],
+        "has_2048x2048_embedded": true,
+        "external_uris": [],
+        "body_bbox_godot_m": [
+          1.6042,
+          2.42,
+          1.4374
+        ],
+        "body_min_y_godot_m": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "b_house_02_r23_wall_2f_stub",
+  "glb_file": "wall_2f_stub.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    224,
+    220,
+    198
+  ],
+  "voxel_count": 34264,
+  "quad_count": 776,
+  "used_palette_indices": [
+    9,
+    18,
+    28,
+    29
+  ],
+  "mesh_stats": {
+    "vertices": 3104,
+    "triangles": 1552,
+    "min": [
+      -3.6,
+      3.08,
+      -3.08
+    ],
+    "max": [
+      3.68,
+      3.4,
+      2.96
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -3.6,
+    3.08,
+    -3.08
+  ],
+  "aabb_max": [
+    3.68,
+    3.4,
+    2.96
+  ],
+  "size_m": [
+    7.28,
+    0.32,
+    6.04
+  ],
+  "building_id": "plaza_house_02",
+  "part_name": "wall_2f_stub"
+}

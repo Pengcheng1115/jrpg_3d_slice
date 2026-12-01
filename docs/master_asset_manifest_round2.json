@@ -1,0 +1,751 @@
+{
+  "generated_at": "2026-11-18T16:45:13+08:00",
+  "project": "jrpg_3d_slice (Round 2 Phase 2)",
+  "policy": "100% Free / CC0 / Open-Source (Zero Paid Packs Purchased)",
+  "summary": {
+    "kaykit_free_packs": 27,
+    "tinytreats_free_packs": 9,
+    "quaternius_legacy_packs_used": 1,
+    "ai_generated_assets": 4,
+    "custom_characters_v2": 5,
+    "custom_monsters_v2": 4,
+    "godot_addons": 1,
+    "fonts": 1,
+    "total_free_pack_zip_bytes": 339186480
+  },
+  "kaykit_and_tinytreats_free_packs": [
+    {
+      "family": "KayKit",
+      "title": "KayKit - Mixed Bag 2",
+      "url": "https://kaylousberg.itch.io/mixed-bag-2",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 5729611,
+      "asset_count": 30,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_Mixed_Bag_2_FREE.zip",
+      "core_contents": "杂项精选道具包2（秋日花环、捕兽夹、书本拟态怪、蜘蛛网、画框、鬼屋、装饰镜等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit - Mixed Bag 1",
+      "url": "https://kaylousberg.itch.io/mixed-bag-1",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 5692996,
+      "asset_count": 41,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_Mixed_Bag_1_FREE.zip",
+      "core_contents": "杂项精选道具包1（亚麻野花 flax_flower、柴火炉 woodstove、锁链、水壶、吉他等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit - Platformer Pack",
+      "url": "https://kaylousberg.itch.io/kaykit-platformer",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 23789539,
+      "asset_count": 370,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_Platformer_Pack_1.0_FREE.zip",
+      "core_contents": "平台跳跃关卡组件包（拱门、平台块、弹簧、刺球、管道、桥梁模块、旗帜等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit - Forest Nature Pack",
+      "url": "https://kaylousberg.itch.io/kaykit-forest",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 6435630,
+      "asset_count": 105,
+      "local_zip_path": "third_party_packs/kaykit/KayKit_Forest_Nature_Pack_1.0_FREE.zip",
+      "core_contents": "森林自然环境包（春夏绿树 14、枯树 6、灌木 22、岩石 43、草丛 20）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit - Dungeon Pack",
+      "url": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 6312130,
+      "asset_count": 203,
+      "local_zip_path": "third_party_packs/kaykit/KayKit-Dungeon-Remastered-1.0.zip",
+      "core_contents": "地牢重制版（4m 石墙/拱门/门洞/铁栅/窗、火炬、旗帜、宝箱、木桶、箱子、地刺陷阱等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit - Character Pack : Adventurers",
+      "url": "https://kaylousberg.itch.io/kaykit-adventurers",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 6141833,
+      "asset_count": 32,
+      "local_zip_path": "third_party_packs/kaykit/KayKit-Character-Pack-Adventures-1.0.zip",
+      "core_contents": "冒险者角色包（Knight/Mage/Rogue/Rogue_Hooded/Barbarian 含 Rig_Medium 41骨与76动作 + 27独立武器盾牌）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit - Character Animations",
+      "url": "https://kaylousberg.itch.io/kaykit-character-animations",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 14858957,
+      "asset_count": 16,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_Character_Animations_1.1.zip",
+      "core_contents": "角色动作总库 1.1（Rig_Medium/Rig_Large 人形与常规/移动/近战/特殊动作库）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit - Character Pack : Skeletons",
+      "url": "https://kaylousberg.itch.io/kaykit-skeletons",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 6658096,
+      "asset_count": 17,
+      "local_zip_path": "third_party_packs/kaykit/KayKit-Character-Pack-Skeletons-1.0.zip",
+      "core_contents": "骷髅怪物角色包（Skeleton_Warrior/Mage/Rogue/Minion 含 Rig_Medium 41骨与95动作 + 13骷髅武器盾牌）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit - Medieval Hexagon Pack",
+      "url": "https://kaylousberg.itch.io/kaykit-medieval-hexagon",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 8354303,
+      "asset_count": 221,
+      "local_zip_path": "third_party_packs/kaykit/KayKit-Medieval-Hexagon-Pack-1.0.zip",
+      "core_contents": "中世纪六角战略建筑包（18类×4色建筑如酒馆/铁匠铺/风车/市场/水车/城堡 + 桥梁/城墙/围栏/道具/地形块）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit : Board Game Bits",
+      "url": "https://kaylousberg.itch.io/board-game-bits",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 36989020,
+      "asset_count": 162,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_BoardGameBits_1.0_FREE.zip",
+      "core_contents": "桌游棋子与骰子道具包（D4–D20多面骰、棋盘格、木箱、代币、卡片、筹码等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit : Fantasy Weapons Bits",
+      "url": "https://kaylousberg.itch.io/fantasy-weapons-bits",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 3375694,
+      "asset_count": 31,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_FantasyWeaponsBits_1.0_FREE.zip",
+      "core_contents": "奇幻武器扩展包（单双手剑 A–E、战斧 A–C、战锤 A–C、匕首、弓箭、长矛、戟、双法杖、魔杖、盾牌 A–C）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit : RPG Tools Bits",
+      "url": "https://kaylousberg.itch.io/rpg-tools-bits",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 3885168,
+      "asset_count": 49,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_RPGToolsBits_1.0_FREE.zip",
+      "core_contents": "RPG 工具与工匠道具包（铁砧、磨刀石、铁匠钳、提灯、火把、卷轴地图、日志本、镐、铲、锤、锯等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit : Holiday Bits",
+      "url": "https://kaylousberg.itch.io/holiday-bits",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 13412946,
+      "asset_count": 98,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_Holiday_Bits_1.0_FREE.zip",
+      "core_contents": "节日与冬日道具包（提灯、圣诞树、礼物盒、雪人、小火车铁轨、姜饼屋、椅子脚凳等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit : Resource Bits",
+      "url": "https://kaylousberg.itch.io/resource-bits",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 8520574,
+      "asset_count": 76,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_ResourceBits_1.0_FREE.zip",
+      "core_contents": "资源与矿石木料包（金/银/铜/铁锭与矿块、木托盘、燃料桶、齿轮零件、箱包等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit : Block Bits",
+      "url": "https://kaylousberg.itch.io/block-bits",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 5557811,
+      "asset_count": 40,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_BlockBits_1.0_FREE.zip",
+      "core_contents": "方块建材包（砖块 A/B、原木、石块、草地/沙地/雪地/水/岩浆体素方格）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit : Halloween Bits",
+      "url": "https://kaylousberg.itch.io/halloween-bits",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 5646004,
+      "asset_count": 63,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_HalloweenBits_1.0_FREE.zip",
+      "core_contents": "万圣与夜间灯柱围栏包（路灯柱 post_lantern、提灯、拱门铁门、长椅、木栅栏、枯树、橘黄松树等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit : Restaurant Bits",
+      "url": "https://kaylousberg.itch.io/restaurant-bits",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 11298866,
+      "asset_count": 144,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_Restaurant_Bits_1.0_FREE.zip",
+      "core_contents": "餐厅与城镇木石屋模块化建材包（4m 墙壁/门洞/开闭窗/木门 A/B、支柱、餐桌椅、面包蔬菜木箱、锅碗食材）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit : Prototype Bits",
+      "url": "https://kaylousberg.itch.io/prototype-bits",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 5038024,
+      "asset_count": 72,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_Prototype_Bits_1.1_FREE.zip",
+      "core_contents": "白盒原型测试模块包（门、门框、斜坡、楼梯、柱子、桶、箱、木托盘、靶人底座等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit : Furniture Bits",
+      "url": "https://kaylousberg.itch.io/furniture-bits",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 3780559,
+      "asset_count": 53,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_Furniture_Bits_1.0_FREE.zip",
+      "core_contents": "室内家具包（木椅、圆凳、扶手椅、沙发、床、长短木桌、书架、柜子、落地灯、地毯、盆栽仙人掌）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit : Space Base Bits",
+      "url": "https://kaylousberg.itch.io/space-base-bits",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 5495833,
+      "asset_count": 57,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_Space_Base_Bits_1.0_FREE.zip",
+      "core_contents": "科幻太空基地模块包（基地舱、屋顶模块、太阳能板、货运箱等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "KayKit : City Builder Bits",
+      "url": "https://kaylousberg.itch.io/city-builder-bits",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 4881740,
+      "asset_count": 41,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit_City_Builder_Bits_1.0_FREE.zip",
+      "core_contents": "现代微缩城市模块包（现代楼宇、道路、路灯、长椅、车辆等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "(Legacy) KayKit - Spooktober Seasonal Pack",
+      "url": "https://kaylousberg.itch.io/kaykit-spooktober",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 6946078,
+      "asset_count": 48,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit Spooktober Seasonal Pack 1.1.zip",
+      "core_contents": "旧版万圣节包（路灯 lamppost、围栏、石板路、神龛、坩埚、Jack/Witch 角色等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "(Legacy) KayKit - Mini Game Variety Pack",
+      "url": "https://kaylousberg.itch.io/kay-kit-mini-game-variety-pack",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 16729802,
+      "asset_count": 132,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit Mini-Game Variety Pack 1.2.zip",
+      "core_contents": "旧版迷你游戏杂项包（障碍物、赛道板、标靶、梯子、平台与动作道具等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "(Legacy) KayKit - Medieval Builder Pack",
+      "url": "https://kaylousberg.itch.io/kaykit-medieval-builder-pack",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 15532826,
+      "asset_count": 226,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit Medieval Builder Pack 1.0.zip",
+      "core_contents": "旧版中世纪战略建造包（30个微缩中世纪建筑/城门/桥/水井/磨坊/农田 + 196个六角/方形地形瓦片）"
+    },
+    {
+      "family": "KayKit",
+      "title": "(Legacy) KayKit - Dungeon Pack",
+      "url": "https://kaylousberg.itch.io/kaykit-dungeon",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 31032480,
+      "asset_count": 202,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit Dungeon Pack 1.0.zip",
+      "core_contents": "旧版地牢包（红蓝绿3色药水瓶大中小、战利品袋、仿宝箱怪、石墙门窗、木楼梯、木桶箱子、4角色+额外头型）"
+    },
+    {
+      "family": "KayKit",
+      "title": "(Legacy) KayKit - Character Pack : Skeletons",
+      "url": "https://kaylousberg.itch.io/kaykit-skeleton-pack",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 9399579,
+      "asset_count": 37,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit Character Pack - Skeletons 1.0.zip",
+      "core_contents": "旧版骷髅包（红蓝绿紫多色骷髅兵器、箭矢、骷髅散件等）"
+    },
+    {
+      "family": "KayKit",
+      "title": "(Legacy) KayKit - Character Animations",
+      "url": "https://kaylousberg.itch.io/kaykit-animations",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 7959257,
+      "asset_count": 4,
+      "local_zip_path": "third_party_packs/itch_free_kaykit/KayKit Character Animations 1.2.zip",
+      "core_contents": "旧版角色动作包 1.2（PrototypePete 与动画库）"
+    },
+    {
+      "family": "Tiny Treats",
+      "title": "Tiny Treats - Bakery Interior set",
+      "url": "https://tinytreats.itch.io/bakery-interior",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 7734063,
+      "asset_count": 114,
+      "local_zip_path": "third_party_packs/itch_free_tinytreats/Tiny_Treats_Bakery_Interior_1.1_FREE.zip",
+      "core_contents": "面包店室内与门面模块包（面包篮 A/B、烤炉、玻璃展柜、面粉袋、糕点架、柜台、圆桌椅、墙面挂牌、木壁板墙窗）"
+    },
+    {
+      "family": "Tiny Treats",
+      "title": "Tiny Treats - Fun Playground set",
+      "url": "https://tinytreats.itch.io/fun-playground",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 5061955,
+      "asset_count": 47,
+      "local_zip_path": "third_party_packs/itch_free_tinytreats/Tiny_Treats_Fun_Playground_1.0_FREE.zip",
+      "core_contents": "游乐园与户外木车野餐桌包（手推木车 cart、野餐木桌、木围栏、树桩跳台、秋千滑梯等）"
+    },
+    {
+      "family": "Tiny Treats",
+      "title": "Tiny Treats - House Plants set",
+      "url": "https://tinytreats.itch.io/house-plants",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 18766990,
+      "asset_count": 113,
+      "local_zip_path": "third_party_packs/itch_free_tinytreats/Tiny_Treats_House_Plants_1.0_FREE.zip",
+      "core_contents": "室内盆栽与绿植花盆包（龟背竹、绿萝、虎皮兰、丝兰、仙人掌、多肉、洒水壶 A/B、各式陶土花盆）"
+    },
+    {
+      "family": "Tiny Treats",
+      "title": "Tiny Treats - Pleasant Picnic set",
+      "url": "https://tinytreats.itch.io/pleasant-picnic",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 3647590,
+      "asset_count": 41,
+      "local_zip_path": "third_party_packs/itch_free_tinytreats/Tiny_Treats_Pleasant_Picnic_1.0_FREE.zip",
+      "core_contents": "野餐布与野餐食物篮包（圆/方野餐篮、红蓝绿野餐垫、抱枕、苹果、奶酪、葡萄、果酱、三明治、茶壶餐具）"
+    },
+    {
+      "family": "Tiny Treats",
+      "title": "Tiny Treats - Charming Kitchen set",
+      "url": "https://tinytreats.itch.io/charming-kitchen",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 6956647,
+      "asset_count": 118,
+      "local_zip_path": "third_party_packs/itch_free_tinytreats/Tiny_Treats_Charming_Kitchen_1.1_FREE.zip",
+      "core_contents": "温馨厨房家具包（木餐桌、椅子、炉灶、锅具、水壶、壁橱、厨具、厨柜墙体等）"
+    },
+    {
+      "family": "Tiny Treats",
+      "title": "Tiny Treats - Baked Goods set",
+      "url": "https://tinytreats.itch.io/baked-goods",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 4188342,
+      "asset_count": 32,
+      "local_zip_path": "third_party_packs/itch_free_tinytreats/Tiny_Treats_Baked_Goods_1.0_FREE.zip",
+      "core_contents": "烘焙面包甜点包（法棍 baguette、乡村面包、羊角包、草莓蛋糕、苹果派、麦芬、饼干、甜甜圈等）"
+    },
+    {
+      "family": "Tiny Treats",
+      "title": "Tiny Treats - Pretty Park set",
+      "url": "https://tinytreats.itch.io/pretty-park",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 3029100,
+      "asset_count": 28,
+      "local_zip_path": "third_party_packs/itch_free_tinytreats/Tiny_Treats_Pretty_Park_1.0_FREE.zip",
+      "core_contents": "精致公园户外套组（中央喷泉 fountain、4.5m路灯、公园长椅、花朵 A/B、树篱、灌木、草丛、小鸟、鹅卵石、公园大树）"
+    },
+    {
+      "family": "Tiny Treats",
+      "title": "Tiny Treats - Homely House set",
+      "url": "https://tinytreats.itch.io/homely-house",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 3270968,
+      "asset_count": 27,
+      "local_zip_path": "third_party_packs/itch_free_tinytreats/Tiny_Treats_Homely_House_1.0_FREE.zip",
+      "core_contents": "温馨田园小屋与庭院套组（6.5m高人高田园房屋 house、长椅 A/B、白木栅栏、院门、信箱、门垫、植物、石头、树木）"
+    },
+    {
+      "family": "Tiny Treats",
+      "title": "Tiny Treats - Bubbly Bathroom set",
+      "url": "https://tinytreats.itch.io/bubbly-bathroom",
+      "license": "Creative Commons Zero v1.0 Universal (CC0 1.0)",
+      "zip_bytes": 5668736,
+      "asset_count": 84,
+      "local_zip_path": "third_party_packs/itch_free_tinytreats/Tiny_Treats_Bubbly_Bathroom_1.1_FREE.zip",
+      "core_contents": "浴室室内套组（浴缸、洗手台、镜子、植物、毛巾、瓷砖墙窗门等）"
+    }
+  ],
+  "quaternius_legacy_monsters": {
+    "pack_title": "Quaternius - Low Poly Animated Monsters (Legacy)",
+    "source_url": "https://quaternius.itch.io/lowpoly-animated-monsters",
+    "license": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "zip_bytes": 1406733,
+    "local_zip": "third_party_packs/quaternius/Monster Pack Animated by Quaternius.zip",
+    "exported_assets": [
+      {
+        "file": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/monsters_v2/quat_legacy_slime.glb",
+        "size_bytes": 106612,
+        "tris": 1440,
+        "bones": 12,
+        "animation_count": 9,
+        "missing_required_anims": [],
+        "sample_anims": [
+          "attack",
+          "death",
+          "hit",
+          "idle",
+          "Slime_Attack",
+          "Slime_Death",
+          "Slime_Idle",
+          "Slime_Walk",
+          "walk"
+        ],
+        "embedded_images": 0,
+        "external_uris": [],
+        "bbox_xyz_godot": [
+          1.4145,
+          0.9,
+          1.172
+        ],
+        "min_y_godot": 0.0,
+        "max_y_godot": 0.9,
+        "forward_godot": "+Z",
+        "passed": true,
+        "build_sec": 0.61,
+        "scale_factor_from_blend": 0.462,
+        "method": "Quaternius CC0 Slime.blend -> fixed OPAQUE material + KayKit #5FD38D/#2A1E1B palette + -90Z front alignment + 0.90m scale + NLA aliases",
+        "id": "quat_legacy_slime",
+        "category": "monsters_v2",
+        "file_rel": "godot_project/assets/monsters_v2/quat_legacy_slime.glb"
+      },
+      {
+        "file": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/monsters_v2/quat_legacy_bat.glb",
+        "size_bytes": 218820,
+        "tris": 1046,
+        "bones": 23,
+        "animation_count": 10,
+        "missing_required_anims": [],
+        "sample_anims": [
+          "attack",
+          "Bat_Attack",
+          "Bat_Attack2",
+          "Bat_Death",
+          "Bat_Flying",
+          "Bat_Hit",
+          "death",
+          "hit",
+          "idle",
+          "walk"
+        ],
+        "embedded_images": 0,
+        "external_uris": [],
+        "bbox_xyz_godot": [
+          0.7037,
+          1.05,
+          1.1107
+        ],
+        "min_y_godot": 0.0,
+        "max_y_godot": 1.05,
+        "forward_godot": "+Z",
+        "passed": true,
+        "build_sec": 1.01,
+        "scale_factor_from_blend": 0.2575,
+        "method": "Quaternius CC0 Bat.blend -> merged EyeArmature onto Face bone + fixed OPAQUE material + KayKit #4A6B82/#DECBB1/#C93B4B palette + 1.05m scale + NLA aliases",
+        "id": "quat_legacy_bat",
+        "category": "monsters_v2",
+        "file_rel": "godot_project/assets/monsters_v2/quat_legacy_bat.glb"
+      }
+    ]
+  },
+  "ai_generated_assets": {
+    "engine_used": "Hunyuan3D-2.1 (Colab Pro+ NVIDIA L4 Shape) + Blender 5.2.1 Concept Projection / De-lighting / 32-color KayKit Quantization / Rigging",
+    "trellis2_note": "TRELLIS.2-4B blocked by facebook/dinov3 HTTP 401 gate without HF_TOKEN and HF Space ZeroGPU anonymous quota limit",
+    "concept_art_anchor": "assets/concept_art/round2_ai/00_kaykit_style_anchor.png",
+    "assets": [
+      {
+        "category": "building",
+        "concept_image": "assets/concept_art/round2_ai/01_concept_building.png",
+        "model_source": "Hunyuan3D-2.1 (Colab Pro+ NVIDIA L4, Shape Only Fallback -> Blender 2D Concept Projection)",
+        "raw_file": "third_party_packs/ai_generated_raw/hunyuan21_01_building_raw.glb",
+        "output_glb": "godot_project/assets/ai_v2/ai_building_clean.glb",
+        "final_tris": 4199,
+        "output_bytes": 628332,
+        "total_sec": 71.1
+      },
+      {
+        "category": "tree",
+        "concept_image": "assets/concept_art/round2_ai/02_concept_tree.png",
+        "model_source": "Hunyuan3D-2.1 (Colab Pro+ NVIDIA L4, Shape Only Fallback -> Blender 2D Concept Projection)",
+        "raw_file": "third_party_packs/ai_generated_raw/hunyuan21_02_tree_raw.glb",
+        "output_glb": "godot_project/assets/ai_v2/ai_tree_clean.glb",
+        "final_tris": 2550,
+        "output_bytes": 998152,
+        "total_sec": 65.47
+      },
+      {
+        "category": "slime",
+        "concept_image": "assets/concept_art/round2_ai/03_concept_slime.png",
+        "model_source": "Hunyuan3D-2.1 (Colab Pro+ NVIDIA L4, Shape Only Fallback -> Blender 2D Concept Projection)",
+        "raw_file": "third_party_packs/ai_generated_raw/hunyuan21_03_slime_raw.glb",
+        "output_glb": "godot_project/assets/ai_v2/ai_slime_clean.glb",
+        "final_tris": 2550,
+        "output_bytes": 992616,
+        "total_sec": 72.1
+      },
+      {
+        "category": "humanoid",
+        "concept_image": "assets/concept_art/round2_ai/04_concept_humanoid.png",
+        "model_source": "Hunyuan3D-2.1 (Colab Pro+ NVIDIA L4, Shape Only Fallback -> Blender 2D Concept Projection)",
+        "raw_file": "third_party_packs/ai_generated_raw/hunyuan21_04_humanoid_raw.glb",
+        "output_glb": "godot_project/assets/ai_v2/ai_humanoid_clean.glb",
+        "final_tris": 5299,
+        "output_bytes": 1741528,
+        "total_sec": 70.03
+      }
+    ]
+  },
+  "customized_v2_characters_and_skeletons": [
+    {
+      "id": "v2_aren",
+      "file_rel": "godot_project/assets/chars_v2/v2_aren.glb",
+      "size_bytes": 3229184,
+      "tris": 5832,
+      "bones": 41,
+      "animation_count": 83,
+      "build_sec": 21.09,
+      "method": "all_3_methods (Knight base + remove helmet + scripted amber hair + painted determined big-eye face + cobalt/silver repaint + 1H_Sword)"
+    },
+    {
+      "id": "v2_lina",
+      "file_rel": "godot_project/assets/chars_v2/v2_lina.glb",
+      "size_bytes": 3250784,
+      "tris": 6654,
+      "bones": 41,
+      "animation_count": 83,
+      "build_sec": 23.39,
+      "method": "recolor + scripted_hair + face_repaint + weapon_swap (Mage base + blonde twin-tails/crimson ribbons + gentle smile + warm white/crimson robe + wooden star staff & open spellbook)"
+    },
+    {
+      "id": "v2_baron",
+      "file_rel": "godot_project/assets/chars_v2/v2_baron.glb",
+      "size_bytes": 3223780,
+      "tris": 5078,
+      "bones": 41,
+      "animation_count": 83,
+      "build_sec": 24.81,
+      "method": "cross_character_kitbash + recolor (Barbarian body/head/round_shield + Knight arms/pauldrons/cape/open_helm + Bronze/ForestGreen palette + 1H Warhammer)"
+    },
+    {
+      "id": "v2_npc_morris",
+      "file_rel": "godot_project/assets/chars_v2/v2_npc_morris.glb",
+      "size_bytes": 3213952,
+      "tris": 6490,
+      "bones": 41,
+      "animation_count": 83,
+      "build_sec": 20.57,
+      "method": "scripted_hair_beard + face_repaint + prop_swap + recolor (Mage coat base + white hair/brows/beard + kindly elder face + warm olive mayor coat + wooden cane)"
+    },
+    {
+      "id": "v2_npc_mia",
+      "file_rel": "godot_project/assets/chars_v2/v2_npc_mia.glb",
+      "size_bytes": 3279920,
+      "tris": 7344,
+      "bones": 41,
+      "animation_count": 83,
+      "build_sec": 15.44,
+      "method": "scripted_double_bun_hair + scripted_apron + bread_basket + face_repaint + recolor (Sky-blue dress + apricot apron + cheerful open smile)"
+    },
+    {
+      "id": "v2_skeleton_warrior",
+      "file_rel": "godot_project/assets/monsters_v2/v2_skeleton_warrior.glb",
+      "size_bytes": 4359436,
+      "tris": 7017,
+      "bones": 41,
+      "animation_count": 102,
+      "build_sec": 21.25,
+      "method": "KayKit Skeleton_Warrior + Skeleton_Blade (R) + Skeleton_Shield_Large_A (L) + 95 native + 7 lowercase aliases"
+    },
+    {
+      "id": "v2_skeleton_mage",
+      "file_rel": "godot_project/assets/monsters_v2/v2_skeleton_mage.glb",
+      "size_bytes": 4266476,
+      "tris": 6107,
+      "bones": 41,
+      "animation_count": 102,
+      "build_sec": 22.19,
+      "method": "KayKit Skeleton_Mage + Skeleton_Staff (R) + 95 native + 7 lowercase aliases"
+    }
+  ],
+  "engine_addons_and_fonts": [
+    {
+      "name": "Terrain3D v1.1.0-stable",
+      "type": "Godot GDExtension Addon",
+      "source_url": "https://github.com/TokisanGames/Terrain3D/releases/download/v1.1.0-stable/Terrain3D_v1.1.0-stable.zip",
+      "license": "MIT License",
+      "zip_bytes": 45665295,
+      "local_path": "godot_project/addons/terrain_3d/"
+    },
+    {
+      "name": "Noto Sans SC (Variable Font v2.04)",
+      "type": "CJK Font",
+      "source_url": "http://scripts.sil.org/OFL",
+      "license": "SIL Open Font License, Version 1.1",
+      "local_path": "godot_project/assets/fonts/NotoSansSC-VF.ttf"
+    }
+  ],
+  "kaykit_self_contained_library": {
+    "library_root": "godot_project/assets/kaykit_library",
+    "total_exported_glbs": 602,
+    "total_exported_bytes": 35786540,
+    "total_exported_mb": 34.1287,
+    "export_errors_count": 0,
+    "orientation_and_origin_note": "medieval_builder/、hexagon_buildings/、forest_nature/、tinytreats_props/、dungeon/ 以及 weapons_tools/ 中的地面/桌面摆件（铁砧、磨刀石、药水、面包、篮子、战利品袋等）均保证底面 min_y = 0；weapons_tools/ 中的手持武器、盾牌、法杖与手持工具保留 KayKit 原生 handslot 握柄原点 (0,0,0) 以便直接挂载至骨骼 handslot.r/l。",
+    "categories": {
+      "dungeon": {
+        "count": 79,
+        "bytes": 3898600,
+        "mb": 3.718,
+        "external_uri_issues": 0,
+        "icosphere_issues": 0,
+        "sample_files": [
+          "wall.glb",
+          "wall_arched.glb",
+          "wall_doorway.glb",
+          "wall_gated.glb",
+          "wall_archedwindow_open.glb",
+          "wall_archedwindow_gated.glb",
+          "wall_window_open.glb",
+          "wall_window_closed.glb",
+          "wall_corner.glb",
+          "wall_corner_gated.glb",
+          "wall_half.glb",
+          "wall_pillar.glb",
+          "wall_broken.glb",
+          "wall_Tsplit.glb",
+          "wall_crossing.glb"
+        ]
+      },
+      "forest_nature": {
+        "count": 103,
+        "bytes": 6392676,
+        "mb": 6.0965,
+        "external_uri_issues": 0,
+        "icosphere_issues": 0,
+        "sample_files": [
+          "Bush_1_A_Color1.glb",
+          "Bush_1_B_Color1.glb",
+          "Bush_1_C_Color1.glb",
+          "Bush_1_D_Color1.glb",
+          "Bush_1_E_Color1.glb",
+          "Bush_1_F_Color1.glb",
+          "Bush_1_G_Color1.glb",
+          "Bush_2_A_Color1.glb",
+          "Bush_2_B_Color1.glb",
+          "Bush_2_C_Color1.glb",
+          "Bush_2_D_Color1.glb",
+          "Bush_2_E_Color1.glb",
+          "Bush_2_F_Color1.glb",
+          "Bush_3_A_Color1.glb",
+          "Bush_3_B_Color1.glb"
+        ]
+      },
+      "hexagon_buildings": {
+        "count": 92,
+        "bytes": 8031756,
+        "mb": 7.6597,
+        "external_uri_issues": 0,
+        "icosphere_issues": 0,
+        "sample_files": [
+          "building_archeryrange_blue.glb",
+          "building_barracks_blue.glb",
+          "building_blacksmith_blue.glb",
+          "building_castle_blue.glb",
+          "building_church_blue.glb",
+          "building_home_A_blue.glb",
+          "building_home_B_blue.glb",
+          "building_lumbermill_blue.glb",
+          "building_market_blue.glb",
+          "building_mine_blue.glb",
+          "building_tavern_blue.glb",
+          "building_tower_A_blue.glb",
+          "building_tower_B_blue.glb",
+          "building_tower_base_blue.glb",
+          "building_tower_catapult_blue.glb"
+        ]
+      },
+      "medieval_builder": {
+        "count": 69,
+        "bytes": 4458628,
+        "mb": 4.2521,
+        "external_uri_issues": 0,
+        "icosphere_issues": 0,
+        "sample_files": [
+          "archeryrange.glb",
+          "barracks.glb",
+          "bridge.glb",
+          "bridge_roofed.glb",
+          "castle.glb",
+          "detail_forestA.glb",
+          "detail_forestB.glb",
+          "detail_hill.glb",
+          "detail_rocks.glb",
+          "detail_rocks_small.glb",
+          "detail_treeA.glb",
+          "detail_treeB.glb",
+          "detail_treeC.glb",
+          "farm_plot.glb",
+          "forest.glb"
+        ]
+      },
+      "tinytreats_props": {
+        "count": 124,
+        "bytes": 6754940,
+        "mb": 6.442,
+        "external_uri_issues": 0,
+        "icosphere_issues": 0,
+        "sample_files": [
+          "park_bench.glb",
+          "park_bird.glb",
+          "park_bush.glb",
+          "park_bush_large.glb",
+          "park_cobble_stones.glb",
+          "park_cobble_stones_large.glb",
+          "park_flower_A.glb",
+          "park_flower_B.glb",
+          "park_fountain.glb",
+          "park_grass_A.glb",
+          "park_grass_B.glb",
+          "park_hedge_corner.glb",
+          "park_hedge_straight.glb",
+          "park_hedge_straight_long.glb",
+          "park_street_lantern.glb"
+        ]
+      },
+      "weapons_tools": {
+        "count": 135,
+        "bytes": 6249940,
+        "mb": 5.9604,
+        "external_uri_issues": 0,
+        "icosphere_issues": 0,
+        "sample_files": [
+          "arrow_A.glb",
+          "arrow_B.glb",
+          "axe_A.glb",
+          "axe_B.glb",
+          "axe_C.glb",
+          "bow_A.glb",
+          "bow_A_withString.glb",
+          "bow_B.glb",
+          "bow_B_withString.glb",
+          "dagger_A.glb",
+          "dagger_B.glb",
+          "fistweapon_A.glb",
+          "fistweapon_A_stacked.glb",
+          "fistweapon_B.glb",
+          "fistweapon_B_stacked.glb"
+        ]
+      }
+    }
+  }
+}

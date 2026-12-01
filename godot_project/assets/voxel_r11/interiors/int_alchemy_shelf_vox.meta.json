@@ -1,0 +1,107 @@
+{
+  "id": "int_alchemy_shelf_vox",
+  "glb_file": "int_alchemy_shelf_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    55,
+    60,
+    18
+  ],
+  "voxel_count": 27526,
+  "quad_count": 2129,
+  "used_palette_indices": [
+    2,
+    12,
+    17,
+    24,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    49,
+    50,
+    52,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 8516,
+    "triangles": 4258,
+    "min": [
+      -1.06,
+      0.0,
+      -0.32
+    ],
+    "max": [
+      1.06,
+      2.4,
+      0.36
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.06,
+    0.0,
+    -0.32
+  ],
+  "aabb_max": [
+    1.06,
+    2.4,
+    0.36
+  ],
+  "size_m": [
+    2.12,
+    2.4,
+    0.68
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_alchemy_shelf_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_alchemy_shelf_vox.meta.json",
+  "display_name": "魔药与药草高架柜",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "alchemy_shelf_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "size": [
+        2.04,
+        2.4,
+        0.64
+      ],
+      "min": [
+        -1.02,
+        0.0,
+        -0.32
+      ],
+      "max": [
+        1.02,
+        2.4,
+        0.32
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.0662
+}

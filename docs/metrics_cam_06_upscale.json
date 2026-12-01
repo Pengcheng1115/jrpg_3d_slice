@@ -1,0 +1,33 @@
+{
+  "gpu_id": 0,
+  "count": 1,
+  "results": [
+    {
+      "src_path": "C:/Users/82362/.gemini/antigravity/brain/886a613e-829e-4d16-87f9-71f0a4cb5834/cam_06_blacksmith_forge_alley_lit_match_1795020214104.jpg",
+      "dst_path": "godot_project/assets/backgrounds/ff9_plaza/cam_06_bg.png",
+      "keep_4x_path": null,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_id": 0,
+      "tta": false,
+      "src_resolution": "1376x768",
+      "upscaled_4x_resolution": "5504x3072",
+      "final_resolution": "2560x1440",
+      "dst_bytes": 3478057,
+      "esrgan_4x_time_s": 4.076,
+      "area_downsample_time_s": 1.62,
+      "total_time_s": 5.997,
+      "color_drift_mean_srgb": 4.6526,
+      "sharpness_realesrgan": {
+        "mean_grad": 8.5214,
+        "p95_grad": 58.6885,
+        "laplacian_var": 1528.624
+      },
+      "sharpness_lanczos_baseline": {
+        "mean_grad": 7.7661,
+        "p95_grad": 38.8977,
+        "laplacian_var": 255.323
+      },
+      "p95_grad_gain_vs_lanczos_pct": 50.88
+    }
+  ]
+}

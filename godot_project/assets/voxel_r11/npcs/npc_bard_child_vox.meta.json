@@ -1,0 +1,100 @@
+{
+  "id": "npc_bard_child_vox",
+  "glb_file": "npc_bard_child_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    15,
+    34,
+    10
+  ],
+  "voxel_count": 2296,
+  "quad_count": 661,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8,
+    12,
+    13,
+    17,
+    18,
+    24,
+    26,
+    27,
+    28,
+    36,
+    43,
+    44,
+    45,
+    47,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 2644,
+    "triangles": 1322,
+    "min": [
+      -0.26,
+      0.0,
+      -0.22
+    ],
+    "max": [
+      0.34,
+      1.36,
+      0.18
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.26,
+    0.0,
+    -0.22
+  ],
+  "aabb_max": [
+    0.34,
+    1.36,
+    0.18
+  ],
+  "size_m": [
+    0.6,
+    1.36,
+    0.4
+  ],
+  "category": "npcs",
+  "glb_path": "res://assets/voxel_r11/npcs/npc_bard_child_vox.glb",
+  "meta_path": "res://assets/voxel_r11/npcs/npc_bard_child_vox.meta.json",
+  "facing": "+Z",
+  "rigged": false,
+  "collider_boxes": [
+    {
+      "name": "npc_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "size": [
+        0.52,
+        1.36,
+        0.44
+      ],
+      "min": [
+        -0.26,
+        0.0,
+        -0.22
+      ],
+      "max": [
+        0.26,
+        1.36,
+        0.22
+      ]
+    }
+  ],
+  "display_name": "晨风镇少年吟游诗人",
+  "role": "少年吟游诗人/孩童",
+  "target_height_voxels": 34,
+  "max_srgb": 230,
+  "build_time_s": 0.0308
+}

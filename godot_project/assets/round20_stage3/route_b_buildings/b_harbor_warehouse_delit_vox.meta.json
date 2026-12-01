@@ -1,0 +1,75 @@
+{
+  "id": "b_harbor_warehouse",
+  "glb_file": "b_harbor_warehouse_delit_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    105,
+    125,
+    103
+  ],
+  "voxel_count": 588027,
+  "quad_count": 36336,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    7,
+    9,
+    10,
+    11,
+    13,
+    16,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35,
+    36,
+    48,
+    51,
+    53
+  ],
+  "mesh_stats": {
+    "vertices": 145344,
+    "triangles": 72672,
+    "min": [
+      -2.1,
+      0.0,
+      -2.06
+    ],
+    "max": [
+      2.1,
+      5.0,
+      2.06
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -2.1,
+    0.0,
+    -2.06
+  ],
+  "aabb_max": [
+    2.1,
+    5.0,
+    2.06
+  ],
+  "size_m": [
+    4.2,
+    5.0,
+    4.12
+  ],
+  "source_glb": "scratch/round20_stage3_colab_raw/delit/b_harbor_warehouse_delit.glb",
+  "rigged": false,
+  "timings_sec": {
+    "voxelization_sec": 46.566,
+    "mesh_export_sec": 0.0,
+    "total_sec": 46.567
+  }
+}

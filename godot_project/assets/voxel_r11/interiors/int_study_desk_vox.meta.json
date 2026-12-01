@@ -1,0 +1,121 @@
+{
+  "id": "int_study_desk_vox",
+  "glb_file": "int_study_desk_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    45,
+    27,
+    25
+  ],
+  "voxel_count": 7761,
+  "quad_count": 771,
+  "used_palette_indices": [
+    9,
+    10,
+    17,
+    18,
+    24,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    34,
+    36,
+    38,
+    41,
+    46,
+    47,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 3084,
+    "triangles": 1542,
+    "min": [
+      -0.86,
+      0.0,
+      -0.5
+    ],
+    "max": [
+      0.86,
+      1.08,
+      0.5
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.86,
+    0.0,
+    -0.5
+  ],
+  "aabb_max": [
+    0.86,
+    1.08,
+    0.5
+  ],
+  "size_m": [
+    1.72,
+    1.08,
+    1.0
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_study_desk_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_study_desk_vox.meta.json",
+  "display_name": "书桌与烛台卷轴",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "study_desk_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.4,
+        -0.18
+      ],
+      "size": [
+        1.72,
+        0.8,
+        0.64
+      ],
+      "min": [
+        -0.86,
+        0.0,
+        -0.5
+      ],
+      "max": [
+        0.86,
+        0.8,
+        0.14
+      ]
+    },
+    {
+      "name": "study_chair_body",
+      "role": "solid",
+      "center": [
+        0.06,
+        0.48,
+        0.32
+      ],
+      "size": [
+        0.48,
+        0.96,
+        0.36
+      ],
+      "min": [
+        -0.18,
+        0.0,
+        0.14
+      ],
+      "max": [
+        0.3,
+        0.96,
+        0.5
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.0349
+}

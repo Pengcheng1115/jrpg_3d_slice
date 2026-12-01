@@ -1,0 +1,172 @@
+{
+  "round": "round3_section1",
+  "owner": "render-cam",
+  "godot_version": "4.7.2.stable.official.ed1daf0bf",
+  "renderer": "Forward+",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "anti_aliasing_ab_test": {
+    "resolution": "1920x1080",
+    "comparison_image": "deliverables/round3/r3_sec1_aa_fxaa_vs_taa.png",
+    "candidate_a_msaa4x_fxaa": {
+      "msaa_3d": 2,
+      "screen_space_aa": 1,
+      "use_taa": false,
+      "town": {
+        "duration_s": 4.5,
+        "frames": 1471,
+        "min_fps": 164.7,
+        "avg_fps": 326.8,
+        "max_fps": 823.0,
+        "draw_calls": 589,
+        "primitives": 537533
+      },
+      "battle": {
+        "duration_s": 4.5,
+        "frames": 1080,
+        "min_fps": 144.7,
+        "avg_fps": 239.9,
+        "max_fps": 292.6,
+        "draw_calls": 559,
+        "primitives": 647114
+      },
+      "visual_notes": "Crisp outlines, grass blades, and cobblestone mortar lines in motion with zero temporal ghosting."
+    },
+    "candidate_b_msaa4x_taa": {
+      "msaa_3d": 2,
+      "screen_space_aa": 0,
+      "use_taa": true,
+      "town": {
+        "duration_s": 4.5,
+        "frames": 1253,
+        "min_fps": 160.8,
+        "avg_fps": 278.3,
+        "max_fps": 702.2,
+        "draw_calls": 589,
+        "primitives": 536670
+      },
+      "battle": {
+        "duration_s": 4.5,
+        "frames": 905,
+        "min_fps": 126.7,
+        "avg_fps": 201.0,
+        "max_fps": 242.0,
+        "draw_calls": 559,
+        "primitives": 647114
+      },
+      "visual_notes": "Noticeable motion ghosting around moving character cape/boots over swaying grass and softer cobblestone/roof detail; -48.5 avg Town FPS vs FXAA."
+    },
+    "selected_aa": "4x MSAA + FXAA",
+    "locked_in": [
+      "godot_project/project.godot",
+      "godot_project/scripts/visual/scene_environment.gd"
+    ]
+  },
+  "shader_and_outline_upgrades": {
+    "toon_shader": "godot_project/shaders/jrpg_toon.gdshader",
+    "outline_shader": "godot_project/shaders/jrpg_outline.gdshader",
+    "stylizer": "godot_project/scripts/visual/material_stylizer.gd",
+    "character_three_band_toon": {
+      "use_three_band": true,
+      "lit_threshold_ndotl": 0.38,
+      "warm_midtone_scale": [0.79, 0.74, 0.70],
+      "shadow_tint_hex": "#6E6278",
+      "shadow_min_brightness_default": 0.58,
+      "shadow_min_brightness_ai": 0.60,
+      "buildings_and_props_remain_2_band": true
+    },
+    "rim_light": {
+      "rim_power": 3.3,
+      "rim_intensity": 0.36,
+      "rim_color_hex": "#FFF3DC",
+      "smoothstep_band": [0.24, 0.52]
+    },
+    "outline_width_m": {
+      "character_and_monster": 0.0032,
+      "building": 0.010,
+      "prop": 0.007,
+      "foliage": 0.005,
+      "ground": 0.0
+    },
+    "face_atlas_shader_hook": {
+      "uniforms": ["enable_face_atlas", "face_expr_index"],
+      "uv_region_godot": "sample_uv.y > 0.752 && sample_uv.x >= 0.0 && sample_uv.x < 0.25",
+      "auto_detection_rule": "in_tile0 > 0 && in_tile1 == 0 (or face_atlas_4x1 meta)",
+      "api_helpers": [
+        "MaterialStylizer.enable_face_atlas(root, enabled)",
+        "MaterialStylizer.set_face_expression(root, expr_idx)"
+      ],
+      "synthetic_uv_test_passed": true
+    }
+  },
+  "town_camera_and_dialogue_hooks": {
+    "script": "godot_project/scripts/town/town_controller.gd",
+    "follow_camera_distance_m": 8.0,
+    "previous_follow_camera_distance_m": 6.2,
+    "follow_camera_pitch_deg": -28.0,
+    "follow_camera_fov_deg": 40.0,
+    "follow_camera_yaw_locked_deg": 0.0,
+    "dialogue_push_in": {
+      "fov_deg": 34.0,
+      "fwd_offset_m": 1.58,
+      "side_offset_m": 1.82,
+      "distance_from_npc_m": 2.41,
+      "cam_height_m": 1.35,
+      "look_height_m": 1.02,
+      "lerp_speed": 8.0,
+      "collision_raycast_clearance": true,
+      "morris_settled_cam_pos": [2.7513, 1.35, 9.0097],
+      "mia_settled_cam_pos": [10.2287, 1.352, 14.4367]
+    },
+    "per_line_expressions": {
+      "morris": [1, 0, 2, 1],
+      "mia": [1, 0, 2, 3],
+      "resets_to_zero_on_close": true
+    }
+  },
+  "final_verification_runs": {
+    "benchmark_1080p": {
+      "resolution": "1920x1080",
+      "town": {
+        "duration_s": 5.0,
+        "frames": 1549,
+        "min_fps": 163.7,
+        "avg_fps": 309.8,
+        "max_fps": 728.3,
+        "draw_calls": 580,
+        "primitives": 569369
+      },
+      "battle": {
+        "duration_s": 5.0,
+        "frames": 1203,
+        "min_fps": 163.9,
+        "avg_fps": 240.6,
+        "max_fps": 291.5,
+        "draw_calls": 559,
+        "primitives": 647114
+      },
+      "passes_60fps_floor": true
+    },
+    "auto_demo": {
+      "exit_code": 0,
+      "duration_s": 44.77,
+      "errors": 0
+    },
+    "verify_edge": {
+      "exit_code": 0,
+      "errors": 0,
+      "ether_mp_restored": "45/45",
+      "defend_mp_delta": 0,
+      "returned_to_town_pos": [0.0, 0.0165, -27.0]
+    }
+  },
+  "deliverables": [
+    "deliverables/round3/sec1_cameras.json",
+    "deliverables/round3/r3_sec1_before_closeup.png",
+    "deliverables/round3/r3_sec1_before_town_cam.png",
+    "deliverables/round3/r3_sec1_aa_fxaa_vs_taa.png",
+    "deliverables/round3/r3_sec1_after_closeup.png",
+    "deliverables/round3/r3_sec1_after_town_cam.png",
+    "deliverables/round3/r3_sec1_render_before_after.png",
+    "deliverables/round3/r3_sec1_camera_8m_and_dialogue_pushin.png"
+  ]
+}

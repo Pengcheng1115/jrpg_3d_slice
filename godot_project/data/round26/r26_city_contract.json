@@ -1,0 +1,132 @@
+{
+  "schema_version": "r26_hd2d_full_4tier_v1",
+  "texel_density_px_per_m": 32,
+  "tile_world_span_m": 4.0,
+  "batch_chunk_size_m": 40.0,
+  "shared_r25_assets_root": "res://assets/round25_hd2d_xc2",
+  "r26_extra_assets_root": "res://assets/round26_hd2d_full",
+  "extra_texture_keys": [
+    "stained_glass_chapel",
+    "harbor_wood_pier",
+    "sail_cloth_cream",
+    "water_stone_moss"
+  ],
+  "extra_prop_keys": [
+    "prop_fish_barrel",
+    "prop_anchor_rope",
+    "prop_chapel_banner",
+    "prop_windbell_arch",
+    "prop_elevator_gear",
+    "prop_wheat_sheaf",
+    "prop_water_mist_puff",
+    "prop_boat_mast_rig"
+  ],
+  "extra_char_keys": [
+    "owen",
+    "clara",
+    "guard_rain",
+    "harold"
+  ],
+  "tiers": {
+    "tier0_harbor": {
+      "y": 0.0,
+      "water_y": -0.55,
+      "bounds_x": [-64.0, 64.0],
+      "bounds_z": [48.0, 96.0],
+      "mill_pos": [-30.0, 0.0, 66.0],
+      "waterwheel_pos": [-24.2, 1.3, 66.0],
+      "waterfall_plunge_pos": [36.0, -0.55, 60.0],
+      "elevator_stop_pos": [22.0, 0.0, 48.0],
+      "west_stair_bottom": [-22.2, 0.0, 54.6],
+      "west_stair_mid": [-33.0, 6.0, 51.6],
+      "west_stair_top": [-18.0, 12.0, 48.4],
+      "west_stair_promenade_entry": [-18.0, 12.0, 45.6]
+    },
+    "tier1_mid_cliff": {
+      "y": 12.0,
+      "bounds_x": [-48.0, 48.0],
+      "bounds_z": [20.0, 48.0],
+      "viaduct_bridge": {"x_start": -92.0, "x_end": -34.0, "z_center": 32.0, "width": 6.4, "arches": 7},
+      "west_gatehouse_pos": [-34.0, 12.0, 32.0],
+      "elevator_stop_pos": [22.0, 12.0, 46.0],
+      "waterfall_overlook_pos": [32.0, 12.0, 42.0],
+      "center_stair_bottom": [0.0, 12.0, 36.0],
+      "center_stair_mid": [0.0, 18.0, 27.4],
+      "center_stair_top": [0.0, 24.0, 19.8]
+    },
+    "tier2_main_plaza": {
+      "market_y": 24.0,
+      "plaza_y": 26.4,
+      "skybridge_y": 28.8,
+      "market_bounds_z": [-4.0, 20.0],
+      "grand_stairs_z": [-9.0, -4.0],
+      "plaza_bounds_x": [-32.0, 32.0],
+      "plaza_bounds_z": [-42.0, -9.0],
+      "fountain_center": [0.0, 26.4, -15.0],
+      "elevator_stop_pos": [22.0, 24.0, 14.0],
+      "grand_tavern": {
+        "center": [0.0, 26.4, -30.0],
+        "width_x": 22.0,
+        "depth_z": 16.0,
+        "floor_1f_y": 26.44,
+        "floor_2f_y": 30.60,
+        "atrium_height": 7.6,
+        "front_door_world": [0.0, 26.44, -22.0],
+        "rear_patio_door_world": [0.0, 26.44, -38.0],
+        "reserved_bounds_x": [-11.4, 11.4],
+        "reserved_bounds_z": [-42.5, -19.2],
+        "cam_dist": 8.4,
+        "cam_pitch_deg": -18.5,
+        "cam_fov": 52.0
+      },
+      "guild_hall": {
+        "center": [21.5, 26.4, -24.0],
+        "width_x": 14.0,
+        "depth_z": 11.0,
+        "floor_y": 26.44,
+        "door_world": [14.5, 26.44, -24.0]
+      },
+      "ne_sanctuary_stair": {
+        "bottom": [16.0, 26.4, -34.0],
+        "mid": [20.0, 30.2, -42.0],
+        "top": [20.0, 34.0, -48.0]
+      }
+    },
+    "tier3_chapel_summit": {
+      "chapel_y": 34.0,
+      "chapel_bounds_x": [-12.0, 38.0],
+      "chapel_bounds_z": [-68.0, -44.0],
+      "chapel_pos": [18.0, 34.0, -58.0],
+      "summit_y": 46.0,
+      "summit_bounds_x": [-24.0, 24.0],
+      "summit_bounds_z": [-96.0, -68.0],
+      "summit_stair": {
+        "bottom": [-4.0, 34.0, -54.0],
+        "mid": [-10.0, 40.0, -62.0],
+        "top": [-4.0, 46.0, -70.0]
+      },
+      "giant_windmill_pos": [0.0, 46.0, -84.0],
+      "windmill_tower_height": 22.0,
+      "windmill_sail_radius": 13.5
+    }
+  },
+  "elevator_shaft": {
+    "x": 22.0,
+    "z": 46.0,
+    "stops": [
+      {"idx": 0, "y": 0.0, "label": "0m 河港商业码头", "exit_pos": [18.5, 0.0, 46.0]},
+      {"idx": 1, "y": 12.0, "label": "+12m 崖壁中城栈道", "exit_pos": [18.5, 12.0, 46.0]},
+      {"idx": 2, "y": 24.0, "label": "+24m 台地拱廊主城", "exit_pos": [18.5, 24.0, 46.0]}
+    ],
+    "note": "Bridge walkway connects (18.5, 24.0, 46.0) North along East Cliff Promenade (X in [14, 21], Z in [16, 48]) cleanly to +24m East Market Arcade!"
+  },
+  "teleport_spots": {
+    "1": {"label": "0m 河港水车下城", "pos": [0.0, 0.0, 64.0], "yaw": 180.0, "cam_yaw": 0.0},
+    "2": {"label": "+12m 崖壁中城·七孔桥头", "pos": [-28.0, 12.0, 34.0], "yaw": 90.0, "cam_yaw": -75.0},
+    "3": {"label": "+24m 拱廊集市主街", "pos": [0.0, 24.0, 16.5], "yaw": 180.0, "cam_yaw": 0.0},
+    "4": {"label": "+26.4m 晨风大酒馆 1F 大厅", "pos": [0.0, 26.44, -26.5], "yaw": 180.0, "cam_yaw": 0.0},
+    "5": {"label": "+34m 晨风圣堂高台", "pos": [6.0, 34.0, -52.0], "yaw": 45.0, "cam_yaw": -35.0},
+    "6": {"label": "+46m 巨风车峰顶观景台", "pos": [0.0, 46.0, -72.0], "yaw": 0.0, "cam_yaw": 180.0}
+  },
+  "default_spawn": {"pos": [0.0, 24.0, 16.5], "yaw": 180.0, "cam_yaw": 0.0}
+}

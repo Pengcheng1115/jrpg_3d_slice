@@ -1,0 +1,65 @@
+{
+  "id": "b_house_02_r23_wall_2f_east",
+  "glb_file": "wall_2f_east.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    224,
+    220,
+    198
+  ],
+  "voxel_count": 43389,
+  "quad_count": 1794,
+  "used_palette_indices": [
+    2,
+    7,
+    9,
+    10,
+    11,
+    16,
+    18,
+    21,
+    22,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    39
+  ],
+  "mesh_stats": {
+    "vertices": 7176,
+    "triangles": 3588,
+    "min": [
+      3.32,
+      3.4,
+      -2.96
+    ],
+    "max": [
+      3.72,
+      5.68,
+      2.92
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    3.32,
+    3.4,
+    -2.96
+  ],
+  "aabb_max": [
+    3.72,
+    5.68,
+    2.92
+  ],
+  "size_m": [
+    0.4,
+    2.28,
+    5.88
+  ],
+  "building_id": "plaza_house_02",
+  "part_name": "wall_2f_east"
+}

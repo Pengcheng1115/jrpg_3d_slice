@@ -1,0 +1,99 @@
+{
+  "id": "int_chapel_altar_vox",
+  "glb_file": "int_chapel_altar_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    65,
+    55,
+    30
+  ],
+  "voxel_count": 33502,
+  "quad_count": 2563,
+  "used_palette_indices": [
+    10,
+    12,
+    14,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    28,
+    33,
+    34,
+    35,
+    36,
+    43,
+    46,
+    47,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 10252,
+    "triangles": 5126,
+    "min": [
+      -1.26,
+      0.0,
+      -0.56
+    ],
+    "max": [
+      1.26,
+      2.2,
+      0.56
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.26,
+    0.0,
+    -0.56
+  ],
+  "aabb_max": [
+    1.26,
+    2.2,
+    0.56
+  ],
+  "size_m": [
+    2.52,
+    2.2,
+    1.12
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_chapel_altar_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_chapel_altar_vox.meta.json",
+  "display_name": "风铃礼拜堂圣坛与多枝烛台",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "chapel_altar_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.96,
+        0.0
+      ],
+      "size": [
+        2.52,
+        1.92,
+        1.12
+      ],
+      "min": [
+        -1.26,
+        0.0,
+        -0.56
+      ],
+      "max": [
+        1.26,
+        1.92,
+        0.56
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.094
+}

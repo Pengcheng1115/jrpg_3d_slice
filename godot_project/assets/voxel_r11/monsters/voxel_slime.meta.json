@@ -1,0 +1,135 @@
+{
+  "id": "slime",
+  "glb_file": "voxel_slime.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    21,
+    23,
+    21
+  ],
+  "voxel_count": 3294,
+  "quad_count": 1349,
+  "used_palette_indices": [
+    24,
+    37,
+    38,
+    39,
+    43,
+    44,
+    45,
+    48
+  ],
+  "mesh_stats": {
+    "vertices": 5396,
+    "triangles": 2698,
+    "min": [
+      -0.42,
+      0.0,
+      -0.42
+    ],
+    "max": [
+      0.42,
+      0.92,
+      0.42
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.42,
+    0.0,
+    -0.42
+  ],
+  "aabb_max": [
+    0.42,
+    0.92,
+    0.42
+  ],
+  "size_m": [
+    0.84,
+    0.92,
+    0.84
+  ],
+  "rigged": true,
+  "modular_rig": {
+    "archetype": "slime",
+    "rig_type": "slime",
+    "voxel_size_m": 0.04,
+    "parts": {
+      "Part_torso": {
+        "parent": null,
+        "role": "torso",
+        "pivot_vox": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pivot_rel_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.42,
+            0.0,
+            -0.42
+          ],
+          [
+            0.42,
+            0.64,
+            0.42
+          ]
+        ],
+        "voxels": 3260,
+        "plug_voxels": 0
+      },
+      "Part_head": {
+        "parent": "Part_torso",
+        "role": "sprout",
+        "pivot_vox": [
+          0.0,
+          16.0,
+          0.0
+        ],
+        "pivot_rel_m": [
+          0.0,
+          0.64,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          0.0,
+          0.64,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.26,
+            -0.0375,
+            -0.06
+          ],
+          [
+            0.26,
+            0.28,
+            0.06
+          ]
+        ],
+        "voxels": 34,
+        "plug_voxels": 10
+      }
+    },
+    "ik_chains": {},
+    "stride": {
+      "step_length_m": 0.64,
+      "run_step_length_m": 0.8,
+      "step_height_m": 0.16,
+      "run_step_height_m": 0.24
+    }
+  },
+  "category": "monsters",
+  "build_pipeline": "modular_voxel_r19"
+}

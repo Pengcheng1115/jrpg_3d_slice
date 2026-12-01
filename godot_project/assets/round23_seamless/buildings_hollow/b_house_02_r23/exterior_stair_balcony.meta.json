@@ -1,0 +1,53 @@
+{
+  "id": "b_house_02_r23_exterior_stair_balcony",
+  "glb_file": "exterior_stair_balcony.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    224,
+    220,
+    198
+  ],
+  "voxel_count": 32114,
+  "quad_count": 1342,
+  "used_palette_indices": [
+    9,
+    10,
+    27,
+    28,
+    39,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 5368,
+    "triangles": 2684,
+    "min": [
+      -3.52,
+      2.56,
+      2.92
+    ],
+    "max": [
+      3.52,
+      3.92,
+      3.96
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -3.52,
+    2.56,
+    2.92
+  ],
+  "aabb_max": [
+    3.52,
+    3.92,
+    3.96
+  ],
+  "size_m": [
+    7.04,
+    1.36,
+    1.04
+  ],
+  "building_id": "plaza_house_02",
+  "part_name": "exterior_stair_balcony"
+}

@@ -1,0 +1,1192 @@
+{
+  "colab_metrics": {
+    "failures": [
+      "CalledProcessError(1, ['/content/hy310/bin/python', '/content/round8_inputs/run_round8_prologue_colab.py', '--hy310-worker', '--force'])"
+    ],
+    "timings_s": {
+      "diffusion_load_s": 4.31,
+      "total_s": 613.06,
+      "hy310_env_setup_s": 5.37,
+      "hy3d_shape_load_s": 82.52,
+      "hy3d_paint_load_s": 75.82
+    },
+    "status": "ok",
+    "diffusion_backend": {
+      "backend": "animagine_sdxl",
+      "model_id": "cagliostrolab/animagine-xl-3.1",
+      "vae_id": "madebyollin/sdxl-vae-fp16-fix",
+      "has_hf_token": false,
+      "probes": [
+        {
+          "repo": "black-forest-labs/FLUX.1-schnell",
+          "accessible": false,
+          "gated": "auto",
+          "index_http": 401
+        },
+        {
+          "repo": "black-forest-labs/FLUX.1-dev",
+          "accessible": false,
+          "gated": "auto",
+          "index_http": 401
+        }
+      ]
+    },
+    "cgs": {
+      "cg_p0_01_mia_charm": {
+        "file": "cgs_raw/cg_p0_01_mia_charm.png",
+        "size": [
+          1344,
+          768
+        ],
+        "selected_source": "v5_c0",
+        "sha256": "908fc187e128f7bf305cc220da0ef1d91de8255700a013b1f3cacfdb1dcc128f"
+      },
+      "cg_p0_02_wind_resonance": {
+        "file": "cgs_raw/cg_p0_02_wind_resonance.png",
+        "size": [
+          1344,
+          768
+        ],
+        "selected_source": "v8_c1",
+        "sha256": "fc25f087989a3cf67093e5f1dd2398cd26b3dfde96b548802b7ce3a166be76a2"
+      },
+      "cg_p0_03_rock_bread_slime": {
+        "file": "cgs_raw/cg_p0_03_rock_bread_slime.png",
+        "size": [
+          1344,
+          768
+        ],
+        "selected_source": "v3",
+        "sha256": "1935de30d28d8c5a82c8ea85087122d1c2fa10110fb28bee32b091677239bbaf"
+      },
+      "cg_p0_04_orpheus_mural": {
+        "file": "cgs_raw/cg_p0_04_orpheus_mural.png",
+        "size": [
+          1344,
+          768
+        ],
+        "selected_source": "v3",
+        "sha256": "6b09419ca01617863912f150c2d96c70f4bb87b5022d474f6aa172a623728890"
+      },
+      "cg_p0_05_federal_gauge": {
+        "file": "cgs_raw/cg_p0_05_federal_gauge.png",
+        "size": [
+          1344,
+          768
+        ],
+        "selected_source": "v5_c3",
+        "sha256": "dbff6ee2aa9b15cacf0ade5bba73e05c9c2d7a4cec633541f30e7ec38a7ed7b2"
+      },
+      "cg_p0_06_kai_lightning_ambush": {
+        "file": "cgs_raw/cg_p0_06_kai_lightning_ambush.png",
+        "size": [
+          1344,
+          768
+        ],
+        "selected_source": "v8_c1",
+        "sha256": "b28938e757a4dd3ccfc684cd38d68e0c7727fa97b78c1517d7fea18e2be3d438"
+      }
+    },
+    "portraits": {
+      "kai_0": {
+        "file": "portraits/kai_0.png",
+        "anchor": "aren_0.png (palette-shifted)",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 26.61
+      },
+      "aren_5": {
+        "file": "portraits/aren_5.png",
+        "anchor": "aren_3.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 18.13
+      },
+      "aren_6": {
+        "file": "portraits/aren_6.png",
+        "anchor": "aren_0.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 23.25
+      },
+      "aren_7": {
+        "file": "portraits/aren_7.png",
+        "anchor": "aren_0.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 21.46
+      },
+      "baron_5": {
+        "file": "portraits/baron_5.png",
+        "anchor": "baron_3.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 18.27
+      },
+      "baron_6": {
+        "file": "portraits/baron_6.png",
+        "anchor": "baron_0.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 23.25
+      },
+      "baron_7": {
+        "file": "portraits/baron_7.png",
+        "anchor": "baron_0.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 21.44
+      },
+      "lina_5": {
+        "file": "portraits/lina_5.png",
+        "anchor": "lina_3.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 18.46
+      },
+      "lina_6": {
+        "file": "portraits/lina_6.png",
+        "anchor": "lina_0.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 23.24
+      },
+      "lina_7": {
+        "file": "portraits/lina_7.png",
+        "anchor": "lina_0.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 21.42
+      },
+      "mia_7": {
+        "file": "portraits/mia_7.png",
+        "anchor": "mia_0.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 20.17
+      },
+      "morris_6": {
+        "file": "portraits/morris_6.png",
+        "anchor": "morris_0.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 21.45
+      },
+      "kai_1": {
+        "file": "portraits/kai_1.png",
+        "anchor": "kai_0.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 23.27
+      },
+      "kai_2": {
+        "file": "portraits/kai_2.png",
+        "anchor": "kai_0.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 23.18
+      },
+      "kai_3": {
+        "file": "portraits/kai_3.png",
+        "anchor": "kai_0.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 23.23
+      },
+      "kai_5": {
+        "file": "portraits/kai_5.png",
+        "anchor": "kai_0.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 23.23
+      },
+      "kai_6": {
+        "file": "portraits/kai_6.png",
+        "anchor": "kai_0.png",
+        "size": [
+          512,
+          512
+        ],
+        "gen_s": 25.22
+      }
+    },
+    "concepts": {
+      "kai_front": {
+        "file": "concepts/kai_front.png",
+        "anchor": "aren_front.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "gen_s": 30.05,
+        "selected": {
+          "selected_seed": 7104,
+          "selected_strength": 0.58,
+          "fill_ratio": 0.2274,
+          "height_frac": 0.8721,
+          "bbox_aspect_w_over_h": 0.638,
+          "border_fg_frac": 0.0,
+          "symmetry_iou": 0.9422,
+          "rejected_close_up": false,
+          "blue_eye_frac": 0.4127,
+          "yellow_eye_frac": 0.0162,
+          "score": 4.2063
+        },
+        "candidates": [
+          {
+            "seed": 7104,
+            "strength": 0.58,
+            "fill_ratio": 0.2274,
+            "height_frac": 0.8721,
+            "bbox_aspect_w_over_h": 0.638,
+            "border_fg_frac": 0.0,
+            "symmetry_iou": 0.9422,
+            "rejected_close_up": false,
+            "blue_eye_frac": 0.4127,
+            "yellow_eye_frac": 0.0162,
+            "score": 4.2063
+          }
+        ]
+      },
+      "ranger_captain_front": {
+        "file": "concepts/ranger_captain_front.png",
+        "anchor": "skeleton_warrior_front.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "gen_s": 64.29,
+        "selected": {
+          "selected_seed": 7202,
+          "selected_strength": 0.66,
+          "fill_ratio": 0.1723,
+          "height_frac": 0.8691,
+          "bbox_aspect_w_over_h": 0.675,
+          "border_fg_frac": 0.0,
+          "symmetry_iou": 0.9556,
+          "rejected_close_up": false,
+          "dark_socket_frac": 0.1946,
+          "ivory_rib_frac": 0.2276,
+          "score": 4.3281
+        },
+        "candidates": [
+          {
+            "seed": 7201,
+            "strength": 0.62,
+            "fill_ratio": 0.1697,
+            "height_frac": 0.8662,
+            "bbox_aspect_w_over_h": 0.665,
+            "border_fg_frac": 0.0,
+            "symmetry_iou": 0.9676,
+            "rejected_close_up": false,
+            "dark_socket_frac": 0.2201,
+            "ivory_rib_frac": 0.0222,
+            "score": 3.8499
+          },
+          {
+            "seed": 7202,
+            "strength": 0.66,
+            "fill_ratio": 0.1723,
+            "height_frac": 0.8691,
+            "bbox_aspect_w_over_h": 0.675,
+            "border_fg_frac": 0.0,
+            "symmetry_iou": 0.9556,
+            "rejected_close_up": false,
+            "dark_socket_frac": 0.1946,
+            "ivory_rib_frac": 0.2276,
+            "score": 4.3281
+          }
+        ]
+      }
+    },
+    "zip_path": "/content/round8_ai_outputs.zip",
+    "zip_bytes": 10395490,
+    "zip_sha256": "6202c06193c1cef5fecef42b6557f1155135dd6da84c642a04274867f81b2133",
+    "cgs_completed": 6,
+    "hy310_env_reused": true,
+    "error": "CalledProcessError(1, ['/content/hy310/bin/python', '/content/round8_inputs/run_round8_prologue_colab.py', '--hy310-worker', '--force'])",
+    "traceback": "Traceback (most recent call last):\n  File \"/content/round8_inputs/run_round8_prologue_colab.py\", line 1994, in main\n    run_cmd(worker_cmd, cwd=REPO_DIR)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/round8_inputs/run_round8_prologue_colab.py\", line 307, in run_cmd\n    return subprocess.run(cmd, cwd=cwd, env=env, shell=isinstance(cmd, str), check=check)\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['/content/hy310/bin/python', '/content/round8_inputs/run_round8_prologue_colab.py', '--hy310-worker', '--force']' returned non-zero exit status 1.\n",
+    "gpu": {
+      "name": "NVIDIA L4",
+      "vram_gb": 22.03,
+      "torch": "2.5.1+cu124"
+    },
+    "models_3d": {
+      "kai": {
+        "name": "kai",
+        "target_faces": 17200,
+        "status": "ok",
+        "rgba_opaque_pct": 23.59,
+        "shape_s": 108.35,
+        "dense_faces": 553542,
+        "dense_verts": 276756,
+        "decimate_s": 12.42,
+        "decimated_faces": 17200,
+        "decimated_verts": 8588,
+        "shape_status": "ok",
+        "file_bytes": 4502216,
+        "sha256": "215b0834952e583e49fab5d2703c5de85427e02ec1d00025b6573433b1307a12",
+        "final_glb_faces": 17200,
+        "final_glb_verts": 12503,
+        "texture": {
+          "hunyuan21_kai_2048_raw": [
+            2048,
+            2048
+          ],
+          "hunyuan21_kai_2048_raw_metallic-hunyuan21_kai_2048_raw_roughness": [
+            2048,
+            2048
+          ]
+        },
+        "external_uris": [],
+        "has_2048x2048": true,
+        "paint_s": 93.64,
+        "file": "models_raw/hunyuan21_kai_2048_raw.glb"
+      },
+      "ranger_captain": {
+        "name": "ranger_captain",
+        "target_faces": 17200,
+        "status": "ok",
+        "rgba_opaque_pct": 19.26,
+        "shape_s": 108.02,
+        "dense_faces": 556814,
+        "dense_verts": 278352,
+        "decimate_s": 12.72,
+        "decimated_faces": 17200,
+        "decimated_verts": 8538,
+        "shape_status": "ok",
+        "file_bytes": 5317676,
+        "sha256": "59b12b0200dffb9fa17f930c70bc496eb117f44e59eb52f669f27f868afa3f41",
+        "final_glb_faces": 17200,
+        "final_glb_verts": 14317,
+        "texture": {
+          "hunyuan21_ranger_captain_2048_raw": [
+            2048,
+            2048
+          ],
+          "hunyuan21_ranger_captain_2048_raw_metallic-hunyuan21_ranger_captain_2048_raw_roughness": [
+            2048,
+            2048
+          ]
+        },
+        "external_uris": [],
+        "has_2048x2048": true,
+        "paint_s": 100.99,
+        "file": "models_raw/hunyuan21_ranger_captain_2048_raw.glb"
+      }
+    },
+    "models_completed": 2
+  },
+  "cg03_bread_dot_clean": {
+    "cleaned_dots": [
+      {
+        "pixels": 714,
+        "center_xy": [
+          1121,
+          531
+        ],
+        "ring_med_rgb": [
+          224.0,
+          157.0,
+          62.0
+        ]
+      },
+      {
+        "pixels": 798,
+        "center_xy": [
+          1220,
+          551
+        ],
+        "ring_med_rgb": [
+          222.0,
+          159.0,
+          57.0
+        ]
+      },
+      {
+        "pixels": 213,
+        "center_xy": [
+          1162,
+          554
+        ],
+        "ring_med_rgb": [
+          232.0,
+          166.0,
+          67.0
+        ]
+      }
+    ],
+    "replaced_pixels": 3253,
+    "roi": [
+      1090,
+      515,
+      1250,
+      575
+    ]
+  },
+  "cgs_upscaled": {
+    "cg_p0_01_mia_charm": {
+      "src_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/scratch/round8_colab_raw/cgs_raw/cg_p0_01_mia_charm.png",
+      "dst_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/cg/prologue/cg_p0_01_mia_charm.png",
+      "keep_4x_path": null,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_id": 0,
+      "tta": false,
+      "src_resolution": "1344x768",
+      "upscaled_4x_resolution": "5376x3072",
+      "final_resolution": "2560x1440",
+      "dst_bytes": 3128807,
+      "esrgan_4x_time_s": 5.407,
+      "area_downsample_time_s": 1.315,
+      "total_time_s": 7.193,
+      "color_drift_mean_srgb": 2.7437,
+      "sharpness_realesrgan": {
+        "mean_grad": 4.1257,
+        "p95_grad": 22.9919,
+        "laplacian_var": 569.755
+      },
+      "sharpness_lanczos_baseline": {
+        "mean_grad": 3.0987,
+        "p95_grad": 14.6148,
+        "laplacian_var": 41.836
+      },
+      "p95_grad_gain_vs_lanczos_pct": 57.32
+    },
+    "cg_p0_02_wind_resonance": {
+      "src_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/scratch/round8_colab_raw/cgs_raw/cg_p0_02_wind_resonance.png",
+      "dst_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/cg/prologue/cg_p0_02_wind_resonance.png",
+      "keep_4x_path": null,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_id": 0,
+      "tta": false,
+      "src_resolution": "1344x768",
+      "upscaled_4x_resolution": "5376x3072",
+      "final_resolution": "2560x1440",
+      "dst_bytes": 3111246,
+      "esrgan_4x_time_s": 4.958,
+      "area_downsample_time_s": 1.564,
+      "total_time_s": 7.045,
+      "color_drift_mean_srgb": 2.8332,
+      "sharpness_realesrgan": {
+        "mean_grad": 2.9841,
+        "p95_grad": 12.7419,
+        "laplacian_var": 385.587
+      },
+      "sharpness_lanczos_baseline": {
+        "mean_grad": 2.8098,
+        "p95_grad": 10.5689,
+        "laplacian_var": 43.844
+      },
+      "p95_grad_gain_vs_lanczos_pct": 20.56
+    },
+    "cg_p0_03_rock_bread_slime": {
+      "src_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/scratch/round8_colab_raw/cgs_raw/cg_p0_03_rock_bread_slime.png",
+      "dst_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/cg/prologue/cg_p0_03_rock_bread_slime.png",
+      "keep_4x_path": null,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_id": 0,
+      "tta": false,
+      "src_resolution": "1344x768",
+      "upscaled_4x_resolution": "5376x3072",
+      "final_resolution": "2560x1440",
+      "dst_bytes": 2307559,
+      "esrgan_4x_time_s": 4.511,
+      "area_downsample_time_s": 1.027,
+      "total_time_s": 6.007,
+      "color_drift_mean_srgb": 2.3259,
+      "sharpness_realesrgan": {
+        "mean_grad": 3.2701,
+        "p95_grad": 21.5681,
+        "laplacian_var": 417.571
+      },
+      "sharpness_lanczos_baseline": {
+        "mean_grad": 2.6173,
+        "p95_grad": 12.5295,
+        "laplacian_var": 32.735
+      },
+      "p95_grad_gain_vs_lanczos_pct": 72.14
+    },
+    "cg_p0_04_orpheus_mural": {
+      "src_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/scratch/round8_colab_raw/cgs_raw/cg_p0_04_orpheus_mural.png",
+      "dst_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/cg/prologue/cg_p0_04_orpheus_mural.png",
+      "keep_4x_path": null,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_id": 0,
+      "tta": false,
+      "src_resolution": "1344x768",
+      "upscaled_4x_resolution": "5376x3072",
+      "final_resolution": "2560x1440",
+      "dst_bytes": 3210953,
+      "esrgan_4x_time_s": 5.164,
+      "area_downsample_time_s": 1.595,
+      "total_time_s": 7.292,
+      "color_drift_mean_srgb": 3.1497,
+      "sharpness_realesrgan": {
+        "mean_grad": 4.7511,
+        "p95_grad": 27.179,
+        "laplacian_var": 487.637
+      },
+      "sharpness_lanczos_baseline": {
+        "mean_grad": 3.7835,
+        "p95_grad": 16.5681,
+        "laplacian_var": 51.47
+      },
+      "p95_grad_gain_vs_lanczos_pct": 64.04
+    },
+    "cg_p0_05_federal_gauge": {
+      "src_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/scratch/round8_colab_raw/cgs_raw/cg_p0_05_federal_gauge.png",
+      "dst_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/cg/prologue/cg_p0_05_federal_gauge.png",
+      "keep_4x_path": null,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_id": 0,
+      "tta": false,
+      "src_resolution": "1344x768",
+      "upscaled_4x_resolution": "5376x3072",
+      "final_resolution": "2560x1440",
+      "dst_bytes": 2788972,
+      "esrgan_4x_time_s": 4.976,
+      "area_downsample_time_s": 1.503,
+      "total_time_s": 7.025,
+      "color_drift_mean_srgb": 2.3928,
+      "sharpness_realesrgan": {
+        "mean_grad": 2.444,
+        "p95_grad": 10.413,
+        "laplacian_var": 165.139
+      },
+      "sharpness_lanczos_baseline": {
+        "mean_grad": 2.236,
+        "p95_grad": 7.7973,
+        "laplacian_var": 13.069
+      },
+      "p95_grad_gain_vs_lanczos_pct": 33.55
+    },
+    "cg_p0_06_kai_lightning_ambush": {
+      "src_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/scratch/round8_colab_raw/cgs_raw/cg_p0_06_kai_lightning_ambush.png",
+      "dst_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/cg/prologue/cg_p0_06_kai_lightning_ambush.png",
+      "keep_4x_path": null,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_id": 0,
+      "tta": false,
+      "src_resolution": "1344x768",
+      "upscaled_4x_resolution": "5376x3072",
+      "final_resolution": "2560x1440",
+      "dst_bytes": 1579518,
+      "esrgan_4x_time_s": 4.854,
+      "area_downsample_time_s": 0.902,
+      "total_time_s": 6.317,
+      "color_drift_mean_srgb": 2.4222,
+      "sharpness_realesrgan": {
+        "mean_grad": 2.2455,
+        "p95_grad": 10.0474,
+        "laplacian_var": 259.229
+      },
+      "sharpness_lanczos_baseline": {
+        "mean_grad": 2.4115,
+        "p95_grad": 8.6754,
+        "laplacian_var": 49.14
+      },
+      "p95_grad_gain_vs_lanczos_pct": 15.81
+    }
+  },
+  "portraits_512": {
+    "aren_5": {
+      "file": "godot_project/assets/portraits/aren_5.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 43.42
+    },
+    "aren_6": {
+      "file": "godot_project/assets/portraits/aren_6.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 46.75
+    },
+    "aren_7": {
+      "file": "godot_project/assets/portraits/aren_7.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 47.47
+    },
+    "baron_5": {
+      "file": "godot_project/assets/portraits/baron_5.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 32.11
+    },
+    "baron_6": {
+      "file": "godot_project/assets/portraits/baron_6.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 37.64
+    },
+    "baron_7": {
+      "file": "godot_project/assets/portraits/baron_7.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 37.53
+    },
+    "lina_5": {
+      "file": "godot_project/assets/portraits/lina_5.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 40.45
+    },
+    "lina_6": {
+      "file": "godot_project/assets/portraits/lina_6.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 43.39
+    },
+    "lina_7": {
+      "file": "godot_project/assets/portraits/lina_7.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 43.04
+    },
+    "mia_7": {
+      "file": "godot_project/assets/portraits/mia_7.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 48.34
+    },
+    "morris_6": {
+      "file": "godot_project/assets/portraits/morris_6.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 46.41
+    },
+    "kai_0": {
+      "file": "godot_project/assets/portraits/kai_0.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 47.17
+    },
+    "kai_1": {
+      "file": "godot_project/assets/portraits/kai_1.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 46.86
+    },
+    "kai_2": {
+      "file": "godot_project/assets/portraits/kai_2.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 46.95
+    },
+    "kai_3": {
+      "file": "godot_project/assets/portraits/kai_3.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 47.06
+    },
+    "kai_5": {
+      "file": "godot_project/assets/portraits/kai_5.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 47.2
+    },
+    "kai_6": {
+      "file": "godot_project/assets/portraits/kai_6.png",
+      "size": [
+        512,
+        512
+      ],
+      "bg_pct": 47.29
+    }
+  },
+  "cg_text_composites": {
+    "cg_p0_04_orpheus_mural": {
+      "text": "Orph-...",
+      "pos_xy": [
+        1260,
+        1132
+      ],
+      "font_size": 36,
+      "angle_deg": 0.0
+    },
+    "cg_p0_05_federal_gauge": {
+      "text": "4-09",
+      "pos_xy": [
+        1475,
+        1192
+      ],
+      "font_size": 50,
+      "angle_deg": -2.0,
+      "add_crack": true
+    }
+  },
+  "blender_rigging": {
+    "kai": {
+      "char_id": "kai",
+      "category": "character",
+      "passed": true,
+      "height_m": 2.34,
+      "town_scale_074_height_m": 1.7316,
+      "raw_input_glb": "third_party_packs/round8_ai_raw/hunyuan21_kai_2048_raw.glb",
+      "output_glb": "godot_project/assets/chars_v3/v3_kai_ai.glb",
+      "shadow_lift_cli_arg": 0.0,
+      "blender_2d_projection_used": false,
+      "elapsed_sec": 43.2,
+      "weapons_mounted": [
+        {
+          "name": "Kai_Crossbow",
+          "bone": "handslot.r",
+          "scale": 0.68,
+          "kind": "crossbow"
+        },
+        {
+          "name": "Kai_Quiver",
+          "bone": "chest",
+          "scale": 0.92,
+          "kind": "back_quiver"
+        }
+      ],
+      "orientation_diagnostics": {
+        "span_x_raw": 1.2678,
+        "span_y_raw": 0.8189,
+        "foot_neg_y": 0.3042,
+        "foot_pos_y": 0.0936,
+        "face_neg_y": 0.4094,
+        "face_pos_y": 0.4094,
+        "chosen_yaw_deg": 0.0
+      },
+      "texture_info": {
+        "native_image_width": 2048,
+        "native_image_height": 2048,
+        "is_2048x2048": true,
+        "uv_layer_count": 1,
+        "shadow_lifted": false,
+        "round4_retinex_delighted": true,
+        "rasterize_sec": 1.88,
+        "delight_sec": 33.43
+      },
+      "delight_stats": {
+        "mode": "human_skin",
+        "target_tone_hex": "#F6D5BC",
+        "uv_covered_pixels": 2537742,
+        "uv_coverage_pct": 60.5,
+        "sigma_skin_px": 36.0,
+        "feather_px": 3.0,
+        "uv_dilation_px": 16,
+        "mask_counts": {
+          "face_neck_skin_px": 68088,
+          "hand_skin_px": 108273,
+          "protected_total_px": 26457,
+          "other_hair_cloth_armor_px": 2334924
+        },
+        "protected_features_max_delta": 0.0,
+        "face_skin_before_srgb_mean": [
+          183.0,
+          147.5,
+          122.3
+        ],
+        "face_skin_before_srgb_p10": [
+          128.0,
+          99.0,
+          82.0
+        ],
+        "face_skin_after_srgb_mean": [
+          242.8,
+          209.6,
+          184.5
+        ],
+        "face_skin_after_srgb_median": [
+          245.4,
+          211.6,
+          186.0
+        ],
+        "face_skin_after_srgb_p05": [
+          224.6,
+          194.0,
+          171.0
+        ],
+        "hand_skin_after_srgb_mean": [
+          243.7,
+          209.1,
+          183.6
+        ]
+      },
+      "raw_body_tris": 17200,
+      "final_body_tris": 17200,
+      "weapon_tris": 839,
+      "total_tris": 18039,
+      "rig_metrics": {
+        "bone_count": 41,
+        "landmarks_m": {
+          "height": 2.34,
+          "neck_z": 1.4099,
+          "shoulder_z": 1.2578,
+          "crotch_z": 0.6552,
+          "skirt_z": 0.468,
+          "leg_x": 0.2226,
+          "hand_r": [
+            -0.622,
+            -0.1008,
+            0.713
+          ],
+          "hand_l": [
+            0.6131,
+            -0.1027,
+            0.7088
+          ]
+        },
+        "weight_stats": {
+          "total_verts": 8588,
+          "head_locked_verts": 4086,
+          "zone_repaired_verts": 57,
+          "zero_weight_verts": 0
+        },
+        "max_anim_bbox_ratio": 1.0077,
+        "max_anim_bbox_with_sword_ratio": 1.0077,
+        "exploded": false,
+        "tracks": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ]
+      },
+      "glb_audit": {
+        "file": "godot_project/assets/chars_v3/v3_kai_ai.glb",
+        "file_bytes": 5214492,
+        "total_tris": 18039,
+        "within_tri_budget_15k_20k": true,
+        "bones": 41,
+        "animations": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ],
+        "missing_required_anims": [],
+        "embedded_images": [
+          {
+            "name": "Kai_AI_Albedo_Native",
+            "width": 2048,
+            "height": 2048
+          },
+          {
+            "name": "rogue_texture",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "has_2048x2048_embedded": true,
+        "external_uris": [],
+        "body_bbox_godot_m": [
+          1.4874,
+          2.34,
+          0.9607
+        ],
+        "body_min_y_godot_m": 0
+      }
+    },
+    "ranger_captain": {
+      "char_id": "ranger_captain",
+      "category": "monster",
+      "passed": true,
+      "height_m": 2.52,
+      "town_scale_074_height_m": 1.8648,
+      "raw_input_glb": "third_party_packs/round8_ai_raw/hunyuan21_ranger_captain_2048_raw.glb",
+      "output_glb": "godot_project/assets/monsters_v3/v3_ranger_captain_ai.glb",
+      "shadow_lift_cli_arg": 0.0,
+      "blender_2d_projection_used": false,
+      "elapsed_sec": 38.82,
+      "weapons_mounted": [
+        {
+          "name": "RangerCaptain_Sword",
+          "bone": "handslot.r",
+          "scale": 0.72,
+          "kind": "1h_melee"
+        },
+        {
+          "name": "RangerCaptain_Shield",
+          "bone": "handslot.l",
+          "scale": 0.86,
+          "kind": "shield"
+        }
+      ],
+      "orientation_diagnostics": {
+        "chosen_yaw_deg": 0.0,
+        "profile_override": true
+      },
+      "texture_info": {
+        "native_image_width": 2048,
+        "native_image_height": 2048,
+        "is_2048x2048": true,
+        "uv_layer_count": 1,
+        "shadow_lifted": false,
+        "round4_retinex_delighted": true,
+        "rasterize_sec": 1.87,
+        "delight_sec": 28.88
+      },
+      "delight_stats": {
+        "mode": "skeleton_bone",
+        "target_tone_hex": "#EFE9DB",
+        "uv_covered_pixels": 2604076,
+        "uv_coverage_pct": 62.09,
+        "sigma_px": 32.0,
+        "feather_px": 3.0,
+        "uv_dilation_px": 16,
+        "mask_counts": {
+          "bone_px": 497274,
+          "protected_total_px": 114034,
+          "other_cloth_armor_px": 1831872
+        },
+        "protected_features_max_delta": 0.0,
+        "face_skin_before_srgb_mean": [
+          181.0,
+          173.3,
+          165.7
+        ],
+        "face_skin_after_srgb_mean": [
+          235.6,
+          229.9,
+          216.5
+        ],
+        "face_skin_after_srgb_median": [
+          238.6,
+          233.0,
+          219.4
+        ],
+        "face_skin_after_srgb_p05": [
+          219.0,
+          213.6,
+          202.1
+        ],
+        "neck_skin_after_srgb_mean": [],
+        "hand_skin_after_srgb_mean": []
+      },
+      "raw_body_tris": 17200,
+      "final_body_tris": 17200,
+      "weapon_tris": 1356,
+      "total_tris": 18556,
+      "rig_metrics": {
+        "bone_count": 41,
+        "landmarks_m": {
+          "height": 2.52,
+          "neck_z": 1.6465,
+          "shoulder_z": 1.4827,
+          "crotch_z": 0.7056,
+          "skirt_z": 0.504,
+          "leg_x": 0.2085,
+          "hand_r": [
+            -0.6906,
+            -0.0366,
+            0.8676
+          ],
+          "hand_l": [
+            0.6952,
+            -0.0377,
+            0.8649
+          ]
+        },
+        "weight_stats": {
+          "total_verts": 8538,
+          "head_locked_verts": 2206,
+          "zone_repaired_verts": 69,
+          "zero_weight_verts": 0
+        },
+        "max_anim_bbox_ratio": 1.0175,
+        "max_anim_bbox_with_sword_ratio": 1.0439,
+        "exploded": false,
+        "tracks": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ]
+      },
+      "glb_audit": {
+        "file": "godot_project/assets/monsters_v3/v3_ranger_captain_ai.glb",
+        "file_bytes": 5436620,
+        "total_tris": 18556,
+        "within_tri_budget_15k_20k": true,
+        "bones": 41,
+        "animations": [
+          "Idle",
+          "idle",
+          "Walking_A",
+          "walk",
+          "Running_A",
+          "run",
+          "1H_Melee_Attack_Chop",
+          "attack",
+          "Spellcast_Shoot",
+          "cast",
+          "Hit_A",
+          "hit",
+          "Death_A",
+          "death"
+        ],
+        "missing_required_anims": [],
+        "embedded_images": [
+          {
+            "name": "RangerCaptain_AI_Albedo_Native",
+            "width": 2048,
+            "height": 2048
+          },
+          {
+            "name": "skeleton_texture",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "name": "weapons_bits_texture",
+            "width": 1024,
+            "height": 1024
+          }
+        ],
+        "has_2048x2048_embedded": true,
+        "external_uris": [],
+        "body_bbox_godot_m": [
+          1.7032,
+          2.52,
+          0.7517
+        ],
+        "body_min_y_godot_m": 0
+      }
+    }
+  },
+  "turn_portraits": {
+    "kai": {
+      "path": "godot_project/assets/ui_round5/portraits_turn/kai.png",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "ranger_captain": {
+      "path": "godot_project/assets/ui_round5/portraits_turn/ranger_captain.png",
+      "size": [
+        128,
+        128
+      ],
+      "crop_box": [
+        250,
+        55,
+        774,
+        579
+      ]
+    }
+  },
+  "visual_audit": {
+    "audit_png": "deliverables/round8_prologue/concept_vs_3d_prologue_audit.png",
+    "renders": {
+      "kai": {
+        "tris": 18039,
+        "spans": [
+          1.8271,
+          1.2006,
+          2.3387
+        ],
+        "front_png": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\jrpg_3d_slice\\scratch\\round8_audit_tiles\\kai_front.png",
+        "side_png": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\jrpg_3d_slice\\scratch\\round8_audit_tiles\\kai_side90.png"
+      },
+      "ranger_captain": {
+        "tris": 18556,
+        "spans": [
+          2.0025,
+          1.827,
+          2.497
+        ],
+        "front_png": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\jrpg_3d_slice\\scratch\\round8_audit_tiles\\ranger_captain_front.png",
+        "side_png": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\jrpg_3d_slice\\scratch\\round8_audit_tiles\\ranger_captain_side90.png"
+      }
+    }
+  }
+}

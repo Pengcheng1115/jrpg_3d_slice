@@ -1,0 +1,80 @@
+{
+  "id": "plaza_paver_tile_vox",
+  "glb_file": "plaza_paver_tile_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    48,
+    2,
+    48
+  ],
+  "voxel_count": 4608,
+  "quad_count": 100,
+  "used_palette_indices": [
+    18,
+    19,
+    20,
+    21,
+    23
+  ],
+  "mesh_stats": {
+    "vertices": 400,
+    "triangles": 200,
+    "min": [
+      -0.96,
+      0.0,
+      -0.96
+    ],
+    "max": [
+      0.96,
+      0.08,
+      0.96
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.96,
+    0.0,
+    -0.96
+  ],
+  "aabb_max": [
+    0.96,
+    0.08,
+    0.96
+  ],
+  "size_m": [
+    1.92,
+    0.08,
+    1.92
+  ],
+  "category": "props",
+  "display_name": "错缝拼花广场地砖",
+  "glb_path": "res://assets/voxel_r11/props/plaza_paver_tile_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "paver_tile",
+      "role": "floor",
+      "center": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "size": [
+        1.92,
+        0.08,
+        1.92
+      ],
+      "min": [
+        -0.96,
+        0.0,
+        -0.96
+      ],
+      "max": [
+        0.96,
+        0.08,
+        0.96
+      ]
+    }
+  ]
+}

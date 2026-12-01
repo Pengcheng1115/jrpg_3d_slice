@@ -1,0 +1,125 @@
+{
+  "id": "banner_arch_vox",
+  "glb_file": "banner_arch_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    130,
+    105,
+    14
+  ],
+  "voxel_count": 31630,
+  "quad_count": 2409,
+  "used_palette_indices": [
+    3,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    28,
+    32,
+    33,
+    34,
+    35,
+    36,
+    43,
+    46,
+    47,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 9636,
+    "triangles": 4818,
+    "min": [
+      -2.6,
+      0.0,
+      -0.28
+    ],
+    "max": [
+      2.6,
+      4.2,
+      0.28
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -2.6,
+    0.0,
+    -0.28
+  ],
+  "aabb_max": [
+    2.6,
+    4.2,
+    0.28
+  ],
+  "size_m": [
+    5.2,
+    4.2,
+    0.56
+  ],
+  "category": "props",
+  "glb_path": "res://assets/voxel_r11/props/banner_arch_vox.glb",
+  "meta_path": "res://assets/voxel_r11/props/banner_arch_vox.meta.json",
+  "display_name": "跨街风铃彩旗木拱门架",
+  "arch_clear_width_m": 4.4,
+  "arch_clear_height_m": 3.4,
+  "pillar_centers_x_m": [
+    -2.4,
+    2.4
+  ],
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "left_pillar",
+      "role": "pillar",
+      "center": [
+        -2.4,
+        1.9,
+        0.0
+      ],
+      "size": [
+        0.4,
+        3.8,
+        0.48
+      ],
+      "min": [
+        -2.6,
+        0.0,
+        -0.24
+      ],
+      "max": [
+        -2.2,
+        3.8,
+        0.24
+      ]
+    },
+    {
+      "name": "right_pillar",
+      "role": "pillar",
+      "center": [
+        2.4,
+        1.9,
+        0.0
+      ],
+      "size": [
+        0.4,
+        3.8,
+        0.48
+      ],
+      "min": [
+        2.2,
+        0.0,
+        -0.24
+      ],
+      "max": [
+        2.6,
+        3.8,
+        0.24
+      ]
+    }
+  ],
+  "max_srgb": 227,
+  "build_time_s": 0.107
+}

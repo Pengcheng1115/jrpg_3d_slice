@@ -1,0 +1,73 @@
+{
+  "version": 5,
+  "name": "Windbell Hamlet Warm Miniature Voxel Palette v5 (56 Colors)",
+  "voxel_size_m": 0.04,
+  "max_plaza_srgb": 232,
+  "colors": [
+    {"id": 0,  "group": "ink_dark",      "name": "roast_ink",          "hex": "#1B1517", "rgb": [27, 21, 23]},
+    {"id": 1,  "group": "ink_dark",      "name": "umber_shadow",       "hex": "#332421", "rgb": [51, 36, 33]},
+    {"id": 2,  "group": "ink_dark",      "name": "deep_espresso",      "hex": "#4A3229", "rgb": [74, 50, 41]},
+    {"id": 3,  "group": "ink_dark",      "name": "slate_charcoal",     "hex": "#2E3440", "rgb": [46, 52, 64]},
+
+    {"id": 4,  "group": "skin",          "name": "skin_highlight",     "hex": "#F8DFC9", "rgb": [248, 223, 201]},
+    {"id": 5,  "group": "skin",          "name": "skin_base",          "hex": "#F3CEB2", "rgb": [243, 206, 178]},
+    {"id": 6,  "group": "skin",          "name": "skin_warm",          "hex": "#E3B392", "rgb": [227, 179, 146]},
+    {"id": 7,  "group": "skin",          "name": "skin_shadow",        "hex": "#C88E6D", "rgb": [200, 142, 109]},
+    {"id": 8,  "group": "skin",          "name": "cheek_blush",        "hex": "#E39B8B", "rgb": [227, 155, 139]},
+
+    {"id": 9,  "group": "hair",          "name": "chestnut_dark",      "hex": "#6E3A24", "rgb": [110, 58, 36]},
+    {"id": 10, "group": "hair",          "name": "chestnut_mid",       "hex": "#9E532E", "rgb": [158, 83, 46]},
+    {"id": 11, "group": "hair",          "name": "chestnut_bright",    "hex": "#C97442", "rgb": [201, 116, 66]},
+    {"id": 12, "group": "hair",          "name": "blonde_gold",        "hex": "#E6BD5A", "rgb": [230, 189, 90]},
+    {"id": 13, "group": "hair",          "name": "blonde_shadow",      "hex": "#B88835", "rgb": [184, 136, 53]},
+    {"id": 14, "group": "hair",          "name": "silver_hair_hi",     "hex": "#E0DDD6", "rgb": [224, 221, 214]},
+    {"id": 15, "group": "hair",          "name": "silver_hair_mid",    "hex": "#B5B3AE", "rgb": [181, 179, 174]},
+    {"id": 16, "group": "hair",          "name": "auburn_mia",         "hex": "#A64A35", "rgb": [166, 74, 53]},
+
+    {"id": 17, "group": "stone_plaster", "name": "plaster_cream",      "hex": "#E6DAC2", "rgb": [230, 218, 194]},
+    {"id": 18, "group": "stone_plaster", "name": "plaster_warm",       "hex": "#D8C7A8", "rgb": [216, 199, 168]},
+    {"id": 19, "group": "stone_plaster", "name": "paver_light",        "hex": "#DECBB0", "rgb": [222, 203, 176]},
+    {"id": 20, "group": "stone_plaster", "name": "paver_mid",          "hex": "#C8B18E", "rgb": [200, 177, 142]},
+    {"id": 21, "group": "stone_plaster", "name": "sandstone_warm",     "hex": "#B59B76", "rgb": [181, 155, 118]},
+    {"id": 22, "group": "stone_plaster", "name": "stone_cool_mid",     "hex": "#9B8C7B", "rgb": [155, 140, 123]},
+    {"id": 23, "group": "stone_plaster", "name": "stone_grout_dark",   "hex": "#7A6A5A", "rgb": [122, 106, 90]},
+    {"id": 24, "group": "stone_plaster", "name": "ivory_bone",         "hex": "#DFD7C4", "rgb": [223, 215, 196]},
+    {"id": 25, "group": "stone_plaster", "name": "bone_shadow",        "hex": "#B4AA94", "rgb": [180, 170, 148]},
+
+    {"id": 26, "group": "wood",          "name": "oak_light",          "hex": "#B88450", "rgb": [184, 132, 80]},
+    {"id": 27, "group": "wood",          "name": "oak_mid",            "hex": "#8F5E36", "rgb": [143, 94, 54]},
+    {"id": 28, "group": "wood",          "name": "walnut_timber",      "hex": "#643F27", "rgb": [100, 63, 39]},
+    {"id": 29, "group": "wood",          "name": "dirt_road_warm",     "hex": "#C29C6E", "rgb": [194, 156, 110]},
+    {"id": 30, "group": "wood",          "name": "dirt_road_shadow",   "hex": "#9B764D", "rgb": [155, 118, 77]},
+
+    {"id": 31, "group": "roof_red",      "name": "terracotta_bright",  "hex": "#D9663B", "rgb": [217, 102, 59]},
+    {"id": 32, "group": "roof_red",      "name": "terracotta_mid",     "hex": "#BD4C2E", "rgb": [189, 76, 46]},
+    {"id": 33, "group": "roof_red",      "name": "terracotta_dark",    "hex": "#8E3323", "rgb": [142, 51, 35]},
+    {"id": 34, "group": "roof_red",      "name": "crimson_ribbon",     "hex": "#C73B35", "rgb": [199, 59, 53]},
+    {"id": 35, "group": "roof_red",      "name": "bakery_amber",       "hex": "#DEA04B", "rgb": [222, 160, 75]},
+    {"id": 36, "group": "roof_red",      "name": "brass_gold",         "hex": "#D7A94A", "rgb": [215, 169, 74]},
+
+    {"id": 37, "group": "foliage_green", "name": "meadow_light",       "hex": "#9EC44F", "rgb": [158, 196, 79]},
+    {"id": 38, "group": "foliage_green", "name": "meadow_mid",         "hex": "#76A340", "rgb": [118, 163, 64]},
+    {"id": 39, "group": "foliage_green", "name": "leaf_forest",        "hex": "#4E7D34", "rgb": [78, 125, 52]},
+    {"id": 40, "group": "foliage_green", "name": "pine_deep",          "hex": "#2F5829", "rgb": [47, 88, 41]},
+    {"id": 41, "group": "foliage_green", "name": "morris_coat_green",  "hex": "#2E6F4E", "rgb": [46, 111, 78]},
+    {"id": 42, "group": "foliage_green", "name": "baron_olive_armor",  "hex": "#4C6A46", "rgb": [76, 106, 70]},
+
+    {"id": 43, "group": "water_blue",    "name": "wind_cyan_bright",   "hex": "#7AD8D3", "rgb": [122, 216, 211]},
+    {"id": 44, "group": "water_blue",    "name": "slime_teal",         "hex": "#3FA89A", "rgb": [63, 168, 154]},
+    {"id": 45, "group": "water_blue",    "name": "slime_teal_dark",    "hex": "#25786E", "rgb": [37, 120, 110]},
+    {"id": 46, "group": "water_blue",    "name": "sky_dress_blue",     "hex": "#5C98C9", "rgb": [92, 152, 201]},
+    {"id": 47, "group": "water_blue",    "name": "royal_navy",         "hex": "#304C78", "rgb": [48, 76, 120]},
+    {"id": 48, "group": "water_blue",    "name": "deep_indigo",        "hex": "#242D4A", "rgb": [36, 45, 74]},
+
+    {"id": 49, "group": "steel_fur",     "name": "silver_steel_hi",    "hex": "#D2DCE6", "rgb": [210, 220, 230]},
+    {"id": 50, "group": "steel_fur",     "name": "steel_mid",          "hex": "#97A6B8", "rgb": [151, 166, 184]},
+    {"id": 51, "group": "steel_fur",     "name": "steel_dark",         "hex": "#627082", "rgb": [98, 112, 130]},
+    {"id": 52, "group": "steel_fur",     "name": "wolf_fur_light",     "hex": "#A4AEBA", "rgb": [164, 174, 186]},
+    {"id": 53, "group": "steel_fur",     "name": "wolf_fur_dark",      "hex": "#525C6B", "rgb": [82, 92, 107]},
+
+    {"id": 54, "group": "accent",        "name": "flower_pink",        "hex": "#DF738A", "rgb": [223, 115, 138]},
+    {"id": 55, "group": "accent",        "name": "sunflower_yellow",   "hex": "#E3C14F", "rgb": [227, 193, 79]}
+  ]
+}

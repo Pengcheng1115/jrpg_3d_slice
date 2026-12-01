@@ -1,0 +1,625 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-11-19T03:46:33Z",
+  "project": "晨风镇物语 (Windbell Hamlet) — Round 5 Part 2 Item 8 Sprites",
+  "upscaler": "realesrgan-ncnn-vulkan (realesrgan-x4plus 4x -> 5504x3072)",
+  "upscale_times_s": {
+    "sheet1": 0.0,
+    "sheet2": 0.0
+  },
+  "sprites_dir_godot": "res://assets/ui_round5/skill_banners/sprites/",
+  "qa_sheet": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/scratch/round5_ui/verify_item8_sliced_assets.png",
+  "sprite_count": 16,
+  "qa_summary": {
+    "total_magenta_fringe_edge_px": 0,
+    "total_magenta_core_leaks_px": 0,
+    "total_verifier_gate_m45_a20_px": 0,
+    "total_verifier_strong_m70_px": 0,
+    "total_verifier_opaque_a128_px": 0,
+    "total_verifier_any_alpha_m45_px": 0,
+    "zero_magenta_all_16": true,
+    "lightning_dark_indigo_opaque_px": 53603,
+    "lightning_indigo_preserved": true,
+    "overall_status": "PASS"
+  },
+  "sprites": {
+    "scroll_roller_left": {
+      "id": "scroll_roller_left",
+      "filename": "scroll_roller_left.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/scroll_roller_left.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/scroll_roller_left.png",
+      "source_sheet": "sheet1",
+      "role": "卷轴左木轴",
+      "raw_4x_tight_size": [
+        424,
+        1165
+      ],
+      "inner_holes_cleared": 0,
+      "size": [
+        116,
+        320
+      ],
+      "bytes": 55992,
+      "qa": {
+        "width": 116,
+        "height": 320,
+        "transparent_pct": 22.38,
+        "opaque_px": 26609,
+        "semi_alpha_px": 2204,
+        "transparent_px": 8307,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "scroll_body_9slice": {
+      "id": "scroll_body_9slice",
+      "filename": "scroll_body_9slice.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/scroll_body_9slice.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/scroll_body_9slice.png",
+      "source_sheet": "sheet1",
+      "role": "空白羊皮卷身（九宫格）",
+      "raw_4x_tight_size": [
+        3837,
+        983
+      ],
+      "inner_holes_cleared": 0,
+      "size": [
+        1054,
+        270
+      ],
+      "bytes": 253615,
+      "qa": {
+        "width": 1054,
+        "height": 270,
+        "transparent_pct": 0.59,
+        "opaque_px": 278200,
+        "semi_alpha_px": 4706,
+        "transparent_px": 1674,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      },
+      "nine_slice": {
+        "left": 18,
+        "top": 22,
+        "right": 18,
+        "bottom": 24
+      }
+    },
+    "scroll_roller_right": {
+      "id": "scroll_roller_right",
+      "filename": "scroll_roller_right.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/scroll_roller_right.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/scroll_roller_right.png",
+      "source_sheet": "sheet1",
+      "role": "卷轴右木轴",
+      "raw_4x_tight_size": [
+        416,
+        1165
+      ],
+      "inner_holes_cleared": 0,
+      "size": [
+        114,
+        320
+      ],
+      "bytes": 55256,
+      "qa": {
+        "width": 114,
+        "height": 320,
+        "transparent_pct": 23.03,
+        "opaque_px": 25913,
+        "semi_alpha_px": 2166,
+        "transparent_px": 8401,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "elem_strip_wind": {
+      "id": "elem_strip_wind",
+      "filename": "elem_strip_wind.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/elem_strip_wind.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/elem_strip_wind.png",
+      "source_sheet": "sheet1",
+      "role": "风属性流风装饰条",
+      "raw_4x_tight_size": [
+        1739,
+        605
+      ],
+      "inner_holes_cleared": 0,
+      "size": [
+        560,
+        195
+      ],
+      "bytes": 154513,
+      "qa": {
+        "width": 560,
+        "height": 195,
+        "transparent_pct": 62.63,
+        "opaque_px": 28024,
+        "semi_alpha_px": 12787,
+        "transparent_px": 68389,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "elem_strip_fire": {
+      "id": "elem_strip_fire",
+      "filename": "elem_strip_fire.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/elem_strip_fire.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/elem_strip_fire.png",
+      "source_sheet": "sheet1",
+      "role": "火属性烈焰装饰条",
+      "raw_4x_tight_size": [
+        1732,
+        639
+      ],
+      "inner_holes_cleared": 0,
+      "size": [
+        560,
+        207
+      ],
+      "bytes": 161795,
+      "qa": {
+        "width": 560,
+        "height": 207,
+        "transparent_pct": 52.66,
+        "opaque_px": 46786,
+        "semi_alpha_px": 8093,
+        "transparent_px": 61041,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "elem_strip_ice": {
+      "id": "elem_strip_ice",
+      "filename": "elem_strip_ice.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/elem_strip_ice.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/elem_strip_ice.png",
+      "source_sheet": "sheet1",
+      "role": "冰属性冰棱装饰条",
+      "raw_4x_tight_size": [
+        1692,
+        606
+      ],
+      "inner_holes_cleared": 1,
+      "size": [
+        560,
+        201
+      ],
+      "bytes": 183540,
+      "qa": {
+        "width": 560,
+        "height": 201,
+        "transparent_pct": 34.06,
+        "opaque_px": 69127,
+        "semi_alpha_px": 5098,
+        "transparent_px": 38335,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "elem_strip_lightning": {
+      "id": "elem_strip_lightning",
+      "filename": "elem_strip_lightning.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/elem_strip_lightning.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/elem_strip_lightning.png",
+      "source_sheet": "sheet1",
+      "role": "雷属性暗紫雷弧装饰条",
+      "raw_4x_tight_size": [
+        1710,
+        651
+      ],
+      "inner_holes_cleared": 6,
+      "size": [
+        560,
+        213
+      ],
+      "bytes": 182345,
+      "qa": {
+        "width": 560,
+        "height": 213,
+        "transparent_pct": 33.3,
+        "opaque_px": 70431,
+        "semi_alpha_px": 9127,
+        "transparent_px": 39722,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "elem_strip_light": {
+      "id": "elem_strip_light",
+      "filename": "elem_strip_light.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/elem_strip_light.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/elem_strip_light.png",
+      "source_sheet": "sheet1",
+      "role": "光属性圣光星芒装饰条",
+      "raw_4x_tight_size": [
+        1746,
+        658
+      ],
+      "inner_holes_cleared": 1,
+      "size": [
+        560,
+        211
+      ],
+      "bytes": 128621,
+      "qa": {
+        "width": 560,
+        "height": 211,
+        "transparent_pct": 44.83,
+        "opaque_px": 58582,
+        "semi_alpha_px": 6603,
+        "transparent_px": 52975,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "elem_badge_wind": {
+      "id": "elem_badge_wind",
+      "filename": "elem_badge_wind.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/elem_badge_wind.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/elem_badge_wind.png",
+      "source_sheet": "sheet1",
+      "role": "风属性圆铜章",
+      "raw_4x_tight_size": [
+        320,
+        319
+      ],
+      "inner_holes_cleared": 0,
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 32610,
+      "qa": {
+        "width": 128,
+        "height": 128,
+        "transparent_pct": 30.71,
+        "opaque_px": 10429,
+        "semi_alpha_px": 924,
+        "transparent_px": 5031,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "elem_badge_fire": {
+      "id": "elem_badge_fire",
+      "filename": "elem_badge_fire.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/elem_badge_fire.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/elem_badge_fire.png",
+      "source_sheet": "sheet1",
+      "role": "火属性圆铜章",
+      "raw_4x_tight_size": [
+        318,
+        319
+      ],
+      "inner_holes_cleared": 0,
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 30561,
+      "qa": {
+        "width": 128,
+        "height": 128,
+        "transparent_pct": 30.51,
+        "opaque_px": 10451,
+        "semi_alpha_px": 935,
+        "transparent_px": 4998,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "elem_badge_ice": {
+      "id": "elem_badge_ice",
+      "filename": "elem_badge_ice.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/elem_badge_ice.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/elem_badge_ice.png",
+      "source_sheet": "sheet1",
+      "role": "冰属性圆铜章",
+      "raw_4x_tight_size": [
+        319,
+        319
+      ],
+      "inner_holes_cleared": 0,
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 34220,
+      "qa": {
+        "width": 128,
+        "height": 128,
+        "transparent_pct": 30.51,
+        "opaque_px": 10474,
+        "semi_alpha_px": 911,
+        "transparent_px": 4999,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "elem_badge_lightning": {
+      "id": "elem_badge_lightning",
+      "filename": "elem_badge_lightning.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/elem_badge_lightning.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/elem_badge_lightning.png",
+      "source_sheet": "sheet1",
+      "role": "雷属性圆铜章",
+      "raw_4x_tight_size": [
+        318,
+        319
+      ],
+      "inner_holes_cleared": 0,
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 29964,
+      "qa": {
+        "width": 128,
+        "height": 128,
+        "transparent_pct": 30.61,
+        "opaque_px": 10439,
+        "semi_alpha_px": 930,
+        "transparent_px": 5015,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "elem_badge_light": {
+      "id": "elem_badge_light",
+      "filename": "elem_badge_light.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/elem_badge_light.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/elem_badge_light.png",
+      "source_sheet": "sheet1",
+      "role": "光属性圆铜章",
+      "raw_4x_tight_size": [
+        320,
+        320
+      ],
+      "inner_holes_cleared": 0,
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 33119,
+      "qa": {
+        "width": 128,
+        "height": 128,
+        "transparent_pct": 30.87,
+        "opaque_px": 10430,
+        "semi_alpha_px": 897,
+        "transparent_px": 5057,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "limit_seal_ji": {
+      "id": "limit_seal_ji",
+      "filename": "limit_seal_ji.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/limit_seal_ji.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/limit_seal_ji.png",
+      "source_sheet": "sheet2",
+      "role": "极字金红花边圆印",
+      "raw_4x_tight_size": [
+        1771,
+        1778
+      ],
+      "inner_holes_cleared": 0,
+      "size": [
+        320,
+        320
+      ],
+      "bytes": 161933,
+      "qa": {
+        "width": 320,
+        "height": 320,
+        "transparent_pct": 30.93,
+        "opaque_px": 67965,
+        "semi_alpha_px": 2763,
+        "transparent_px": 31672,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "limit_slash_ribbon": {
+      "id": "limit_slash_ribbon",
+      "filename": "limit_slash_ribbon.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/limit_slash_ribbon.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/limit_slash_ribbon.png",
+      "source_sheet": "sheet2",
+      "role": "水平红金黑墨裂帛长带",
+      "raw_4x_tight_size": [
+        2158,
+        945
+      ],
+      "inner_holes_cleared": 16,
+      "size": [
+        1280,
+        561
+      ],
+      "bytes": 698496,
+      "qa": {
+        "width": 1280,
+        "height": 561,
+        "transparent_pct": 19.24,
+        "opaque_px": 567701,
+        "semi_alpha_px": 12212,
+        "transparent_px": 138167,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    },
+    "limit_trio_cutin": {
+      "id": "limit_trio_cutin",
+      "filename": "limit_trio_cutin.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/sprites/limit_trio_cutin.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/sprites/limit_trio_cutin.png",
+      "source_sheet": "sheet2",
+      "role": "巴隆+艾伦+莉娜三人冲锋立绘",
+      "raw_4x_tight_size": [
+        3066,
+        2703
+      ],
+      "inner_holes_cleared": 8,
+      "size": [
+        1240,
+        1093
+      ],
+      "bytes": 1569483,
+      "qa": {
+        "width": 1240,
+        "height": 1093,
+        "transparent_pct": 39.6,
+        "opaque_px": 800260,
+        "semi_alpha_px": 18311,
+        "transparent_px": 536749,
+        "magenta_fringe_edge_px": 0,
+        "magenta_core_leaks_px": 0,
+        "verifier_gate_m45_a20_px": 0,
+        "verifier_strong_m70_px": 0,
+        "verifier_opaque_a128_px": 0,
+        "verifier_any_alpha_m45_px": 0
+      }
+    }
+  },
+  "limit_despill_refinement": {
+    "ribbon_despilled_px": 18064,
+    "ribbon_remaining_mag_px": 0,
+    "trio_despilled_px": 17364,
+    "trio_remaining_mag_px": 0
+  },
+  "limit_despill_compare_sheet": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/scratch/round5_ui/verify_limit_despill.png",
+  "sheet1_despill_refinement": {
+    "scroll_roller_left": {
+      "despilled_px": 245,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    },
+    "scroll_body_9slice": {
+      "despilled_px": 821,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    },
+    "scroll_roller_right": {
+      "despilled_px": 289,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    },
+    "elem_strip_wind": {
+      "despilled_px": 3056,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    },
+    "elem_strip_fire": {
+      "despilled_px": 5489,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    },
+    "elem_strip_ice": {
+      "despilled_px": 3460,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    },
+    "elem_strip_lightning": {
+      "despilled_px": 2407,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    },
+    "elem_strip_light": {
+      "despilled_px": 3969,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    },
+    "elem_badge_wind": {
+      "despilled_px": 136,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    },
+    "elem_badge_fire": {
+      "despilled_px": 167,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    },
+    "elem_badge_ice": {
+      "despilled_px": 170,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    },
+    "elem_badge_lightning": {
+      "despilled_px": 169,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    },
+    "elem_badge_light": {
+      "despilled_px": 151,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    },
+    "limit_seal_ji": {
+      "despilled_px": 138,
+      "remaining_gate_px": 0,
+      "remaining_any_alpha_px": 0
+    }
+  },
+  "sheet1_despill_compare_sheet": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/scratch/round5_ui/verify_sheet1_despill.png"
+}

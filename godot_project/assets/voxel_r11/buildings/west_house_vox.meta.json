@@ -1,0 +1,119 @@
+{
+  "id": "west_house_vox",
+  "glb_file": "west_house_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    110,
+    110,
+    85
+  ],
+  "voxel_count": 512513,
+  "quad_count": 31431,
+  "used_palette_indices": [
+    3,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    36,
+    38,
+    39,
+    46,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 125724,
+    "triangles": 62862,
+    "min": [
+      -2.12,
+      0.0,
+      -1.54
+    ],
+    "max": [
+      2.12,
+      4.4,
+      1.66
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -2.12,
+    0.0,
+    -1.54
+  ],
+  "aabb_max": [
+    2.12,
+    4.4,
+    1.66
+  ],
+  "size_m": [
+    4.24,
+    4.4,
+    3.2
+  ],
+  "category": "buildings",
+  "display_name": "广场西侧双坡民居",
+  "glb_path": "res://assets/voxel_r11/buildings/west_house_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "west_house_main",
+      "role": "solid",
+      "center": [
+        0.0,
+        1.48,
+        -0.5
+      ],
+      "size": [
+        3.92,
+        2.96,
+        1.76
+      ],
+      "min": [
+        -1.96,
+        0.0,
+        -1.38
+      ],
+      "max": [
+        1.96,
+        2.96,
+        0.38
+      ]
+    },
+    {
+      "name": "west_house_wing_flowerbed",
+      "role": "solid",
+      "center": [
+        -0.68,
+        1.04,
+        0.94
+      ],
+      "size": [
+        2.56,
+        2.08,
+        1.44
+      ],
+      "min": [
+        -1.96,
+        0.0,
+        0.22
+      ],
+      "max": [
+        0.6,
+        2.08,
+        1.66
+      ]
+    }
+  ]
+}

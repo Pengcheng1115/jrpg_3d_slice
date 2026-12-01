@@ -1,0 +1,107 @@
+{
+  "id": "b_cliff_carved_b",
+  "glb_file": "b_cliff_carved_b_r21_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    170,
+    160,
+    140
+  ],
+  "voxel_count": 1956653,
+  "quad_count": 63331,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    51,
+    52,
+    53,
+    54
+  ],
+  "mesh_stats": {
+    "vertices": 253324,
+    "triangles": 126662,
+    "min": [
+      -3.4,
+      0.0,
+      -2.8
+    ],
+    "max": [
+      3.4,
+      6.4,
+      2.8
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -3.4,
+    0.0,
+    -2.8
+  ],
+  "aabb_max": [
+    3.4,
+    6.4,
+    2.8
+  ],
+  "size_m": [
+    6.8,
+    6.4,
+    5.6
+  ],
+  "zh_name": "崖壁中城凿壁民居",
+  "tier": "+12m",
+  "source_glb": "scratch/round20_stage3_colab_raw/delit/b_cliff_carved_b_delit.glb",
+  "r20_size_m": [
+    5.0,
+    5.2,
+    4.76
+  ],
+  "target_size_m": [
+    6.8,
+    6.4,
+    5.6
+  ],
+  "exposed_voxels": 127251
+}

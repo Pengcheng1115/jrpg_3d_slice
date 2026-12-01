@@ -1,0 +1,152 @@
+{
+  "report_title": "Round 2 Stage 1 Independent Visual & Data QA Report",
+  "audit_timestamp": "2026-11-18 13:46:00 +08:00",
+  "qa_agent": "qa-round2",
+  "overall_status": "PASS",
+  "summary": "All 7 comparison renders (1920x1080 x6 + 3936x1672 side-by-side matrix), all 3 pack audit JSON files (20 downloaded ZIPs + 56 self-contained compare GLBs verified exact byte-for-byte on disk), and Round 1 scene/project isolation checks passed with zero blocking defects.",
+  "visual_inspection": {
+    "method": "Direct visual inspection via read_file on all 7 PNG images in deliverables/round2_compare/ plus code audit of godot_project/scripts/qa/pack_compare_runner.gd and godot_project/scenes/pack_compare/pack_compare_scene.tscn.",
+    "camera_and_stage_parity": {
+      "status": "PASS",
+      "overview_camera_locked": {
+        "position": [0.0, 8.5, 17.5],
+        "target": [0.0, 2.2, -2.5],
+        "fov_deg": 46.0,
+        "strictly_identical_across_3_packs": true
+      },
+      "closeup_camera_locked": {
+        "position": [0.0, 1.3, 10.6],
+        "target": [0.0, 0.88, 2.2],
+        "fov_deg": 35.0,
+        "strictly_identical_across_3_packs": true
+      },
+      "shared_stage_and_lighting": "Identical 26x18m stone plaza (y=0), grass surround, CompareSunLight, CompareFillLight, and CompareWorldEnvironment sky across all 3 packs."
+    },
+    "images": [
+      {
+        "file": "deliverables/round2_compare/00_side_by_side_matrix.png",
+        "dimensions": [3936, 1672],
+        "bytes": 3049079,
+        "status": "PASS",
+        "observations": "Clean 2x3 matrix (top row: locked overview; bottom row: locked close-up). Minor non-blocking wording note: top matrix title says 'CC0 Pack Comparison', while the Quaternius panel badge itself accurately reads 'Quaternius (CC0 + QAL)'."
+      },
+      {
+        "file": "deliverables/round2_compare/01_kaykit_overview.png",
+        "dimensions": [1920, 1080],
+        "bytes": 1509134,
+        "status": "PASS",
+        "observations": "3 scaled buildings (Blacksmith, Tavern, Windmill), 3 heroes (Knight, Mage, Rogue_Hooded), 2 skeleton monsters (Skeleton_Warrior, Skeleton_Mage), dungeon arch/chest/pillar, and forest trees/rocks/bushes/grass render with crisp palette colors, clean shadows, grounded bases, and no overlaps."
+      },
+      {
+        "file": "deliverables/round2_compare/01_kaykit_closeup.png",
+        "dimensions": [1920, 1080],
+        "bytes": 1058096,
+        "status": "PASS",
+        "observations": "All 5 characters/monsters (~0.64x normalized from 2.57m raw avg to ~1.65m) face +Z toward camera, stand flush on stone tiles with grounded contact shadows, play Idle (5/5), and display rich embedded textures without multi-weapon overlap or magenta missing-texture errors."
+      },
+      {
+        "file": "deliverables/round2_compare/02_quaternius_overview.png",
+        "dimensions": [1920, 1080],
+        "bytes": 1575532,
+        "status": "PASS",
+        "observations": "3 PBR buildings (Cottage, Tavern, Watchtower), 3 heroes, 2 monsters (Imp + fixed opaque Slime), and alpha-masked stylized nature assets render cleanly on the identical stage. Dungeon props omitted intentionally because Quaternius's 2019 Modular Dungeon is legacy untextured flat-shaded."
+      },
+      {
+        "file": "deliverables/round2_compare/02_quaternius_closeup.png",
+        "dimensions": [1920, 1080],
+        "bytes": 1273240,
+        "status": "PASS",
+        "observations": "All 5 characters/monsters (~0.90x normalized from 1.83m raw avg; Slime width-clamped to ~1.48m max width) face +Z, stand grounded with contact shadows, play baked idle (5/5), and render PBR textures cleanly. Slime (#29 alpha=0 MASK fix) is now properly opaque green with dark eyes. Visually highlights the semi-realistic 6.5-7.2 head humanoids, Elf_Female base underwear mesh in free Standard kit, and style contrast against legacy flat-shaded Slime."
+      },
+      {
+        "file": "deliverables/round2_compare/03_kenney_overview.png",
+        "dimensions": [1920, 1080],
+        "bytes": 1478241,
+        "status": "PASS",
+        "observations": "Zero white/grey models: 3 assembled buildings (Cottage, Tavern_Mill, Windmill), 3 heroes, 2 monsters (Orc, Skeleton), dungeon gate/chest/barrel, and nature props all render vivid colors. Note: nature-kit (v2.1) foliage shows bright cyan/turquoise hues distinct from fantasy-town-kit, though properly bright (not dark) after metallicFactor=0.0 patch."
+      },
+      {
+        "file": "deliverables/round2_compare/03_kenney_closeup.png",
+        "dimensions": [1920, 1080],
+        "bytes": 1068145,
+        "status": "PASS",
+        "observations": "All 5 characters/monsters (2.15x upscaled from 0.77m raw avg to ~1.65m) render full colormap.png colors (zero white models), face +Z, stand flush on y=0 with contact shadows (even Skeleton whose raw GLB had min_z=0.022), play native idle (5/5), and show ~2-head blocky toy proportions with empty hands."
+      }
+    ]
+  },
+  "data_and_binary_audit": {
+    "status": "PASS",
+    "kaykit": {
+      "audit_file": "docs/round2_audit_kaykit.json",
+      "zip_count": 5,
+      "total_zip_bytes_verified": 33901992,
+      "compare_glb_count_verified": 23,
+      "all_zips_and_glbs_exact_byte_match": true,
+      "external_texture_uris": 0,
+      "zero_alpha_mask_issues": true,
+      "license_verified": "CC0 1.0 Public Domain",
+      "actions_7_coverage": "7/7 native (Idle, Walking_A, Running_A, 1H_Melee_Attack_Chop, Spellcast_Shoot, Hit_A, Death_A; 76/95 total clips)",
+      "key_objective_findings": "Uniform same-author style and 41-bone Rig_Medium; ~2.0-2.25 head SD block-chibi (shorter/chunkier than 3.5-head JRPG target); 0 non-humanoid monsters in free packs (only 4 skeletons); Medieval Hexagon buildings are 0.99-1.46m miniature scale."
+    },
+    "quaternius": {
+      "audit_file": "docs/round2_audit_quaternius.json",
+      "zip_count": 10,
+      "total_zip_bytes_verified": 718391899,
+      "compare_glb_count_verified": 15,
+      "all_zips_and_glbs_exact_byte_match": true,
+      "slime_fix_verified_bytes": 191432,
+      "external_texture_uris": 0,
+      "zero_alpha_mask_issues": true,
+      "license_verified": "Mixed: 8 CC0 1.0 packs + 2 2026 packs under Quaternius Asset License (QAL v1.0, free commercial game use, no standalone asset redistribution)",
+      "actions_7_coverage": "0 native on characters; 7/7 covered via UAL1_Standard.glb delta-rotation retargeting (43 clips)",
+      "key_objective_findings": "Modular outfits/hair in Universal Base + Outfits, but modern characters are 6.48-7.22 heads tall (semi-realistic); severe cross-era style/scale mismatch when mixing 2018-2019 untextured legacy monsters/dungeon (5.09m Skeleton, 1.95m Slime) with 2024-2026 PBR kits; oversized native flowers (2.05-2.42m); heavy 2K/4K PBR files (~254 MB for 15 sample GLBs)."
+    },
+    "kenney_and_paid": {
+      "audit_file": "docs/round2_audit_kenney_and_paid.json",
+      "zip_count": 5,
+      "total_zip_bytes_verified": 23836627,
+      "compare_glb_count_verified": 18,
+      "all_zips_and_glbs_exact_byte_match": true,
+      "external_texture_uris": 0,
+      "zero_alpha_mask_issues": true,
+      "license_verified": "CC0 1.0 Public Domain",
+      "actions_7_coverage": "5/7 native (idle, walk, sprint->run, attack-melee-*, die->death; 32 clips total); missing native cast and hit",
+      "paid_and_other_references_verified": true,
+      "paid_references_summary": [
+        "Tiny Treats Free CC0 Sets ($0.00 / optional .blend $3.95 USD)",
+        "Poly Pizza CC0 Bundles ($0.00)",
+        "Kenney Additional 3D CC0 Kits ($0.00)",
+        "KayKit Medieval Builder Legacy Free ($0.00)",
+        "The Complete KayKit ($150.00 USD, not purchased)",
+        "Tiny Treats Collection 1 ($19.95 USD / single theme $7.95 USD, not purchased)",
+        "Meshtint Cute Series ($4.99-$19.99 USD, sale from $2.49) & Monsters Ultimate Pack ($109.90-$159.90 USD, sale $35.97-$119.90, not purchased)",
+        "Synty POLYGON Fantasy Kingdom ($349.99 USD regular / $174.99 USD 50% sale, not purchased)"
+      ],
+      "key_objective_findings": "Very lightweight (~0.25 MB/char); 1:3 mini scale (0.70-0.81m chars); ~2-head blocky toy style with no runtime modular hair/outfit swapping; 0 non-humanoid beasts/slimes; requires embedding colormap.png to avoid white models and patching nature-kit metallicFactor."
+    }
+  },
+  "godot_import_and_round1_isolation": {
+    "status": "PASS",
+    "compare_glb_import_files_present": "56/56",
+    "project_godot": {
+      "path": "godot_project/project.godot",
+      "run_main_scene": "res://scenes/town/town_scene.tscn",
+      "sha256": "EB7E0C08D24D3C11AB3940C2655BD26D21561D94961283DA168CE8B38F02B667",
+      "last_write_time": "2026-11-18 12:31:27",
+      "unmodified_in_round2": true
+    },
+    "town_scene_tscn": {
+      "path": "godot_project/scenes/town/town_scene.tscn",
+      "sha256": "B1781B8A25FC5397D0EB11A4042C141DC807E0782B4E585866984038C08CBBC5",
+      "last_write_time": "2026-11-18 11:29:40",
+      "unmodified_in_round2": true
+    },
+    "battle_scene_tscn": {
+      "path": "godot_project/scenes/battle/battle_scene.tscn",
+      "sha256": "6048AFADE842572DB8B569288307402A84B20089B347670AA0F554BEBC33D975",
+      "last_write_time": "2026-11-18 11:29:38",
+      "unmodified_in_round2": true
+    },
+    "non_round2_files_touched_in_godot_project": 0
+  }
+}

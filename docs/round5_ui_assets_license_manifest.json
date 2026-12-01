@@ -1,0 +1,1804 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-11-19T01:59:32Z",
+  "project": "晨风镇物语 (Windbell Hamlet) — 第五轮 UI 全部素材与授权总清单",
+  "overall_status": "PASS",
+  "summary": {
+    "font_families_count": 3,
+    "font_files_count": 5,
+    "all_fonts_commercial_safe_ofl": true,
+    "zero_missing_hanzi_and_digits": true,
+    "audio_sfx_count": 6,
+    "all_audio_commercial_safe_cc0": true,
+    "ui_kit_original_assets_count": 20,
+    "calligraphy_stroke_maps_count": 8
+  },
+  "fonts_sil_ofl_1_1": [
+    {
+      "id": "primary_cjk",
+      "role": "主中文字体（对话气泡、角色/技能/道具名称、战斗指令、地名横幅、结算文本）",
+      "family_name": "LXGW WenKai GB (霞鹜文楷 GB)",
+      "version": "1.530",
+      "release_date": "2026-10-17",
+      "author": "LXGW (落霞孤鹜) / based on Klee One by Fontworks Inc.",
+      "license_spdx": "OFL-1.1",
+      "license_name": "SIL Open Font License, Version 1.1",
+      "commercial_use_allowed": true,
+      "commercial_use_statement": "允许免费用于个人及商业游戏项目，支持随游戏打包、嵌入、分发及随软件一并销售；不可单独出售字体文件本身，随包需保留版权声明与 SIL OFL-1.1 许可文本，修改衍生版不得使用保留字体名称（霞鹜/霞鶩/落霞孤鹜/落霞孤鶩/LXGW）。",
+      "official_source_urls": {
+        "repository": "https://github.com/lxgw/LxgwWenkaiGB",
+        "release_page": "https://github.com/lxgw/LxgwWenkaiGB/releases/tag/v1.530",
+        "license_url": "https://raw.githubusercontent.com/lxgw/LxgwWenkaiGB/v1.530/OFL.txt"
+      },
+      "license_file": {
+        "filename": "LXGWWenKaiGB-OFL.txt",
+        "path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/fonts/round5_ui/LXGWWenKaiGB-OFL.txt",
+        "bytes": 5173,
+        "sha256": "a8aa32c38a3402ba4e40fb6d39c913300dd4a0336290dce5c14e3a2f9308d092"
+      },
+      "files": [
+        {
+          "weight": "Regular",
+          "weight_class": 400,
+          "filename": "LXGWWenKaiGB-Regular.ttf",
+          "godot_res_path": "res://assets/fonts/round5_ui/LXGWWenKaiGB-Regular.ttf",
+          "bytes": 26170696,
+          "sha256": "5561d48097d92e5ab99fe7b1459d381bbcdff533bfc479207b089c6860c3990e",
+          "download_url": "https://github.com/lxgw/LxgwWenkaiGB/releases/download/v1.530/LXGWWenKaiGB-Regular.ttf",
+          "num_glyphs": 47278,
+          "cmap_codepoints": 46926,
+          "ttf_version_string": "Version 1.530; October 18, 2026",
+          "integrity_verified": true,
+          "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/fonts/round5_ui/LXGWWenKaiGB-Regular.ttf"
+        },
+        {
+          "weight": "Medium",
+          "weight_class": 500,
+          "filename": "LXGWWenKaiGB-Medium.ttf",
+          "godot_res_path": "res://assets/fonts/round5_ui/LXGWWenKaiGB-Medium.ttf",
+          "bytes": 26162776,
+          "sha256": "6d30174e433f33c582f6dc2e221aea0d53ca70f2f6ee12929bb60577bb24cc73",
+          "download_url": "https://github.com/lxgw/LxgwWenkaiGB/releases/download/v1.530/LXGWWenKaiGB-Medium.ttf",
+          "num_glyphs": 47278,
+          "cmap_codepoints": 46926,
+          "ttf_version_string": "Version 1.530; October 18, 2026",
+          "integrity_verified": true,
+          "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/fonts/round5_ui/LXGWWenKaiGB-Medium.ttf"
+        }
+      ],
+      "coverage_audit": {
+        "domain_corpus_all_ui_names_skills_items_statuses_8_lines": {
+          "total": 332,
+          "covered": 332,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "gameplay_scripts_cjk": {
+          "total": 333,
+          "covered": 333,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "all_project_scripts_cjk": {
+          "total": 450,
+          "covered": 450,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "gb2312_level1_3755": {
+          "total": 3755,
+          "covered": 3755,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "gb2312_all_6763": {
+          "total": 6763,
+          "covered": 6763,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "unicode_cjk_unified_ideographs": {
+          "covered": 20992,
+          "total": 20992,
+          "coverage_pct": 100.0
+        },
+        "unicode_cjk_extension_a": {
+          "covered": 6592,
+          "total": 6592,
+          "coverage_pct": 100.0
+        },
+        "gameplay_non_ascii_punctuation_and_symbols": {
+          "total": 19,
+          "covered": 16,
+          "missing_count": 3,
+          "empty_outline_count": 0,
+          "coverage_pct": 84.21,
+          "missing": [
+            {
+              "char": "⚔",
+              "codepoint": "U+2694"
+            },
+            {
+              "char": "✦",
+              "codepoint": "U+2726"
+            },
+            {
+              "char": "🛡",
+              "codepoint": "U+1F6E1"
+            }
+          ]
+        },
+        "medium_weight_parity_verified": true
+      },
+      "godot_part2_notes": [
+        "正文对话、说明描述使用 LXGWWenKaiGB-Regular.ttf；角色名、按钮标签、技能横幅与标题使用 LXGWWenKaiGB-Medium.ttf。",
+        "实测发现旧版占位 battle_controller.gd 中的 3 个 Unicode 图标符号（⚔ U+2694、✦ U+2726、🛡 U+1F6E1）不在霞鹜文楷字库内；第五轮 Part 2 实装将用独立手绘指令图标（攻击/技能/道具/防御/极限）替代，避免任何缺字或系统回退。",
+        "常用中文标点及 ★、✚、·、—、…、【】、（）、，。！？：均 100% 覆盖且轮廓完整。"
+      ]
+    },
+    {
+      "id": "numeric_battle",
+      "role": "独立数字与战斗数值字体（HP/MP 数值、等级 LV、极限槽百分比、描边弹跳伤害数字、CRIT/MISS 浮字）",
+      "family_name": "Bitter",
+      "version": "3.021",
+      "author": "Sol Matas (Huerta Tipográfica)",
+      "selection_rationale": "在 Cinzel / Alegreya / Bitter 三款 SIL OFL-1.1 候选字体的 fontTools 实测对比中：Alegreya 默认数字为高低起伏的旧式体（oldstyle figures, y=-100..599）；Cinzel 为全大写高反差细笔画且缺失 OpenType tnum 等宽数字表；Bitter 为暖调手绘感粗衬线体（slab serif），默认即为齐平大写等高数字（lining figures, y=0..720），笔画厚实低反差极适合粗描边弹跳伤害数字，且 Bold 与 ExtraBold 均内建完整 OpenType tnum 等宽数字（0-9 统一 630/1000 UPM，数值跳动零水平抖动）。",
+      "license_spdx": "OFL-1.1",
+      "license_name": "SIL Open Font License, Version 1.1",
+      "commercial_use_allowed": true,
+      "commercial_use_statement": "允许免费用于个人及商业游戏项目，支持随游戏打包、嵌入、分发及随软件一并销售；不可单独出售字体文件本身，随包需保留版权声明与 SIL OFL-1.1 许可文本，修改衍生版不得使用保留字体名称（Bitter Pro）。",
+      "official_source_urls": {
+        "upstream_repository": "https://github.com/solmatas/BitterPro",
+        "google_fonts_catalog": "https://fonts.google.com/specimen/Bitter",
+        "google_fonts_github": "https://github.com/google/fonts/tree/main/ofl/bitter",
+        "license_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bitter/OFL.txt"
+      },
+      "license_file": {
+        "filename": "Bitter-OFL.txt",
+        "path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/fonts/round5_ui/Bitter-OFL.txt",
+        "bytes": 4424,
+        "sha256": "152a1e283e23b42c4940da4c72f2f5bebaa17969cb77c76d7af05903846006f1"
+      },
+      "files": [
+        {
+          "weight": "Bold",
+          "weight_class": 700,
+          "filename": "Bitter-Bold.ttf",
+          "godot_res_path": "res://assets/fonts/round5_ui/Bitter-Bold.ttf",
+          "bytes": 150600,
+          "sha256": "266d6ec27877c5c2b5840d1ab5edd0fc1eeb686c6d820b320e7b35e0f62b3e65",
+          "download_url": "https://fonts.gstatic.com/s/bitter/v42/raxhHiqOu8IVPmnRc6SY1KXhnF_Y8RHYCL8.ttf",
+          "num_glyphs": 1162,
+          "cmap_codepoints": 977,
+          "ttf_version_string": "Version 3.021",
+          "integrity_verified": true,
+          "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/fonts/round5_ui/Bitter-Bold.ttf"
+        },
+        {
+          "weight": "ExtraBold",
+          "weight_class": 800,
+          "filename": "Bitter-ExtraBold.ttf",
+          "godot_res_path": "res://assets/fonts/round5_ui/Bitter-ExtraBold.ttf",
+          "bytes": 158592,
+          "sha256": "b6b59895da133a6c19084fecef67cecb8f731a4b557b32d27180f1c0079b230e",
+          "download_url": "https://fonts.gstatic.com/s/bitter/v42/raxhHiqOu8IVPmnRc6SY1KXhnF_Y8XbYCL8.ttf",
+          "num_glyphs": 1190,
+          "cmap_codepoints": 977,
+          "ttf_version_string": "Version 3.021",
+          "integrity_verified": true,
+          "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/fonts/round5_ui/Bitter-ExtraBold.ttf"
+        }
+      ],
+      "coverage_audit": {
+        "required_battle_numeric_and_tags": {
+          "total": 27,
+          "covered": 27,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "extended_ui_latin_and_punctuation": {
+          "total": 80,
+          "covered": 80,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "extrabold_parity_verified": true,
+        "bold_digit_metrics": {
+          "units_per_em": 1000,
+          "weight_class": 700,
+          "default_lining_figures": true,
+          "digit_y_bounds": {
+            "0": [
+              -12,
+              716
+            ],
+            "1": [
+              0,
+              708
+            ],
+            "2": [
+              0,
+              716
+            ],
+            "3": [
+              -12,
+              716
+            ],
+            "4": [
+              0,
+              717
+            ],
+            "5": [
+              -11,
+              704
+            ],
+            "6": [
+              -12,
+              716
+            ],
+            "7": [
+              0,
+              704
+            ],
+            "8": [
+              -12,
+              716
+            ],
+            "9": [
+              -12,
+              716
+            ]
+          },
+          "has_opentype_tnum": true,
+          "tnum_digit_advance_widths": {
+            "0": 630,
+            "1": 630,
+            "2": 630,
+            "3": 630,
+            "4": 630,
+            "5": 630,
+            "6": 630,
+            "7": 630,
+            "8": 630,
+            "9": 630
+          },
+          "tnum_width_spread": 0
+        },
+        "extrabold_digit_metrics": {
+          "units_per_em": 1000,
+          "weight_class": 800,
+          "default_lining_figures": true,
+          "digit_y_bounds": {
+            "0": [
+              -13,
+              720
+            ],
+            "1": [
+              0,
+              711
+            ],
+            "2": [
+              0,
+              720
+            ],
+            "3": [
+              -13,
+              720
+            ],
+            "4": [
+              0,
+              721
+            ],
+            "5": [
+              -12,
+              707
+            ],
+            "6": [
+              -13,
+              720
+            ],
+            "7": [
+              0,
+              707
+            ],
+            "8": [
+              -13,
+              720
+            ],
+            "9": [
+              -13,
+              720
+            ]
+          },
+          "has_opentype_tnum": true,
+          "tnum_digit_advance_widths": {
+            "0": 630,
+            "1": 630,
+            "2": 630,
+            "3": 630,
+            "4": 630,
+            "5": 630,
+            "6": 630,
+            "7": 630,
+            "8": 630,
+            "9": 630
+          },
+          "tnum_width_spread": 0
+        }
+      },
+      "godot_part2_notes": [
+        "HP/MP 状态栏数字、LV 与极限百分比建议使用 Bitter-Bold.ttf 配合 FontVariation（opentype_features = {\"tnum\": 1}），实现 630/1000 UPM 严格等宽、扣血动画零左右晃动。",
+        "弹跳伤害数字、CRIT!、MISS、治疗绿字与必杀数值使用 Bitter-ExtraBold.ttf，配合 4-6px 深暖棕描边 (#26160D) 与微阴影，在亮色草原背景下保持高对比度。"
+      ]
+    },
+    {
+      "id": "brush_calligraphy",
+      "role": "毛笔书法横幅与招式名称字体（技能横幅、必杀宣告、地名牌匾、元素大字）",
+      "family_name": "Ma Shan Zheng (马善政毛笔楷书)",
+      "version": "2.003",
+      "author": "ZhongQi (钟齐字库) / Google Fonts",
+      "license_spdx": "OFL-1.1",
+      "license_name": "SIL Open Font License, Version 1.1",
+      "commercial_use_allowed": true,
+      "commercial_use_statement": "允许免费用于个人及商业游戏项目，支持随游戏打包、嵌入与分发；不可单独出售字体文件本身，随包需保留版权声明与 SIL OFL-1.1 许可文本（MaShanZheng-OFL.txt）。",
+      "official_source_urls": {
+        "google_fonts_github_dir": "https://github.com/google/fonts/tree/main/ofl/mashanzheng",
+        "upstream_repository": "https://github.com/googlefonts/mashanzheng",
+        "ttf_download_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/mashanzheng/MaShanZheng-Regular.ttf",
+        "license_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/mashanzheng/OFL.txt"
+      },
+      "license_file": {
+        "filename": "MaShanZheng-OFL.txt",
+        "path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/fonts/round5_ui/MaShanZheng-OFL.txt",
+        "bytes": 4397,
+        "sha256": "d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08"
+      },
+      "files": [
+        {
+          "weight": "Regular",
+          "weight_class": 400,
+          "filename": "MaShanZheng-Regular.ttf",
+          "godot_res_path": "res://assets/fonts/round5_ui/MaShanZheng-Regular.ttf",
+          "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/fonts/round5_ui/MaShanZheng-Regular.ttf",
+          "bytes": 5857936,
+          "sha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+          "download_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/mashanzheng/MaShanZheng-Regular.ttf",
+          "num_glyphs": 7017,
+          "cmap_codepoints": 7015,
+          "ttf_version_string": "Version 2.003",
+          "copyright": "Copyright 2018 The MaShanZheng Project Authors (https://github.com/googlefonts/mashanzheng)",
+          "integrity_verified": true
+        }
+      ],
+      "coverage_audit": {
+        "required_banner_and_skill_chars": {
+          "total": 32,
+          "covered": 32,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "blank_raster_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "required_phrases_detail": {
+          "烈风斩": {
+            "all_covered": true,
+            "chars": {
+              "烈": true,
+              "风": true,
+              "斩": true
+            }
+          },
+          "星辉愈疗": {
+            "all_covered": true,
+            "chars": {
+              "星": true,
+              "辉": true,
+              "愈": true,
+              "疗": true
+            }
+          },
+          "铁卫震击": {
+            "all_covered": true,
+            "chars": {
+              "铁": true,
+              "卫": true,
+              "震": true,
+              "击": true
+            }
+          },
+          "晨风合击": {
+            "all_covered": true,
+            "chars": {
+              "晨": true,
+              "风": true,
+              "合": true,
+              "击": true
+            }
+          },
+          "风火冰雷光": {
+            "all_covered": true,
+            "chars": {
+              "风": true,
+              "火": true,
+              "冰": true,
+              "雷": true,
+              "光": true
+            }
+          },
+          "极限必杀": {
+            "all_covered": true,
+            "chars": {
+              "极": true,
+              "限": true,
+              "必": true,
+              "杀": true
+            }
+          },
+          "火焰斩": {
+            "all_covered": true,
+            "chars": {
+              "火": true,
+              "焰": true,
+              "斩": true
+            }
+          },
+          "寒冰箭": {
+            "all_covered": true,
+            "chars": {
+              "寒": true,
+              "冰": true,
+              "箭": true
+            }
+          },
+          "雷霆闪": {
+            "all_covered": true,
+            "chars": {
+              "雷": true,
+              "霆": true,
+              "闪": true
+            }
+          },
+          "圣光破": {
+            "all_covered": true,
+            "chars": {
+              "圣": true,
+              "光": true,
+              "破": true
+            }
+          },
+          "晨风镇广场": {
+            "all_covered": true,
+            "chars": {
+              "晨": true,
+              "风": true,
+              "镇": true,
+              "广": true,
+              "场": true
+            }
+          },
+          "震撼": {
+            "all_covered": true,
+            "chars": {
+              "震": true,
+              "撼": true
+            }
+          }
+        },
+        "all_project_scripts_cjk": {
+          "total": 450,
+          "covered": 450,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "blank_raster_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "gb2312_level1_3755": {
+          "total": 3755,
+          "covered": 3755,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "blank_raster_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "gb2312_all_6763": {
+          "total": 6763,
+          "covered": 6763,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "blank_raster_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "punctuation_and_symbols": {
+          "tested": 95,
+          "covered": 91,
+          "missing": [
+            {
+              "char": "·",
+              "codepoint": "U+00B7"
+            },
+            {
+              "char": "✦",
+              "codepoint": "U+2726"
+            },
+            {
+              "char": "★",
+              "codepoint": "U+2605"
+            },
+            {
+              "char": "✚",
+              "codepoint": "U+271A"
+            }
+          ],
+          "note": "Ma Shan Zheng 原生包含 • (U+2022)、—、…、【】、（）、！：，。、 及全 ASCII 字母数字；不含 · (U+00B7) 及特殊几何星标（✦★✚），Godot 中配置 fallbacks = [LXGWWenKaiGB-Medium.ttf] 或横幅改用 • / 分行排版即可 100% 避免缺字。"
+        },
+        "secondary_fallback_needed": false,
+        "secondary_fallback_probe_note": "因 MaShanZheng-Regular.ttf 已 100% 覆盖全部 32 个横幅/技能字（含愈、疗、震、撼）、450/450 项目全部汉字及 6763/6763 GB2312 国标汉字，经对比 ZhiMangXing-Regular.ttf 与 LongCang-Regular.ttf 后无需额外引入第二套毛笔字体，避免额外打包 ~4-5MB。"
+      }
+    }
+  ],
+  "audio_sfx_cc0_1_0": [
+    {
+      "id": "sfx_cursor_move",
+      "filename": "sfx_cursor_move.ogg",
+      "godot_res_path": "res://assets/audio/ui_round5/sfx_cursor_move.ogg",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/sfx_cursor_move.ogg",
+      "role_zh": "光标切换（指令菜单与头顶目标左右切换）",
+      "pack_name": "Kenney Interface Sounds v1.0",
+      "author": "Kenney (www.kenney.nl)",
+      "original_filename": "Audio/select_001.ogg",
+      "official_source_url": "https://kenney.nl/assets/interface-sounds",
+      "license_spdx": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file_in_package": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/Kenney-InterfaceSounds-License.txt",
+      "commercial_use_allowed": true,
+      "format": "Ogg Vorbis (unmodified byte-for-byte original)",
+      "codec": "vorbis",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "duration_sec": 0.0404,
+      "peak_amplitude": 0.8785,
+      "rms_amplitude": 0.136,
+      "bytes": 5468,
+      "sha256": "aec0c31ea934a35936ae0d2ab8fac8123c93aa5647f935853a58dbaf90278b7a"
+    },
+    {
+      "id": "sfx_confirm",
+      "filename": "sfx_confirm.ogg",
+      "godot_res_path": "res://assets/audio/ui_round5/sfx_confirm.ogg",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/sfx_confirm.ogg",
+      "role_zh": "确认点击（选定指令 / 目标 / 按钮）",
+      "pack_name": "Kenney Interface Sounds v1.0",
+      "author": "Kenney (www.kenney.nl)",
+      "original_filename": "Audio/confirmation_001.ogg",
+      "official_source_url": "https://kenney.nl/assets/interface-sounds",
+      "license_spdx": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file_in_package": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/Kenney-InterfaceSounds-License.txt",
+      "commercial_use_allowed": true,
+      "format": "Ogg Vorbis (unmodified byte-for-byte original)",
+      "codec": "vorbis",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_sec": 0.2898,
+      "peak_amplitude": 0.8985,
+      "rms_amplitude": 0.2719,
+      "bytes": 8968,
+      "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+    },
+    {
+      "id": "sfx_cancel",
+      "filename": "sfx_cancel.ogg",
+      "godot_res_path": "res://assets/audio/ui_round5/sfx_cancel.ogg",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/sfx_cancel.ogg",
+      "role_zh": "取消 / 返回音效",
+      "pack_name": "Kenney Interface Sounds v1.0",
+      "author": "Kenney (www.kenney.nl)",
+      "original_filename": "Audio/back_004.ogg",
+      "official_source_url": "https://kenney.nl/assets/interface-sounds",
+      "license_spdx": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file_in_package": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/Kenney-InterfaceSounds-License.txt",
+      "commercial_use_allowed": true,
+      "format": "Ogg Vorbis (unmodified byte-for-byte original)",
+      "codec": "vorbis",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_sec": 0.0943,
+      "peak_amplitude": 0.8976,
+      "rms_amplitude": 0.129,
+      "bytes": 6923,
+      "sha256": "c22e3c49f42c2a5ba6748e91283efe124f32822469c1258c3e5d7b3d7ab9361c"
+    },
+    {
+      "id": "sfx_invalid",
+      "filename": "sfx_invalid.ogg",
+      "godot_res_path": "res://assets/audio/ui_round5/sfx_invalid.ogg",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/sfx_invalid.ogg",
+      "role_zh": "禁用 / MP 不足警告音",
+      "pack_name": "Kenney Interface Sounds v1.0",
+      "author": "Kenney (www.kenney.nl)",
+      "original_filename": "Audio/error_007.ogg",
+      "official_source_url": "https://kenney.nl/assets/interface-sounds",
+      "license_spdx": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file_in_package": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/Kenney-InterfaceSounds-License.txt",
+      "commercial_use_allowed": true,
+      "format": "Ogg Vorbis (unmodified byte-for-byte original)",
+      "codec": "vorbis",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_sec": 0.192,
+      "peak_amplitude": 0.9023,
+      "rms_amplitude": 0.2216,
+      "bytes": 10225,
+      "sha256": "f1ee4c1ac8bfe1a82eacb54b26f49e8974bab93bcf10c01800bc10dbf730f559"
+    },
+    {
+      "id": "sfx_skill_scroll",
+      "filename": "sfx_skill_scroll.ogg",
+      "godot_res_path": "res://assets/audio/ui_round5/sfx_skill_scroll.ogg",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/sfx_skill_scroll.ogg",
+      "role_zh": "技能横幅卷轴展开音效",
+      "pack_name": "Kenney Interface Sounds v1.0",
+      "author": "Kenney (www.kenney.nl)",
+      "original_filename": "Audio/open_002.ogg",
+      "official_source_url": "https://kenney.nl/assets/interface-sounds",
+      "license_spdx": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file_in_package": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/Kenney-InterfaceSounds-License.txt",
+      "commercial_use_allowed": true,
+      "format": "Ogg Vorbis (unmodified byte-for-byte original)",
+      "codec": "vorbis",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_sec": 0.3138,
+      "peak_amplitude": 0.8991,
+      "rms_amplitude": 0.152,
+      "bytes": 14975,
+      "sha256": "24ff224fe2c09c6aed1b41249825382dc74cf324b887ff279d8494912ce2beee"
+    },
+    {
+      "id": "sfx_limit_burst",
+      "filename": "sfx_limit_burst.ogg",
+      "godot_res_path": "res://assets/audio/ui_round5/sfx_limit_burst.ogg",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/sfx_limit_burst.ogg",
+      "role_zh": "极限必杀“晨风合击”魔法爆发音效",
+      "pack_name": "80 CC0 RPG SFX",
+      "author": "rubberduck (OpenGameArt)",
+      "original_filename": "spell_01.ogg",
+      "official_source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "license_spdx": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file_in_package": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/OGA-80-CC0-RPG-SFX-License.txt",
+      "commercial_use_allowed": true,
+      "format": "Ogg Vorbis (unmodified byte-for-byte original)",
+      "codec": "vorbis",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "duration_sec": 0.633,
+      "peak_amplitude": 1.0081,
+      "rms_amplitude": 0.1153,
+      "bytes": 29121,
+      "sha256": "09821a53c418c5eeeac4fa25bada9d245e822fed302eeeae9ae4151522a45ae5"
+    }
+  ],
+  "ui_kit_original_20pcs": {
+    "kit_dir_godot": "res://assets/ui_round5/kit/",
+    "kit_dir_abs": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit",
+    "theme": "方案 A · 晨风羊皮手账 (Warm Parchment & Carved Wood + Brass)",
+    "qa_summary": {
+      "total_magenta_fringe_px": 0,
+      "total_magenta_fringe_deep_px": 0,
+      "zero_magenta_fringe_all_20": true,
+      "all_3_turn_slot_holes_transparent": true,
+      "all_9slice_corners_1to1_exact": true,
+      "potion_red_liquid_integrity": {
+        "liquid_alpha_min": 255,
+        "liquid_mean_rgb": [
+          153.6,
+          14.6,
+          42.5
+        ],
+        "liquid_preserved_100pct": true
+      },
+      "overall_status": "PASS"
+    },
+    "assets": [
+      {
+        "id": "window_frame_9slice",
+        "filename": "window_frame_9slice.png",
+        "godot_res_path": "res://assets/ui_round5/kit/window_frame_9slice.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/window_frame_9slice.png",
+        "category": "frame_9slice",
+        "label_zh": "羊皮木框九宫格窗口",
+        "source_sheet": "sheet1",
+        "raw_bbox": [
+          28,
+          36,
+          678,
+          738
+        ],
+        "raw_tight_size": [
+          656,
+          707
+        ],
+        "size": [
+          256,
+          276
+        ],
+        "bytes": 104874,
+        "nine_slice": {
+          "left": 56,
+          "top": 60,
+          "right": 56,
+          "bottom": 60
+        },
+        "qa": {
+          "width": 256,
+          "height": 276,
+          "opaque_px": 65067,
+          "semi_alpha_px": 3425,
+          "transparent_px": 2164,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 0
+        },
+        "sha256": "8a6ad5ac1194fa568edc4c859847009c79977f35485e5d409a7e1c3410fd8968",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "btn_normal_9slice",
+        "filename": "btn_normal_9slice.png",
+        "godot_res_path": "res://assets/ui_round5/kit/btn_normal_9slice.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/btn_normal_9slice.png",
+        "category": "button_9slice",
+        "label_zh": "指令按钮·常态",
+        "source_sheet": "sheet1",
+        "raw_bbox": [
+          716,
+          32,
+          1348,
+          236
+        ],
+        "raw_tight_size": [
+          638,
+          211
+        ],
+        "size": [
+          196,
+          64
+        ],
+        "bytes": 16889,
+        "nine_slice": {
+          "left": 18,
+          "top": 15,
+          "right": 18,
+          "bottom": 15
+        },
+        "qa": {
+          "width": 196,
+          "height": 64,
+          "opaque_px": 11008,
+          "semi_alpha_px": 1483,
+          "transparent_px": 53,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 0
+        },
+        "sha256": "1c51648b6fae34c5c689d41428c8126e6bf67c79dcf3212d8ae34e15641250aa",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "btn_selected_9slice",
+        "filename": "btn_selected_9slice.png",
+        "godot_res_path": "res://assets/ui_round5/kit/btn_selected_9slice.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/btn_selected_9slice.png",
+        "category": "button_9slice",
+        "label_zh": "指令按钮·选中态",
+        "source_sheet": "sheet1",
+        "raw_bbox": [
+          716,
+          286,
+          1348,
+          482
+        ],
+        "raw_tight_size": [
+          638,
+          202
+        ],
+        "size": [
+          196,
+          64
+        ],
+        "bytes": 17936,
+        "nine_slice": {
+          "left": 18,
+          "top": 15,
+          "right": 18,
+          "bottom": 15
+        },
+        "qa": {
+          "width": 196,
+          "height": 64,
+          "opaque_px": 11010,
+          "semi_alpha_px": 1489,
+          "transparent_px": 45,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": -28
+        },
+        "sha256": "7e6a22882b99b83066e8981b3d75f87be5389fbb4630ead93efb3236219c0dcd",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "btn_disabled_9slice",
+        "filename": "btn_disabled_9slice.png",
+        "godot_res_path": "res://assets/ui_round5/kit/btn_disabled_9slice.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/btn_disabled_9slice.png",
+        "category": "button_9slice",
+        "label_zh": "指令按钮·禁用态",
+        "source_sheet": "sheet1",
+        "raw_bbox": [
+          716,
+          520,
+          1348,
+          726
+        ],
+        "raw_tight_size": [
+          638,
+          210
+        ],
+        "size": [
+          196,
+          64
+        ],
+        "bytes": 17793,
+        "nine_slice": {
+          "left": 18,
+          "top": 15,
+          "right": 18,
+          "bottom": 15
+        },
+        "qa": {
+          "width": 196,
+          "height": 64,
+          "opaque_px": 11412,
+          "semi_alpha_px": 1095,
+          "transparent_px": 37,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 0
+        },
+        "sha256": "0574f2ac70c03a628ed2b495cc08eaa895e2223e7b12b982ace46bdfef002127",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "cursor_menu_right",
+        "filename": "cursor_menu_right.png",
+        "godot_res_path": "res://assets/ui_round5/kit/cursor_menu_right.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/cursor_menu_right.png",
+        "category": "cursor",
+        "label_zh": "风羽叶菜单光标",
+        "source_sheet": "sheet2",
+        "raw_bbox": [
+          54,
+          44,
+          532,
+          210
+        ],
+        "raw_tight_size": [
+          484,
+          170
+        ],
+        "size": [
+          224,
+          78
+        ],
+        "bytes": 30408,
+        "nine_slice": null,
+        "qa": {
+          "width": 224,
+          "height": 78,
+          "opaque_px": 8638,
+          "semi_alpha_px": 2241,
+          "transparent_px": 6593,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 2
+        },
+        "sha256": "093b4c222268a0ad029ef81cf167c5f7c4d4fd0400ff416236e524ad1ecac4cf",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "cursor_target_down",
+        "filename": "cursor_target_down.png",
+        "godot_res_path": "res://assets/ui_round5/kit/cursor_target_down.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/cursor_target_down.png",
+        "category": "cursor",
+        "label_zh": "风羽叶头顶目标光标",
+        "source_sheet": "sheet2",
+        "raw_bbox": [
+          176,
+          290,
+          324,
+          734
+        ],
+        "raw_tight_size": [
+          154,
+          447
+        ],
+        "size": [
+          76,
+          224
+        ],
+        "bytes": 29637,
+        "nine_slice": null,
+        "qa": {
+          "width": 76,
+          "height": 224,
+          "opaque_px": 8398,
+          "semi_alpha_px": 2167,
+          "transparent_px": 6459,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 0
+        },
+        "sha256": "f761a3ebe783c80d95d56c68c6adea0fa429c663875a2c41714b4c383628ce2a",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "bar_track_9slice",
+        "filename": "bar_track_9slice.png",
+        "godot_res_path": "res://assets/ui_round5/kit/bar_track_9slice.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/bar_track_9slice.png",
+        "category": "bar_9slice",
+        "label_zh": "HP/MP 通用槽底框",
+        "source_sheet": "sheet2",
+        "raw_bbox": [
+          626,
+          44,
+          1342,
+          130
+        ],
+        "raw_tight_size": [
+          722,
+          91
+        ],
+        "size": [
+          288,
+          36
+        ],
+        "bytes": 13699,
+        "nine_slice": {
+          "left": 18,
+          "top": 10,
+          "right": 18,
+          "bottom": 10
+        },
+        "qa": {
+          "width": 288,
+          "height": 36,
+          "opaque_px": 8426,
+          "semi_alpha_px": 1799,
+          "transparent_px": 143,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 0
+        },
+        "sha256": "6700246c3b87d1142cfe2563335a9eaaae4b9e148e8f1a86210b6d74903467cb",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "bar_hp_fill_9slice",
+        "filename": "bar_hp_fill_9slice.png",
+        "godot_res_path": "res://assets/ui_round5/kit/bar_hp_fill_9slice.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/bar_hp_fill_9slice.png",
+        "category": "bar_9slice",
+        "label_zh": "HP 翠绿填充条",
+        "source_sheet": "sheet2",
+        "raw_bbox": [
+          630,
+          156,
+          1340,
+          226
+        ],
+        "raw_tight_size": [
+          714,
+          75
+        ],
+        "size": [
+          284,
+          30
+        ],
+        "bytes": 11664,
+        "nine_slice": {
+          "left": 16,
+          "top": 8,
+          "right": 16,
+          "bottom": 8
+        },
+        "qa": {
+          "width": 284,
+          "height": 30,
+          "opaque_px": 6610,
+          "semi_alpha_px": 1805,
+          "transparent_px": 105,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 1
+        },
+        "sha256": "0850b584972a8e6e812930803eadda2cf56ff3377571f6e4b8344642a3cbcd4b",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "bar_hp_delay_fill_9slice",
+        "filename": "bar_hp_delay_fill_9slice.png",
+        "godot_res_path": "res://assets/ui_round5/kit/bar_hp_delay_fill_9slice.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/bar_hp_delay_fill_9slice.png",
+        "category": "bar_9slice",
+        "label_zh": "HP 延迟扣血警示条",
+        "source_sheet": "sheet2",
+        "raw_bbox": [
+          630,
+          252,
+          1340,
+          322
+        ],
+        "raw_tight_size": [
+          714,
+          76
+        ],
+        "size": [
+          284,
+          30
+        ],
+        "bytes": 11976,
+        "nine_slice": {
+          "left": 16,
+          "top": 8,
+          "right": 16,
+          "bottom": 8
+        },
+        "qa": {
+          "width": 284,
+          "height": 30,
+          "opaque_px": 6604,
+          "semi_alpha_px": 1806,
+          "transparent_px": 110,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 0
+        },
+        "sha256": "a7e173299d86c52bffcd6d6f3c7052af2548405596596bdeed41228e74a6a5b1",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "bar_mp_fill_9slice",
+        "filename": "bar_mp_fill_9slice.png",
+        "godot_res_path": "res://assets/ui_round5/kit/bar_mp_fill_9slice.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/bar_mp_fill_9slice.png",
+        "category": "bar_9slice",
+        "label_zh": "MP 天蓝填充条",
+        "source_sheet": "sheet2",
+        "raw_bbox": [
+          630,
+          348,
+          1338,
+          420
+        ],
+        "raw_tight_size": [
+          714,
+          75
+        ],
+        "size": [
+          284,
+          30
+        ],
+        "bytes": 12094,
+        "nine_slice": {
+          "left": 16,
+          "top": 8,
+          "right": 16,
+          "bottom": 8
+        },
+        "qa": {
+          "width": 284,
+          "height": 30,
+          "opaque_px": 6609,
+          "semi_alpha_px": 1804,
+          "transparent_px": 107,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 2
+        },
+        "sha256": "31e88da23522c82f5acfeaf8a65eea4dafa4bd66e05bcb004d303c3a5848d71b",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "bar_limit_track_9slice",
+        "filename": "bar_limit_track_9slice.png",
+        "godot_res_path": "res://assets/ui_round5/kit/bar_limit_track_9slice.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/bar_limit_track_9slice.png",
+        "category": "bar_9slice",
+        "label_zh": "极限槽太阳章底框",
+        "source_sheet": "sheet2",
+        "raw_bbox": [
+          630,
+          448,
+          1348,
+          596
+        ],
+        "raw_tight_size": [
+          722,
+          152
+        ],
+        "size": [
+          326,
+          68
+        ],
+        "bytes": 29128,
+        "nine_slice": {
+          "left": 54,
+          "top": 22,
+          "right": 68,
+          "bottom": 22
+        },
+        "qa": {
+          "width": 326,
+          "height": 68,
+          "opaque_px": 12380,
+          "semi_alpha_px": 2726,
+          "transparent_px": 7062,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 0
+        },
+        "sha256": "80f84476467611cf488e1280063d2942d8f92c02718565c0433c4824e15b89fc",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "bar_limit_fill_9slice",
+        "filename": "bar_limit_fill_9slice.png",
+        "godot_res_path": "res://assets/ui_round5/kit/bar_limit_fill_9slice.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/bar_limit_fill_9slice.png",
+        "category": "bar_9slice",
+        "label_zh": "极限槽鎏金斜纹填充",
+        "source_sheet": "sheet2",
+        "raw_bbox": [
+          630,
+          616,
+          1340,
+          688
+        ],
+        "raw_tight_size": [
+          714,
+          77
+        ],
+        "size": [
+          284,
+          30
+        ],
+        "bytes": 12839,
+        "nine_slice": {
+          "left": 16,
+          "top": 8,
+          "right": 16,
+          "bottom": 8
+        },
+        "qa": {
+          "width": 284,
+          "height": 30,
+          "opaque_px": 6603,
+          "semi_alpha_px": 1799,
+          "transparent_px": 118,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 0
+        },
+        "sha256": "9b64fecffb01644c3984140b7747b56d5c8c70fac452671d548098566d482277",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "icon_attack",
+        "filename": "icon_attack.png",
+        "godot_res_path": "res://assets/ui_round5/kit/icon_attack.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/icon_attack.png",
+        "category": "icon",
+        "label_zh": "攻击图标",
+        "source_sheet": "sheet3",
+        "raw_bbox": [
+          38,
+          38,
+          282,
+          274
+        ],
+        "raw_tight_size": [
+          249,
+          239
+        ],
+        "size": [
+          128,
+          128
+        ],
+        "bytes": 23963,
+        "nine_slice": null,
+        "qa": {
+          "width": 128,
+          "height": 128,
+          "opaque_px": 4942,
+          "semi_alpha_px": 2015,
+          "transparent_px": 9427,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 2
+        },
+        "sha256": "34eb1fb9f5e3424e4ae5d5cf71820a3737e3a3de8d172e1234b9dc88c4d6abc8",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "icon_skill",
+        "filename": "icon_skill.png",
+        "godot_res_path": "res://assets/ui_round5/kit/icon_skill.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/icon_skill.png",
+        "category": "icon",
+        "label_zh": "技能图标",
+        "source_sheet": "sheet3",
+        "raw_bbox": [
+          316,
+          42,
+          550,
+          276
+        ],
+        "raw_tight_size": [
+          239,
+          241
+        ],
+        "size": [
+          128,
+          128
+        ],
+        "bytes": 27250,
+        "nine_slice": null,
+        "qa": {
+          "width": 128,
+          "height": 128,
+          "opaque_px": 5893,
+          "semi_alpha_px": 1950,
+          "transparent_px": 8541,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 0
+        },
+        "sha256": "d2d08ba0b97411fc6166c490ec5a6fabefbf0b3bdafb5279247c58b2fba4b21a",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "icon_item",
+        "filename": "icon_item.png",
+        "godot_res_path": "res://assets/ui_round5/kit/icon_item.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/icon_item.png",
+        "category": "icon",
+        "label_zh": "道具图标",
+        "source_sheet": "sheet3",
+        "raw_bbox": [
+          616,
+          38,
+          774,
+          278
+        ],
+        "raw_tight_size": [
+          161,
+          243
+        ],
+        "size": [
+          128,
+          128
+        ],
+        "bytes": 17134,
+        "nine_slice": null,
+        "qa": {
+          "width": 128,
+          "height": 128,
+          "opaque_px": 5077,
+          "semi_alpha_px": 1061,
+          "transparent_px": 10246,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 17
+        },
+        "sha256": "f383eebaa9a48eca0280e165e8a59919060f549447f7db3bd4303c93e8ab8c2e",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "icon_defend",
+        "filename": "icon_defend.png",
+        "godot_res_path": "res://assets/ui_round5/kit/icon_defend.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/icon_defend.png",
+        "category": "icon",
+        "label_zh": "防御图标",
+        "source_sheet": "sheet3",
+        "raw_bbox": [
+          852,
+          38,
+          1054,
+          278
+        ],
+        "raw_tight_size": [
+          207,
+          245
+        ],
+        "size": [
+          128,
+          128
+        ],
+        "bytes": 21451,
+        "nine_slice": null,
+        "qa": {
+          "width": 128,
+          "height": 128,
+          "opaque_px": 7564,
+          "semi_alpha_px": 1104,
+          "transparent_px": 7716,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 0
+        },
+        "sha256": "415aea89b486e62b2a77845276f228d5d47ac53b5456f4fbb1d7e2d92ec176c0",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "icon_limit",
+        "filename": "icon_limit.png",
+        "godot_res_path": "res://assets/ui_round5/kit/icon_limit.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/icon_limit.png",
+        "category": "icon",
+        "label_zh": "极限必杀图标",
+        "source_sheet": "sheet3",
+        "raw_bbox": [
+          1100,
+          40,
+          1340,
+          278
+        ],
+        "raw_tight_size": [
+          246,
+          244
+        ],
+        "size": [
+          128,
+          128
+        ],
+        "bytes": 24823,
+        "nine_slice": null,
+        "qa": {
+          "width": 128,
+          "height": 128,
+          "opaque_px": 5320,
+          "semi_alpha_px": 1784,
+          "transparent_px": 9280,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": -16
+        },
+        "sha256": "acf7c55d09beabb5ffe5bab05390f2d83eac55aa6eec443d70ee3448b441d025",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "turn_slot_active",
+        "filename": "turn_slot_active.png",
+        "godot_res_path": "res://assets/ui_round5/kit/turn_slot_active.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/turn_slot_active.png",
+        "category": "turn_slot",
+        "label_zh": "行动顺序·当前太阳框",
+        "source_sheet": "sheet3",
+        "raw_bbox": [
+          36,
+          298,
+          482,
+          748
+        ],
+        "raw_tight_size": [
+          452,
+          453
+        ],
+        "size": [
+          226,
+          226
+        ],
+        "bytes": 65305,
+        "nine_slice": null,
+        "qa": {
+          "width": 226,
+          "height": 226,
+          "opaque_px": 15685,
+          "semi_alpha_px": 4521,
+          "transparent_px": 30870,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 0,
+          "inner_hole_center_alpha_max": 0,
+          "inner_hole_clear": true
+        },
+        "inner_hole": {
+          "center_x": 112.47,
+          "center_y": 113.16,
+          "radius_x": 58.75,
+          "radius_y": 58.37,
+          "recommended_portrait_radius": 61
+        },
+        "sha256": "272893398679f2384fb88b46db66a9aef20bbf13388e1d66eb429ea002b86e56",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "turn_slot_ally",
+        "filename": "turn_slot_ally.png",
+        "godot_res_path": "res://assets/ui_round5/kit/turn_slot_ally.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/turn_slot_ally.png",
+        "category": "turn_slot",
+        "label_zh": "行动顺序·我方木铜框",
+        "source_sheet": "sheet3",
+        "raw_bbox": [
+          566,
+          354,
+          908,
+          740
+        ],
+        "raw_tight_size": [
+          345,
+          391
+        ],
+        "size": [
+          172,
+          196
+        ],
+        "bytes": 40612,
+        "nine_slice": null,
+        "qa": {
+          "width": 172,
+          "height": 196,
+          "opaque_px": 10553,
+          "semi_alpha_px": 3365,
+          "transparent_px": 19794,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 0,
+          "inner_hole_center_alpha_max": 0,
+          "inner_hole_clear": true
+        },
+        "inner_hole": {
+          "center_x": 85.83,
+          "center_y": 85.77,
+          "radius_x": 59.33,
+          "radius_y": 59.15,
+          "recommended_portrait_radius": 62
+        },
+        "sha256": "8cc62c7a3314f617ca8fc7ace88c49f1aae51b219c7cd444816a07355fb7c479",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      },
+      {
+        "id": "turn_slot_enemy",
+        "filename": "turn_slot_enemy.png",
+        "godot_res_path": "res://assets/ui_round5/kit/turn_slot_enemy.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/turn_slot_enemy.png",
+        "category": "turn_slot",
+        "label_zh": "行动顺序·敌方铁红框",
+        "source_sheet": "sheet3",
+        "raw_bbox": [
+          994,
+          354,
+          1334,
+          740
+        ],
+        "raw_tight_size": [
+          344,
+          391
+        ],
+        "size": [
+          172,
+          196
+        ],
+        "bytes": 39335,
+        "nine_slice": null,
+        "qa": {
+          "width": 172,
+          "height": 196,
+          "opaque_px": 10551,
+          "semi_alpha_px": 3424,
+          "transparent_px": 19737,
+          "magenta_fringe_px": 0,
+          "magenta_fringe_deep_px": 0,
+          "max_boundary_m": 0,
+          "max_deep_band_m": 0,
+          "inner_hole_center_alpha_max": 0,
+          "inner_hole_clear": true
+        },
+        "inner_hole": {
+          "center_x": 85.75,
+          "center_y": 85.77,
+          "radius_x": 59.75,
+          "radius_y": 59.4,
+          "recommended_portrait_radius": 62
+        },
+        "sha256": "abe5c58abf1d9d1dc1b601400743695e357b09bddde907c4a016904eb5377005",
+        "license_spdx": "Project-Original",
+        "origin_statement": "本切片第五轮原创手绘（《晨风镇物语》方案 A · 晨风羊皮手账 UI 套件，含高精去品红绿幕与 NinePatch 标定）"
+      }
+    ]
+  },
+  "verification_specimens": {
+    "part1_ui_fonts_specimen": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/scratch/round5_ui/font_specimen.png",
+    "part2_brush_font_specimen": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/scratch/round5_ui/brush_font_specimen.png",
+    "part2_audio_spectrogram": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/scratch/round5_ui/audio_ui_round5_verified.png"
+  },
+  "item8_calligraphy_stroke_pipeline": {
+    "id": "hanzi_stroke_order_data",
+    "dataset": "hanzi-writer-data v2.0.1 (24 characters used across 8 skill banners)",
+    "upstream_derivation": "Make Me a Hanzi (skishore/makemeahanzi) <- Arphic PL KaitiM GB / UKai",
+    "official_source_urls": {
+      "github": "https://github.com/chanind/hanzi-writer-data",
+      "cdn_base": "https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/",
+      "license_url": "https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/ARPHICPL.TXT"
+    },
+    "license_name": "Arphic Public License (ARPHICPL.TXT)",
+    "license_note": "注：hanzi-writer JS 库本身为 MIT，但 hanzi-writer-data 字符笔顺数据集的 package.json 明确声明遵循 ARPHICPL.TXT（允许免费商用、复制、修改与随软件分发，需完整保留 ARPHICPL.TXT；独立项目文件不触发传染）。",
+    "license_file": {
+      "filename": "HanziWriterData-ARPHICPL.txt",
+      "path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/fonts/round5_ui/HanziWriterData-ARPHICPL.txt",
+      "bytes": 6900,
+      "sha256": "5590533436c70f10f2f524ee61456238c290175c6662fbe1c700b5f038a6d328"
+    },
+    "characters_verified": [
+      "光",
+      "冰",
+      "击",
+      "卫",
+      "合",
+      "圣",
+      "寒",
+      "愈",
+      "斩",
+      "星",
+      "晨",
+      "火",
+      "焰",
+      "疗",
+      "破",
+      "箭",
+      "辉",
+      "铁",
+      "闪",
+      "雷",
+      "霆",
+      "震",
+      "风"
+    ],
+    "shader_file": {
+      "godot_res_path": "res://shaders/ui_brush_stroke_reveal.gdshader",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/shaders/ui_brush_stroke_reveal.gdshader",
+      "bytes": 3965,
+      "sha256": "a8a7c3fa81fb9c47e209e9b4ff7852cc0fe7091b49adbb1ba7c18c4addbedb57",
+      "license": "Project-Original"
+    },
+    "generated_calligraphy_maps": [
+      {
+        "id": "skill_liefengzhan",
+        "skill_name": "烈风斩",
+        "element": "wind",
+        "is_limit": false,
+        "filename": "skill_liefengzhan.png",
+        "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_liefengzhan.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_liefengzhan.png",
+        "width": 1024,
+        "height": 280,
+        "char_count": 3,
+        "stroke_counts": [
+          10,
+          4,
+          8
+        ],
+        "total_strokes": 22,
+        "bytes": 49648,
+        "sha256": "249c1e2986c9f90424f72cb244baecbe0719d9e3ffce2e279ef340a1ceeb9238"
+      },
+      {
+        "id": "skill_xinghuiyuliao",
+        "skill_name": "星辉愈疗",
+        "element": "light",
+        "is_limit": false,
+        "filename": "skill_xinghuiyuliao.png",
+        "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_xinghuiyuliao.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_xinghuiyuliao.png",
+        "width": 1024,
+        "height": 280,
+        "char_count": 4,
+        "stroke_counts": [
+          9,
+          12,
+          13,
+          7
+        ],
+        "total_strokes": 41,
+        "bytes": 60156,
+        "sha256": "85892218f5df6b3994317c087e88f9f45b3d46f2fc14632f10735b4c06dc92fa"
+      },
+      {
+        "id": "skill_tieweizhenji",
+        "skill_name": "铁卫震击",
+        "element": "earth",
+        "is_limit": false,
+        "filename": "skill_tieweizhenji.png",
+        "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_tieweizhenji.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_tieweizhenji.png",
+        "width": 1024,
+        "height": 280,
+        "char_count": 4,
+        "stroke_counts": [
+          10,
+          3,
+          15,
+          5
+        ],
+        "total_strokes": 33,
+        "bytes": 57712,
+        "sha256": "07c4d15307f61f4e68f962ca323deaa6d926573fdd9c54e35083b9c1dcfdf160"
+      },
+      {
+        "id": "skill_chenfengheji",
+        "skill_name": "晨风合击",
+        "element": "limit",
+        "is_limit": true,
+        "filename": "skill_chenfengheji.png",
+        "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_chenfengheji.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_chenfengheji.png",
+        "width": 1440,
+        "height": 380,
+        "char_count": 4,
+        "stroke_counts": [
+          11,
+          4,
+          6,
+          5
+        ],
+        "total_strokes": 26,
+        "bytes": 92441,
+        "sha256": "a8fddefb3fe34a4eef4d5f60b9d40562b47327c5bcbcf1097fda9df07e0f0314"
+      },
+      {
+        "id": "skill_huoyanzhan",
+        "skill_name": "火焰斩",
+        "element": "fire",
+        "is_limit": false,
+        "filename": "skill_huoyanzhan.png",
+        "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_huoyanzhan.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_huoyanzhan.png",
+        "width": 1024,
+        "height": 280,
+        "char_count": 3,
+        "stroke_counts": [
+          4,
+          12,
+          8
+        ],
+        "total_strokes": 24,
+        "bytes": 50273,
+        "sha256": "5be0ea6f2331525484149ebb6d729ada50a5d90973f40b41af734c12d4ef8b55"
+      },
+      {
+        "id": "skill_hanbingjian",
+        "skill_name": "寒冰箭",
+        "element": "ice",
+        "is_limit": false,
+        "filename": "skill_hanbingjian.png",
+        "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_hanbingjian.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_hanbingjian.png",
+        "width": 1024,
+        "height": 280,
+        "char_count": 3,
+        "stroke_counts": [
+          12,
+          6,
+          15
+        ],
+        "total_strokes": 33,
+        "bytes": 52772,
+        "sha256": "2d300f90b73b107abced7bf19f7db3c4b79e1ec431193ab633ef7df7f8a42276"
+      },
+      {
+        "id": "skill_leitingshan",
+        "skill_name": "雷霆闪",
+        "element": "lightning",
+        "is_limit": false,
+        "filename": "skill_leitingshan.png",
+        "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_leitingshan.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_leitingshan.png",
+        "width": 1024,
+        "height": 280,
+        "char_count": 3,
+        "stroke_counts": [
+          13,
+          14,
+          5
+        ],
+        "total_strokes": 32,
+        "bytes": 53714,
+        "sha256": "75cc546b9e3c8f812281b9101ec3d0ed3465de4af49a3fabb81cd1bfcda4cc1a"
+      },
+      {
+        "id": "skill_shengguangpo",
+        "skill_name": "圣光破",
+        "element": "light",
+        "is_limit": false,
+        "filename": "skill_shengguangpo.png",
+        "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_shengguangpo.png",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_shengguangpo.png",
+        "width": 1024,
+        "height": 280,
+        "char_count": 3,
+        "stroke_counts": [
+          5,
+          6,
+          10
+        ],
+        "total_strokes": 21,
+        "bytes": 52386,
+        "sha256": "d633141e67106600b18a457d0b5c81cbab1d7e458c8dbe3999f6494487965e52"
+      }
+    ]
+  }
+}

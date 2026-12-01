@@ -1,0 +1,51 @@
+{
+  "id": "b_house_02_r23_interior_stair",
+  "glb_file": "interior_stair.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    224,
+    220,
+    198
+  ],
+  "voxel_count": 13616,
+  "quad_count": 613,
+  "used_palette_indices": [
+    9,
+    10,
+    26,
+    27,
+    28
+  ],
+  "mesh_stats": {
+    "vertices": 2452,
+    "triangles": 1226,
+    "min": [
+      2.04,
+      0.12,
+      -1.88
+    ],
+    "max": [
+      3.32,
+      3.84,
+      1.96
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    2.04,
+    0.12,
+    -1.88
+  ],
+  "aabb_max": [
+    3.32,
+    3.84,
+    1.96
+  ],
+  "size_m": [
+    1.28,
+    3.72,
+    3.84
+  ],
+  "building_id": "plaza_house_02",
+  "part_name": "interior_stair"
+}

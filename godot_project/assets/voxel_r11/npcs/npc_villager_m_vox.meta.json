@@ -1,0 +1,98 @@
+{
+  "id": "npc_villager_m_vox",
+  "glb_file": "npc_villager_m_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    13,
+    43,
+    12
+  ],
+  "voxel_count": 2685,
+  "quad_count": 642,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8,
+    9,
+    10,
+    17,
+    18,
+    24,
+    26,
+    27,
+    28,
+    36,
+    47,
+    50,
+    53
+  ],
+  "mesh_stats": {
+    "vertices": 2568,
+    "triangles": 1284,
+    "min": [
+      -0.26,
+      0.0,
+      -0.22
+    ],
+    "max": [
+      0.26,
+      1.72,
+      0.26
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.26,
+    0.0,
+    -0.22
+  ],
+  "aabb_max": [
+    0.26,
+    1.72,
+    0.26
+  ],
+  "size_m": [
+    0.52,
+    1.72,
+    0.48
+  ],
+  "category": "npcs",
+  "glb_path": "res://assets/voxel_r11/npcs/npc_villager_m_vox.glb",
+  "meta_path": "res://assets/voxel_r11/npcs/npc_villager_m_vox.meta.json",
+  "facing": "+Z",
+  "rigged": false,
+  "collider_boxes": [
+    {
+      "name": "npc_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.86,
+        0.0
+      ],
+      "size": [
+        0.52,
+        1.72,
+        0.44
+      ],
+      "min": [
+        -0.26,
+        0.0,
+        -0.22
+      ],
+      "max": [
+        0.26,
+        1.72,
+        0.22
+      ]
+    }
+  ],
+  "display_name": "晨风镇工匠船工",
+  "role": "男工匠/船工",
+  "target_height_voxels": 43,
+  "max_srgb": 230,
+  "build_time_s": 0.0299
+}

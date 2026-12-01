@@ -1,0 +1,2561 @@
+{
+  "schema": "round23_hollow_geometry_spec_v1",
+  "voxel_size_m": 0.04,
+  "buildings": {
+    "b_house_02_r23": {
+      "building_id": "plaza_house_02",
+      "asset_id": "b_house_02_r23",
+      "zh_name": "晨风酒馆（两层无缝镂空原型）",
+      "room_titles": {
+        "floor_1f": "晨风酒馆 · 1F 大堂",
+        "floor_2f": "晨风酒馆 · 2F 客房"
+      },
+      "world_pose": {
+        "x": -1.0,
+        "y": 24.0,
+        "z": -25.4,
+        "yaw_deg": 6.0
+      },
+      "outer_size_m": [
+        8.88,
+        8.8,
+        7.64
+      ],
+      "aabb_min_local": [
+        -4.44,
+        0.0,
+        -3.68
+      ],
+      "aabb_max_local": [
+        4.44,
+        8.8,
+        3.96
+      ],
+      "floor_1f_y_local": 0.12,
+      "floor_2f_y_local": 3.08,
+      "eave_y_local": 5.68,
+      "wall_thickness_m": 0.24,
+      "inner_bounds_local": {
+        "x0": -3.32,
+        "x1": 3.32,
+        "z0": -2.72,
+        "z1": 2.68
+      },
+      "outer_wall_bounds_local": {
+        "x0": -3.56,
+        "x1": 3.56,
+        "z0": -2.96,
+        "z1": 2.92
+      },
+      "parts": {
+        "exterior_stair_balcony": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/exterior_stair_balcony.glb",
+          "voxel_count": 32114,
+          "triangles": 2684,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.52,
+            2.56,
+            2.92
+          ],
+          "aabb_max": [
+            3.52,
+            3.92,
+            3.96
+          ]
+        },
+        "interior_stair": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/interior_stair.glb",
+          "voxel_count": 13616,
+          "triangles": 1226,
+          "out_of_palette": 0,
+          "aabb_min": [
+            2.04,
+            0.12,
+            -1.88
+          ],
+          "aabb_max": [
+            3.32,
+            3.84,
+            1.96
+          ]
+        },
+        "floor_1f_base": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/floor_1f_base.glb",
+          "voxel_count": 110230,
+          "triangles": 4050,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -4.44,
+            0.0,
+            -3.68
+          ],
+          "aabb_max": [
+            4.44,
+            0.12,
+            3.76
+          ]
+        },
+        "floor_2f_slab": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/floor_2f_slab.glb",
+          "voxel_count": 99298,
+          "triangles": 1576,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.32,
+            2.88,
+            -2.72
+          ],
+          "aabb_max": [
+            3.32,
+            3.96,
+            2.68
+          ]
+        },
+        "roof": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/roof.glb",
+          "voxel_count": 533264,
+          "triangles": 59036,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -4.0,
+            5.04,
+            -3.68
+          ],
+          "aabb_max": [
+            4.0,
+            8.8,
+            3.32
+          ]
+        },
+        "wall_1f_stub": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_1f_stub.glb",
+          "voxel_count": 28219,
+          "triangles": 1644,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.56,
+            0.12,
+            -2.96
+          ],
+          "aabb_max": [
+            3.56,
+            0.44,
+            3.04
+          ]
+        },
+        "wall_1f_north": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_1f_north.glb",
+          "voxel_count": 71904,
+          "triangles": 1514,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.6,
+            0.44,
+            -3.08
+          ],
+          "aabb_max": [
+            3.68,
+            3.08,
+            -2.72
+          ]
+        },
+        "wall_1f_south": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_1f_south.glb",
+          "voxel_count": 48798,
+          "triangles": 2800,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.52,
+            0.44,
+            2.68
+          ],
+          "aabb_max": [
+            3.52,
+            3.08,
+            3.04
+          ]
+        },
+        "wall_1f_west": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_1f_west.glb",
+          "voxel_count": 52046,
+          "triangles": 1264,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.68,
+            0.44,
+            -2.96
+          ],
+          "aabb_max": [
+            -3.32,
+            3.08,
+            2.92
+          ]
+        },
+        "wall_1f_east": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_1f_east.glb",
+          "voxel_count": 50258,
+          "triangles": 1870,
+          "out_of_palette": 0,
+          "aabb_min": [
+            3.32,
+            0.44,
+            -3.04
+          ],
+          "aabb_max": [
+            3.68,
+            3.08,
+            2.92
+          ]
+        },
+        "wall_2f_stub": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_2f_stub.glb",
+          "voxel_count": 35124,
+          "triangles": 2358,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.6,
+            3.08,
+            -3.08
+          ],
+          "aabb_max": [
+            3.68,
+            3.4,
+            2.96
+          ]
+        },
+        "wall_2f_north": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_2f_north.glb",
+          "voxel_count": 82849,
+          "triangles": 1226,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.52,
+            3.4,
+            -3.08
+          ],
+          "aabb_max": [
+            3.6,
+            5.68,
+            -2.72
+          ]
+        },
+        "wall_2f_south": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_2f_south.glb",
+          "voxel_count": 44288,
+          "triangles": 2662,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.52,
+            3.4,
+            2.68
+          ],
+          "aabb_max": [
+            3.56,
+            5.68,
+            2.96
+          ]
+        },
+        "wall_2f_west": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_2f_west.glb",
+          "voxel_count": 42448,
+          "triangles": 2936,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.72,
+            3.4,
+            -2.96
+          ],
+          "aabb_max": [
+            -3.32,
+            5.68,
+            2.92
+          ]
+        },
+        "wall_2f_east": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_02_r23/wall_2f_east.glb",
+          "voxel_count": 43764,
+          "triangles": 4050,
+          "out_of_palette": 0,
+          "aabb_min": [
+            3.32,
+            3.4,
+            -2.96
+          ],
+          "aabb_max": [
+            3.72,
+            5.68,
+            2.96
+          ]
+        }
+      },
+      "zones_local": {
+        "floor_1f": {
+          "center": [
+            0.0,
+            1.5,
+            -0.02
+          ],
+          "size": [
+            6.64,
+            2.76,
+            5.4
+          ]
+        },
+        "floor_2f": {
+          "center": [
+            0.0,
+            4.38,
+            -0.02
+          ],
+          "size": [
+            6.64,
+            2.6,
+            5.4
+          ]
+        }
+      },
+      "doors": [
+        {
+          "id": "door_1f_front",
+          "floor_idx": 0,
+          "side": "+Z",
+          "hinge_local": [
+            -0.8,
+            0.12,
+            2.8
+          ],
+          "leaf_size": [
+            1.6,
+            2.32,
+            0.08
+          ],
+          "swing_deg": 95.0,
+          "trigger_center_local": [
+            0.0,
+            1.28,
+            2.8
+          ],
+          "trigger_size_local": [
+            2.4,
+            2.52,
+            2.2
+          ],
+          "outside_pt_local": [
+            0.0,
+            0.12,
+            3.6
+          ],
+          "inside_pt_local": [
+            0.0,
+            0.12,
+            2.0
+          ]
+        },
+        {
+          "id": "door_2f_balcony",
+          "floor_idx": 1,
+          "side": "+Z",
+          "hinge_local": [
+            -0.64,
+            3.08,
+            2.8
+          ],
+          "leaf_size": [
+            1.28,
+            2.24,
+            0.08
+          ],
+          "swing_deg": 95.0,
+          "trigger_center_local": [
+            0.0,
+            4.2,
+            2.8
+          ],
+          "trigger_size_local": [
+            2.08,
+            2.44,
+            2.2
+          ],
+          "outside_pt_local": [
+            0.0,
+            3.08,
+            3.6
+          ],
+          "inside_pt_local": [
+            0.0,
+            3.08,
+            2.0
+          ]
+        }
+      ],
+      "windows": [
+        {
+          "id": "win_1f_front_L",
+          "floor_idx": 0,
+          "side": "+Z",
+          "center_local": [
+            -1.96,
+            1.54,
+            2.8
+          ],
+          "width_m": 1.04,
+          "height_m": 1.16
+        },
+        {
+          "id": "win_1f_front_R",
+          "floor_idx": 0,
+          "side": "+Z",
+          "center_local": [
+            1.96,
+            1.54,
+            2.8
+          ],
+          "width_m": 1.04,
+          "height_m": 1.16
+        },
+        {
+          "id": "win_1f_east_1",
+          "floor_idx": 0,
+          "side": "+X",
+          "center_local": [
+            3.44,
+            1.54,
+            -1.36
+          ],
+          "width_m": 1.04,
+          "height_m": 1.16
+        },
+        {
+          "id": "win_1f_east_2",
+          "floor_idx": 0,
+          "side": "+X",
+          "center_local": [
+            3.44,
+            1.54,
+            1.52
+          ],
+          "width_m": 1.04,
+          "height_m": 1.16
+        },
+        {
+          "id": "win_1f_west_1",
+          "floor_idx": 0,
+          "side": "-X",
+          "center_local": [
+            -3.44,
+            1.54,
+            0.0
+          ],
+          "width_m": 1.04,
+          "height_m": 1.16
+        },
+        {
+          "id": "win_2f_front_L",
+          "floor_idx": 1,
+          "side": "+Z",
+          "center_local": [
+            -1.96,
+            4.44,
+            2.8
+          ],
+          "width_m": 1.04,
+          "height_m": 1.12
+        },
+        {
+          "id": "win_2f_front_R",
+          "floor_idx": 1,
+          "side": "+Z",
+          "center_local": [
+            1.96,
+            4.44,
+            2.8
+          ],
+          "width_m": 1.04,
+          "height_m": 1.12
+        },
+        {
+          "id": "win_2f_east_1",
+          "floor_idx": 1,
+          "side": "+X",
+          "center_local": [
+            3.44,
+            4.44,
+            -1.36
+          ],
+          "width_m": 1.04,
+          "height_m": 1.12
+        },
+        {
+          "id": "win_2f_east_2",
+          "floor_idx": 1,
+          "side": "+X",
+          "center_local": [
+            3.44,
+            4.44,
+            1.52
+          ],
+          "width_m": 1.04,
+          "height_m": 1.12
+        },
+        {
+          "id": "win_2f_west_1",
+          "floor_idx": 1,
+          "side": "-X",
+          "center_local": [
+            -3.44,
+            4.44,
+            -1.36
+          ],
+          "width_m": 1.04,
+          "height_m": 1.12
+        },
+        {
+          "id": "win_2f_west_2",
+          "floor_idx": 1,
+          "side": "-X",
+          "center_local": [
+            -3.44,
+            4.44,
+            1.0
+          ],
+          "width_m": 1.04,
+          "height_m": 1.12
+        }
+      ],
+      "wall_colliders_local": [
+        {
+          "id": "wall_1f_north",
+          "center": [
+            0.0,
+            1.5,
+            -2.84
+          ],
+          "size": [
+            7.12,
+            2.76,
+            0.24
+          ],
+          "min": [
+            -3.56,
+            0.12,
+            -2.96
+          ],
+          "max": [
+            3.56,
+            2.88,
+            -2.72
+          ],
+          "floor_idx": 0,
+          "side": "-Z"
+        },
+        {
+          "id": "wall_1f_west",
+          "center": [
+            -3.44,
+            1.5,
+            -0.02
+          ],
+          "size": [
+            0.24,
+            2.76,
+            5.4
+          ],
+          "min": [
+            -3.56,
+            0.12,
+            -2.72
+          ],
+          "max": [
+            -3.32,
+            2.88,
+            2.68
+          ],
+          "floor_idx": 0,
+          "side": "-X"
+        },
+        {
+          "id": "wall_1f_east",
+          "center": [
+            3.44,
+            1.5,
+            -0.02
+          ],
+          "size": [
+            0.24,
+            2.76,
+            5.4
+          ],
+          "min": [
+            3.32,
+            0.12,
+            -2.72
+          ],
+          "max": [
+            3.56,
+            2.88,
+            2.68
+          ],
+          "floor_idx": 0,
+          "side": "+X"
+        },
+        {
+          "id": "wall_1f_south_L",
+          "center": [
+            -2.18,
+            1.5,
+            2.8
+          ],
+          "size": [
+            2.76,
+            2.76,
+            0.24
+          ],
+          "min": [
+            -3.56,
+            0.12,
+            2.68
+          ],
+          "max": [
+            -0.8,
+            2.88,
+            2.92
+          ],
+          "floor_idx": 0,
+          "side": "+Z"
+        },
+        {
+          "id": "wall_1f_south_R",
+          "center": [
+            2.18,
+            1.5,
+            2.8
+          ],
+          "size": [
+            2.76,
+            2.76,
+            0.24
+          ],
+          "min": [
+            0.8,
+            0.12,
+            2.68
+          ],
+          "max": [
+            3.56,
+            2.88,
+            2.92
+          ],
+          "floor_idx": 0,
+          "side": "+Z"
+        },
+        {
+          "id": "wall_1f_south_lintel",
+          "center": [
+            0.0,
+            2.66,
+            2.8
+          ],
+          "size": [
+            1.6,
+            0.44,
+            0.24
+          ],
+          "min": [
+            -0.8,
+            2.44,
+            2.68
+          ],
+          "max": [
+            0.8,
+            2.88,
+            2.92
+          ],
+          "floor_idx": 0,
+          "side": "+Z"
+        },
+        {
+          "id": "wall_2f_north",
+          "center": [
+            0.0,
+            4.38,
+            -2.84
+          ],
+          "size": [
+            7.12,
+            2.6,
+            0.24
+          ],
+          "min": [
+            -3.56,
+            3.08,
+            -2.96
+          ],
+          "max": [
+            3.56,
+            5.68,
+            -2.72
+          ],
+          "floor_idx": 1,
+          "side": "-Z"
+        },
+        {
+          "id": "wall_2f_west",
+          "center": [
+            -3.44,
+            4.38,
+            -0.02
+          ],
+          "size": [
+            0.24,
+            2.6,
+            5.4
+          ],
+          "min": [
+            -3.56,
+            3.08,
+            -2.72
+          ],
+          "max": [
+            -3.32,
+            5.68,
+            2.68
+          ],
+          "floor_idx": 1,
+          "side": "-X"
+        },
+        {
+          "id": "wall_2f_east",
+          "center": [
+            3.44,
+            4.38,
+            -0.02
+          ],
+          "size": [
+            0.24,
+            2.6,
+            5.4
+          ],
+          "min": [
+            3.32,
+            3.08,
+            -2.72
+          ],
+          "max": [
+            3.56,
+            5.68,
+            2.68
+          ],
+          "floor_idx": 1,
+          "side": "+X"
+        },
+        {
+          "id": "wall_2f_south_L",
+          "center": [
+            -2.1,
+            4.38,
+            2.8
+          ],
+          "size": [
+            2.92,
+            2.6,
+            0.24
+          ],
+          "min": [
+            -3.56,
+            3.08,
+            2.68
+          ],
+          "max": [
+            -0.64,
+            5.68,
+            2.92
+          ],
+          "floor_idx": 1,
+          "side": "+Z"
+        },
+        {
+          "id": "wall_2f_south_R",
+          "center": [
+            2.1,
+            4.38,
+            2.8
+          ],
+          "size": [
+            2.92,
+            2.6,
+            0.24
+          ],
+          "min": [
+            0.64,
+            3.08,
+            2.68
+          ],
+          "max": [
+            3.56,
+            5.68,
+            2.92
+          ],
+          "floor_idx": 1,
+          "side": "+Z"
+        },
+        {
+          "id": "wall_2f_south_lintel",
+          "center": [
+            0.0,
+            5.5,
+            2.8
+          ],
+          "size": [
+            1.28,
+            0.36,
+            0.24
+          ],
+          "min": [
+            -0.64,
+            5.32,
+            2.68
+          ],
+          "max": [
+            0.64,
+            5.68,
+            2.92
+          ],
+          "floor_idx": 1,
+          "side": "+Z"
+        }
+      ],
+      "floor_colliders_local": [
+        {
+          "id": "floor_1f_slab",
+          "center": [
+            0.0,
+            0.06,
+            -0.02
+          ],
+          "size": [
+            7.12,
+            0.12,
+            5.88
+          ],
+          "min": [
+            -3.56,
+            0.0,
+            -2.96
+          ],
+          "max": [
+            3.56,
+            0.12,
+            2.92
+          ],
+          "floor_idx": 0
+        },
+        {
+          "id": "floor_2f_main_W",
+          "center": [
+            -0.68,
+            2.98,
+            -0.02
+          ],
+          "size": [
+            5.28,
+            0.2,
+            5.4
+          ],
+          "min": [
+            -3.32,
+            2.88,
+            -2.72
+          ],
+          "max": [
+            1.96,
+            3.08,
+            2.68
+          ],
+          "floor_idx": 1
+        },
+        {
+          "id": "floor_2f_landing_NE",
+          "center": [
+            2.64,
+            2.98,
+            -2.3
+          ],
+          "size": [
+            1.36,
+            0.2,
+            0.84
+          ],
+          "min": [
+            1.96,
+            2.88,
+            -2.72
+          ],
+          "max": [
+            3.32,
+            3.08,
+            -1.88
+          ],
+          "floor_idx": 1
+        },
+        {
+          "id": "floor_2f_strip_SE",
+          "center": [
+            2.64,
+            2.98,
+            2.16
+          ],
+          "size": [
+            1.36,
+            0.2,
+            1.04
+          ],
+          "min": [
+            1.96,
+            2.88,
+            1.64
+          ],
+          "max": [
+            3.32,
+            3.08,
+            2.68
+          ],
+          "floor_idx": 1
+        }
+      ],
+      "stairwell_cutout_local": {
+        "x0": 1.96,
+        "x1": 3.32,
+        "z0": -1.88,
+        "z1": 1.64
+      },
+      "interior_stair": {
+        "p0_local": [
+          2.68,
+          0.12,
+          1.96
+        ],
+        "p1_local": [
+          2.68,
+          3.08,
+          -1.88
+        ],
+        "width_m": 1.28,
+        "p0_lip": 0.16,
+        "p1_lip": 0.16,
+        "guardrails_local": [
+          {
+            "id": "gr_int_stair_W",
+            "center": [
+              1.92,
+              3.53,
+              -0.08
+            ],
+            "size": [
+              0.08,
+              0.9,
+              3.6
+            ],
+            "min": [
+              1.88,
+              3.08,
+              -1.88
+            ],
+            "max": [
+              1.96,
+              3.98,
+              1.72
+            ]
+          },
+          {
+            "id": "gr_int_stair_S",
+            "center": [
+              2.6,
+              3.53,
+              1.68
+            ],
+            "size": [
+              1.44,
+              0.9,
+              0.08
+            ],
+            "min": [
+              1.88,
+              3.08,
+              1.64
+            ],
+            "max": [
+              3.32,
+              3.98,
+              1.72
+            ]
+          }
+        ]
+      },
+      "exterior_ramps_local": [
+        {
+          "id": "front_doorstep_ramp",
+          "p0": [
+            0.0,
+            0.0,
+            3.26
+          ],
+          "p1": [
+            0.0,
+            0.12,
+            2.9
+          ],
+          "width_m": 1.84,
+          "p0_lip": 0.14,
+          "p1_lip": 0.14
+        }
+      ],
+      "balcony_pads_local": [
+        {
+          "id": "balc_2f_front",
+          "center": [
+            0.0,
+            2.98,
+            3.36
+          ],
+          "size": [
+            6.8,
+            0.2,
+            0.88
+          ],
+          "min": [
+            -3.4,
+            2.88,
+            2.92
+          ],
+          "max": [
+            3.4,
+            3.08,
+            3.8
+          ]
+        }
+      ],
+      "balcony_guardrails_local": [
+        {
+          "id": "gr_balc_front",
+          "center": [
+            0.0,
+            3.555,
+            3.86
+          ],
+          "size": [
+            7.04,
+            0.95,
+            0.12
+          ],
+          "min": [
+            -3.52,
+            3.08,
+            3.8
+          ],
+          "max": [
+            3.52,
+            4.03,
+            3.92
+          ]
+        },
+        {
+          "id": "gr_balc_left",
+          "center": [
+            -3.46,
+            3.555,
+            3.42
+          ],
+          "size": [
+            0.12,
+            0.95,
+            1.0
+          ],
+          "min": [
+            -3.52,
+            3.08,
+            2.92
+          ],
+          "max": [
+            -3.4,
+            4.03,
+            3.92
+          ]
+        },
+        {
+          "id": "gr_balc_right",
+          "center": [
+            3.46,
+            3.555,
+            3.42
+          ],
+          "size": [
+            0.12,
+            0.95,
+            1.0
+          ],
+          "min": [
+            3.4,
+            3.08,
+            2.92
+          ],
+          "max": [
+            3.52,
+            4.03,
+            3.92
+          ]
+        }
+      ],
+      "camera_blocker_boxes_local": [
+        {
+          "id": "cam_blocker_b_house_02_r23",
+          "center": [
+            0.0,
+            4.4,
+            -0.02
+          ],
+          "size": [
+            7.12,
+            8.8,
+            5.88
+          ],
+          "min": [
+            -3.56,
+            0.0,
+            -2.96
+          ],
+          "max": [
+            3.56,
+            8.8,
+            2.92
+          ]
+        }
+      ],
+      "verified_invariants": {
+        "interior_stair_min_headroom_m": 2.4,
+        "balcony_min_headroom_m": 2.48,
+        "exterior_stair_min_headroom_m": null,
+        "doors_verified_air": 2,
+        "windows_verified_air": 11,
+        "alleys": {
+          "plaza_house_01": {
+            "full_aabb_alley_m": 3.845,
+            "wall_to_wall_alley_m": 4.671
+          },
+          "plaza_house_03": {
+            "full_aabb_alley_m": 3.573,
+            "wall_to_wall_alley_m": 4.543
+          }
+        },
+        "union_voxels": 1288220,
+        "sum_part_voxels": 1288220,
+        "h_over_w": 0.991
+      }
+    },
+    "b_house_04_r23": {
+      "building_id": "plaza_house_04",
+      "asset_id": "b_house_04_r23",
+      "zh_name": "东侧民居（外楼梯+环绕阳台无缝镂空原型）",
+      "room_titles": {
+        "floor_1f": "东侧民居 · 1F 起居室",
+        "floor_2f": "东侧民居 · 2F 卧室"
+      },
+      "world_pose": {
+        "x": 23.8,
+        "y": 24.0,
+        "z": -11.6,
+        "yaw_deg": -82.0
+      },
+      "outer_size_m": [
+        8.4,
+        7.8,
+        7.44
+      ],
+      "aabb_min_local": [
+        -4.2,
+        0.0,
+        -3.72
+      ],
+      "aabb_max_local": [
+        4.2,
+        7.8,
+        3.72
+      ],
+      "floor_1f_y_local": 0.12,
+      "floor_2f_y_local": 3.08,
+      "eave_y_local": 5.64,
+      "wall_thickness_m": 0.24,
+      "inner_bounds_local": {
+        "x0": -3.16,
+        "x1": 2.04,
+        "z0": -2.36,
+        "z1": 2.2
+      },
+      "outer_wall_bounds_local": {
+        "x0": -3.4,
+        "x1": 2.28,
+        "z0": -2.6,
+        "z1": 2.44
+      },
+      "parts": {
+        "exterior_stair": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/exterior_stair.glb",
+          "voxel_count": 109742,
+          "triangles": 3462,
+          "out_of_palette": 0,
+          "aabb_min": [
+            1.56,
+            0.0,
+            -3.68
+          ],
+          "aabb_max": [
+            4.16,
+            3.88,
+            2.64
+          ]
+        },
+        "exterior_balcony_2f": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/exterior_balcony_2f.glb",
+          "voxel_count": 83144,
+          "triangles": 4408,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -4.2,
+            0.08,
+            -3.68
+          ],
+          "aabb_max": [
+            3.08,
+            3.88,
+            3.4
+          ]
+        },
+        "interior_stair": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/interior_stair.glb",
+          "voxel_count": 11230,
+          "triangles": 1238,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -2.24,
+            0.12,
+            -2.36
+          ],
+          "aabb_max": [
+            1.2,
+            3.84,
+            -1.2
+          ]
+        },
+        "floor_1f_base": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/floor_1f_base.glb",
+          "voxel_count": 95608,
+          "triangles": 4100,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -4.2,
+            0.0,
+            -3.72
+          ],
+          "aabb_max": [
+            4.2,
+            0.12,
+            3.72
+          ]
+        },
+        "floor_2f_slab": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/floor_2f_slab.glb",
+          "voxel_count": 63883,
+          "triangles": 1316,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.16,
+            2.88,
+            -2.36
+          ],
+          "aabb_max": [
+            2.04,
+            3.96,
+            2.2
+          ]
+        },
+        "roof": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/roof.glb",
+          "voxel_count": 270673,
+          "triangles": 48902,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.88,
+            5.04,
+            -3.2
+          ],
+          "aabb_max": [
+            2.68,
+            7.8,
+            3.08
+          ]
+        },
+        "wall_1f_stub": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_1f_stub.glb",
+          "voxel_count": 22848,
+          "triangles": 1308,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.4,
+            0.12,
+            -2.6
+          ],
+          "aabb_max": [
+            2.28,
+            0.44,
+            2.44
+          ]
+        },
+        "wall_1f_north": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_1f_north.glb",
+          "voxel_count": 49898,
+          "triangles": 1694,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.4,
+            0.44,
+            -2.64
+          ],
+          "aabb_max": [
+            2.28,
+            3.08,
+            -2.36
+          ]
+        },
+        "wall_1f_south": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_1f_south.glb",
+          "voxel_count": 46637,
+          "triangles": 6982,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.4,
+            0.44,
+            2.2
+          ],
+          "aabb_max": [
+            2.28,
+            3.08,
+            3.44
+          ]
+        },
+        "wall_1f_west": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_1f_west.glb",
+          "voxel_count": 42770,
+          "triangles": 1440,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.44,
+            0.44,
+            -2.56
+          ],
+          "aabb_max": [
+            -3.16,
+            3.08,
+            2.4
+          ]
+        },
+        "wall_1f_east": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_1f_east.glb",
+          "voxel_count": 47322,
+          "triangles": 894,
+          "out_of_palette": 0,
+          "aabb_min": [
+            2.04,
+            0.44,
+            -2.56
+          ],
+          "aabb_max": [
+            2.28,
+            3.08,
+            2.44
+          ]
+        },
+        "wall_2f_stub": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_2f_stub.glb",
+          "voxel_count": 23072,
+          "triangles": 1442,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.4,
+            3.08,
+            -2.6
+          ],
+          "aabb_max": [
+            2.28,
+            3.4,
+            2.48
+          ]
+        },
+        "wall_2f_north": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_2f_north.glb",
+          "voxel_count": 47628,
+          "triangles": 2374,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.44,
+            3.4,
+            -2.64
+          ],
+          "aabb_max": [
+            2.32,
+            5.64,
+            -2.36
+          ]
+        },
+        "wall_2f_south": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_2f_south.glb",
+          "voxel_count": 34348,
+          "triangles": 1248,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.44,
+            3.4,
+            2.2
+          ],
+          "aabb_max": [
+            2.32,
+            5.64,
+            2.48
+          ]
+        },
+        "wall_2f_west": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_2f_west.glb",
+          "voxel_count": 33462,
+          "triangles": 1648,
+          "out_of_palette": 0,
+          "aabb_min": [
+            -3.44,
+            3.4,
+            -2.6
+          ],
+          "aabb_max": [
+            -3.16,
+            5.64,
+            2.44
+          ]
+        },
+        "wall_2f_east": {
+          "glb_path": "res://assets/round23_seamless/buildings_hollow/b_house_04_r23/wall_2f_east.glb",
+          "voxel_count": 36932,
+          "triangles": 1636,
+          "out_of_palette": 0,
+          "aabb_min": [
+            2.04,
+            3.4,
+            -2.6
+          ],
+          "aabb_max": [
+            2.32,
+            5.64,
+            2.44
+          ]
+        }
+      },
+      "zones_local": {
+        "floor_1f": {
+          "center": [
+            -0.56,
+            1.5,
+            -0.08
+          ],
+          "size": [
+            5.2,
+            2.76,
+            4.56
+          ]
+        },
+        "floor_2f": {
+          "center": [
+            -0.56,
+            4.36,
+            -0.08
+          ],
+          "size": [
+            5.2,
+            2.56,
+            4.56
+          ]
+        }
+      },
+      "doors": [
+        {
+          "id": "door_1f_front",
+          "floor_idx": 0,
+          "side": "+Z",
+          "hinge_local": [
+            -1.28,
+            0.12,
+            2.32
+          ],
+          "leaf_size": [
+            1.44,
+            2.28,
+            0.08
+          ],
+          "swing_deg": 95.0,
+          "trigger_center_local": [
+            -0.56,
+            1.26,
+            2.32
+          ],
+          "trigger_size_local": [
+            2.24,
+            2.48,
+            2.2
+          ],
+          "outside_pt_local": [
+            -0.56,
+            0.12,
+            3.12
+          ],
+          "inside_pt_local": [
+            -0.56,
+            0.12,
+            1.52
+          ]
+        },
+        {
+          "id": "door_2f_balcony",
+          "floor_idx": 1,
+          "side": "+Z",
+          "hinge_local": [
+            -2.4,
+            3.08,
+            2.32
+          ],
+          "leaf_size": [
+            1.28,
+            2.24,
+            0.08
+          ],
+          "swing_deg": 95.0,
+          "trigger_center_local": [
+            -1.76,
+            4.2,
+            2.32
+          ],
+          "trigger_size_local": [
+            2.08,
+            2.44,
+            2.2
+          ],
+          "outside_pt_local": [
+            -1.76,
+            3.08,
+            3.12
+          ],
+          "inside_pt_local": [
+            -1.76,
+            3.08,
+            1.52
+          ]
+        }
+      ],
+      "windows": [
+        {
+          "id": "win_1f_front_L",
+          "floor_idx": 0,
+          "side": "+Z",
+          "center_local": [
+            -2.2,
+            1.52,
+            2.32
+          ],
+          "width_m": 0.96,
+          "height_m": 1.12
+        },
+        {
+          "id": "win_1f_front_R",
+          "floor_idx": 0,
+          "side": "+Z",
+          "center_local": [
+            1.08,
+            1.52,
+            2.32
+          ],
+          "width_m": 0.96,
+          "height_m": 1.12
+        },
+        {
+          "id": "win_1f_west_1",
+          "floor_idx": 0,
+          "side": "-X",
+          "center_local": [
+            -3.28,
+            1.52,
+            -0.08
+          ],
+          "width_m": 1.12,
+          "height_m": 1.12
+        },
+        {
+          "id": "win_1f_north_1",
+          "floor_idx": 0,
+          "side": "-Z",
+          "center_local": [
+            0.96,
+            1.52,
+            -2.48
+          ],
+          "width_m": 1.12,
+          "height_m": 1.12
+        },
+        {
+          "id": "win_2f_front_R",
+          "floor_idx": 1,
+          "side": "+Z",
+          "center_local": [
+            0.76,
+            4.44,
+            2.32
+          ],
+          "width_m": 1.12,
+          "height_m": 1.12
+        },
+        {
+          "id": "win_2f_west_1",
+          "floor_idx": 1,
+          "side": "-X",
+          "center_local": [
+            -3.28,
+            4.44,
+            -1.2
+          ],
+          "width_m": 1.04,
+          "height_m": 1.12
+        },
+        {
+          "id": "win_2f_west_2",
+          "floor_idx": 1,
+          "side": "-X",
+          "center_local": [
+            -3.28,
+            4.44,
+            1.04
+          ],
+          "width_m": 1.04,
+          "height_m": 1.12
+        },
+        {
+          "id": "win_2f_east_1",
+          "floor_idx": 1,
+          "side": "+X",
+          "center_local": [
+            2.16,
+            4.44,
+            -0.04
+          ],
+          "width_m": 1.12,
+          "height_m": 1.12
+        }
+      ],
+      "wall_colliders_local": [
+        {
+          "id": "wall_1f_north",
+          "center": [
+            -0.56,
+            1.5,
+            -2.48
+          ],
+          "size": [
+            5.68,
+            2.76,
+            0.24
+          ],
+          "min": [
+            -3.4,
+            0.12,
+            -2.6
+          ],
+          "max": [
+            2.28,
+            2.88,
+            -2.36
+          ],
+          "floor_idx": 0,
+          "side": "-Z"
+        },
+        {
+          "id": "wall_1f_west",
+          "center": [
+            -3.28,
+            1.5,
+            -0.08
+          ],
+          "size": [
+            0.24,
+            2.76,
+            4.56
+          ],
+          "min": [
+            -3.4,
+            0.12,
+            -2.36
+          ],
+          "max": [
+            -3.16,
+            2.88,
+            2.2
+          ],
+          "floor_idx": 0,
+          "side": "-X"
+        },
+        {
+          "id": "wall_1f_east",
+          "center": [
+            2.16,
+            1.5,
+            -0.08
+          ],
+          "size": [
+            0.24,
+            2.76,
+            4.56
+          ],
+          "min": [
+            2.04,
+            0.12,
+            -2.36
+          ],
+          "max": [
+            2.28,
+            2.88,
+            2.2
+          ],
+          "floor_idx": 0,
+          "side": "+X"
+        },
+        {
+          "id": "wall_1f_south_L",
+          "center": [
+            -2.34,
+            1.5,
+            2.32
+          ],
+          "size": [
+            2.12,
+            2.76,
+            0.24
+          ],
+          "min": [
+            -3.4,
+            0.12,
+            2.2
+          ],
+          "max": [
+            -1.28,
+            2.88,
+            2.44
+          ],
+          "floor_idx": 0,
+          "side": "+Z"
+        },
+        {
+          "id": "wall_1f_south_R",
+          "center": [
+            1.22,
+            1.5,
+            2.32
+          ],
+          "size": [
+            2.12,
+            2.76,
+            0.24
+          ],
+          "min": [
+            0.16,
+            0.12,
+            2.2
+          ],
+          "max": [
+            2.28,
+            2.88,
+            2.44
+          ],
+          "floor_idx": 0,
+          "side": "+Z"
+        },
+        {
+          "id": "wall_1f_south_lintel",
+          "center": [
+            -0.56,
+            2.64,
+            2.32
+          ],
+          "size": [
+            1.44,
+            0.48,
+            0.24
+          ],
+          "min": [
+            -1.28,
+            2.4,
+            2.2
+          ],
+          "max": [
+            0.16,
+            2.88,
+            2.44
+          ],
+          "floor_idx": 0,
+          "side": "+Z"
+        },
+        {
+          "id": "wall_2f_north",
+          "center": [
+            -0.56,
+            4.36,
+            -2.48
+          ],
+          "size": [
+            5.68,
+            2.56,
+            0.24
+          ],
+          "min": [
+            -3.4,
+            3.08,
+            -2.6
+          ],
+          "max": [
+            2.28,
+            5.64,
+            -2.36
+          ],
+          "floor_idx": 1,
+          "side": "-Z"
+        },
+        {
+          "id": "wall_2f_west",
+          "center": [
+            -3.28,
+            4.36,
+            -0.08
+          ],
+          "size": [
+            0.24,
+            2.56,
+            4.56
+          ],
+          "min": [
+            -3.4,
+            3.08,
+            -2.36
+          ],
+          "max": [
+            -3.16,
+            5.64,
+            2.2
+          ],
+          "floor_idx": 1,
+          "side": "-X"
+        },
+        {
+          "id": "wall_2f_east",
+          "center": [
+            2.16,
+            4.36,
+            -0.08
+          ],
+          "size": [
+            0.24,
+            2.56,
+            4.56
+          ],
+          "min": [
+            2.04,
+            3.08,
+            -2.36
+          ],
+          "max": [
+            2.28,
+            5.64,
+            2.2
+          ],
+          "floor_idx": 1,
+          "side": "+X"
+        },
+        {
+          "id": "wall_2f_south_L",
+          "center": [
+            -2.9,
+            4.36,
+            2.32
+          ],
+          "size": [
+            1.0,
+            2.56,
+            0.24
+          ],
+          "min": [
+            -3.4,
+            3.08,
+            2.2
+          ],
+          "max": [
+            -2.4,
+            5.64,
+            2.44
+          ],
+          "floor_idx": 1,
+          "side": "+Z"
+        },
+        {
+          "id": "wall_2f_south_R",
+          "center": [
+            0.58,
+            4.36,
+            2.32
+          ],
+          "size": [
+            3.4,
+            2.56,
+            0.24
+          ],
+          "min": [
+            -1.12,
+            3.08,
+            2.2
+          ],
+          "max": [
+            2.28,
+            5.64,
+            2.44
+          ],
+          "floor_idx": 1,
+          "side": "+Z"
+        },
+        {
+          "id": "wall_2f_south_lintel",
+          "center": [
+            -1.76,
+            5.48,
+            2.32
+          ],
+          "size": [
+            1.28,
+            0.32,
+            0.24
+          ],
+          "min": [
+            -2.4,
+            5.32,
+            2.2
+          ],
+          "max": [
+            -1.12,
+            5.64,
+            2.44
+          ],
+          "floor_idx": 1,
+          "side": "+Z"
+        }
+      ],
+      "floor_colliders_local": [
+        {
+          "id": "floor_1f_slab",
+          "center": [
+            -0.56,
+            0.06,
+            -0.08
+          ],
+          "size": [
+            5.68,
+            0.12,
+            5.04
+          ],
+          "min": [
+            -3.4,
+            0.0,
+            -2.6
+          ],
+          "max": [
+            2.28,
+            0.12,
+            2.44
+          ],
+          "floor_idx": 0
+        },
+        {
+          "id": "floor_2f_main_S",
+          "center": [
+            -0.56,
+            2.98,
+            0.54
+          ],
+          "size": [
+            5.2,
+            0.2,
+            3.32
+          ],
+          "min": [
+            -3.16,
+            2.88,
+            -1.12
+          ],
+          "max": [
+            2.04,
+            3.08,
+            2.2
+          ],
+          "floor_idx": 1
+        },
+        {
+          "id": "floor_2f_landing_NW",
+          "center": [
+            -2.7,
+            2.98,
+            -1.74
+          ],
+          "size": [
+            0.92,
+            0.2,
+            1.24
+          ],
+          "min": [
+            -3.16,
+            2.88,
+            -2.36
+          ],
+          "max": [
+            -2.24,
+            3.08,
+            -1.12
+          ],
+          "floor_idx": 1
+        },
+        {
+          "id": "floor_2f_strip_NE",
+          "center": [
+            1.48,
+            2.98,
+            -1.74
+          ],
+          "size": [
+            1.12,
+            0.2,
+            1.24
+          ],
+          "min": [
+            0.92,
+            2.88,
+            -2.36
+          ],
+          "max": [
+            2.04,
+            3.08,
+            -1.12
+          ],
+          "floor_idx": 1
+        }
+      ],
+      "stairwell_cutout_local": {
+        "x0": -2.24,
+        "x1": 0.92,
+        "z0": -2.36,
+        "z1": -1.12
+      },
+      "interior_stair": {
+        "p0_local": [
+          1.2,
+          0.12,
+          -1.78
+        ],
+        "p1_local": [
+          -2.24,
+          3.08,
+          -1.78
+        ],
+        "width_m": 1.16,
+        "p0_lip": 0.16,
+        "p1_lip": 0.16,
+        "guardrails_local": [
+          {
+            "id": "gr_int_stair_S",
+            "center": [
+              -0.62,
+              3.53,
+              -1.08
+            ],
+            "size": [
+              3.24,
+              0.9,
+              0.08
+            ],
+            "min": [
+              -2.24,
+              3.08,
+              -1.12
+            ],
+            "max": [
+              1.0,
+              3.98,
+              -1.04
+            ]
+          },
+          {
+            "id": "gr_int_stair_E",
+            "center": [
+              0.96,
+              3.53,
+              -1.7
+            ],
+            "size": [
+              0.08,
+              0.9,
+              1.32
+            ],
+            "min": [
+              0.92,
+              3.08,
+              -2.36
+            ],
+            "max": [
+              1.0,
+              3.98,
+              -1.04
+            ]
+          }
+        ]
+      },
+      "exterior_ramps_local": [
+        {
+          "id": "front_doorstep_ramp",
+          "p0": [
+            -0.56,
+            0.0,
+            2.78
+          ],
+          "p1": [
+            -0.56,
+            0.12,
+            2.42
+          ],
+          "width_m": 1.68,
+          "p0_lip": 0.14,
+          "p1_lip": 0.14
+        },
+        {
+          "id": "ext_entry_apron",
+          "p0": [
+            3.56,
+            0.0,
+            2.64
+          ],
+          "p1": [
+            3.56,
+            0.24,
+            2.28
+          ],
+          "width_m": 0.96,
+          "p0_lip": 0.18,
+          "p1_lip": 0.16
+        },
+        {
+          "id": "ext_right_main_stair",
+          "p0": [
+            3.56,
+            0.24,
+            2.28
+          ],
+          "p1": [
+            3.56,
+            2.48,
+            -1.64
+          ],
+          "width_m": 0.96,
+          "p0_lip": 0.18,
+          "p1_lip": 0.22
+        },
+        {
+          "id": "ext_turn_back_balc",
+          "p0": [
+            2.36,
+            2.48,
+            -3.08
+          ],
+          "p1": [
+            1.52,
+            3.08,
+            -3.08
+          ],
+          "width_m": 0.96,
+          "p0_lip": 0.18,
+          "p1_lip": 0.2
+        },
+        {
+          "id": "ext_turn_right_balc",
+          "p0": [
+            2.64,
+            2.48,
+            -1.68
+          ],
+          "p1": [
+            2.64,
+            3.08,
+            -0.88
+          ],
+          "width_m": 0.72,
+          "p0_lip": 0.18,
+          "p1_lip": 0.2
+        }
+      ],
+      "balcony_pads_local": [
+        {
+          "id": "landing_rr",
+          "center": [
+            3.16,
+            2.38,
+            -2.6
+          ],
+          "size": [
+            1.76,
+            0.2,
+            1.92
+          ],
+          "min": [
+            2.28,
+            2.28,
+            -3.56
+          ],
+          "max": [
+            4.04,
+            2.48,
+            -1.64
+          ]
+        },
+        {
+          "id": "balc_2f_back",
+          "center": [
+            -1.28,
+            2.98,
+            -3.08
+          ],
+          "size": [
+            5.68,
+            0.2,
+            0.96
+          ],
+          "min": [
+            -4.12,
+            2.88,
+            -3.56
+          ],
+          "max": [
+            1.56,
+            3.08,
+            -2.6
+          ]
+        },
+        {
+          "id": "balc_2f_left",
+          "center": [
+            -3.76,
+            2.98,
+            -0.14
+          ],
+          "size": [
+            0.72,
+            0.2,
+            6.84
+          ],
+          "min": [
+            -4.12,
+            2.88,
+            -3.56
+          ],
+          "max": [
+            -3.4,
+            3.08,
+            3.28
+          ]
+        },
+        {
+          "id": "balc_2f_front",
+          "center": [
+            -0.56,
+            2.98,
+            2.86
+          ],
+          "size": [
+            7.12,
+            0.2,
+            0.84
+          ],
+          "min": [
+            -4.12,
+            2.88,
+            2.44
+          ],
+          "max": [
+            3.0,
+            3.08,
+            3.28
+          ]
+        },
+        {
+          "id": "balc_2f_right",
+          "center": [
+            2.64,
+            2.98,
+            1.18
+          ],
+          "size": [
+            0.72,
+            0.2,
+            4.2
+          ],
+          "min": [
+            2.28,
+            2.88,
+            -0.92
+          ],
+          "max": [
+            3.0,
+            3.08,
+            3.28
+          ]
+        }
+      ],
+      "balcony_guardrails_local": [
+        {
+          "id": "gr_ext_stair_outer",
+          "center": [
+            4.11,
+            1.7,
+            0.4
+          ],
+          "size": [
+            0.14,
+            3.24,
+            4.08
+          ],
+          "min": [
+            4.04,
+            0.08,
+            -1.64
+          ],
+          "max": [
+            4.18,
+            3.32,
+            2.44
+          ]
+        },
+        {
+          "id": "gr_land_E",
+          "center": [
+            4.11,
+            2.84,
+            -2.66
+          ],
+          "size": [
+            0.14,
+            1.12,
+            2.04
+          ],
+          "min": [
+            4.04,
+            2.28,
+            -3.68
+          ],
+          "max": [
+            4.18,
+            3.4,
+            -1.64
+          ]
+        },
+        {
+          "id": "gr_land_N",
+          "center": [
+            3.23,
+            2.84,
+            -3.62
+          ],
+          "size": [
+            1.9,
+            1.12,
+            0.12
+          ],
+          "min": [
+            2.28,
+            2.28,
+            -3.68
+          ],
+          "max": [
+            4.18,
+            3.4,
+            -3.56
+          ]
+        },
+        {
+          "id": "gr_balc_back",
+          "center": [
+            -1.32,
+            3.58,
+            -3.62
+          ],
+          "size": [
+            5.76,
+            1.0,
+            0.12
+          ],
+          "min": [
+            -4.2,
+            3.08,
+            -3.68
+          ],
+          "max": [
+            1.56,
+            4.08,
+            -3.56
+          ]
+        },
+        {
+          "id": "gr_balc_left",
+          "center": [
+            -4.16,
+            3.58,
+            -0.14
+          ],
+          "size": [
+            0.08,
+            1.0,
+            7.08
+          ],
+          "min": [
+            -4.2,
+            3.08,
+            -3.68
+          ],
+          "max": [
+            -4.12,
+            4.08,
+            3.4
+          ]
+        },
+        {
+          "id": "gr_balc_front",
+          "center": [
+            -0.56,
+            3.58,
+            3.34
+          ],
+          "size": [
+            7.28,
+            1.0,
+            0.12
+          ],
+          "min": [
+            -4.2,
+            3.08,
+            3.28
+          ],
+          "max": [
+            3.08,
+            4.08,
+            3.4
+          ]
+        },
+        {
+          "id": "gr_balc_right_div",
+          "center": [
+            3.05,
+            2.94,
+            1.24
+          ],
+          "size": [
+            0.1,
+            2.28,
+            4.32
+          ],
+          "min": [
+            3.0,
+            1.8,
+            -0.92
+          ],
+          "max": [
+            3.1,
+            4.08,
+            3.4
+          ]
+        },
+        {
+          "id": "gr_under_land",
+          "center": [
+            3.22,
+            1.14,
+            -2.64
+          ],
+          "size": [
+            1.72,
+            2.12,
+            1.92
+          ],
+          "min": [
+            2.36,
+            0.08,
+            -3.6
+          ],
+          "max": [
+            4.08,
+            2.2,
+            -1.68
+          ]
+        }
+      ],
+      "camera_blocker_boxes_local": [
+        {
+          "id": "cam_blocker_b_house_04_r23",
+          "center": [
+            -0.56,
+            3.9,
+            -0.08
+          ],
+          "size": [
+            5.68,
+            7.8,
+            5.04
+          ],
+          "min": [
+            -3.4,
+            0.0,
+            -2.6
+          ],
+          "max": [
+            2.28,
+            7.8,
+            2.44
+          ]
+        }
+      ],
+      "verified_invariants": {
+        "interior_stair_min_headroom_m": 2.4,
+        "balcony_min_headroom_m": 1.96,
+        "exterior_stair_min_headroom_m": null,
+        "doors_verified_air": 2,
+        "windows_verified_air": 8,
+        "alleys": {
+          "plaza_house_05": {
+            "full_aabb_alley_m": 4.237,
+            "wall_to_wall_alley_m": 6.157
+          },
+          "plaza_house_06": {
+            "full_aabb_alley_m": 3.876,
+            "wall_to_wall_alley_m": 4.895
+          }
+        },
+        "union_voxels": 1019197,
+        "sum_part_voxels": 1019197,
+        "h_over_w": 0.9286
+      }
+    }
+  },
+  "by_building_id": {
+    "plaza_house_02": "b_house_02_r23",
+    "plaza_house_04": "b_house_04_r23"
+  }
+}

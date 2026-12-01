@@ -1,0 +1,320 @@
+{
+  "round": "round8_prologue",
+  "title": "Act 0 Prologue (Windbell Hamlet -> D1 Old Mill) Post-Edit E2E QA Report",
+  "date": "2026-11-20",
+  "workspace": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice",
+  "engine": "Godot Engine v4.7.2.stable.official.ed1daf0bf",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU (Vulkan 1.4.341 Forward+)",
+  "overall_status": "PASS",
+  "gates_summary": {
+    "gate_1_lint_dialogue": {
+      "command": "python tools/dialogue/lint_dialogue.py",
+      "exit_code": 0,
+      "overall_status": "PASS",
+      "blocking_errors": 0,
+      "files_checked": 8,
+      "total_scenes": 56,
+      "total_nodes": 1674,
+      "total_lines": 1327,
+      "new_lines_count": 1319,
+      "new_lines_max_len": 36,
+      "new_lines_over_45": 0,
+      "legacy_lines_count": 8,
+      "max_consecutive_same_speaker": 3,
+      "term_violations": 0,
+      "address_violations": 0,
+      "catchphrase_violations": 0,
+      "ui_skill_violations": 0,
+      "chronology_violations": 0,
+      "graph_violations": 0,
+      "expr_violations": 0
+    },
+    "gate_2_verify_prologue_glyphs": {
+      "command": "python tools/verify_prologue_glyphs.py",
+      "exit_code": 0,
+      "overall_status": "PASS",
+      "missing_glyphs": 0,
+      "godot_mirror_exists": true,
+      "godot_mirror_exact_match": true,
+      "gd_scripts_scanned": 9,
+      "total_unique_nonspace_chars": 1084,
+      "cjk_and_ascii_chars": 1060,
+      "lxgw_wenkai_gb_regular_covered": "1084/1084",
+      "mashanzheng_regular_cjk_ascii_covered": "1060/1060",
+      "mashanzheng_with_wenkai_fallback_covered": "1084/1084",
+      "fallback_only_chars": [
+        "· (U+00B7)",
+        "← (U+2190)",
+        "→ (U+2192)",
+        "◆ (U+25C6)",
+        "★ (U+2605)",
+        "♪ (U+266A)"
+      ]
+    },
+    "gate_3_static_asset_hygiene": {
+      "scope": "godot_project/scripts/**/*.gd and godot_project/dbg_*",
+      "active_v2_references": 0,
+      "historical_qa_v2_references": 12,
+      "historical_qa_v2_files": [
+        "scripts/qa/exp_chars_runner.gd",
+        "scripts/qa/r3_aren_compare.gd",
+        "scripts/qa/r3_sec2_faces_runner.gd"
+      ],
+      "proxy_fallback_hits": 0,
+      "stray_dbg_files": 0,
+      "status": "PASS"
+    },
+    "gate_4_godot_headless_import": {
+      "command": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path godot_project --headless --import --quit",
+      "exit_code": 0,
+      "script_parse_errors": 0,
+      "status": "PASS"
+    },
+    "gate_5_audit_town_cameras": {
+      "command": "python tools/audit_town_cameras.py",
+      "exit_code": 0,
+      "overall_status": "PASS",
+      "camera_count": 7,
+      "alerts": []
+    },
+    "gate_6_verify_edge": {
+      "command": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path godot_project --headless --verify-edge",
+      "exit_code": 0,
+      "ether_mp_restored": "45/45",
+      "defend_lina": {
+        "defending": true,
+        "mp_delta": 0
+      },
+      "defeat_modal_battle_over": true,
+      "returned_town_pos": [0.0, 0.6, -12.2],
+      "status": "PASS"
+    },
+    "gate_7_auto_demo": {
+      "command": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --auto-demo",
+      "exit_code": 0,
+      "duration_s": 65.61,
+      "dialogue_spacing": {
+        "morris": "1.097m -> 1.342m",
+        "mia": "1.212m -> 1.352m"
+      },
+      "status": "PASS"
+    },
+    "gate_8_benchmark_rtx3060": {
+      "command": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --benchmark",
+      "exit_code": 0,
+      "resolution_primary": "1920x1080",
+      "min_1080p_fps": 105.2,
+      "target_1080p_min_60fps_pass": true,
+      "town": {
+        "duration_s": 5.0,
+        "frames": 1409,
+        "min_fps": 160.3,
+        "avg_fps": 281.8,
+        "max_fps": 619.6,
+        "draw_calls": 327,
+        "primitives": 281318
+      },
+      "battle": {
+        "duration_s": 5.0,
+        "frames": 884,
+        "min_fps": 112.5,
+        "avg_fps": 176.7,
+        "max_fps": 272.2,
+        "draw_calls": 207,
+        "primitives": 532372
+      },
+      "battle_vfx_stress": {
+        "duration_s": 5.01,
+        "frames": 863,
+        "min_fps": 105.2,
+        "avg_fps": 172.4,
+        "max_fps": 273.4,
+        "draw_calls": 294,
+        "primitives": 540767
+      },
+      "battle_1440p_subviewport": {
+        "resolution": "2560x1440",
+        "duration_s": 3.5,
+        "frames": 380,
+        "min_fps": 86.4,
+        "avg_fps": 108.5,
+        "max_fps": 138.2,
+        "draw_calls": 363,
+        "primitives": 554712
+      }
+    },
+    "gate_9_prologue_e2e_realtime": {
+      "command": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --prologue-auto-play",
+      "runtime_json": "scratch/prologue_e2e_runtime.json",
+      "exit_code": 0,
+      "overall_status": "PASS",
+      "wall_time_s": 99.6,
+      "final_prologue_stage": "prologue_cleared",
+      "placeholder_count": 0,
+      "missing_exact_portraits_count": 0,
+      "errors": [],
+      "save_file_exists": true,
+      "cg_tab_toggle_verified": true,
+      "visited_scenes": [
+        "P0_S01",
+        "P0_S02",
+        "P0_S03",
+        "P0_S04",
+        "P0_S05",
+        "P0_S06"
+      ],
+      "visited_cgs": [
+        "cg_p0_01_mia_charm",
+        "cg_p0_02_wind_resonance",
+        "cg_p0_03_rock_bread_slime",
+        "cg_p0_04_orpheus_mural",
+        "cg_p0_05_federal_gauge",
+        "cg_p0_06_kai_lightning_ambush"
+      ],
+      "choices_tested": [
+        {"node_id": "P0_S01_018", "choice_idx": 1, "flag": "p0_s01_accept_bread", "next_id": "P0_S01_019B"},
+        {"node_id": "P0_S02_012", "choice_idx": 0, "flag": "p0_s02_inspect_bone", "next_id": "P0_S02_013"},
+        {"node_id": "P0_S03_006", "choice_idx": 0, "flag": "p0_s03_baron_open", "next_id": "P0_S03_007"},
+        {"node_id": "P0_S04_016", "choice_idx": 0, "flag": "p0_s04_scrape_moss", "next_id": "P0_S04_017"},
+        {"node_id": "P0_S05_008", "choice_idx": 0, "flag": "P0_S05_TAUNT_FIRST", "next_id": "P0_S05_009"},
+        {"node_id": "P0_S06_010", "choice_idx": 1, "flag": "p0_s06_observe", "next_id": "P0_S06_012"}
+      ],
+      "expr_indices_seen": ["0", "1", "6", "2", "5", "7", "3"],
+      "key_items_collected": [
+        "防风护符",
+        "软白蜜饼",
+        "坚果岩盐蜂蜜包",
+        "风琴残雕拓片 Orph-...",
+        "联邦爆表压力表 4-09"
+      ],
+      "boss_verified": {
+        "uid": "ranger_captain",
+        "name": "骸化巡林队长",
+        "max_hp": 360,
+        "atk": 33,
+        "def": 16,
+        "spd": 15,
+        "shield_initial": true,
+        "shield_broken": true
+      },
+      "d1_old_mill_fps": {
+        "duration_s": 3.0,
+        "frames": 641,
+        "min_fps": 151.7,
+        "avg_fps": 213.6,
+        "max_fps": 403.4,
+        "draw_calls": 451,
+        "primitives": 763462
+      },
+      "boss_battle_idle_fps": {
+        "duration_s": 3.0,
+        "frames": 583,
+        "min_fps": 68.1,
+        "avg_fps": 194.2,
+        "max_fps": 441.1,
+        "draw_calls": 400,
+        "primitives": 509274
+      },
+      "boss_battle_combat_fps": {
+        "frames_sampled": 3454,
+        "min_fps": 87.6
+      },
+      "complete_overlay_snapshot": {
+        "open": true,
+        "panel_rect": "[P: (185.0, 46.0), S: (1550.0, 987.5)]",
+        "total_gallery_cgs": 6,
+        "unlocked_cgs_count": 6,
+        "flags_count": 11,
+        "key_items_count": 5
+      },
+      "screenshots_count": 19,
+      "screenshots_dir": "deliverables/round8_prologue"
+    }
+  },
+  "video_verification": {
+    "script": "scratch/record_and_mux_round8_video.py",
+    "mp4_path": "deliverables/round8_prologue/prologue_full_run_video.mp4",
+    "movie_runtime_json": "scratch/prologue_movie_runtime.json",
+    "video_qa_json": "scratch/round8_video_qa_report.json",
+    "movie_e2e_wall_time_s": 98.99,
+    "record_process_wall_time_s": 104.25,
+    "movie_e2e_errors": 0,
+    "movie_e2e_placeholders": 0,
+    "size_bytes": 107238381,
+    "size_mb": 102.27,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "resolution": "1920x1080",
+    "fps": 30.0,
+    "video_frames": 2085,
+    "duration_s": 69.5,
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "audio_source": "avi_embedded_pcm",
+    "global_rms": 0.11179,
+    "global_peak": 0.92033,
+    "min_segment_rms": 0.08518,
+    "segments": [
+      {"segment": "1_town_p0_s01_morris_mia", "rms": 0.08518, "peak": 0.8174, "db_rms": -21.39},
+      {"segment": "2_town_p0_s02_north_gate", "rms": 0.09551, "peak": 0.81871, "db_rms": -20.4},
+      {"segment": "3_p0_s03_grassland_battle_cg", "rms": 0.12939, "peak": 0.92033, "db_rms": -17.76},
+      {"segment": "4_d1_mill_p0_s04_slime_mural", "rms": 0.0955, "peak": 0.84761, "db_rms": -20.4},
+      {"segment": "5_p0_s05_boss_ranger_captain", "rms": 0.12375, "peak": 0.83343, "db_rms": -18.15},
+      {"segment": "6_p0_s06_kai_ambush_complete", "rms": 0.13203, "peak": 0.85141, "db_rms": -17.59}
+    ],
+    "min_luma_sampled": 44.29,
+    "dark_sampled_seconds": 0,
+    "audio_non_silent_all_segments": true,
+    "no_hard_clipping": true,
+    "keyframes_visually_inspected": [
+      "scratch/r8_video_frames/frame_0030.png",
+      "scratch/r8_video_frames/frame_0300.png",
+      "scratch/r8_video_frames/frame_0750.png",
+      "scratch/r8_video_frames/frame_1200.png",
+      "scratch/r8_video_frames/frame_1750.png",
+      "scratch/r8_video_frames/frame_2060.png"
+    ]
+  },
+  "visual_asset_auditor_verdict": {
+    "auditor": "Visual Asset Auditor (86e18c9e, Model=\"flash\")",
+    "source": "swarm board #49",
+    "overall_fail_count": 0,
+    "models_3d": {
+      "collage_path": "deliverables/round8_prologue/concept_vs_3d_prologue_audit.png",
+      "kai": {
+        "glb": "godot_project/assets/chars_v3/v3_kai_ai.glb",
+        "total_tris": 18039,
+        "bones": 41,
+        "embedded_albedo": "2048x2048",
+        "views_checked": ["0 deg front", "+90 deg side"],
+        "visual_recognition": "PASS"
+      },
+      "ranger_captain": {
+        "glb": "godot_project/assets/monsters_v3/v3_ranger_captain_ai.glb",
+        "total_tris": 18556,
+        "bones": 41,
+        "embedded_albedo": "2048x2048",
+        "views_checked": ["0 deg front", "+90 deg side"],
+        "visual_recognition": "PASS"
+      }
+    },
+    "assets_2d": {
+      "total_count": 25,
+      "event_cgs": 6,
+      "event_cg_resolution": "2560x1440",
+      "portraits_8expr": 17,
+      "portraits_8expr_resolution": "512x512",
+      "portraits_turn": 2,
+      "portraits_turn_resolution": "128x128",
+      "fail_count": 0
+    }
+  },
+  "known_limitations_and_notes": [
+    "expr_idx '4' (sad) is not triggered by any node in act0_prologue.json; the 7 expressions observed in E2E are ['0','1','6','2','5','7','3'].",
+    "kai_0.png and kai_3.png retain faint horizontal red hair streaks preserved under upstream Colab #29 palette-shift lock.",
+    "v3_ranger_captain_ai.glb uses dark-green tunic/helmet contrast against bone-white skull/ribs; clearly distinguishable under lifted Zone 2/Boss fill lighting.",
+    "In r8_18_prologue_complete_overlay.png, background TopLocationPanel (layer 10) sits slightly behind the top-left rounded corner of PrologueCompleteOverlay (layer 30).",
+    "2560x1440 benchmark uses Godot SubViewport (2560x1440, size_2d_override=1920x1080) on a 1920x1080 physical laptop display.",
+    "Godot emits baseline exit warnings ('6 ObjectDB instances were leaked' / '3 resources still in use' in --prologue-auto-play movie mode; '15 ObjectDB' / '7 resources' in --verify-edge)."
+  ]
+}

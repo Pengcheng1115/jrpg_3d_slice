@@ -1,0 +1,33 @@
+{
+  "gpu_id": 0,
+  "count": 1,
+  "results": [
+    {
+      "src_path": "C:/Users/82362/.gemini/antigravity/brain/886a613e-829e-4d16-87f9-71f0a4cb5834/cam_01_morningwind_plaza_v5_final_1795021500462.jpg",
+      "dst_path": "godot_project/assets/backgrounds/ff9_plaza/cam_01_bg.png",
+      "keep_4x_path": null,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_id": 0,
+      "tta": false,
+      "src_resolution": "1376x768",
+      "upscaled_4x_resolution": "5504x3072",
+      "final_resolution": "2560x1440",
+      "dst_bytes": 4584319,
+      "esrgan_4x_time_s": 4.384,
+      "area_downsample_time_s": 2.214,
+      "total_time_s": 6.891,
+      "color_drift_mean_srgb": 6.0321,
+      "sharpness_realesrgan": {
+        "mean_grad": 11.3399,
+        "p95_grad": 75.5401,
+        "laplacian_var": 1807.497
+      },
+      "sharpness_lanczos_baseline": {
+        "mean_grad": 11.2148,
+        "p95_grad": 53.1507,
+        "laplacian_var": 428.274
+      },
+      "p95_grad_gain_vs_lanczos_pct": 42.12
+    }
+  ]
+}

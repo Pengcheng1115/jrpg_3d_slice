@@ -1,0 +1,77 @@
+{
+  "id": "b_cliff_stilt_a",
+  "glb_file": "b_cliff_stilt_a_delit_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    106,
+    140,
+    113
+  ],
+  "voxel_count": 640518,
+  "quad_count": 38816,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    9,
+    10,
+    11,
+    13,
+    16,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "mesh_stats": {
+    "vertices": 155264,
+    "triangles": 77632,
+    "min": [
+      -2.1,
+      0.0,
+      -2.18
+    ],
+    "max": [
+      2.1,
+      5.6,
+      2.34
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -2.1,
+    0.0,
+    -2.18
+  ],
+  "aabb_max": [
+    2.1,
+    5.6,
+    2.34
+  ],
+  "size_m": [
+    4.2,
+    5.6,
+    4.52
+  ],
+  "source_glb": "scratch/round20_stage3_colab_raw/delit/b_cliff_stilt_a_delit.glb",
+  "rigged": false,
+  "timings_sec": {
+    "voxelization_sec": 56.899,
+    "mesh_export_sec": 0.001,
+    "total_sec": 56.902
+  }
+}

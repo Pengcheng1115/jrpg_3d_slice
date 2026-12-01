@@ -1,0 +1,109 @@
+{
+  "module": "rig-delight-r4",
+  "section": "Round 4 Part 2: Quadruped Wolf Native ARMATURE_AUTO Benchmark vs Anatomical Capsule Correction",
+  "passed": true,
+  "elapsed_sec": 47.41,
+  "rigify_probe": {
+    "rigify_enabled": true,
+    "wolf_metarig_op_exists": true,
+    "error": ""
+  },
+  "raw_input_glb": "third_party_packs/round4_ai_raw/hunyuan21_wolf_2048_raw.glb",
+  "output_glb": "godot_project/assets/monsters_v3/v3_wolf_ai.glb",
+  "render_collage": "deliverables/round4_part2/r4_p2_wolf_quadruped_5anims.png",
+  "tris": 17200,
+  "bones": 23,
+  "animations": [
+    "idle",
+    "walk",
+    "attack",
+    "hit",
+    "death"
+  ],
+  "height_m": 1.15,
+  "shadow_lift_cli_arg": 0.0,
+  "delight_stats": {
+    "fur_px": 2320305,
+    "protected_eye_nose_px": 700488,
+    "fur_before_srgb_mean": [
+      82.8,
+      85.5,
+      92.0
+    ],
+    "fur_after_srgb_mean": [
+      124.0,
+      127.9,
+      138.1
+    ],
+    "underside_legs_before_srgb_mean": [
+      61.3,
+      63.3,
+      68.6
+    ],
+    "underside_legs_after_srgb_mean": [
+      104.0,
+      107.4,
+      116.7
+    ]
+  },
+  "experiment_group_a_native_armature_auto": {
+    "direct_uv_seamed_mesh": {
+      "total_verts": 11950,
+      "leg_verts_audited": 2433,
+      "zero_weight_verts": 11950,
+      "zero_weight_pct": 100.0,
+      "cross_leg_weight_leak_verts": 0,
+      "cross_leg_weight_leak_rate_pct": 0.0,
+      "head_tail_bleed_verts": 0,
+      "distorted_or_collapsed_leg_verts": 2291,
+      "limb_distortion_or_collapse_rate_pct": 94.16,
+      "max_leg_bone_drift_m": 0.6126,
+      "max_leg_edge_stretch_ratio": 1.0,
+      "max_anim_bbox_ratio": 1.0,
+      "min_anim_z_m": 0.0,
+      "armature_auto_succeeded": true,
+      "error": "",
+      "elapsed_s": 0.111
+    },
+    "watertight_welded_mesh": {
+      "total_verts": 8602,
+      "leg_verts_audited": 1806,
+      "zero_weight_verts": 0,
+      "zero_weight_pct": 0.0,
+      "cross_leg_weight_leak_verts": 105,
+      "cross_leg_weight_leak_rate_pct": 5.81,
+      "head_tail_bleed_verts": 435,
+      "distorted_or_collapsed_leg_verts": 0,
+      "limb_distortion_or_collapse_rate_pct": 0.0,
+      "max_leg_bone_drift_m": 0.1164,
+      "max_leg_edge_stretch_ratio": 2.151,
+      "max_anim_bbox_ratio": 1.0,
+      "min_anim_z_m": -0.2433,
+      "armature_auto_succeeded": true,
+      "error": "",
+      "elapsed_s": 0.455
+    }
+  },
+  "experiment_group_b_anatomical_zonal_capsule_fix": {
+    "total_verts": 11950,
+    "leg_verts_audited": 2433,
+    "zero_weight_verts": 0,
+    "zero_weight_pct": 0.0,
+    "cross_leg_weight_leak_verts": 0,
+    "cross_leg_weight_leak_rate_pct": 0.0,
+    "head_tail_bleed_verts": 0,
+    "distorted_or_collapsed_leg_verts": 0,
+    "limb_distortion_or_collapse_rate_pct": 0.0,
+    "max_leg_bone_drift_m": 0.1011,
+    "max_leg_edge_stretch_ratio": 2.338,
+    "max_anim_bbox_ratio": 1.0,
+    "min_anim_z_m": -0.2433,
+    "elapsed_s": 0.699,
+    "uv_seam_groups_synced": 2874
+  },
+  "manual_script_repair_steps": [
+    "1. Partitioned wolf mesh into strict anatomical domains: 4 isolated leg quadrants (FL/FR/BL/BR below Z=0.46m), head+ears (Y<=-0.66m), bushy tail (Y>=0.58m), and torso/neck.",
+    "2. Extracted watertight geodesic Bone Heat weights strictly masked per anatomical domain, with inverse-quartic capsule distance-field fallback (eliminating cross-leg, head-paw, and tail-leg bleed while keeping harmonic hip/shoulder blends).",
+    "3. Executed barrier-guarded manifold smoothing & coincident UV-seam vertex sync, normalizing top-4 bone influences per vertex (zero_weight_verts=0, cross_leg_leak=0%)."
+  ]
+}

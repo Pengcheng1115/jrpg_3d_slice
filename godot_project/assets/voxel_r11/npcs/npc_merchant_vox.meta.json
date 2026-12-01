@@ -1,0 +1,105 @@
+{
+  "id": "npc_merchant_vox",
+  "glb_file": "npc_merchant_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    15,
+    42,
+    15
+  ],
+  "voxel_count": 2848,
+  "quad_count": 940,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    9,
+    10,
+    17,
+    18,
+    24,
+    26,
+    27,
+    28,
+    29,
+    31,
+    33,
+    34,
+    35,
+    36,
+    43,
+    44,
+    47,
+    48,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 3760,
+    "triangles": 1880,
+    "min": [
+      -0.26,
+      0.0,
+      -0.38
+    ],
+    "max": [
+      0.34,
+      1.68,
+      0.22
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.26,
+    0.0,
+    -0.38
+  ],
+  "aabb_max": [
+    0.34,
+    1.68,
+    0.22
+  ],
+  "size_m": [
+    0.6,
+    1.68,
+    0.6
+  ],
+  "category": "npcs",
+  "glb_path": "res://assets/voxel_r11/npcs/npc_merchant_vox.glb",
+  "meta_path": "res://assets/voxel_r11/npcs/npc_merchant_vox.meta.json",
+  "facing": "+Z",
+  "rigged": false,
+  "collider_boxes": [
+    {
+      "name": "npc_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.84,
+        0.0
+      ],
+      "size": [
+        0.52,
+        1.68,
+        0.44
+      ],
+      "min": [
+        -0.26,
+        0.0,
+        -0.22
+      ],
+      "max": [
+        0.26,
+        1.68,
+        0.22
+      ]
+    }
+  ],
+  "display_name": "晨风镇行商旅贩",
+  "role": "行商/摊贩",
+  "target_height_voxels": 42,
+  "max_srgb": 230,
+  "build_time_s": 0.0399
+}

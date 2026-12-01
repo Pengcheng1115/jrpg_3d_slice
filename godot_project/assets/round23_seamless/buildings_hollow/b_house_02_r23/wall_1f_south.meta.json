@@ -1,0 +1,60 @@
+{
+  "id": "b_house_02_r23_wall_1f_south",
+  "glb_file": "wall_1f_south.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    224,
+    220,
+    198
+  ],
+  "voxel_count": 47840,
+  "quad_count": 805,
+  "used_palette_indices": [
+    9,
+    10,
+    13,
+    18,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+  ],
+  "mesh_stats": {
+    "vertices": 3220,
+    "triangles": 1610,
+    "min": [
+      -3.52,
+      0.44,
+      2.68
+    ],
+    "max": [
+      3.52,
+      3.08,
+      2.96
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -3.52,
+    0.44,
+    2.68
+  ],
+  "aabb_max": [
+    3.52,
+    3.08,
+    2.96
+  ],
+  "size_m": [
+    7.04,
+    2.64,
+    0.28
+  ],
+  "building_id": "plaza_house_02",
+  "part_name": "wall_1f_south"
+}

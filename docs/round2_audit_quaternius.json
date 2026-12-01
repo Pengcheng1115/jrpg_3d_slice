@@ -1,0 +1,1066 @@
+{
+  "pack_family": "Quaternius (by Tomas Laulhe / @Quaternius)",
+  "audit_date": "2026-11-18",
+  "licensing_summary": {
+    "mixed_licenses_warning": true,
+    "summary": "Quaternius 2018-2025 packs (UAL, Universal Base Characters, Modular Outfits Fantasy, Medieval Village MegaKit, Stylized Nature MegaKit, Monster Pack Animated, Easy Animated Enemy Pack, Modular Dungeon) are CC0 1.0 Public Domain. However, newer 2026 kits (Characters - Fantasy Races Kit, Bestiary - Dungeon Monsters Kit) switched to Quaternius Asset License (QAL) v1.0 (updated 2026-08-28): still free for personal & commercial games without attribution, but prohibits redistributing/reselling the assets themselves as asset packs/templates.",
+    "standard_free_edition_caveat": "All modern Quaternius MegaKits / Character Kits on itch.io are 'Standard' free subsets containing roughly 30%-60% of the full Pro/Source packs."
+  },
+  "downloaded_zips": [
+    {
+      "pack_slug": "universal-animation-library",
+      "source_url": "https://quaternius.itch.io/universal-animation-library",
+      "itch_upload_id": "17958403",
+      "filename": "Universal Animation Library[Standard].zip",
+      "local_zip_path": "third_party_packs/quaternius/Universal Animation Library[Standard].zip",
+      "zip_bytes": 15904933,
+      "zip_mb": 15.1681,
+      "license_name": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "is_strict_cc0": true,
+      "free_tier_scope": "Standard FREE (43 core animations in UAL1_Standard.glb; full 120+ or Unreal/Unity source rigs in paid Source)"
+    },
+    {
+      "pack_slug": "bestiary-dungeon-monsters-kit",
+      "source_url": "https://quaternius.itch.io/bestiary-dungeon-monsters-kit",
+      "itch_upload_id": "18998851",
+      "filename": "Bestiary - Dungeon Monsters Kit[Standard].zip",
+      "local_zip_path": "third_party_packs/quaternius/Bestiary - Dungeon Monsters Kit[Standard].zip",
+      "zip_bytes": 47299856,
+      "zip_mb": 45.1087,
+      "license_name": "Quaternius Asset License (QAL) v1.0 (Free personal/commercial game use without attribution; no standalone asset redistribution)",
+      "license_url": "https://quaternius.com/license.html",
+      "is_strict_cc0": false,
+      "free_tier_scope": "Standard FREE subset (2/7 monsters: Imp, Puglin, 1 color variation each; remaining 5 monsters in paid Source)"
+    },
+    {
+      "pack_slug": "lowpoly-animated-monsters",
+      "source_url": "https://quaternius.itch.io/lowpoly-animated-monsters",
+      "itch_upload_id": "1126126",
+      "filename": "Monster Pack Animated by Quaternius.zip",
+      "local_zip_path": "third_party_packs/quaternius/Monster Pack Animated by Quaternius.zip",
+      "zip_bytes": 1406733,
+      "zip_mb": 1.3416,
+      "license_name": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "is_strict_cc0": true,
+      "free_tier_scope": "Full legacy FREE pack (4 monsters: Slime, Bat, Dragon, Skeleton; Patreon-only Goblin excluded)"
+    },
+    {
+      "pack_slug": "characters-fantasy-races",
+      "source_url": "https://quaternius.itch.io/characters-fantasy-races",
+      "itch_upload_id": "20448852",
+      "filename": "Characters - Fantasy Races Kit[Standard].zip",
+      "local_zip_path": "third_party_packs/quaternius/Characters - Fantasy Races Kit[Standard].zip",
+      "zip_bytes": 97992814,
+      "zip_mb": 93.4532,
+      "license_name": "Quaternius Asset License (QAL) v1.0 (Free personal/commercial game use without attribution; no standalone asset redistribution)",
+      "license_url": "https://quaternius.com/license.html",
+      "is_strict_cc0": false,
+      "free_tier_scope": "Standard FREE subset (4/12 characters: Elf_Male, Elf_Female, Orc_Male, Orc_Female, 1 color variation each; remaining 8 characters & 3 colors in paid Source)"
+    },
+    {
+      "pack_slug": "lowpoly-modular-dungeon-pack",
+      "source_url": "https://quaternius.itch.io/lowpoly-modular-dungeon-pack",
+      "itch_upload_id": "1453442",
+      "filename": ".Updated Modular Dungeon - May 2019.zip",
+      "local_zip_path": "third_party_packs/quaternius/.Updated Modular Dungeon - May 2019.zip",
+      "zip_bytes": 9286217,
+      "zip_mb": 8.856,
+      "license_name": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "is_strict_cc0": true,
+      "free_tier_scope": "Full legacy FREE pack (48 modular dungeon assets)"
+    },
+    {
+      "pack_slug": "animated-easy-enemies",
+      "source_url": "https://quaternius.itch.io/animated-easy-enemies",
+      "itch_upload_id": "1254673",
+      "filename": "Easy Animated Enemy Pack - Jan 2019.zip",
+      "local_zip_path": "third_party_packs/quaternius/Easy Animated Enemy Pack - Jan 2019.zip",
+      "zip_bytes": 3093543,
+      "zip_mb": 2.9502,
+      "license_name": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "is_strict_cc0": true,
+      "free_tier_scope": "Full legacy FREE pack (6 animal/creature enemies: Frog, Rat, Snake, Snake_angry, Spider, Wasp)"
+    },
+    {
+      "pack_slug": "medieval-village-megakit",
+      "source_url": "https://quaternius.itch.io/medieval-village-megakit",
+      "itch_upload_id": "12563480",
+      "filename": "Medieval Village MegaKit[Standard].zip",
+      "local_zip_path": "third_party_packs/quaternius/Medieval Village MegaKit[Standard].zip",
+      "zip_bytes": 161003471,
+      "zip_mb": 153.5449,
+      "license_name": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "is_strict_cc0": true,
+      "free_tier_scope": "Standard FREE subset (176/300+ modular building pieces; no pre-assembled houses)"
+    },
+    {
+      "pack_slug": "stylized-nature-megakit",
+      "source_url": "https://quaternius.itch.io/stylized-nature-megakit",
+      "itch_upload_id": "11055123",
+      "filename": "Stylized Nature MegaKit[Standard].zip",
+      "local_zip_path": "third_party_packs/quaternius/Stylized Nature MegaKit[Standard].zip",
+      "zip_bytes": 104088529,
+      "zip_mb": 99.2666,
+      "license_name": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "is_strict_cc0": true,
+      "free_tier_scope": "Standard FREE subset (68/116 nature models)"
+    },
+    {
+      "pack_slug": "universal-base-characters",
+      "source_url": "https://quaternius.itch.io/universal-base-characters",
+      "itch_upload_id": "15861669",
+      "filename": "Universal Base Characters[Standard].zip",
+      "local_zip_path": "third_party_packs/quaternius/Universal Base Characters[Standard].zip",
+      "zip_bytes": 128968391,
+      "zip_mb": 122.9938,
+      "license_name": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "is_strict_cc0": true,
+      "free_tier_scope": "Standard FREE subset (only Superhero Male/Female bodies + 6 hairstyles + 2 eyebrow meshes; Regular/Teen bodies in paid Source)"
+    },
+    {
+      "pack_slug": "modular-character-outfits-fantasy",
+      "source_url": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+      "itch_upload_id": "16289385",
+      "filename": "Modular Character Outfits - Fantasy[Standard].zip",
+      "local_zip_path": "third_party_packs/quaternius/Modular Character Outfits - Fantasy[Standard].zip",
+      "zip_bytes": 294347394,
+      "zip_mb": 280.7115,
+      "license_name": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "is_strict_cc0": true,
+      "free_tier_scope": "Standard FREE subset (4/12 outfits: Male_Peasant, Female_Peasant, Male_Ranger, Female_Ranger + 20/62 modular parts)"
+    }
+  ],
+  "characters_and_rigging": {
+    "rigged": true,
+    "modern_armature_standard": "UE5 / Godot Humanoid Rig (65 bones in Universal Base Characters / Outfits / Fantasy Races / UAL1; 55 bones in Bestiary monsters omitting pinky & ball_leaf bones)",
+    "bone_list_65": [
+      "root",
+      "pelvis",
+      "spine_01",
+      "spine_02",
+      "spine_03",
+      "neck_01",
+      "Head",
+      "clavicle_l",
+      "upperarm_l",
+      "lowerarm_l",
+      "hand_l",
+      "index_01_l",
+      "index_02_l",
+      "index_03_l",
+      "index_04_leaf_l",
+      "middle_01_l",
+      "middle_02_l",
+      "middle_03_l",
+      "middle_04_leaf_l",
+      "pinky_01_l",
+      "pinky_02_l",
+      "pinky_03_l",
+      "pinky_04_leaf_l",
+      "ring_01_l",
+      "ring_02_l",
+      "ring_03_l",
+      "ring_04_leaf_l",
+      "thumb_01_l",
+      "thumb_02_l",
+      "thumb_03_l",
+      "thumb_04_leaf_l",
+      "clavicle_r",
+      "upperarm_r",
+      "lowerarm_r",
+      "hand_r",
+      "index_01_r",
+      "index_02_r",
+      "index_03_r",
+      "index_04_leaf_r",
+      "middle_01_r",
+      "middle_02_r",
+      "middle_03_r",
+      "middle_04_leaf_r",
+      "pinky_01_r",
+      "pinky_02_r",
+      "pinky_03_r",
+      "pinky_04_leaf_r",
+      "ring_01_r",
+      "ring_02_r",
+      "ring_03_r",
+      "ring_04_leaf_r",
+      "thumb_01_r",
+      "thumb_02_r",
+      "thumb_03_r",
+      "thumb_04_leaf_r",
+      "thigh_l",
+      "calf_l",
+      "foot_l",
+      "ball_l",
+      "ball_leaf_l",
+      "thigh_r",
+      "calf_r",
+      "foot_r",
+      "ball_r",
+      "ball_leaf_r"
+    ],
+    "available_characters_summary": {
+      "universal_base_characters_standard": {
+        "bodies": [
+          "Superhero_Male_FullBody",
+          "Superhero_Female_FullBody"
+        ],
+        "hairstyles": [
+          "Hair_Beard",
+          "Hair_Buns",
+          "Hair_Buzzed",
+          "Hair_BuzzedFemale",
+          "Hair_Long",
+          "Hair_SimpleParted"
+        ],
+        "eyebrows": [
+          "Eyebrows_Female",
+          "Eyebrows_Regular"
+        ],
+        "note": "Raw glTF files in Base Characters/Godot - UE contain filename typos (T_Hair_1_Normal_png.png, T_Eye_Normal_png.png) causing missing image errors until relinked to T_Hair_1_Normal.png and T_Eye_Normal.png."
+      },
+      "modular_character_outfits_fantasy_standard": {
+        "full_outfits": [
+          "Male_Peasant",
+          "Female_Peasant",
+          "Male_Ranger",
+          "Female_Ranger"
+        ],
+        "modular_parts_count": 20,
+        "note": "Outfits contain NO head/face meshes (must combine with Universal Base Characters head + hairstyle while trimming lower base body to prevent clipping)."
+      },
+      "characters_fantasy_races_standard": {
+        "characters": [
+          "Elf_Male",
+          "Elf_Female",
+          "Orc_Male",
+          "Orc_Female"
+        ],
+        "color_variations_in_free": 1,
+        "full_paid_count": "12 characters x 3 colors in Source version"
+      }
+    },
+    "head_to_body_proportion_measured": {
+      "char_human_ranger": {
+        "height_m": 1.844,
+        "approx_head_height_m": 0.28,
+        "heads_tall": 6.59
+      },
+      "char_elf_female": {
+        "height_m": 1.735,
+        "approx_head_height_m": 0.24,
+        "heads_tall": 7.22
+      },
+      "char_orc_male": {
+        "height_m": 1.848,
+        "approx_head_height_m": 0.285,
+        "heads_tall": 6.48
+      },
+      "comparison_to_dq11_ff9_3_to_4_heads": "Modern Quaternius characters are 6.5-7.2 heads tall (semi-realistic Western fantasy proportions), significantly taller and slimmer than the 3-4 head chibi-stylized JRPG target."
+    },
+    "customization_and_swapping": {
+      "outfit_swapping": true,
+      "hair_swapping": true,
+      "race_swapping": true,
+      "details": "Strong modular capability within the Universal Base Characters + Modular Outfits ecosystem (head/hair/eyebrows/torso/arms/legs/feet/pauldrons share exact 65-bone coordinates). However, Fantasy Races (Elf/Orc) are monolithic body meshes and free Standard tiers limit available outfits to Peasant & Ranger only."
+    }
+  },
+  "animations_audit": {
+    "embedded_in_character_models_natively": false,
+    "native_character_clips": 0,
+    "animation_library_source": "Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb",
+    "ual1_clip_count": 43,
+    "ual1_all_clips": [
+      "A_TPose",
+      "Crouch_Fwd_Loop",
+      "Crouch_Idle_Loop",
+      "Dance_Loop",
+      "Death01",
+      "Driving_Loop",
+      "Fixing_Kneeling",
+      "Hit_Chest",
+      "Hit_Head",
+      "Idle_Loop",
+      "Idle_Talking_Loop",
+      "Idle_Torch_Loop",
+      "Interact",
+      "Jog_Fwd_Loop",
+      "Jump_Land",
+      "Jump_Loop",
+      "Jump_Start",
+      "PickUp_Table",
+      "Pistol_Aim_Down",
+      "Pistol_Aim_Neutral",
+      "Pistol_Aim_Up",
+      "Pistol_Idle_Loop",
+      "Pistol_Reload",
+      "Pistol_Shoot",
+      "Punch_Cross",
+      "Punch_Jab",
+      "Push_Loop",
+      "Roll",
+      "Sitting_Enter",
+      "Sitting_Exit",
+      "Sitting_Idle_Loop",
+      "Sitting_Talking_Loop",
+      "Spell_Simple_Enter",
+      "Spell_Simple_Exit",
+      "Spell_Simple_Idle_Loop",
+      "Spell_Simple_Shoot",
+      "Sprint_Loop",
+      "Swim_Fwd_Loop",
+      "Swim_Idle_Loop",
+      "Sword_Attack",
+      "Sword_Idle",
+      "Walk_Formal_Loop",
+      "Walk_Loop"
+    ],
+    "retargeting_caveat": "Character/Bestiary GLBs have 0 built-in clips and exhibit rest-pose bone axis rotation differences (22/65 bones differ >0.05 on Elf_Male; 37/55 on Imp) plus location fcurves on all 65 bones in UAL1. Direct fcurve copying distorts bones/heights unless delta-world-rotation retargeting with pelvis height scaling is baked (done for all compare exports).",
+    "required_7_actions_coverage": {
+      "covered_count": 7,
+      "required_count": 7,
+      "missing_core_actions": [],
+      "mapping": {
+        "idle": {
+          "native_on_char": false,
+          "ual1_clip": "Idle_Loop",
+          "alternatives": [
+            "Sword_Idle",
+            "Crouch_Idle_Loop"
+          ]
+        },
+        "walk": {
+          "native_on_char": false,
+          "ual1_clip": "Walk_Loop",
+          "alternatives": [
+            "Walk_Formal_Loop"
+          ]
+        },
+        "run": {
+          "native_on_char": false,
+          "ual1_clip": "Sprint_Loop",
+          "alternatives": [
+            "Jog_Fwd_Loop"
+          ]
+        },
+        "attack": {
+          "native_on_char": false,
+          "ual1_clip": "Sword_Attack",
+          "alternatives": [
+            "Punch_Cross",
+            "Punch_Jab"
+          ]
+        },
+        "cast": {
+          "native_on_char": false,
+          "ual1_clip": "Spell_Simple_Shoot",
+          "alternatives": [
+            "Spell_Simple_Idle_Loop",
+            "Spell_Simple_Enter"
+          ]
+        },
+        "hit": {
+          "native_on_char": false,
+          "ual1_clip": "Hit_Chest",
+          "alternatives": [
+            "Hit_Head"
+          ]
+        },
+        "death": {
+          "native_on_char": false,
+          "ual1_clip": "Death01",
+          "alternatives": []
+        }
+      }
+    }
+  },
+  "monsters_audit": {
+    "modern_bestiary_standard_count": 2,
+    "modern_bestiary_humanoid_monsters": [
+      {
+        "name": "Imp",
+        "pack": "bestiary-dungeon-monsters-kit",
+        "license": "QAL v1.0",
+        "height_m": 1.678,
+        "heads_tall": 4.93,
+        "tris": 15232,
+        "rig_bones": 55,
+        "native_clips": 0,
+        "notes": "Bipedal imp with mace, chains, spiked collar; 2K PBR textures; uses UAL1."
+      },
+      {
+        "name": "Puglin",
+        "pack": "bestiary-dungeon-monsters-kit",
+        "license": "QAL v1.0",
+        "height_m": 0.931,
+        "heads_tall": 2.92,
+        "tris": 7608,
+        "rig_bones": 55,
+        "native_clips": 0,
+        "notes": "Squat pig-goblin holding stick; deformed bipedal UE rig; 2K PBR textures."
+      }
+    ],
+    "modern_bestiary_non_humanoid_monsters": [],
+    "modern_non_humanoid_gap_note": "Bestiary - Dungeon Monsters Kit[Standard] has ZERO non-humanoid monsters (no slimes, mimics, bats, or beasts; even full 7-monster paid kit appears humanoid-rigged per description).",
+    "legacy_cc0_non_humanoid_monsters": [
+      {
+        "name": "Slime",
+        "pack": "lowpoly-animated-monsters",
+        "license": "CC0",
+        "tris": 1440,
+        "raw_bbox_m": [
+          2.54,
+          3.06,
+          1.95
+        ],
+        "rig_bones": 16,
+        "native_clips": [
+          "Slime_Idle",
+          "Slime_Walk",
+          "Slime_Attack",
+          "Slime_Death"
+        ],
+        "notes": "Pure non-humanoid slime. Flat shaded solid materials (no textures). Raw FBX faces +X and contains object-level animation channels."
+      },
+      {
+        "name": "Bat",
+        "pack": "lowpoly-animated-monsters",
+        "license": "CC0",
+        "tris": 1046,
+        "raw_bbox_m": [
+          2.73,
+          4.31,
+          4.08
+        ],
+        "rig_bones": 28,
+        "native_clips": [
+          "Bat_Flying",
+          "Bat_Attack",
+          "Bat_Attack2",
+          "Bat_Hit",
+          "Bat_Death"
+        ],
+        "notes": "Flying bat, giant 4.08m raw height, flat shaded."
+      },
+      {
+        "name": "Dragon",
+        "pack": "lowpoly-animated-monsters",
+        "license": "CC0",
+        "tris": 1344,
+        "raw_bbox_m": [
+          3.41,
+          4.13,
+          3.85
+        ],
+        "rig_bones": 33,
+        "native_clips": [
+          "Dragon_Flying",
+          "Dragon_Attack",
+          "Dragon_Attack2",
+          "Dragon_Hit",
+          "Dragon_Death"
+        ],
+        "notes": "Low-poly dragon, flat shaded."
+      },
+      {
+        "name": "Frog",
+        "pack": "animated-easy-enemies",
+        "license": "CC0",
+        "tris": 4500,
+        "raw_bbox_m": [
+          3.5,
+          3.21,
+          1.5
+        ],
+        "rig_bones": 41,
+        "native_clips": [
+          "Frog_Idle",
+          "Frog_Jump",
+          "Frog_Attack",
+          "Frog_Death"
+        ]
+      },
+      {
+        "name": "Rat",
+        "pack": "animated-easy-enemies",
+        "license": "CC0"
+      },
+      {
+        "name": "Snake (+Snake_angry)",
+        "pack": "animated-easy-enemies",
+        "license": "CC0",
+        "raw_height_m": 3.03
+      },
+      {
+        "name": "Spider",
+        "pack": "animated-easy-enemies",
+        "license": "CC0",
+        "raw_width_m": 5.94
+      },
+      {
+        "name": "Wasp",
+        "pack": "animated-easy-enemies",
+        "license": "CC0"
+      }
+    ],
+    "legacy_cc0_humanoid_monsters": [
+      {
+        "name": "Skeleton",
+        "pack": "lowpoly-animated-monsters",
+        "license": "CC0",
+        "tris": 1810,
+        "raw_height_m": 5.09,
+        "native_clips": [
+          "Skeleton_Idle",
+          "Skeleton_Running",
+          "Skeleton_Attack",
+          "Skeleton_Death",
+          "Skeleton_Spawn"
+        ]
+      }
+    ]
+  },
+  "environment_coverage": {
+    "town_buildings": {
+      "pack": "medieval-village-megakit",
+      "pre_assembled_houses_count": 0,
+      "modular_pieces_count": 176,
+      "category_breakdown": {
+        "Wall": 20,
+        "Roof": 39,
+        "Overhang": 20,
+        "Floor": 12,
+        "Door": 8,
+        "DoorFrame": 4,
+        "Window": 6,
+        "WindowShutters": 8,
+        "Stairs_Interior_Exterior": 19,
+        "Balcony": 4,
+        "Corner": 8,
+        "HoleCover": 5,
+        "Props": 23
+      },
+      "scale_standard": "Exact 2.0m wall width x 3.0m floor height grid, matching 1.75-1.85m character height very well. 2048x2048 PBR textures (BaseColor/Normal/ORM). Requires manual/scripted assembly into complete buildings."
+    },
+    "nature_props": {
+      "pack": "stylized-nature-megakit",
+      "total_models": 68,
+      "full_paid_count": 116,
+      "category_breakdown": {
+        "CommonTree": 5,
+        "Pine": 5,
+        "TwistedTree": 5,
+        "DeadTree": 5,
+        "Bush": 2,
+        "Flower": 4,
+        "Grass": 4,
+        "Clover": 2,
+        "Fern": 1,
+        "Mushroom": 2,
+        "Pebble": 11,
+        "RockPath": 10,
+        "Rock": 3,
+        "Petal": 5,
+        "Plant": 4
+      },
+      "scale_anomalies_measured": "Trees are realistic 7.2-16.5m tall, matching the 1.8m humans well. HOWEVER, flowers and grass are massively oversized in native units: Flower_4_Single is 2.42m tall, Flower_3_Group is 2.05m tall, Grass_Common_Short is 1.33m tall, Clover_1 is 1.14m tall (waist-to-head height compared to characters!)."
+    },
+    "dungeon": {
+      "pack": "lowpoly-modular-dungeon-pack",
+      "total_models": 48,
+      "format": "Legacy FBX/OBJ/Blend (May 2019), single shared palette PNG texture, flat-shaded low-poly geometry (includes Arch, Door, Wall, Floor, Column, Chest, Spikes, Trapdoor, Skull, Torch, Coins, etc.). Visual quality is noticeably older/simpler than Medieval Village MegaKit."
+    }
+  },
+  "objective_style_and_consistency_evaluation": {
+    "proportion_vs_jrpg_target": "CRITICAL MISMATCH for 3-4 head chibi JRPG: modern Quaternius characters measure 6.48-7.22 heads tall (realistic/heroic Western fantasy style), lacking cute oversized heads and expressive chibi readability at angled 3/4 JRPG camera distances.",
+    "cross_era_consistency": "INCONSISTENT across eras: (1) Modern 2024-2026 kits (Outfits, Races, Bestiary, Village, Nature) share high-res 1K-4K PBR textures, normal maps, ORM maps and smooth/detailed silhouettes; (2) Legacy 2018-2019 CC0 kits (Monster Pack Animated, Easy Enemies, Modular Dungeon) that supply non-humanoid monsters and dungeons use untextured flat-shaded vertex/material colors and 1k-tri faceted shapes. Mixing them produces an obvious visual clash.",
+    "scale_consistency": "INCONSISTENT across packs and within Nature pack: Legacy monsters are 2x-3x giant (Skeleton 5.09m, Bat 4.08m, Slime 1.95m, Spider 5.94m wide); Stylized Nature flowers/grass are 1.3-2.4m tall natively; meanwhile Modern Village + Trees + Humanoids align naturally to ~1.8m human scale.",
+    "pipeline_friction_and_vram": [
+      "No pre-assembled buildings in Medieval Village MegaKit (developers must assemble 30-50 modular glTF pieces per house).",
+      "No animations inside character/monster files (must retarget UAL1_Standard.glb with delta-world rotation to avoid bone-axis twist).",
+      "Heavy 2K/4K PNG PBR textures lead to large asset sizes (40-50 MB per assembled building, 53 MB for 4K-textured Ranger, ~254 MB total for 15 sample GLBs).",
+      "Raw Universal Base Characters glTFs have broken image URI typos (_png.png) and Slime.fbx faces +X with object-level animation tracks overriding rotations.",
+      "Legacy Slime.fbx imports into Blender with alpha=0 / MASK blend mode (making the mesh invisible in Godot until forced to OPAQUE alpha=1.0)."
+    ],
+    "strengths": [
+      "Very high visual detail on modern buildings and Ghibli-like trees/foliage when realism/semi-realism is desired.",
+      "Rich 43-130+ animation library (UAL1 & UAL2) with full 7-action JRPG coverage.",
+      "True modular head/hair/outfit swapping across Universal Base Characters + Modular Outfits."
+    ]
+  },
+  "pack_compare_exports": [
+    {
+      "rel_path": "buildings/village_cottage.glb",
+      "category": "buildings",
+      "godot_res_path": "res://assets/pack_compare/quaternius/buildings/village_cottage.glb",
+      "bytes": 42880556,
+      "mb": 40.8941,
+      "tris": 5675,
+      "bbox_xyz_m": [
+        5.5131,
+        6.0077,
+        6.9879
+      ],
+      "min_z_blender": 0.0,
+      "max_z_blender": 6.9879,
+      "embedded_images": [
+        "T_WoodTrim_Normal",
+        "T_WoodTrim_BaseColor",
+        "T_WoodTrim_Roughness",
+        "T_Brick_Normal",
+        "T_Brick_BaseColor",
+        "T_Brick_Roughness",
+        "T_RockTrim_Normal",
+        "T_RockTrim_BaseColor",
+        "T_RockTrim_ORM",
+        "T_Plaster_Normal",
+        "T_Plaster_BaseColor",
+        "T_Plaster_ORM",
+        "T_RoundTiles_Normal",
+        "T_RoundTiles_BaseColor",
+        "T_RoundTiles_Roughness"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 0,
+      "animations": [],
+      "idle_animation_name": null
+    },
+    {
+      "rel_path": "buildings/village_tavern.glb",
+      "category": "buildings",
+      "godot_res_path": "res://assets/pack_compare/quaternius/buildings/village_tavern.glb",
+      "bytes": 51589272,
+      "mb": 49.1994,
+      "tris": 22680,
+      "bbox_xyz_m": [
+        7.5883,
+        6.1567,
+        9.91
+      ],
+      "min_z_blender": 0.0,
+      "max_z_blender": 9.91,
+      "embedded_images": [
+        "T_RockTrim_Normal",
+        "T_RockTrim_BaseColor",
+        "T_RockTrim_ORM",
+        "T_WoodTrim_Normal",
+        "T_WoodTrim_BaseColor",
+        "T_WoodTrim_Roughness",
+        "T_Brick_Normal",
+        "T_Brick_BaseColor",
+        "T_Brick_Roughness",
+        "T_UnevenBrick_Normal",
+        "T_UnevenBrick_BaseColor",
+        "T_UnevenBrick_Roughness",
+        "T_Plaster_Normal",
+        "T_Plaster_BaseColor",
+        "T_Plaster_ORM",
+        "T_RoundTiles_Normal",
+        "T_RoundTiles_BaseColor",
+        "T_RoundTiles_Roughness"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 0,
+      "animations": [],
+      "idle_animation_name": null
+    },
+    {
+      "rel_path": "buildings/village_watchtower.glb",
+      "category": "buildings",
+      "godot_res_path": "res://assets/pack_compare/quaternius/buildings/village_watchtower.glb",
+      "bytes": 52363016,
+      "mb": 49.9373,
+      "tris": 22126,
+      "bbox_xyz_m": [
+        5.6505,
+        5.4271,
+        12.7988
+      ],
+      "min_z_blender": 0.0,
+      "max_z_blender": 12.7988,
+      "embedded_images": [
+        "T_RockTrim_Normal",
+        "T_RockTrim_BaseColor",
+        "T_RockTrim_ORM",
+        "T_WoodTrim_Normal",
+        "T_WoodTrim_BaseColor",
+        "T_WoodTrim_Roughness",
+        "T_Brick_Normal",
+        "T_Brick_BaseColor",
+        "T_Brick_Roughness",
+        "T_RoundTiles_Normal",
+        "T_RoundTiles_BaseColor",
+        "T_RoundTiles_Roughness",
+        "T_MetalOrnaments_BaseColor",
+        "T_MetalOrnaments_Roughness",
+        "T_Plaster_Normal",
+        "T_Plaster_BaseColor",
+        "T_Plaster_ORM",
+        "T_UnevenBrick_Normal",
+        "T_UnevenBrick_BaseColor",
+        "T_UnevenBrick_Roughness"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 0,
+      "animations": [],
+      "idle_animation_name": null
+    },
+    {
+      "rel_path": "characters/char_elf_female.glb",
+      "category": "characters",
+      "godot_res_path": "res://assets/pack_compare/quaternius/characters/char_elf_female.glb",
+      "bytes": 11905428,
+      "mb": 11.3539,
+      "tris": 12990,
+      "bbox_xyz_m": [
+        0.5717,
+        0.6791,
+        1.7508
+      ],
+      "min_z_blender": -0.0049,
+      "max_z_blender": 1.7459,
+      "embedded_images": [
+        "T_Elf_Female_Normal",
+        "T_Elf_Female_BaseColor_1",
+        "T_Elf_Female_Roughness",
+        "T_Eye_Normal",
+        "T_Eye_Green",
+        "T_FantasyHair_Normal",
+        "T_FantasyHair_BaseColor_1",
+        "T_FantasyHair_Roughness"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 7,
+      "animations": [
+        "idle",
+        "walk",
+        "run",
+        "attack",
+        "cast",
+        "hit",
+        "death"
+      ],
+      "idle_animation_name": "idle"
+    },
+    {
+      "rel_path": "characters/char_human_ranger.glb",
+      "category": "characters",
+      "godot_res_path": "res://assets/pack_compare/quaternius/characters/char_human_ranger.glb",
+      "bytes": 56080484,
+      "mb": 53.4825,
+      "tris": 31037,
+      "bbox_xyz_m": [
+        0.7157,
+        0.7119,
+        1.8076
+      ],
+      "min_z_blender": -0.0082,
+      "max_z_blender": 1.7993,
+      "embedded_images": [
+        "T_Hair_1_Normal",
+        "T_Hair_1_BaseColor",
+        "T_Eye_Normal",
+        "T_Eye_Brown",
+        "T_Ranger_Normal",
+        "T_Ranger_BaseColor",
+        "T_Ranger_ORM",
+        "T_Regular_Male_Normal",
+        "T_Regular_Male_Dark_BaseColor",
+        "T_Regular_Male_Roughness",
+        "T_Superhero_Male_Normal",
+        "T_Superhero_Male_Dark",
+        "T_Superhero_Male_Roughness"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 7,
+      "animations": [
+        "idle",
+        "walk",
+        "run",
+        "attack",
+        "cast",
+        "hit",
+        "death"
+      ],
+      "idle_animation_name": "idle"
+    },
+    {
+      "rel_path": "characters/char_orc_male.glb",
+      "category": "characters",
+      "godot_res_path": "res://assets/pack_compare/quaternius/characters/char_orc_male.glb",
+      "bytes": 11710316,
+      "mb": 11.1678,
+      "tris": 12704,
+      "bbox_xyz_m": [
+        0.6741,
+        0.6742,
+        1.8387
+      ],
+      "min_z_blender": -0.0109,
+      "max_z_blender": 1.8278,
+      "embedded_images": [
+        "T_Orc_Male_Normal",
+        "T_Orc_Male_BaseColor_1",
+        "T_Orc_Male_Roughness",
+        "T_Eye_Orc",
+        "T_FantasyHair_Normal",
+        "T_FantasyHair_BaseColor_1",
+        "T_FantasyHair_Roughness"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 7,
+      "animations": [
+        "idle",
+        "walk",
+        "run",
+        "attack",
+        "cast",
+        "hit",
+        "death"
+      ],
+      "idle_animation_name": "idle"
+    },
+    {
+      "rel_path": "monsters/monster_imp.glb",
+      "category": "monsters",
+      "godot_res_path": "res://assets/pack_compare/quaternius/monsters/monster_imp.glb",
+      "bytes": 9838972,
+      "mb": 9.3832,
+      "tris": 15232,
+      "bbox_xyz_m": [
+        0.665,
+        0.7374,
+        1.6013
+      ],
+      "min_z_blender": -0.0045,
+      "max_z_blender": 1.5968,
+      "embedded_images": [
+        "T_Imp_Emissive",
+        "T_Imp_Normal",
+        "T_Imp_BaseColor_1",
+        "T_Imp_ORM"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 7,
+      "animations": [
+        "idle",
+        "walk",
+        "run",
+        "attack",
+        "cast",
+        "hit",
+        "death"
+      ],
+      "idle_animation_name": "idle"
+    },
+    {
+      "rel_path": "monsters/monster_slime.glb",
+      "category": "monsters",
+      "godot_res_path": "res://assets/pack_compare/quaternius/monsters/monster_slime.glb",
+      "bytes": 191432,
+      "mb": 0.1826,
+      "tris": 1440,
+      "bbox_xyz_m": [
+        3.0618,
+        2.5368,
+        1.948
+      ],
+      "min_z_blender": 0.0,
+      "max_z_blender": 1.948,
+      "embedded_images": [],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 4,
+      "animations": [
+        "idle",
+        "walk",
+        "attack",
+        "death"
+      ],
+      "idle_animation_name": "idle"
+    },
+    {
+      "rel_path": "nature/bush_flowers.glb",
+      "category": "nature",
+      "godot_res_path": "res://assets/pack_compare/quaternius/nature/bush_flowers.glb",
+      "bytes": 719188,
+      "mb": 0.6859,
+      "tris": 1368,
+      "bbox_xyz_m": [
+        1.9148,
+        1.9651,
+        1.5818
+      ],
+      "min_z_blender": -0.2347,
+      "max_z_blender": 1.3471,
+      "embedded_images": [
+        "Leaves_NormalTree_C",
+        "Flowers"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 0,
+      "animations": [],
+      "idle_animation_name": null
+    },
+    {
+      "rel_path": "nature/flower_cluster.glb",
+      "category": "nature",
+      "godot_res_path": "res://assets/pack_compare/quaternius/nature/flower_cluster.glb",
+      "bytes": 3061992,
+      "mb": 2.9201,
+      "tris": 755,
+      "bbox_xyz_m": [
+        1.4885,
+        1.5911,
+        2.0548
+      ],
+      "min_z_blender": 0.0,
+      "max_z_blender": 2.0548,
+      "embedded_images": [
+        "Leaves",
+        "Flowers"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 0,
+      "animations": [],
+      "idle_animation_name": null
+    },
+    {
+      "rel_path": "nature/grass_clump.glb",
+      "category": "nature",
+      "godot_res_path": "res://assets/pack_compare/quaternius/nature/grass_clump.glb",
+      "bytes": 42820,
+      "mb": 0.0408,
+      "tris": 155,
+      "bbox_xyz_m": [
+        0.6389,
+        0.7373,
+        1.3341
+      ],
+      "min_z_blender": 0.0,
+      "max_z_blender": 1.3341,
+      "embedded_images": [
+        "Grass"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 0,
+      "animations": [],
+      "idle_animation_name": null
+    },
+    {
+      "rel_path": "nature/pebble_round.glb",
+      "category": "nature",
+      "godot_res_path": "res://assets/pack_compare/quaternius/nature/pebble_round.glb",
+      "bytes": 823400,
+      "mb": 0.7853,
+      "tris": 136,
+      "bbox_xyz_m": [
+        0.5,
+        0.367,
+        0.0955
+      ],
+      "min_z_blender": 0.0,
+      "max_z_blender": 0.0955,
+      "embedded_images": [
+        "PathRocks_Diffuse"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 0,
+      "animations": [],
+      "idle_animation_name": null
+    },
+    {
+      "rel_path": "nature/rock_medium.glb",
+      "category": "nature",
+      "godot_res_path": "res://assets/pack_compare/quaternius/nature/rock_medium.glb",
+      "bytes": 2532072,
+      "mb": 2.4148,
+      "tris": 342,
+      "bbox_xyz_m": [
+        3.2251,
+        2.9891,
+        2.2598
+      ],
+      "min_z_blender": -0.2711,
+      "max_z_blender": 1.9887,
+      "embedded_images": [
+        "Rocks_Diffuse"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 0,
+      "animations": [],
+      "idle_animation_name": null
+    },
+    {
+      "rel_path": "nature/tree_common.glb",
+      "category": "nature",
+      "godot_res_path": "res://assets/pack_compare/quaternius/nature/tree_common.glb",
+      "bytes": 8888740,
+      "mb": 8.477,
+      "tris": 6265,
+      "bbox_xyz_m": [
+        4.3114,
+        4.5777,
+        7.2648
+      ],
+      "min_z_blender": -0.2428,
+      "max_z_blender": 7.022,
+      "embedded_images": [
+        "Bark_NormalTree_Normal",
+        "Bark_NormalTree",
+        "Leaves_NormalTree_C"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 0,
+      "animations": [],
+      "idle_animation_name": null
+    },
+    {
+      "rel_path": "nature/tree_pine.glb",
+      "category": "nature",
+      "godot_res_path": "res://assets/pack_compare/quaternius/nature/tree_pine.glb",
+      "bytes": 8611988,
+      "mb": 8.213,
+      "tris": 3947,
+      "bbox_xyz_m": [
+        4.9447,
+        4.5384,
+        7.3169
+      ],
+      "min_z_blender": -0.2351,
+      "max_z_blender": 7.0818,
+      "embedded_images": [
+        "Bark_NormalTree_Normal",
+        "Bark_NormalTree",
+        "Leaf_Pine_C"
+      ],
+      "external_images": [],
+      "material_verified_ok": true,
+      "animation_count": 0,
+      "animations": [],
+      "idle_animation_name": null
+    }
+  ]
+}

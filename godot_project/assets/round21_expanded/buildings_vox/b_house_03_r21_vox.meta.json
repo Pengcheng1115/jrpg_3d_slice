@@ -1,0 +1,88 @@
+{
+  "id": "b_house_03",
+  "glb_file": "b_house_03_r21_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    165,
+    165,
+    140
+  ],
+  "voxel_count": 1800092,
+  "quad_count": 47113,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    20,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 188452,
+    "triangles": 94226,
+    "min": [
+      -3.3,
+      0.0,
+      -2.8
+    ],
+    "max": [
+      3.3,
+      6.6,
+      2.8
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -3.3,
+    0.0,
+    -2.8
+  ],
+  "aabb_max": [
+    3.3,
+    6.6,
+    2.8
+  ],
+  "size_m": [
+    6.6,
+    6.6,
+    5.6
+  ],
+  "zh_name": "广场中北旅社民居",
+  "tier": "+24m",
+  "source_glb": "scratch/round20_stage25_colab_raw/hy3d_house_03_delit.glb",
+  "r20_size_m": [
+    3.72,
+    4.6,
+    4.04
+  ],
+  "target_size_m": [
+    6.6,
+    6.6,
+    5.6
+  ],
+  "exposed_voxels": 127054
+}

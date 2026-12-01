@@ -1,0 +1,81 @@
+{
+  "id": "r22_tav_fireplace",
+  "glb_file": "r22_tav_fireplace_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    47,
+    65,
+    29
+  ],
+  "voxel_count": 47405,
+  "quad_count": 3962,
+  "used_palette_indices": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    15,
+    18,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    49
+  ],
+  "mesh_stats": {
+    "vertices": 15848,
+    "triangles": 7924,
+    "min": [
+      -0.94,
+      0.0,
+      -0.58
+    ],
+    "max": [
+      0.94,
+      2.6,
+      0.58
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.94,
+    0.0,
+    -0.58
+  ],
+  "aabb_max": [
+    0.94,
+    2.6,
+    0.58
+  ],
+  "size_m": [
+    1.88,
+    2.6,
+    1.16
+  ],
+  "group": "tavern",
+  "zh_name": "暖砂岩石砌壁炉与炖锅",
+  "source_glb": "scratch/round22_colab_raw/delit/hy3d_r22_tav_fireplace_delit.glb",
+  "yaw_fix_deg": 0.0,
+  "fill_bottom": true,
+  "target_size_m": [
+    1.88,
+    2.6,
+    1.16
+  ],
+  "exposed_voxels": 10632
+}

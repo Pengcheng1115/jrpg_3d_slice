@@ -1,0 +1,331 @@
+{
+  "manifest_part": "round6_hero_exclusive_animations",
+  "project": "Windbell Hamlet (晨风镇物语)",
+  "generated_at": "2026-11-19",
+  "generator_script": "tools/blender/round6_anims/build_r6_hero_anims.py",
+  "audit_renderer_script": "tools/blender/round6_anims/render_anim_audit_sheets.py",
+  "output_asset": {
+    "path": "godot_project/assets/anims_round6/r6_hero_exclusive_anims.glb",
+    "format": "glTF Binary (.glb)",
+    "sha256": "6DF2C4C5BE6949AA53C74425259A5954187F4558BD46AE3C68A506849A768393",
+    "file_bytes": 1117692,
+    "skeleton_rig": "41-bone KayKit Rig (Knight.glb canonical rest hierarchy, T-pose rest)",
+    "forward_convention": "+Z forward in Godot / -Y forward in Blender (export_yup=true)",
+    "fps": 60,
+    "animation_count": 9,
+    "tracks_per_animation": 30,
+    "loop_mode_in_godot": "LOOP_NONE (0)",
+    "mounting_api": "MaterialStylizer.setup_character_animations(inst, true) -> AnimationLibrary 'r6', resolved via MaterialStylizer.resolve_anim_name(ap, '<hero>_<action>')"
+  },
+  "cc0_source_libraries": [
+    {
+      "id": "quaternius_ual1",
+      "name": "Quaternius Universal Animation Library [Standard]",
+      "author": "Quaternius",
+      "url": "https://quaternius.itch.io/universal-animation-library",
+      "itch_id": 17958403,
+      "archive": "Universal Animation Library[Standard].zip",
+      "local_glb": "third_party_packs/quaternius/extracted/universal-animation-library/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "clips_used": [
+        "Sword_Attack",
+        "Sword_Idle",
+        "Spell_Simple_Enter",
+        "Spell_Simple_Shoot",
+        "Spell_Simple_Idle_Loop",
+        "Interact",
+        "Jump_Start",
+        "Jump_Land",
+        "Idle_Loop"
+      ]
+    },
+    {
+      "id": "kaykit_character_animations",
+      "name": "KayKit : Character Animations (1.1)",
+      "author": "Kay Lousberg (www.kaylousberg.com)",
+      "url": "https://kaylousberg.itch.io/kaykit-character-animations",
+      "itch_id": 15799903,
+      "archive": "KayKit_Character_Animations_1.1.zip",
+      "local_glbs": [
+        "third_party_packs/itch_free_kaykit/extracted/kaykit-character-animations/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_CombatMelee.glb",
+        "third_party_packs/itch_free_kaykit/extracted/kaykit-character-animations/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_CombatRanged.glb",
+        "third_party_packs/itch_free_kaykit/extracted/kaykit-character-animations/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_Simulation.glb",
+        "third_party_packs/itch_free_kaykit/extracted/kaykit-character-animations/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Large/Rig_Large_CombatMelee.glb",
+        "third_party_packs/itch_free_kaykit/extracted/kaykit-character-animations/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Large/Rig_Large_Simulation.glb"
+      ],
+      "license": "Creative Commons Zero (CC0 1.0)",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "clips_used": [
+        "Melee_1H_Attack_Slice_Horizontal",
+        "Melee_1H_Attack_Slice_Diagonal",
+        "Melee_1H_Attack_Jump_Chop",
+        "Ranged_Magic_Shoot",
+        "Ranged_Magic_Raise",
+        "Waving",
+        "Melee_2H_Slam",
+        "Melee_Block",
+        "Flexing"
+      ]
+    },
+    {
+      "id": "kaykit_adventurers_knight",
+      "name": "KayKit : Adventurers Character Pack (1.0)",
+      "author": "Kay Lousberg (www.kaylousberg.com)",
+      "url": "https://www.kaylousberg.com",
+      "local_glb": "third_party_packs/kaykit/extracted/KayKit-Character-Pack-Adventures-1.0/KayKit-Character-Pack-Adventures-1.0-main/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+      "license": "Creative Commons Zero (CC0 1.0)",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "clips_used": [
+        "Idle (base combat ready pose)"
+      ],
+      "notes": "Also provided the clean 41-bone Rig_Medium armature definition; all 76 pre-existing Knight NLA tracks were stripped prior to exporting the standalone R6 library."
+    }
+  ],
+  "retargeting_and_grounding_pipeline": {
+    "ual1_apose_to_tpose_retarget": "World-space rotation delta solved per bone as R_dst_pose = M_src_pose @ M_src_rest^-1 @ B_dst_rest (applied cleanly across pelvis/spine/limbs without A-pose->T-pose shoulder offset distortion).",
+    "sagittal_mirroring": "Used X-axis world reflection on UAL1 Spell_Simple_Enter, Spell_Simple_Shoot, and KayKit Waving so Lina casts with her right staff hand and waves with her free left hand.",
+    "weapon_handslot_basis_solver": "_aim_handslot_by_local_basis() solves exact SO(3) handslot orientation from measured weapon-local vertices on v3_*_ai.glb (1H_Sword +boneY tip, Baron_1H_Axe +boneY/-boneX, Baron_Round_Shield +boneZ painted front face, Lina_Staff (-0.829, +0.559, 0) crystal orb axis).",
+    "ground_clamping": "_ground_clamp_sequence_on_real_hero() evaluates Blender deformed meshes of v3_aren_ai.glb (hips rest Z=0.673159), v3_baron_ai.glb (0.699720), and v3_lina_ai.glb (0.651168) every frame and shifts hips Z so grounded frames touch z=0.000m without floor sinking or floating."
+  },
+  "animations": {
+    "aren_attack": {
+      "hero": "aren",
+      "hero_glb": "godot_project/assets/chars_v3/v3_aren_ai.glb",
+      "resolved_godot_name": "r6/aren_attack",
+      "duration_sec": 1.083,
+      "frames": 66,
+      "hit_times_sec": [0.3, 0.567],
+      "original_source_clips": [
+        "quaternius_ual1::Sword_Attack (windup + diagonal slash 1)",
+        "kaykit_character_animations::Melee_1H_Attack_Slice_Horizontal (footwork & torso base for horizontal reverse sweep 2)",
+        "kaykit_adventurers_knight::Idle (start/recover blend)"
+      ],
+      "modifications_and_notes": "Chained trimmed UAL1 Sword_Attack [0.14..0.54] diagonal slash with KayKit horizontal backhand sweep driven smoothly from low-left across center-front (-Y) to wide-right follow-through; zero UAL1 backward root drift.",
+      "ground_audit": {
+        "grounded_min_z": 0.0,
+        "grounded_max_z": 0.0,
+        "max_jump_foot_z": 0.0,
+        "max_body_span_ratio": 1.0009
+      },
+      "godot_verify": {
+        "tracks": 30,
+        "orphan_tracks": 0,
+        "upperarm_r_delta_deg_at_0_45s": 111.2
+      }
+    },
+    "aren_skill": {
+      "hero": "aren",
+      "hero_glb": "godot_project/assets/chars_v3/v3_aren_ai.glb",
+      "resolved_godot_name": "r6/aren_skill",
+      "duration_sec": 1.35,
+      "frames": 82,
+      "hit_times_sec": [0.267, 0.533, 0.933],
+      "original_source_clips": [
+        "quaternius_ual1::Sword_Attack, Jump_Start, Jump_Land",
+        "kaykit_character_animations::Melee_1H_Attack_Slice_Horizontal, Melee_1H_Attack_Jump_Chop",
+        "kaykit_adventurers_knight::Idle"
+      ],
+      "modifications_and_notes": "Gale Whirlwind + Aerial Leap Finisher (烈风斩): 720-degree incremental vertical spin (fr 9..40) with sword locked horizontally outward via _aim_handslot_sword, 0.428m aerial leap apex @ fr 48, crash-landed grounded gale cleave @ fr 56..57 (minZ=0.000m), and forward-cleared absorb landing.",
+      "ground_audit": {
+        "grounded_min_z": 0.0,
+        "grounded_max_z": 0.0,
+        "max_jump_foot_z": 0.7831,
+        "max_body_span_ratio": 1.0008
+      },
+      "godot_verify": {
+        "tracks": 30,
+        "orphan_tracks": 0,
+        "upperarm_r_delta_deg_at_0_45s": 78.0
+      }
+    },
+    "aren_victory": {
+      "hero": "aren",
+      "hero_glb": "godot_project/assets/chars_v3/v3_aren_ai.glb",
+      "resolved_godot_name": "r6/aren_victory",
+      "duration_sec": 1.483,
+      "frames": 90,
+      "peak_pose_sec": 0.75,
+      "original_source_clips": [
+        "quaternius_ual1::Sword_Idle (base stance)",
+        "kaykit_character_animations::Melee_1H_Attack_Slice_Horizontal (flourish arc)",
+        "kaykit_adventurers_knight::Idle"
+      ],
+      "modifications_and_notes": "Outward-up sword arc flourish (fr 0..18) drawing into proud forward right-chest upright-diagonal salute & breathing hold (fr 42..89) angled clear of chin and face.",
+      "ground_audit": {
+        "grounded_min_z": 0.0,
+        "grounded_max_z": 0.0,
+        "max_jump_foot_z": 0.0,
+        "max_body_span_ratio": 1.0081
+      },
+      "godot_verify": {
+        "tracks": 30,
+        "orphan_tracks": 0,
+        "upperarm_r_delta_deg_at_0_45s": 69.9
+      }
+    },
+    "baron_attack": {
+      "hero": "baron",
+      "hero_glb": "godot_project/assets/chars_v3/v3_baron_ai.glb",
+      "resolved_godot_name": "r6/baron_attack",
+      "duration_sec": 1.15,
+      "frames": 70,
+      "hit_times_sec": [0.533],
+      "original_source_clips": [
+        "quaternius_ual1::Sword_Attack (windup footwork & torso twist)",
+        "kaykit_character_animations::Melee_2H_Slam (Rig_Large heavy cleave inertia)",
+        "kaykit_adventurers_knight::Idle"
+      ],
+      "modifications_and_notes": "Heavy overhead battleaxe windup behind right shoulder -> diagonal forward-down cleave @ fr 32 with _aim_handslot_axe keeping the broad axe head vertical and well forward clear of legs/knees, followed by heavy rebound inertia.",
+      "ground_audit": {
+        "grounded_min_z": 0.0,
+        "grounded_max_z": 0.0,
+        "max_jump_foot_z": 0.0,
+        "max_body_span_ratio": 1.1141
+      },
+      "godot_verify": {
+        "tracks": 30,
+        "orphan_tracks": 0,
+        "upperarm_r_delta_deg_at_0_45s": 108.4
+      }
+    },
+    "baron_skill": {
+      "hero": "baron",
+      "hero_glb": "godot_project/assets/chars_v3/v3_baron_ai.glb",
+      "resolved_godot_name": "r6/baron_skill",
+      "duration_sec": 1.35,
+      "frames": 82,
+      "hit_times_sec": [0.65],
+      "guard_pose_sec": 0.933,
+      "original_source_clips": [
+        "quaternius_ual1::Jump_Start, Jump_Land (leap & heavy ground slam)",
+        "kaykit_character_animations::Melee_Block (Rig_Large shield bastion stance)",
+        "kaykit_adventurers_knight::Idle"
+      ],
+      "modifications_and_notes": "Iron Guard Quake (铁卫震击): aerial leap apex @ fr 26 (minZ=+0.553m), grounded earthquake axe slam @ fr 39 (minZ=0.000m), then immediate snap into upright forward-facing Baron_Round_Shield bastion guard (+boneZ solved forward via _aim_handslot_shield_face).",
+      "ground_audit": {
+        "grounded_min_z": 0.0,
+        "grounded_max_z": 0.0,
+        "max_jump_foot_z": 0.5527,
+        "max_body_span_ratio": 1.0944
+      },
+      "godot_verify": {
+        "tracks": 30,
+        "orphan_tracks": 0,
+        "upperarm_r_delta_deg_at_0_45s": 119.7
+      }
+    },
+    "baron_victory": {
+      "hero": "baron",
+      "hero_glb": "godot_project/assets/chars_v3/v3_baron_ai.glb",
+      "resolved_godot_name": "r6/baron_victory",
+      "duration_sec": 1.483,
+      "frames": 90,
+      "peak_pose_sec": 0.533,
+      "original_source_clips": [
+        "kaykit_character_animations::Flexing (Rig_Large chest power base)",
+        "quaternius_ual1::Idle_Loop (footing)",
+        "kaykit_adventurers_knight::Idle"
+      ],
+      "modifications_and_notes": "Squat gather -> double-pump wide V warcry raising broad battleaxe and red-white round shield outward-up clear of helmet with both weapon silhouettes oriented toward front/side cameras.",
+      "ground_audit": {
+        "grounded_min_z": 0.0,
+        "grounded_max_z": 0.0,
+        "max_jump_foot_z": 0.0,
+        "max_body_span_ratio": 1.0646
+      },
+      "godot_verify": {
+        "tracks": 30,
+        "orphan_tracks": 0,
+        "upperarm_r_delta_deg_at_0_45s": 115.9
+      }
+    },
+    "lina_attack": {
+      "hero": "lina",
+      "hero_glb": "godot_project/assets/chars_v3/v3_lina_ai.glb",
+      "resolved_godot_name": "r6/lina_attack",
+      "duration_sec": 1.05,
+      "frames": 64,
+      "cast_release_sec": 0.45,
+      "original_source_clips": [
+        "quaternius_ual1::Spell_Simple_Enter, Spell_Simple_Shoot (X-mirrored to right staff hand)",
+        "kaykit_character_animations::Ranged_Magic_Shoot (cast timing & poise)",
+        "kaykit_adventurers_knight::Idle"
+      ],
+      "modifications_and_notes": "Graceful mage spell cast (non-melee): high right-shoulder gather @ fr 16 -> forward center-aimed arcane bolt staff sweep @ fr 27 solving Lina_Staff crystal orb vector forward-up while flaring bottom shaft outward clear of hips/skirt.",
+      "ground_audit": {
+        "grounded_min_z": 0.0,
+        "grounded_max_z": 0.0,
+        "max_jump_foot_z": 0.0,
+        "max_body_span_ratio": 1.0028
+      },
+      "godot_verify": {
+        "tracks": 30,
+        "orphan_tracks": 0,
+        "upperarm_r_delta_deg_at_0_45s": 42.7
+      }
+    },
+    "lina_skill": {
+      "hero": "lina",
+      "hero_glb": "godot_project/assets/chars_v3/v3_lina_ai.glb",
+      "resolved_godot_name": "r6/lina_skill",
+      "duration_sec": 1.383,
+      "frames": 84,
+      "heal_peak_sec": 0.7,
+      "original_source_clips": [
+        "quaternius_ual1::Spell_Simple_Idle_Loop (channeling base)",
+        "kaykit_character_animations::Ranged_Magic_Raise (skyward cast timing)",
+        "kaykit_adventurers_knight::Idle"
+      ],
+      "modifications_and_notes": "Starlight Heal (星辉愈疗): right staff raised high beside shoulder/crown with subtle skyward crystal sway & open-air shaft clearance while left hand rests in lower-chest blessing pose below chin, keeping Lina's eyes and face 100% unobstructed.",
+      "ground_audit": {
+        "grounded_min_z": 0.0,
+        "grounded_max_z": 0.0,
+        "max_jump_foot_z": 0.0,
+        "max_body_span_ratio": 1.0241
+      },
+      "godot_verify": {
+        "tracks": 30,
+        "orphan_tracks": 0,
+        "upperarm_r_delta_deg_at_0_45s": 74.9
+      }
+    },
+    "lina_victory": {
+      "hero": "lina",
+      "hero_glb": "godot_project/assets/chars_v3/v3_lina_ai.glb",
+      "resolved_godot_name": "r6/lina_victory",
+      "duration_sec": 1.483,
+      "frames": 90,
+      "peak_pose_sec": 1.2,
+      "original_source_clips": [
+        "quaternius_ual1::Interact (cheerful posture)",
+        "kaykit_character_animations::Waving (X-mirrored cheerful left-hand wave)",
+        "kaykit_adventurers_knight::Idle"
+      ],
+      "modifications_and_notes": "Lighthearted hop (fr 0..18 via wide-right waypoint avoiding face/skirt cross) into upright right-side staff banner hold + cheerful double left-hand wave (fr 18..58) and steady cheering hold (fr 72..89).",
+      "ground_audit": {
+        "grounded_min_z": 0.0,
+        "grounded_max_z": 0.0,
+        "max_jump_foot_z": 0.039,
+        "max_body_span_ratio": 1.0331
+      },
+      "godot_verify": {
+        "tracks": 30,
+        "orphan_tracks": 0,
+        "upperarm_r_delta_deg_at_0_45s": 23.7
+      }
+    }
+  },
+  "visual_and_engine_verification": {
+    "blender_audit_sheets": [
+      "scratch/round6_anim_audit/audit_sheet_aren.png",
+      "scratch/round6_anim_audit/audit_sheet_baron.png",
+      "scratch/round6_anim_audit/audit_sheet_lina.png"
+    ],
+    "tiles_per_sheet": "30 EEVEE renders (3 actions x 5 keyframes x Front + Side views)",
+    "visual_inspection_result": "Passed Pass 3 inspection across all 90 tiles: zero inverted shoulders/wrists, zero sword/axe/shield/staff clipping through head, chin, face, torso, skirt, or legs; vertical upright round shield confirmed on baron_skill; grounded contact z=0.000m across all grounded frames.",
+    "godot_headless_import_cmd": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path C:\\Users\\82362\\.gemini\\antigravity\\scratch\\jrpg_3d_slice\\godot_project --headless --import --quit",
+    "godot_headless_import_exit_code": 0,
+    "godot_mount_test_result": "Verified all 9 clips mount cleanly onto v3_aren_ai.glb, v3_baron_ai.glb, and v3_lina_ai.glb under AnimationLibrary 'r6' via MaterialStylizer.setup_character_animations(..., true) with 30 tracks each, 0 orphan bones, loop_mode=0, and active Skeleton3D pose motion."
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.1",
+  "generated_at_utc": "2026-11-19T07:01:30Z",
+  "verification_pass": 2,
+  "verifier_agent": "verifier-r6",
+  "project": "晨风镇物语 (Windbell Hamlet) — Round 6 独立终验 QA 报告",
+  "overall_status": "PASS",
+  "blocking_failures": 0,
+  "blocking_failure_details": [],
+  "resolved_issues_from_pass_1": [
+    {
+      "id": "DOC_FINAL_REPORT_BACKUP_BGM_MISMATCH",
+      "pass_1_finding": "docs/round6_final_report.md lines 49-55 listed 5 wrong/stale backup BGM titles, authors, and licenses that did not match tools/audio_round6/raw_downloads/bgm/ or docs/round6_assets_manifest.{json,md}.",
+      "fix_verified": "battle-integrator (#28) synced all 7 backup BGM entries in docs/round6_final_report.md lines 49-55 verbatim with docs/round6_assets_manifest.{json,md} (7/7 match across key/title/author/license_spdx/source_url), added Section 四 workstream timings/bottlenecks/manual steps table, cited both integrator and QA --benchmark/--auto-demo runs, and documented the 2 intentional fade-to-black frames, play_bgm/stop_bgm town resume implementation, and teardown log in Section 六.2. Delta check confirmed zero modifications to .gd, .gdshader, .tscn, .glb, audio, PNG, MP4, 用户要求清单.md, or 项目状态.md (0 SHA-256 mismatches).",
+      "status": "RESOLVED_PASS"
+    }
+  ],
+  "warnings": [
+    "audio_manager.gd implements Town BGM playback-position saving inside play_bgm() (lines 460-461) and stop_bgm() (lines 521-522) via _saved_bgm_positions['town'] and play_bgm('town', ..., resume_saved=true) rather than exposing a method literally named pause_and_save_town_bgm() (documented in docs/round6_final_report.md Section 六.2).",
+    "Running tools/audio_round6/verify_audio_system.gd via Godot --headless --script with --record-master-wav=... exits 0 ('ALL CHECKS PASSED'), while autoload AudioManager._exit_tree() logs a second save_master_recording() teardown warning after the standalone script already saved the recording, alongside baseline exit leak warnings (24 ObjectDB instances / 12 resources).",
+    "In deliverables/round6/r6_full_gameplay_60s_with_audio.mp4, sampling every 1s or 0.33s reports 0 dark frames (min_luma=59.32), while scanning all 1733 individual frames detects 2 frames (frames 1576-1577 at t=52.53s-52.57s, 0.067s total, min_luma=0.0) corresponding to the intentional fade-to-black scene transition from Battle Settlement back to Town.",
+    "2560x1440 resolution testing uses an offscreen SubViewport (2560x1440, MSAA 4X + FXAA, size_2d_override=1920x1080) due to 1920x1080 physical display hardware, as documented in docs/round6_final_report.md Section 六.2."
+  ],
+  "item_1_zero_modification_red_lines": {
+    "status": "PASS",
+    "party_and_enemy_stats": {
+      "status": "PASS",
+      "game_state_path": "godot_project/scripts/autoload/game_state.gd",
+      "battle_controller_path": "godot_project/scripts/battle/battle_controller.gd",
+      "verified_party": {
+        "baron": {"max_hp": 230, "max_mp": 30, "spd": 12, "atk": 32, "def": 22, "battle_pos": [3.3, 0.0, -1.6], "skill_name": "铁卫震击", "skill_mp": 10},
+        "aren": {"max_hp": 180, "max_mp": 45, "spd": 19, "atk": 38, "def": 14, "battle_pos": [3.8, 0.0, 0.1], "skill_name": "烈风斩", "skill_mp": 12},
+        "lina": {"max_hp": 145, "max_mp": 75, "spd": 15, "atk": 20, "def": 12, "battle_pos": [4.3, 0.0, 1.8], "skill_name": "星辉愈疗", "skill_mp": 14}
+      },
+      "verified_enemies": {
+        "ai_slime": {"max_hp": 105, "spd": 16, "atk": 22, "def": 6, "pos": [-2.45, 0.0, -1.85]},
+        "skeleton_mage": {"max_hp": 115, "spd": 14, "atk": 24, "def": 6, "pos": [-4.85, 0.0, -0.15]},
+        "skeleton_warrior": {"max_hp": 155, "spd": 17, "atk": 29, "def": 9, "pos": [-3.35, 0.0, 1.45]}
+      },
+      "verified_inventory": {
+        "herb": {"name": "治疗草药", "count": 4, "heal_hp": 85},
+        "ether": {"name": "魔力以太", "count": 3, "heal_mp": 35}
+      }
+    },
+    "formulas_and_rewards": {
+      "status": "PASS",
+      "damage_formula": "round(maxf(8.0, float(base_atk) * mult - float(def_stat) * 0.45)), halved (min 4) when defending (battle_controller.gd:2469-2475)",
+      "skill_multipliers": {"aren": 1.85, "baron": 1.60, "lina_heal": 75},
+      "limit_break_dmg": 175,
+      "victory_rewards": ["+120 EXP", "+85 G", "治疗草药 ×1"]
+    },
+    "town_dialogue_lines": {
+      "status": "PASS",
+      "source": "godot_project/scripts/town/ff9_plaza_controller.gd:118-151",
+      "morris_lines_count": 4,
+      "mia_lines_count": 4,
+      "verbatim_preserved": true
+    },
+    "town_backgrounds_2560x1440": {
+      "status": "PASS",
+      "count": 7,
+      "all_2560x1440": true,
+      "audit_command": "python tools/audit_town_cameras.py",
+      "audit_exit_code": 0,
+      "audit_overall_status": "PASS",
+      "audit_camera_count": 7,
+      "audit_alerts": []
+    },
+    "audio_sfx_ui_round5_preserved": {
+      "status": "PASS",
+      "ui_round5_count": 6,
+      "sfx_round6_count": 30,
+      "total_sfx_count": 36
+    },
+    "scheme_a_theme_active": {
+      "status": "PASS",
+      "theme_path": "godot_project/assets/ui_round5/windbell_parchment_theme.tres"
+    },
+    "stray_temp_files_in_godot_project": {
+      "status": "PASS",
+      "stray_verify_or_temp_tscn_count": 0
+    }
+  },
+  "item_2_live_godot_and_python_execution": {
+    "status": "PASS",
+    "godot_binary": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+    "headless_import": {
+      "command": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path godot_project --headless --import --quit",
+      "exit_code": 0,
+      "parse_or_shader_errors": 0,
+      "status": "PASS"
+    },
+    "benchmark": {
+      "command": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --benchmark",
+      "exit_code": 0,
+      "errors": 0,
+      "resolution": "1920x1080",
+      "town": {"min_fps": 197.7, "avg_fps": 357.9, "max_fps": 641.0, "frames": 1790, "duration_s": 5.0, "draw_calls": 327, "primitives": 280753},
+      "battle": {"min_fps": 72.2, "avg_fps": 202.7, "max_fps": 242.5, "frames": 1014, "duration_s": 5.0, "draw_calls": 366, "primitives": 1157048},
+      "battle_vfx_stress": {"min_fps": 118.9, "avg_fps": 203.0, "max_fps": 258.9, "frames": 1015, "duration_s": 5.0, "draw_calls": 452, "primitives": 1166002},
+      "battle_1440p_subviewport": {"resolution": "2560x1440", "aa": "MSAA_4X + SCREEN_SPACE_AA_FXAA", "min_fps": 109.5, "avg_fps": 133.2, "max_fps": 153.9, "frames": 467, "duration_s": 3.51, "draw_calls": 522, "primitives": 1193395},
+      "min_1080p_fps": 72.2,
+      "target_1080p_min_60fps_pass": true,
+      "status": "PASS"
+    },
+    "auto_demo": {
+      "command": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --auto-demo",
+      "exit_code": 0,
+      "duration_s": 66.44,
+      "script_or_shader_errors": 0,
+      "dialogue_spacing_observed": [
+        {"npc": "morris", "before_m": 1.097, "after_m": 1.342},
+        {"npc": "mia", "before_m": 1.212, "after_m": 1.352}
+      ],
+      "engine_time_scale_restoration": "Verified real-time 66.44s completion + code audit of battle_controller.gd:236, battle_vfx_manager.gd:60/491, skill_banner_overlay.gd:186/632-635/875 restoring Engine.time_scale = 1.0",
+      "status": "PASS"
+    },
+    "verify_edge": {
+      "command": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --verify-edge",
+      "exit_code": 0,
+      "observed_outputs": {
+        "ether_mp": "45/45",
+        "defend": "莉娜 defending=true mp_delta=0",
+        "defeat_modal": "battle_over=true",
+        "return_to_town_pos": [0.0, 0.6, -12.2],
+        "return_yaw_rad": 3.14159274101257
+      },
+      "status": "PASS"
+    }
+  },
+  "item_3_part1_small_fixes": {
+    "status": "PASS",
+    "project_godot": {
+      "global_scale": 1.25,
+      "audiomanager_autoload": "*res://scripts/autoload/audio_manager.gd",
+      "default_bus_layout": "res://default_bus_layout.tres"
+    },
+    "layout_overlap_audit": {
+      "source": "scratch/r6_captures/r6_capture_report.json",
+      "audit_1080p_100": {"overlap_count": 0, "min_party_panel_clearance_px": 108.68},
+      "audit_1080p_125": {"overlap_count": 0, "min_party_panel_clearance_px": 23.18},
+      "audit_1080p_125_submenu": {"overlap_count": 0, "min_party_panel_clearance_px": 23.18, "sub_command_panel_visible": true},
+      "audit_1440p_125": {"overlap_count": 0, "min_party_panel_clearance_px": 23.18}
+    },
+    "dialogue_spacing_and_avoidance": {
+      "capture_report_before_m": 0.58,
+      "capture_report_after_m": 1.338,
+      "passed": true,
+      "obstacle_avoidance_verified": "ff9_plaza_controller.gd:_find_safe_dialogue_spot() checks walkable floor, cylinder clearance (r=0.39), and raycast path across 8 angular offsets; NPC facing tweened via _npc_turn_tween + final atan2 alignment"
+    }
+  },
+  "item_4_part3_audio": {
+    "status": "PASS",
+    "bus_layout": {
+      "file": "godot_project/default_bus_layout.tres",
+      "buses": ["Master", "BGM", "SFX", "Ambient"],
+      "verify_audio_system_exit_code": 0,
+      "verify_audio_system_summary": "Loaded bgm=7 sfx=36 amb=5 cc_by=11, overlay rows=50, total_sfx_played=36, saved town pos=0.2815s, spatial=2"
+    },
+    "bgm_primary": {
+      "count": 7,
+      "all_decodable": true,
+      "looping_keys": ["title", "town", "field", "battle_normal", "battle_boss"],
+      "oneshot_keys": ["victory", "game_over"],
+      "max_loop_seam_jump": 0.0,
+      "import_loop_modes_verified": true,
+      "sha256_mismatches": 0
+    },
+    "bgm_backups": {
+      "count": 7,
+      "all_exist_on_disk": true,
+      "all_decodable": true
+    },
+    "ambient_loops": {
+      "count": 5,
+      "all_decodable": true,
+      "all_loop_mode_1": true,
+      "max_seam_jump": 0.0,
+      "sha256_mismatches": 0
+    },
+    "sfx": {
+      "count": 36,
+      "preserved_round5_count": 6,
+      "new_round6_count": 30,
+      "all_decodable": true,
+      "sha256_mismatches": 0
+    },
+    "cc_by_credits_in_ui": {
+      "cc_by_items_count": 11,
+      "overlay_script": "godot_project/scripts/ui/audio_settings_overlay.gd",
+      "verified_in_headless_and_screenshot": true
+    }
+  },
+  "item_5_deliverables_visual_and_av_audit": {
+    "status": "PASS",
+    "png_deliverables_inspected": {
+      "count": 17,
+      "all_visually_inspected": true,
+      "pink_or_missing_textures": 0,
+      "radial_or_uv_seams": 0,
+      "files": [
+        "r6_01_ui_scale_compare_battle.png",
+        "r6_01b_ui_scale_1080p_vs_1440p.png",
+        "r6_02_dialogue_spacing_compare.png",
+        "r6_03_battle_transition_vortex.png",
+        "r6_04_opening_camera_sweep.png",
+        "r6_05_hero_exclusive_actions_aren.png",
+        "r6_06_hero_exclusive_actions_baron.png",
+        "r6_07_hero_exclusive_actions_lina.png",
+        "r6_08_element_vfx_all5_grid.png",
+        "r6_08a_wind.png",
+        "r6_08b_fire.png",
+        "r6_08c_ice.png",
+        "r6_08d_lightning.png",
+        "r6_08e_light.png",
+        "r6_09_limit_camera_sequence.png",
+        "r6_10_victory_poses_and_settlement.png",
+        "r6_11_audio_mixer_and_credits.png"
+      ],
+      "status": "PASS"
+    },
+    "mp4_av_audit": {
+      "path": "deliverables/round6/r6_full_gameplay_60s_with_audio.mp4",
+      "bytes": 89323892,
+      "resolution": "1920x1080",
+      "fps": 30.0,
+      "video_frames": 1733,
+      "duration_s": 57.767,
+      "audio_duration_s": 57.771,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "global_rms": 0.1088,
+      "global_peak": 0.91808,
+      "no_hard_clipping": true,
+      "min_segment_rms": 0.07494,
+      "all_6_windows_non_silent": true,
+      "windows": [
+        {"window_idx": 1, "t_start_s": 0.0, "t_end_s": 9.63, "rms": 0.07494, "db_rms": -22.51, "peak": 0.59125},
+        {"window_idx": 2, "t_start_s": 9.63, "t_end_s": 19.26, "rms": 0.08192, "db_rms": -21.73, "peak": 0.81478},
+        {"window_idx": 3, "t_start_s": 19.26, "t_end_s": 28.89, "rms": 0.09236, "db_rms": -20.69, "peak": 0.81234},
+        {"window_idx": 4, "t_start_s": 28.89, "t_end_s": 38.51, "rms": 0.13212, "db_rms": -17.58, "peak": 0.91808},
+        {"window_idx": 5, "t_start_s": 38.51, "t_end_s": 48.14, "rms": 0.15432, "db_rms": -16.23, "peak": 0.87251},
+        {"window_idx": 6, "t_start_s": 48.14, "t_end_s": 57.77, "rms": 0.09432, "db_rms": -20.51, "peak": 0.80143}
+      ],
+      "sampled_every_10_frames_min_luma": 59.32,
+      "sampled_every_10_frames_dark_count": 0,
+      "all_frames_dark_fade_count": 2,
+      "all_frames_dark_fade_timestamps_s": [52.53, 52.57],
+      "status": "PASS"
+    },
+    "docs_verification": {
+      "round6_assets_manifest_json": {"exists": true, "sha256_mismatches": 0, "status": "PASS"},
+      "round6_assets_manifest_md": {"exists": true, "matches_json": true, "status": "PASS"},
+      "round6_final_report_md": {
+        "exists": true,
+        "backup_bgm_entries_matched": "7/7",
+        "benchmark_and_qa_metrics_matched": true,
+        "dev_timings_and_boundaries_documented": true,
+        "status": "PASS"
+      },
+      "post_qa_delta_integrity_check": {
+        "modified_files_since_pass_1": ["docs/round6_final_report.md"],
+        "sha256_mismatches_against_manifest": 0,
+        "redline_files_untouched": true
+      }
+    }
+  }
+}

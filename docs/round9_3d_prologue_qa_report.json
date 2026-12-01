@@ -1,0 +1,176 @@
+{
+  "round": "Round 9 — Full-3D Prologue Diorama Upgrade (Option 1)",
+  "generated_at": "2026-11-20T08:38:00+08:00",
+  "overall_status": "PASS",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "engine": "Godot 4.7.2.stable.official (win64)",
+  "concurrent_godot_processes_during_qa": 0,
+  "visual_asset_auditor": {
+    "status": "ALL PASS",
+    "auditor_subagent_id": "86e18c9e-a0fd-4a01-8f19-81eb53f0a30f",
+    "sheets_inspected": [
+      "deliverables/round9_3d_prologue/lookdev_old_vs_3d_ab_compare.png",
+      "deliverables/round9_3d_prologue/prologue_all_3d_scenes_sheet.png"
+    ],
+    "raw_captures_inspected": [
+      "deliverables/round9_3d_prologue/raw_captures/r9_town_1a_plaza.png",
+      "deliverables/round9_3d_prologue/raw_captures/r9_town_1a_bakery.png",
+      "deliverables/round9_3d_prologue/raw_captures/r9_town_1a_north_gate.png",
+      "deliverables/round9_3d_prologue/raw_captures/r9_town_1a_windmill.png",
+      "deliverables/round9_3d_prologue/raw_captures/r9_town_1b_plaza.png",
+      "deliverables/round9_3d_prologue/raw_captures/r9_town_1b_bakery.png",
+      "deliverables/round9_3d_prologue/raw_captures/r9_town_1b_windmill.png",
+      "deliverables/round9_3d_prologue/raw_captures/r9_battle_grassland_3d.png",
+      "deliverables/round9_3d_prologue/raw_captures/r9_d1_mill_z1.png",
+      "deliverables/round9_3d_prologue/raw_captures/r9_d1_mill_z2_boss.png",
+      "deliverables/round9_3d_prologue/raw_captures/r9_d1_mill_z3_kai.png",
+      "deliverables/round9_3d_prologue/raw_captures/r9_battle_boss_mill_3d.png"
+    ]
+  },
+  "gates": {
+    "gate_01_dialogue_lint": {
+      "command": "python tools/dialogue/lint_dialogue.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "files": 8,
+      "scenes": 56,
+      "nodes": 1674,
+      "lines": 1327,
+      "blocking_errors": 0,
+      "max_new_line_len": 36
+    },
+    "gate_02_cjk_glyph_audit": {
+      "command": "python tools/verify_prologue_glyphs.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "scripts_scanned": 11,
+      "missing_glyphs": 0,
+      "wenkai_coverage": "1083/1083",
+      "mashanzheng_cjk_ascii_coverage": "1059/1059"
+    },
+    "gate_03_static_hygiene": {
+      "status": "PASS",
+      "stray_debug_scripts": 0,
+      "active_chars_v2_refs": 0,
+      "active_monsters_v2_refs": 0,
+      "active_proxy_refs": 0
+    },
+    "gate_04_headless_import": {
+      "command": "Godot_v4.7.2-stable_win64_console.exe --path godot_project --headless --import --quit",
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    "gate_05_verify_3d_scenes": {
+      "command": "Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --verify-3d-scenes",
+      "report_path": "docs/verify_3d_scenes_report.json",
+      "exit_code": 0,
+      "status": "PASS",
+      "wall_time_s": 35.4,
+      "town": {
+        "ground_units_audited": 83,
+        "floating_props": 0,
+        "solid_mesh_units_audited": 43,
+        "obstacle_colliders_audited": 57,
+        "uncollided_solid_props": 0,
+        "waypoints_reached": "30/30",
+        "north_gate_final_y": 0.601,
+        "camera_hard_cuts": 0,
+        "direction_latch_snaps": 0,
+        "frames_sampled": 5174,
+        "max_frame_pos_delta_m": 0.114,
+        "max_frame_ang_delta_deg": 0.189,
+        "morris_stepback_m": "1.031 -> 1.336",
+        "mia_interaction_m": "1.609 -> 1.445",
+        "lookdev_toggle_passed": true
+      },
+      "d1_old_mill": {
+        "floor_props_audited": 17,
+        "uncollided_solid_props": 0,
+        "waypoints_reached": "7/7",
+        "companion_wall_clips": 0,
+        "camera_hard_cuts": 0,
+        "frames_sampled": 1944,
+        "max_frame_pos_delta_m": 0.028,
+        "max_frame_ang_delta_deg": 0.0,
+        "zone3_camera_hard_cuts": 0,
+        "zone3_frames": 561,
+        "zone3_max_frame_pos_delta_m": 0.02,
+        "zone3_max_frame_ang_delta_deg": 0.084
+      }
+    },
+    "gate_06_verify_edge": {
+      "command": "Godot_v4.7.2-stable_win64_console.exe --path godot_project --headless --verify-edge",
+      "exit_code": 0,
+      "status": "PASS",
+      "ether_mp": "45/45",
+      "defend_mp_delta": 0,
+      "defeat_battle_over": true,
+      "return_pos": [0.0, 0.6, -12.2]
+    },
+    "gate_07_legacy_auto_demo": {
+      "command": "Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --auto-demo",
+      "exit_code": 0,
+      "status": "PASS",
+      "runtime_s": 67.43,
+      "wall_time_s": 79.06,
+      "morris_stepback_m": "1.097 -> 1.342",
+      "mia_stepback_m": "1.212 -> 1.352"
+    },
+    "gate_08_benchmark": {
+      "command": "Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --benchmark",
+      "exit_code": 0,
+      "status": "PASS",
+      "wall_time_s": 40.89,
+      "min_1080p_fps": 108.4,
+      "target_min_1080p_fps": 60.0,
+      "scenes": {
+        "town_1080p": {"min_fps": 137.0, "avg_fps": 231.9, "max_fps": 448.4, "draw_calls": 1093, "tris": 769936},
+        "battle_1080p": {"min_fps": 140.9, "avg_fps": 212.6, "max_fps": 273.4, "draw_calls": 207, "tris": 532372},
+        "battle_vfx_stress_1080p": {"min_fps": 108.4, "avg_fps": 208.8, "max_fps": 272.3, "draw_calls": 294, "tris": 540743},
+        "battle_1440p_subviewport": {"min_fps": 100.7, "avg_fps": 128.8, "max_fps": 156.5, "draw_calls": 362, "tris": 554692}
+      }
+    },
+    "gate_09_prologue_e2e_autoplay": {
+      "command": "Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --prologue-auto-play",
+      "report_path": "scratch/prologue_e2e_runtime.json",
+      "exit_code": 0,
+      "status": "PASS",
+      "runtime_s": 101.61,
+      "wall_time_s": 114.28,
+      "visited_scenes": ["P0_S01", "P0_S02", "P0_S03", "P0_S04", "P0_S05", "P0_S06"],
+      "unlocked_cgs_count": 6,
+      "choices_seen_count": 6,
+      "key_items_count": 5,
+      "placeholder_count": 0,
+      "missing_exact_portraits_count": 0,
+      "save_file_exists": true,
+      "fps": {
+        "town_3d": {"min_fps": 133.1, "avg_fps": 207.1, "max_fps": 361.9, "draw_calls": 1259, "primitives": 1060238},
+        "d1_old_mill": {"min_fps": 122.0, "avg_fps": 266.1, "max_fps": 466.2, "draw_calls": 630, "primitives": 851329},
+        "boss_battle_idle": {"min_fps": 173.0, "avg_fps": 226.0, "max_fps": 297.8, "draw_calls": 548, "primitives": 580882},
+        "boss_battle_combat": {"min_fps": 92.9, "frames_sampled": 4023}
+      }
+    },
+    "gate_10_full_run_video": {
+      "command": "python tools/record_and_mux_round9_video.py",
+      "report_path": "scratch/round9_video_qa_report.json",
+      "mp4_path": "deliverables/round9_3d_prologue/prologue_3d_full_run_video.mp4",
+      "exit_code": 0,
+      "status": "PASS",
+      "resolution": "1920x1080",
+      "fps": 30.0,
+      "video_frames": 2099,
+      "duration_s": 69.967,
+      "size_bytes": 107949782,
+      "size_mb": 102.95,
+      "audio_sample_rate_hz": 48000,
+      "audio_channels": 2,
+      "global_rms": 0.11014,
+      "min_segment_rms": 0.08745,
+      "global_peak": 0.88807,
+      "min_luma_sampled": 44.11,
+      "dark_sampled_seconds": 0,
+      "record_wall_time_s": 108.57
+    }
+  }
+}

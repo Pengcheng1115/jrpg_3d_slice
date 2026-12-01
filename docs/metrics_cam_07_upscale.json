@@ -1,0 +1,33 @@
+{
+  "gpu_id": 0,
+  "count": 1,
+  "results": [
+    {
+      "src_path": "C:/Users/82362/.gemini/antigravity/brain/886a613e-829e-4d16-87f9-71f0a4cb5834/cam_07_morningwind_mayor_manor_windmill_v2_1795018083677.jpg",
+      "dst_path": "godot_project/assets/backgrounds/ff9_plaza/cam_07_bg.png",
+      "keep_4x_path": null,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_id": 0,
+      "tta": false,
+      "src_resolution": "1376x768",
+      "upscaled_4x_resolution": "5504x3072",
+      "final_resolution": "2560x1440",
+      "dst_bytes": 3629001,
+      "esrgan_4x_time_s": 8.482,
+      "area_downsample_time_s": 2.436,
+      "total_time_s": 11.571,
+      "color_drift_mean_srgb": 5.39,
+      "sharpness_realesrgan": {
+        "mean_grad": 9.4597,
+        "p95_grad": 66.5817,
+        "laplacian_var": 1471.231
+      },
+      "sharpness_lanczos_baseline": {
+        "mean_grad": 8.8899,
+        "p95_grad": 43.3572,
+        "laplacian_var": 259.051
+      },
+      "p95_grad_gain_vs_lanczos_pct": 53.57
+    }
+  ]
+}

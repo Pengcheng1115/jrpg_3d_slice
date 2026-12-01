@@ -1,0 +1,78 @@
+{
+  "id": "b_mill_house",
+  "glb_file": "b_mill_house_delit_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    125,
+    135,
+    116
+  ],
+  "voxel_count": 778334,
+  "quad_count": 36684,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    16,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35,
+    36,
+    38,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 146736,
+    "triangles": 73368,
+    "min": [
+      -2.5,
+      0.0,
+      -2.3
+    ],
+    "max": [
+      2.5,
+      5.4,
+      2.3
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -2.5,
+    0.0,
+    -2.3
+  ],
+  "aabb_max": [
+    2.5,
+    5.4,
+    2.3
+  ],
+  "size_m": [
+    5.0,
+    5.4,
+    4.6
+  ],
+  "source_glb": "scratch/round20_stage3_colab_raw/delit/b_mill_house_delit.glb",
+  "rigged": false,
+  "timings_sec": {
+    "voxelization_sec": 56.491,
+    "mesh_export_sec": 0.0,
+    "total_sec": 56.492
+  }
+}

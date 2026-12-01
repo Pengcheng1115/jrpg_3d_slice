@@ -1,0 +1,620 @@
+{
+  "schema_version": "r35_ui_theme_tokens_v1",
+  "project_title_zh": "晨风镇物语",
+  "fonts": {
+    "ui_medium": "res://assets/fonts/round5_ui/LXGWWenKaiGB-Medium.ttf",
+    "ui_regular": "res://assets/fonts/round5_ui/LXGWWenKaiGB-Regular.ttf",
+    "brush_title": "res://assets/fonts/round5_ui/MaShanZheng-Regular.ttf",
+    "num_bold": "res://assets/fonts/round5_ui/Bitter-Bold.ttf",
+    "num_extrabold": "res://assets/fonts/round5_ui/Bitter-ExtraBold.ttf"
+  },
+  "design_A": {
+    "id": "design_A",
+    "name_zh": "晨风鎏金手账",
+    "subtitle_zh": "暖日羊皮纸与鎏金黄铜工坊",
+    "style_summary_zh": "象牙羊皮纸高对比底板、核桃木外框与鎏金双细线花饰，兼具叙事温度与极高可读性",
+    "colors": {
+      "bg_primary": "#F6EFE0",
+      "bg_secondary": "#EDE2CB",
+      "bg_elevated": "#FFF9EE",
+      "bg_dark_panel": "#2C2017",
+      "bg_dark_glass": "#2C2017D4",
+      "ink_primary": "#2C2017",
+      "ink_secondary": "#5A4432",
+      "ink_muted": "#7D644F",
+      "ink_on_dark": "#F6EFE0",
+      "accent_brass": "#C99A49",
+      "accent_gold_bright": "#E7C87C",
+      "accent_gold_deep": "#9A6D25",
+      "hp_fill": "#3EA36B",
+      "hp_hi": "#6FD49B",
+      "hp_track": "#2C2017",
+      "wind_resonance": "#2E8BA8",
+      "wind_resonance_hi": "#68CBE6",
+      "break_amber": "#D95D39",
+      "danger_crimson": "#C44536",
+      "delta_pos": "#247A4D",
+      "delta_neg": "#B83B2E",
+      "border_outer": "#2C2017",
+      "border_inner": "#C99A49"
+    },
+    "alpha": {
+      "hud_panel": 0.94,
+      "dark_substrip": 0.84,
+      "menu_backdrop_wash": 0.56,
+      "disabled_slot": 0.48
+    },
+    "metrics": {
+      "border_outer_px": 2,
+      "border_inner_px": 1,
+      "corner_radius_lg": 14,
+      "corner_radius_md": 9,
+      "corner_radius_sm": 6,
+      "padding_panel": 16,
+      "gap_card": 10,
+      "font_sizes": {
+        "title_lg": 28,
+        "header_md": 22,
+        "body": 16,
+        "caption": 13,
+        "num_lg": 24,
+        "num_md": 17,
+        "num_sm": 13
+      }
+    },
+    "layout_anchors": {
+      "explore_zone": {
+        "anchor": "top_left",
+        "x": 28,
+        "y": 24,
+        "w": 398,
+        "h": 130
+      },
+      "explore_minimap": {
+        "anchor": "top_right",
+        "cx": 1806,
+        "cy": 116,
+        "r": 88
+      },
+      "explore_party": {
+        "anchor": "bottom_left",
+        "x": 28,
+        "y": 878,
+        "w": 608,
+        "h": 174
+      },
+      "explore_quickbar": {
+        "anchor": "bottom_right",
+        "x": 1492,
+        "y": 932,
+        "w": 400,
+        "h": 120
+      },
+      "combat_enemy_top": {
+        "anchor": "top_center",
+        "x": 620,
+        "y": 20,
+        "w": 680,
+        "h": 126
+      },
+      "combat_concert_party": {
+        "anchor": "top_left",
+        "x": 28,
+        "y": 22,
+        "w": 340,
+        "h": 310
+      },
+      "combat_arts_deck": {
+        "anchor": "bottom_center",
+        "cx": 960,
+        "cy": 966,
+        "w": 840,
+        "h": 210
+      },
+      "combat_quickbar": {
+        "anchor": "bottom_right",
+        "x": 1528,
+        "y": 946,
+        "w": 364,
+        "h": 106
+      },
+      "menu_frame": {
+        "anchor": "center",
+        "x": 76,
+        "y": 38,
+        "w": 1768,
+        "h": 1004
+      }
+    }
+  },
+  "design_B": {
+    "id": "design_B",
+    "name_zh": "海风晴空琉璃",
+    "subtitle_zh": "爱琴海深蓝磨砂琉璃与香槟金极简",
+    "style_summary_zh": "超低探索屏占深海半透琉璃、香槟金与海风青细线切角、侧翼弧轮战技布局，视野开阔通透",
+    "colors": {
+      "bg_primary": "#0E1A26",
+      "bg_secondary": "#142638",
+      "bg_elevated": "#1B3248",
+      "bg_dark_panel": "#09131C",
+      "bg_dark_glass": "#0E1A26D6",
+      "ink_primary": "#F4F6F8",
+      "ink_secondary": "#C5D4E2",
+      "ink_muted": "#8AA2B8",
+      "ink_on_dark": "#F4F6F8",
+      "accent_brass": "#D8B979",
+      "accent_gold_bright": "#F0D89C",
+      "accent_gold_deep": "#9B7E46",
+      "hp_fill": "#45D09E",
+      "hp_hi": "#84F0C8",
+      "hp_track": "#09131C",
+      "wind_resonance": "#55C4D4",
+      "wind_resonance_hi": "#9AE9F5",
+      "break_amber": "#F0744B",
+      "danger_crimson": "#E85555",
+      "delta_pos": "#45D09E",
+      "delta_neg": "#F06B6B",
+      "border_outer": "#55C4D4",
+      "border_inner": "#D8B979"
+    },
+    "alpha": {
+      "hud_panel": 0.82,
+      "dark_substrip": 0.76,
+      "menu_backdrop_wash": 0.76,
+      "disabled_slot": 0.45
+    },
+    "metrics": {
+      "border_outer_px": 1,
+      "border_inner_px": 1,
+      "corner_radius_lg": 10,
+      "corner_radius_md": 6,
+      "corner_radius_sm": 4,
+      "padding_panel": 14,
+      "gap_card": 8,
+      "font_sizes": {
+        "title_lg": 28,
+        "header_md": 22,
+        "body": 16,
+        "caption": 13,
+        "num_lg": 24,
+        "num_md": 16,
+        "num_sm": 12
+      }
+    },
+    "layout_anchors": {
+      "explore_zone": {
+        "anchor": "top_left",
+        "x": 28,
+        "y": 24,
+        "w": 324,
+        "h": 74
+      },
+      "explore_minimap": {
+        "anchor": "top_right",
+        "cx": 1816,
+        "cy": 104,
+        "r": 74
+      },
+      "explore_party": {
+        "anchor": "bottom_left",
+        "x": 28,
+        "y": 934,
+        "w": 532,
+        "h": 114
+      },
+      "explore_quickbar": {
+        "anchor": "bottom_right",
+        "x": 1612,
+        "y": 948,
+        "w": 280,
+        "h": 100
+      },
+      "combat_enemy_top": {
+        "anchor": "top_center",
+        "x": 650,
+        "y": 22,
+        "w": 620,
+        "h": 92
+      },
+      "combat_concert_party": {
+        "anchor": "mid_left",
+        "x": 28,
+        "y": 318,
+        "w": 244,
+        "h": 356
+      },
+      "combat_arts_wheel": {
+        "anchor": "bottom_right",
+        "cx": 1768,
+        "cy": 936,
+        "w": 370,
+        "h": 280
+      },
+      "combat_quickbar": {
+        "anchor": "bottom_center_right",
+        "x": 1110,
+        "y": 976,
+        "w": 438,
+        "h": 72
+      },
+      "menu_frame": {
+        "anchor": "center",
+        "x": 48,
+        "y": 28,
+        "w": 1824,
+        "h": 1020
+      }
+    }
+  },
+  "theme_A": {
+    "id": "design_A",
+    "name_zh": "晨风鎏金手账",
+    "subtitle_zh": "暖日羊皮纸与鎏金黄铜工坊",
+    "style_summary_zh": "象牙羊皮纸高对比底板、核桃木外框与鎏金双细线花饰，兼具叙事温度与极高可读性",
+    "colors": {
+      "bg_primary": "#F6EFE0",
+      "bg_secondary": "#EDE2CB",
+      "bg_elevated": "#FFF9EE",
+      "bg_dark_panel": "#2C2017",
+      "bg_dark_glass": "#2C2017D4",
+      "ink_primary": "#2C2017",
+      "ink_secondary": "#5A4432",
+      "ink_muted": "#7D644F",
+      "ink_on_dark": "#F6EFE0",
+      "accent_brass": "#C99A49",
+      "accent_gold_bright": "#E7C87C",
+      "accent_gold_deep": "#9A6D25",
+      "hp_fill": "#3EA36B",
+      "hp_hi": "#6FD49B",
+      "hp_track": "#2C2017",
+      "wind_resonance": "#2E8BA8",
+      "wind_resonance_hi": "#68CBE6",
+      "break_amber": "#D95D39",
+      "danger_crimson": "#C44536",
+      "delta_pos": "#247A4D",
+      "delta_neg": "#B83B2E",
+      "border_outer": "#2C2017",
+      "border_inner": "#C99A49"
+    },
+    "alpha": {
+      "hud_panel": 0.94,
+      "dark_substrip": 0.84,
+      "menu_backdrop_wash": 0.56,
+      "disabled_slot": 0.48
+    },
+    "metrics": {
+      "border_outer_px": 2,
+      "border_inner_px": 1,
+      "corner_radius_lg": 14,
+      "corner_radius_md": 9,
+      "corner_radius_sm": 6,
+      "padding_panel": 16,
+      "gap_card": 10,
+      "font_sizes": {
+        "title_lg": 28,
+        "header_md": 22,
+        "body": 16,
+        "caption": 13,
+        "num_lg": 24,
+        "num_md": 17,
+        "num_sm": 13
+      }
+    },
+    "layout_anchors": {
+      "explore_zone": {
+        "anchor": "top_left",
+        "x": 28,
+        "y": 24,
+        "w": 398,
+        "h": 130
+      },
+      "explore_minimap": {
+        "anchor": "top_right",
+        "cx": 1806,
+        "cy": 116,
+        "r": 88
+      },
+      "explore_party": {
+        "anchor": "bottom_left",
+        "x": 28,
+        "y": 878,
+        "w": 608,
+        "h": 174
+      },
+      "explore_quickbar": {
+        "anchor": "bottom_right",
+        "x": 1492,
+        "y": 932,
+        "w": 400,
+        "h": 120
+      },
+      "combat_enemy_top": {
+        "anchor": "top_center",
+        "x": 620,
+        "y": 20,
+        "w": 680,
+        "h": 126
+      },
+      "combat_concert_party": {
+        "anchor": "top_left",
+        "x": 28,
+        "y": 22,
+        "w": 340,
+        "h": 310
+      },
+      "combat_arts_deck": {
+        "anchor": "bottom_center",
+        "cx": 960,
+        "cy": 966,
+        "w": 840,
+        "h": 210
+      },
+      "combat_quickbar": {
+        "anchor": "bottom_right",
+        "x": 1528,
+        "y": 946,
+        "w": 364,
+        "h": 106
+      },
+      "menu_frame": {
+        "anchor": "center",
+        "x": 76,
+        "y": 38,
+        "w": 1768,
+        "h": 1004
+      }
+    }
+  },
+  "theme_B": {
+    "id": "design_B",
+    "name_zh": "海风晴空琉璃",
+    "subtitle_zh": "爱琴海深蓝磨砂琉璃与香槟金极简",
+    "style_summary_zh": "超低探索屏占深海半透琉璃、香槟金与海风青细线切角、侧翼弧轮战技布局，视野开阔通透",
+    "colors": {
+      "bg_primary": "#0E1A26",
+      "bg_secondary": "#142638",
+      "bg_elevated": "#1B3248",
+      "bg_dark_panel": "#09131C",
+      "bg_dark_glass": "#0E1A26D6",
+      "ink_primary": "#F4F6F8",
+      "ink_secondary": "#C5D4E2",
+      "ink_muted": "#8AA2B8",
+      "ink_on_dark": "#F4F6F8",
+      "accent_brass": "#D8B979",
+      "accent_gold_bright": "#F0D89C",
+      "accent_gold_deep": "#9B7E46",
+      "hp_fill": "#45D09E",
+      "hp_hi": "#84F0C8",
+      "hp_track": "#09131C",
+      "wind_resonance": "#55C4D4",
+      "wind_resonance_hi": "#9AE9F5",
+      "break_amber": "#F0744B",
+      "danger_crimson": "#E85555",
+      "delta_pos": "#45D09E",
+      "delta_neg": "#F06B6B",
+      "border_outer": "#55C4D4",
+      "border_inner": "#D8B979"
+    },
+    "alpha": {
+      "hud_panel": 0.82,
+      "dark_substrip": 0.76,
+      "menu_backdrop_wash": 0.76,
+      "disabled_slot": 0.45
+    },
+    "metrics": {
+      "border_outer_px": 1,
+      "border_inner_px": 1,
+      "corner_radius_lg": 10,
+      "corner_radius_md": 6,
+      "corner_radius_sm": 4,
+      "padding_panel": 14,
+      "gap_card": 8,
+      "font_sizes": {
+        "title_lg": 28,
+        "header_md": 22,
+        "body": 16,
+        "caption": 13,
+        "num_lg": 24,
+        "num_md": 16,
+        "num_sm": 12
+      }
+    },
+    "layout_anchors": {
+      "explore_zone": {
+        "anchor": "top_left",
+        "x": 28,
+        "y": 24,
+        "w": 324,
+        "h": 74
+      },
+      "explore_minimap": {
+        "anchor": "top_right",
+        "cx": 1816,
+        "cy": 104,
+        "r": 74
+      },
+      "explore_party": {
+        "anchor": "bottom_left",
+        "x": 28,
+        "y": 934,
+        "w": 532,
+        "h": 114
+      },
+      "explore_quickbar": {
+        "anchor": "bottom_right",
+        "x": 1612,
+        "y": 948,
+        "w": 280,
+        "h": 100
+      },
+      "combat_enemy_top": {
+        "anchor": "top_center",
+        "x": 650,
+        "y": 22,
+        "w": 620,
+        "h": 92
+      },
+      "combat_concert_party": {
+        "anchor": "mid_left",
+        "x": 28,
+        "y": 318,
+        "w": 244,
+        "h": 356
+      },
+      "combat_arts_wheel": {
+        "anchor": "bottom_right",
+        "cx": 1768,
+        "cy": 936,
+        "w": 370,
+        "h": 280
+      },
+      "combat_quickbar": {
+        "anchor": "bottom_center_right",
+        "x": 1110,
+        "y": 976,
+        "w": 438,
+        "h": 72
+      },
+      "menu_frame": {
+        "anchor": "center",
+        "x": 48,
+        "y": 28,
+        "w": 1824,
+        "h": 1020
+      }
+    }
+  },
+  "design_B_bright": {
+    "id": "design_B_bright",
+    "name_zh": "晴空海风琉璃 · 明亮版",
+    "subtitle_zh": "日光珍珠晴空与地中海透亮碧海琉璃",
+    "style_summary_zh": "全屏菜单采用日光珍珠晴空磨砂亮底与海蓝鎏金细框；探索与战斗悬浮条采用清透碧海琉璃，通透明亮零沉闷",
+    "colors": {
+      "bg_primary": "#F1F7FC",
+      "bg_secondary": "#E4F0F8",
+      "bg_elevated": "#FFFFFF",
+      "bg_dark_panel": "#1B4161",
+      "bg_dark_glass": "#1B4161C7",
+      "ink_primary": "#142E46",
+      "ink_secondary": "#284B6B",
+      "ink_muted": "#496A85",
+      "ink_on_dark": "#F8FCFF",
+      "accent_sky": "#2785BD",
+      "accent_brass": "#D8992E",
+      "accent_gold_bright": "#EBC36B",
+      "accent_gold_deep": "#B37718",
+      "hp_fill": "#25A874",
+      "hp_hi": "#56D9A3",
+      "hp_track": "#13314B",
+      "wind_resonance": "#1FA6C9",
+      "wind_resonance_hi": "#66C4DC",
+      "break_amber": "#E8633E",
+      "danger_crimson": "#D94B43",
+      "delta_pos": "#1F9866",
+      "delta_neg": "#D94B43",
+      "border_outer": "#8AB6D6",
+      "border_inner": "#DFA33A",
+      "menu_bg_primary": "#F1F7FC",
+      "menu_bg_elevated": "#FFFFFF",
+      "menu_bg_secondary": "#E4F0F8",
+      "menu_border_azure": "#8AB6D6",
+      "menu_border_gold": "#DFA33A",
+      "menu_backdrop_wash": "#D8ECFA",
+      "hud_bg": "#1B4161",
+      "hud_bg_elevated": "#24537B",
+      "hud_rim_azure": "#66C4DC",
+      "hud_rim_gold": "#EBC36B",
+      "hud_text": "#F8FCFF",
+      "hud_text_muted": "#CDE6F5"
+    },
+    "alpha": {
+      "hud_panel": 0.78,
+      "menu_panel": 0.94,
+      "dark_substrip": 0.72,
+      "menu_backdrop_wash": 0.34,
+      "disabled_slot": 0.48
+    },
+    "metrics": {
+      "border_outer_px": 1,
+      "border_inner_px": 1,
+      "corner_radius_lg": 12,
+      "corner_radius_md": 8,
+      "corner_radius_sm": 5,
+      "padding_panel": 14,
+      "gap_card": 8,
+      "font_sizes": {
+        "title_lg": 28,
+        "header_md": 22,
+        "body": 16,
+        "caption": 13,
+        "num_lg": 24,
+        "num_md": 16,
+        "num_sm": 12
+      }
+    },
+    "layout_anchors": {
+      "explore_zone": {
+        "anchor": "top_left",
+        "x": 28,
+        "y": 24,
+        "w": 324,
+        "h": 74
+      },
+      "explore_minimap": {
+        "anchor": "top_right",
+        "cx": 1816,
+        "cy": 104,
+        "r": 74
+      },
+      "explore_party": {
+        "anchor": "bottom_left",
+        "x": 28,
+        "y": 934,
+        "w": 532,
+        "h": 114
+      },
+      "explore_quickbar": {
+        "anchor": "bottom_right",
+        "x": 1612,
+        "y": 948,
+        "w": 280,
+        "h": 100
+      },
+      "combat_enemy_top": {
+        "anchor": "top_center",
+        "x": 650,
+        "y": 22,
+        "w": 620,
+        "h": 92
+      },
+      "combat_concert_party": {
+        "anchor": "mid_left",
+        "x": 28,
+        "y": 318,
+        "w": 244,
+        "h": 356
+      },
+      "combat_arts_wheel": {
+        "anchor": "bottom_right",
+        "cx": 1768,
+        "cy": 936,
+        "w": 370,
+        "h": 280
+      },
+      "combat_quickbar": {
+        "anchor": "bottom_center_right",
+        "x": 1110,
+        "y": 976,
+        "w": 438,
+        "h": 72
+      },
+      "menu_frame": {
+        "anchor": "center",
+        "x": 48,
+        "y": 28,
+        "w": 1824,
+        "h": 1020
+      }
+    }
+  }
+}

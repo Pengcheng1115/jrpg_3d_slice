@@ -1,0 +1,93 @@
+{
+  "id": "int_grandfather_clock_vox",
+  "glb_file": "int_grandfather_clock_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    25,
+    65,
+    18
+  ],
+  "voxel_count": 14781,
+  "quad_count": 1269,
+  "used_palette_indices": [
+    0,
+    2,
+    12,
+    17,
+    24,
+    26,
+    27,
+    28,
+    36,
+    43,
+    47,
+    48,
+    50,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 5076,
+    "triangles": 2538,
+    "min": [
+      -0.5,
+      0.0,
+      -0.36
+    ],
+    "max": [
+      0.5,
+      2.6,
+      0.36
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.5,
+    0.0,
+    -0.36
+  ],
+  "aabb_max": [
+    0.5,
+    2.6,
+    0.36
+  ],
+  "size_m": [
+    1.0,
+    2.6,
+    0.72
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_grandfather_clock_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_grandfather_clock_vox.meta.json",
+  "display_name": "贵族官邸雕花落地大摆钟",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "grandfather_clock_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        1.3,
+        0.0
+      ],
+      "size": [
+        0.92,
+        2.6,
+        0.64
+      ],
+      "min": [
+        -0.46,
+        0.0,
+        -0.32
+      ],
+      "max": [
+        0.46,
+        2.6,
+        0.32
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.05
+}

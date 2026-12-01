@@ -1,0 +1,159 @@
+{
+  "id": "int_herb_drying_planter_vox",
+  "glb_file": "int_herb_drying_planter_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    55,
+    55,
+    23
+  ],
+  "voxel_count": 16983,
+  "quad_count": 4655,
+  "used_palette_indices": [
+    1,
+    2,
+    3,
+    12,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    50,
+    54,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 18620,
+    "triangles": 9310,
+    "min": [
+      -1.1,
+      0.0,
+      -0.46
+    ],
+    "max": [
+      1.1,
+      2.2,
+      0.46
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.1,
+    0.0,
+    -0.46
+  ],
+  "aabb_max": [
+    1.1,
+    2.2,
+    0.46
+  ],
+  "size_m": [
+    2.2,
+    2.2,
+    0.92
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_herb_drying_planter_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_herb_drying_planter_vox.meta.json",
+  "display_name": "药草铺温室花槽与悬挂干花拱架",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "planter_base_troughs",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.32,
+        0.0
+      ],
+      "size": [
+        1.88,
+        0.64,
+        0.84
+      ],
+      "min": [
+        -0.94,
+        0.0,
+        -0.42
+      ],
+      "max": [
+        0.94,
+        0.64,
+        0.42
+      ]
+    },
+    {
+      "name": "planter_left_post",
+      "role": "solid",
+      "center": [
+        -0.96,
+        1.1,
+        -0.02
+      ],
+      "size": [
+        0.2,
+        2.2,
+        0.32
+      ],
+      "min": [
+        -1.06,
+        0.0,
+        -0.18
+      ],
+      "max": [
+        -0.86,
+        2.2,
+        0.14
+      ]
+    },
+    {
+      "name": "planter_right_post",
+      "role": "solid",
+      "center": [
+        0.96,
+        1.1,
+        -0.02
+      ],
+      "size": [
+        0.2,
+        2.2,
+        0.32
+      ],
+      "min": [
+        0.86,
+        0.0,
+        -0.18
+      ],
+      "max": [
+        1.06,
+        2.2,
+        0.14
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.1186
+}

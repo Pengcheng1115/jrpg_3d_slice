@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/qa/round3_sec1_runner.gd" id="1_r3sec1"]
+
+[node name="Round3Sec1QA" type="Node3D"]
+script = ExtResource("1_r3sec1")

@@ -1,0 +1,79 @@
+{
+  "id": "r22_tav_guest_bed",
+  "glb_file": "r22_tav_guest_bed_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    38,
+    31,
+    51
+  ],
+  "voxel_count": 28225,
+  "quad_count": 3149,
+  "used_palette_indices": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    18,
+    20,
+    21,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    39
+  ],
+  "mesh_stats": {
+    "vertices": 12596,
+    "triangles": 6298,
+    "min": [
+      -0.76,
+      0.0,
+      -1.02
+    ],
+    "max": [
+      0.76,
+      1.24,
+      1.02
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.76,
+    0.0,
+    -1.02
+  ],
+  "aabb_max": [
+    0.76,
+    1.24,
+    1.02
+  ],
+  "size_m": [
+    1.52,
+    1.24,
+    2.04
+  ],
+  "group": "tavern",
+  "zh_name": "温馨橡木旅馆床铺",
+  "source_glb": "scratch/round22_colab_raw/delit/hy3d_r22_tav_guest_bed_delit.glb",
+  "yaw_fix_deg": 0.0,
+  "fill_bottom": false,
+  "target_size_m": [
+    1.52,
+    1.24,
+    2.04
+  ],
+  "exposed_voxels": 6562
+}

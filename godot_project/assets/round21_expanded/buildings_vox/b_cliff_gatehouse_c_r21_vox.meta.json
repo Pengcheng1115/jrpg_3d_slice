@@ -1,0 +1,85 @@
+{
+  "id": "b_cliff_gatehouse_c",
+  "glb_file": "b_cliff_gatehouse_c_r21_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    290,
+    240,
+    170
+  ],
+  "voxel_count": 3418159,
+  "quad_count": 69137,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    4,
+    9,
+    10,
+    11,
+    13,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35,
+    40,
+    48
+  ],
+  "mesh_stats": {
+    "vertices": 276548,
+    "triangles": 138274,
+    "min": [
+      -5.8,
+      0.0,
+      -3.4
+    ],
+    "max": [
+      5.8,
+      9.6,
+      3.4
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -5.8,
+    0.0,
+    -3.4
+  ],
+  "aabb_max": [
+    5.8,
+    9.6,
+    3.4
+  ],
+  "size_m": [
+    11.6,
+    9.6,
+    6.8
+  ],
+  "zh_name": "七孔桥石拱城门楼",
+  "tier": "+12m",
+  "source_glb": "scratch/round20_stage3_colab_raw/delit/b_cliff_gatehouse_c_delit.glb",
+  "r20_size_m": [
+    5.68,
+    5.8,
+    4.08
+  ],
+  "target_size_m": [
+    11.6,
+    9.6,
+    6.8
+  ],
+  "exposed_voxels": 230189
+}

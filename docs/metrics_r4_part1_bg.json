@@ -1,0 +1,48 @@
+{
+  "method": "Nano Banana (3-input multi-reference: clay + lineart + target style sheet) + Lanczos 1920x1080 upscale",
+  "sdxl_controlnet_fallback_used": false,
+  "cameras": {
+    "cam_01": {
+      "src": "C:/Users/82362/.gemini/antigravity/brain/886a613e-829e-4d16-87f9-71f0a4cb5834/cam_01_morningwind_plaza_painted_v2_1795004840028.jpg",
+      "start_utc": "2026-11-18T12:24:02Z",
+      "end_utc": "2026-11-18T12:29:05Z",
+      "duration_s": 303,
+      "attempts": 3,
+      "line_recall_3px": 0.9744,
+      "occluder_recall_3px": 0.9671,
+      "native_resolution": "1376x768",
+      "final_resolution": "1920x1080",
+      "godot_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/backgrounds/ff9_plaza/cam_01_bg.png",
+      "deliverable_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/deliverables/round4_part1/backgrounds/cam_01_bg.png",
+      "bytes": 3631833
+    },
+    "cam_02": {
+      "src": "C:/Users/82362/.gemini/antigravity/brain/886a613e-829e-4d16-87f9-71f0a4cb5834/cam_02_repainted_morningwind_plaza_1795004769003.jpg",
+      "start_utc": "2026-11-18T12:24:07Z",
+      "end_utc": "2026-11-18T12:26:28Z",
+      "duration_s": 141,
+      "attempts": 1,
+      "line_recall_3px": 0.9527,
+      "occluder_recall_3px": 0.9509,
+      "native_resolution": "1376x768",
+      "final_resolution": "1920x1080",
+      "godot_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/backgrounds/ff9_plaza/cam_02_bg.png",
+      "deliverable_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/deliverables/round4_part1/backgrounds/cam_02_bg.png",
+      "bytes": 3632294
+    },
+    "cam_03": {
+      "src": "C:/Users/82362/.gemini/antigravity/brain/886a613e-829e-4d16-87f9-71f0a4cb5834/cam_03_morningwind_north_gate_1795004750485.jpg",
+      "start_utc": "2026-11-18T12:24:11Z",
+      "end_utc": "2026-11-18T12:26:20Z",
+      "duration_s": 129,
+      "attempts": 1,
+      "line_recall_3px": 0.9823,
+      "occluder_recall_3px": 0.9491,
+      "native_resolution": "1376x768",
+      "final_resolution": "1920x1080",
+      "godot_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/backgrounds/ff9_plaza/cam_03_bg.png",
+      "deliverable_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/deliverables/round4_part1/backgrounds/cam_03_bg.png",
+      "bytes": 3856213
+    }
+  }
+}

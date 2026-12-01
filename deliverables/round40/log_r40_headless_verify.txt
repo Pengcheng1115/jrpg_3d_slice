@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[R40 HEADLESS] r40_scripts_and_scene_compile = PASS
+[R40 HEADLESS] r40_materials_npc_and_ch1_sheets = PASS
+[R40 HEADLESS] pillar1_npc_128px_proportions = PASS
+[R40 HEADLESS] pillar2_dialogue_ime_zero_lag = PASS
+[R40 HEADLESS] pillar4_ooc_auto_recovery_and_revive = PASS
+[R40 HEADLESS] pillar5_rpg_ch1_quests_seal_waystones_save = PASS
+[R40 HEADLESS] pillar3_ui_typography_and_square_icons = PASS
+[R40 HEADLESS] pillar5_world_gather50_monsters36_combat_bounds = PASS
+[R40 HEADLESS SUMMARY] 8/8 all_pass=true -> E:/Antigravity_Projects/jrpg_3d_slice/godot_project/deliverables/round40/r40_headless_report.json

@@ -1,0 +1,91 @@
+{
+  "id": "b_house_04",
+  "glb_file": "b_house_04_r22_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    185,
+    175,
+    155
+  ],
+  "voxel_count": 2212392,
+  "quad_count": 35750,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    16,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    40,
+    48,
+    54
+  ],
+  "mesh_stats": {
+    "vertices": 143000,
+    "triangles": 71500,
+    "min": [
+      -3.7,
+      0.0,
+      -3.1
+    ],
+    "max": [
+      3.7,
+      7.0,
+      3.1
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -3.7,
+    0.0,
+    -3.1
+  ],
+  "aabb_max": [
+    3.7,
+    7.0,
+    3.1
+  ],
+  "size_m": [
+    7.4,
+    7.0,
+    6.2
+  ],
+  "source_r21": "b_house_04_r21_vox.glb",
+  "r22_stair_report": {
+    "stair_min_headroom_m": 9.9,
+    "balcony_min_headroom_m": {
+      "right": 9.9,
+      "front": 1.8,
+      "left": 9.9,
+      "back": 1.8
+    },
+    "stair_clear_width_m": 0.88,
+    "wall_y_slice_m": [
+      0.48,
+      1.52
+    ]
+  }
+}

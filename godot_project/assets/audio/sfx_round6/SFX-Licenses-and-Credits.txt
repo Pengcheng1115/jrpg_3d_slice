@@ -1,0 +1,39 @@
+Windbell Hamlet (晨风镇物语) Round 6 — SFX Assets & Licenses
+================================================================
+
+[cursor_move] sfx_cursor_move.ogg — Kenney Interface Sounds by Kenney (www.kenney.nl) (CC0-1.0) | https://kenney.nl/assets/interface-sounds
+[confirm] sfx_confirm.ogg — Kenney Interface Sounds by Kenney (www.kenney.nl) (CC0-1.0) | https://kenney.nl/assets/interface-sounds
+[cancel] sfx_cancel.ogg — Kenney Interface Sounds by Kenney (www.kenney.nl) (CC0-1.0) | https://kenney.nl/assets/interface-sounds
+[invalid] sfx_invalid.ogg — Kenney Interface Sounds by Kenney (www.kenney.nl) (CC0-1.0) | https://kenney.nl/assets/interface-sounds
+[skill_scroll] sfx_skill_scroll.ogg — Kenney Interface Sounds by Kenney (www.kenney.nl) (CC0-1.0) | https://kenney.nl/assets/interface-sounds
+[limit_burst] sfx_limit_burst.ogg — 80 CC0 RPG SFX by rubberduck (OpenGameArt) (CC0-1.0) | https://opengameart.org/content/80-cc0-rpg-sfx
+[menu_open] sfx_menu_open.ogg — Kenney RPG Audio by Kenney (CC0-1.0) | https://kenney.nl/assets/rpg-audio
+[battle_transition] sfx_battle_transition.ogg — 80 CC0 RPG SFX by rubberduck (CC0-1.0) | https://opengameart.org/content/80-cc0-rpg-sfx
+[turn_ready] sfx_turn_ready.ogg — Kenney Interface Sounds by Kenney (CC0-1.0) | https://kenney.nl/assets/interface-sounds
+[swing_sword_1] sfx_swing_sword_1.wav — RPG Sound Pack by artisticdude (CC0-1.0) | https://opengameart.org/content/rpg-sound-pack
+[swing_sword_2] sfx_swing_sword_2.wav — RPG Sound Pack by artisticdude (CC0-1.0) | https://opengameart.org/content/rpg-sound-pack
+[swing_heavy] sfx_swing_heavy.wav — RPG Sound Pack by artisticdude (CC0-1.0) | https://opengameart.org/content/rpg-sound-pack
+[swing_staff] sfx_swing_staff.ogg — 100 CC0 SFX #2 by rubberduck (CC0-1.0) | https://opengameart.org/content/100-cc0-sfx-2
+[hit_slash] sfx_hit_slash.ogg — 80 CC0 RPG SFX by rubberduck (CC0-1.0) | https://opengameart.org/content/80-cc0-rpg-sfx
+[hit_heavy] sfx_hit_heavy.ogg — Kenney Impact Sounds by Kenney (CC0-1.0) | https://kenney.nl/assets/impact-sounds
+[hit_enemy] sfx_hit_enemy.ogg — Kenney Impact Sounds by Kenney (CC0-1.0) | https://kenney.nl/assets/impact-sounds
+[hit_crit] sfx_hit_crit.ogg — 80 CC0 RPG SFX by rubberduck (CC0-1.0) | https://opengameart.org/content/80-cc0-rpg-sfx
+[miss_whoosh] sfx_miss_whoosh.ogg — Kenney RPG Audio by Kenney (CC0-1.0) | https://kenney.nl/assets/rpg-audio
+[defend_guard] sfx_defend_guard.wav — RPG Sound Pack by artisticdude (CC0-1.0) | https://opengameart.org/content/rpg-sound-pack
+[block_clink] sfx_block_clink.ogg — 80 CC0 RPG SFX by rubberduck (CC0-1.0) | https://opengameart.org/content/80-cc0-rpg-sfx
+[item_use] sfx_item_use.wav — RPG Sound Pack by artisticdude (CC0-1.0) | https://opengameart.org/content/rpg-sound-pack
+[monster_slime_atk] sfx_monster_slime_atk.ogg — 80 CC0 RPG SFX by rubberduck (CC0-1.0) | https://opengameart.org/content/80-cc0-rpg-sfx
+[monster_die] sfx_monster_die.ogg — 80 CC0 RPG SFX by rubberduck (CC0-1.0) | https://opengameart.org/content/80-cc0-rpg-sfx
+[level_up] sfx_level_up.ogg — Kenney Music Jingles by Kenney (CC0-1.0) | https://kenney.nl/assets/music-jingles
+[cast_charge] sfx_cast_charge.wav — RPG Sound Pack by artisticdude (CC0-1.0) | https://opengameart.org/content/rpg-sound-pack
+[magic_wind] sfx_magic_wind.wav — Magic SFX Sample by ViRiX (David McKee) (CC-BY-3.0) | https://opengameart.org/content/magic-sfx-sample
+[magic_fire] sfx_magic_fire.wav — Magic SFX Sample by ViRiX (David McKee) (CC-BY-3.0) | https://opengameart.org/content/magic-sfx-sample
+[magic_ice] sfx_magic_ice.wav — Magic SFX Sample by ViRiX (David McKee) (CC-BY-3.0) | https://opengameart.org/content/magic-sfx-sample
+[magic_lightning] sfx_magic_lightning.wav — Thunder by Jerimee (CC-BY-3.0) | https://opengameart.org/content/thunder
+[magic_light] sfx_magic_light.wav — Fantasy Sound Effects Library by Little Robot Sound Factory (www.littlerobotsoundfactory.com) (CC-BY-3.0) | https://opengameart.org/content/fantasy-sound-effects-library
+[heal_chime] sfx_heal_chime.wav — Replenish Life Force Sound by qubodup (CC-BY-3.0) | https://opengameart.org/content/replenish-life-force-sound
+[footstep_stone_1] sfx_footstep_stone_1.ogg — Kenney Impact Sounds by Kenney (CC0-1.0) | https://kenney.nl/assets/impact-sounds
+[footstep_stone_2] sfx_footstep_stone_2.ogg — Kenney Impact Sounds by Kenney (CC0-1.0) | https://kenney.nl/assets/impact-sounds
+[footstep_wood] sfx_footstep_wood.ogg — Kenney Impact Sounds by Kenney (CC0-1.0) | https://kenney.nl/assets/impact-sounds
+[door_open] sfx_door_open.ogg — Kenney RPG Audio by Kenney (CC0-1.0) | https://kenney.nl/assets/rpg-audio
+[dialogue_pop] sfx_dialogue_pop.ogg — Kenney Interface Sounds by Kenney (CC0-1.0) | https://kenney.nl/assets/interface-sounds

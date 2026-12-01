@@ -1,0 +1,93 @@
+{
+  "id": "int_grain_sacks_crates_vox",
+  "glb_file": "int_grain_sacks_crates_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    45,
+    31,
+    35
+  ],
+  "voxel_count": 16830,
+  "quad_count": 4158,
+  "used_palette_indices": [
+    2,
+    3,
+    18,
+    20,
+    21,
+    26,
+    27,
+    28,
+    29,
+    31,
+    34,
+    35,
+    36,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 16632,
+    "triangles": 8316,
+    "min": [
+      -0.9,
+      0.0,
+      -0.66
+    ],
+    "max": [
+      0.86,
+      1.24,
+      0.66
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.9,
+    0.0,
+    -0.66
+  ],
+  "aabb_max": [
+    0.86,
+    1.24,
+    0.66
+  ],
+  "size_m": [
+    1.76,
+    1.24,
+    1.32
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_grain_sacks_crates_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_grain_sacks_crates_vox.meta.json",
+  "display_name": "麻布麦袋铁箍木桶与补给货箱堆",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "grain_sacks_crates_body",
+      "role": "solid",
+      "center": [
+        -0.02,
+        0.62,
+        0.0
+      ],
+      "size": [
+        1.76,
+        1.24,
+        1.32
+      ],
+      "min": [
+        -0.9,
+        0.0,
+        -0.66
+      ],
+      "max": [
+        0.86,
+        1.24,
+        0.66
+      ]
+    }
+  ],
+  "max_srgb": 227,
+  "build_time_s": 0.0816
+}

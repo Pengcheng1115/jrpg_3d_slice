@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-11-18T22:53:03Z",
+  "project": "晨风镇物语 (Windbell Hamlet) — Round 5 Part 1 UI Typography",
+  "install_dir_godot": "res://assets/fonts/round5_ui/",
+  "install_dir_abs": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/fonts/round5_ui",
+  "specimen_image": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/scratch/round5_ui/font_specimen.png",
+  "overall_status": "PASS",
+  "zero_missing_hanzi_and_digits": true,
+  "fonts": [
+    {
+      "id": "primary_cjk",
+      "role": "主中文字体（对话气泡、角色/技能/道具名称、战斗指令、地名横幅、结算文本）",
+      "family_name": "LXGW WenKai GB (霞鹜文楷 GB)",
+      "version": "1.530",
+      "release_date": "2026-10-17",
+      "author": "LXGW (落霞孤鹜) / based on Klee One by Fontworks Inc.",
+      "license_spdx": "OFL-1.1",
+      "license_name": "SIL Open Font License, Version 1.1",
+      "commercial_use_allowed": true,
+      "commercial_use_statement": "允许免费用于个人及商业游戏项目，支持随游戏打包、嵌入、分发及随软件一并销售；不可单独出售字体文件本身，随包需保留版权声明与 SIL OFL-1.1 许可文本，修改衍生版不得使用保留字体名称（霞鹜/霞鶩/落霞孤鹜/落霞孤鶩/LXGW）。",
+      "official_source_urls": {
+        "repository": "https://github.com/lxgw/LxgwWenkaiGB",
+        "release_page": "https://github.com/lxgw/LxgwWenkaiGB/releases/tag/v1.530",
+        "license_url": "https://raw.githubusercontent.com/lxgw/LxgwWenkaiGB/v1.530/OFL.txt"
+      },
+      "license_file": {
+        "filename": "LXGWWenKaiGB-OFL.txt",
+        "path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/fonts/round5_ui/LXGWWenKaiGB-OFL.txt",
+        "bytes": 5173,
+        "sha256": "a8aa32c38a3402ba4e40fb6d39c913300dd4a0336290dce5c14e3a2f9308d092"
+      },
+      "files": [
+        {
+          "weight": "Regular",
+          "weight_class": 400,
+          "filename": "LXGWWenKaiGB-Regular.ttf",
+          "godot_res_path": "res://assets/fonts/round5_ui/LXGWWenKaiGB-Regular.ttf",
+          "bytes": 26170696,
+          "sha256": "5561d48097d92e5ab99fe7b1459d381bbcdff533bfc479207b089c6860c3990e",
+          "download_url": "https://github.com/lxgw/LxgwWenkaiGB/releases/download/v1.530/LXGWWenKaiGB-Regular.ttf",
+          "num_glyphs": 47278,
+          "cmap_codepoints": 46926,
+          "ttf_version_string": "Version 1.530; October 18, 2026",
+          "integrity_verified": true
+        },
+        {
+          "weight": "Medium",
+          "weight_class": 500,
+          "filename": "LXGWWenKaiGB-Medium.ttf",
+          "godot_res_path": "res://assets/fonts/round5_ui/LXGWWenKaiGB-Medium.ttf",
+          "bytes": 26162776,
+          "sha256": "6d30174e433f33c582f6dc2e221aea0d53ca70f2f6ee12929bb60577bb24cc73",
+          "download_url": "https://github.com/lxgw/LxgwWenkaiGB/releases/download/v1.530/LXGWWenKaiGB-Medium.ttf",
+          "num_glyphs": 47278,
+          "cmap_codepoints": 46926,
+          "ttf_version_string": "Version 1.530; October 18, 2026",
+          "integrity_verified": true
+        }
+      ],
+      "coverage_audit": {
+        "domain_corpus_all_ui_names_skills_items_statuses_8_lines": {
+          "total": 332,
+          "covered": 332,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "gameplay_scripts_cjk": {
+          "total": 333,
+          "covered": 333,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "all_project_scripts_cjk": {
+          "total": 450,
+          "covered": 450,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "gb2312_level1_3755": {
+          "total": 3755,
+          "covered": 3755,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "gb2312_all_6763": {
+          "total": 6763,
+          "covered": 6763,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "unicode_cjk_unified_ideographs": {
+          "covered": 20992,
+          "total": 20992,
+          "coverage_pct": 100.0
+        },
+        "unicode_cjk_extension_a": {
+          "covered": 6592,
+          "total": 6592,
+          "coverage_pct": 100.0
+        },
+        "gameplay_non_ascii_punctuation_and_symbols": {
+          "total": 19,
+          "covered": 16,
+          "missing_count": 3,
+          "empty_outline_count": 0,
+          "coverage_pct": 84.21,
+          "missing": [
+            {
+              "char": "⚔",
+              "codepoint": "U+2694"
+            },
+            {
+              "char": "✦",
+              "codepoint": "U+2726"
+            },
+            {
+              "char": "🛡",
+              "codepoint": "U+1F6E1"
+            }
+          ]
+        },
+        "medium_weight_parity_verified": true
+      },
+      "godot_part2_notes": [
+        "正文对话、说明描述使用 LXGWWenKaiGB-Regular.ttf；角色名、按钮标签、技能横幅与标题使用 LXGWWenKaiGB-Medium.ttf。",
+        "实测发现旧版占位 battle_controller.gd 中的 3 个 Unicode 图标符号（⚔ U+2694、✦ U+2726、🛡 U+1F6E1）不在霞鹜文楷字库内；第五轮 Part 2 实装将用独立手绘指令图标（攻击/技能/道具/防御/极限）替代，避免任何缺字或系统回退。",
+        "常用中文标点及 ★、✚、·、—、…、【】、（）、，。！？：均 100% 覆盖且轮廓完整。"
+      ]
+    },
+    {
+      "id": "numeric_battle",
+      "role": "独立数字与战斗数值字体（HP/MP 数值、等级 LV、极限槽百分比、描边弹跳伤害数字、CRIT/MISS 浮字）",
+      "family_name": "Bitter",
+      "version": "3.021",
+      "author": "Sol Matas (Huerta Tipográfica)",
+      "selection_rationale": "在 Cinzel / Alegreya / Bitter 三款 SIL OFL-1.1 候选字体的 fontTools 实测对比中：Alegreya 默认数字为高低起伏的旧式体（oldstyle figures, y=-100..599）；Cinzel 为全大写高反差细笔画且缺失 OpenType tnum 等宽数字表；Bitter 为暖调手绘感粗衬线体（slab serif），默认即为齐平大写等高数字（lining figures, y=0..720），笔画厚实低反差极适合粗描边弹跳伤害数字，且 Bold 与 ExtraBold 均内建完整 OpenType tnum 等宽数字（0-9 统一 630/1000 UPM，数值跳动零水平抖动）。",
+      "license_spdx": "OFL-1.1",
+      "license_name": "SIL Open Font License, Version 1.1",
+      "commercial_use_allowed": true,
+      "commercial_use_statement": "允许免费用于个人及商业游戏项目，支持随游戏打包、嵌入、分发及随软件一并销售；不可单独出售字体文件本身，随包需保留版权声明与 SIL OFL-1.1 许可文本，修改衍生版不得使用保留字体名称（Bitter Pro）。",
+      "official_source_urls": {
+        "upstream_repository": "https://github.com/solmatas/BitterPro",
+        "google_fonts_catalog": "https://fonts.google.com/specimen/Bitter",
+        "google_fonts_github": "https://github.com/google/fonts/tree/main/ofl/bitter",
+        "license_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bitter/OFL.txt"
+      },
+      "license_file": {
+        "filename": "Bitter-OFL.txt",
+        "path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/fonts/round5_ui/Bitter-OFL.txt",
+        "bytes": 4424,
+        "sha256": "152a1e283e23b42c4940da4c72f2f5bebaa17969cb77c76d7af05903846006f1"
+      },
+      "files": [
+        {
+          "weight": "Bold",
+          "weight_class": 700,
+          "filename": "Bitter-Bold.ttf",
+          "godot_res_path": "res://assets/fonts/round5_ui/Bitter-Bold.ttf",
+          "bytes": 150600,
+          "sha256": "266d6ec27877c5c2b5840d1ab5edd0fc1eeb686c6d820b320e7b35e0f62b3e65",
+          "download_url": "https://fonts.gstatic.com/s/bitter/v42/raxhHiqOu8IVPmnRc6SY1KXhnF_Y8RHYCL8.ttf",
+          "num_glyphs": 1162,
+          "cmap_codepoints": 977,
+          "ttf_version_string": "Version 3.021",
+          "integrity_verified": true
+        },
+        {
+          "weight": "ExtraBold",
+          "weight_class": 800,
+          "filename": "Bitter-ExtraBold.ttf",
+          "godot_res_path": "res://assets/fonts/round5_ui/Bitter-ExtraBold.ttf",
+          "bytes": 158592,
+          "sha256": "b6b59895da133a6c19084fecef67cecb8f731a4b557b32d27180f1c0079b230e",
+          "download_url": "https://fonts.gstatic.com/s/bitter/v42/raxhHiqOu8IVPmnRc6SY1KXhnF_Y8XbYCL8.ttf",
+          "num_glyphs": 1190,
+          "cmap_codepoints": 977,
+          "ttf_version_string": "Version 3.021",
+          "integrity_verified": true
+        }
+      ],
+      "coverage_audit": {
+        "required_battle_numeric_and_tags": {
+          "total": 27,
+          "covered": 27,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "extended_ui_latin_and_punctuation": {
+          "total": 80,
+          "covered": 80,
+          "missing_count": 0,
+          "empty_outline_count": 0,
+          "coverage_pct": 100.0,
+          "missing": []
+        },
+        "extrabold_parity_verified": true,
+        "bold_digit_metrics": {
+          "units_per_em": 1000,
+          "weight_class": 700,
+          "default_lining_figures": true,
+          "digit_y_bounds": {
+            "0": [
+              -12,
+              716
+            ],
+            "1": [
+              0,
+              708
+            ],
+            "2": [
+              0,
+              716
+            ],
+            "3": [
+              -12,
+              716
+            ],
+            "4": [
+              0,
+              717
+            ],
+            "5": [
+              -11,
+              704
+            ],
+            "6": [
+              -12,
+              716
+            ],
+            "7": [
+              0,
+              704
+            ],
+            "8": [
+              -12,
+              716
+            ],
+            "9": [
+              -12,
+              716
+            ]
+          },
+          "has_opentype_tnum": true,
+          "tnum_digit_advance_widths": {
+            "0": 630,
+            "1": 630,
+            "2": 630,
+            "3": 630,
+            "4": 630,
+            "5": 630,
+            "6": 630,
+            "7": 630,
+            "8": 630,
+            "9": 630
+          },
+          "tnum_width_spread": 0
+        },
+        "extrabold_digit_metrics": {
+          "units_per_em": 1000,
+          "weight_class": 800,
+          "default_lining_figures": true,
+          "digit_y_bounds": {
+            "0": [
+              -13,
+              720
+            ],
+            "1": [
+              0,
+              711
+            ],
+            "2": [
+              0,
+              720
+            ],
+            "3": [
+              -13,
+              720
+            ],
+            "4": [
+              0,
+              721
+            ],
+            "5": [
+              -12,
+              707
+            ],
+            "6": [
+              -13,
+              720
+            ],
+            "7": [
+              0,
+              707
+            ],
+            "8": [
+              -13,
+              720
+            ],
+            "9": [
+              -13,
+              720
+            ]
+          },
+          "has_opentype_tnum": true,
+          "tnum_digit_advance_widths": {
+            "0": 630,
+            "1": 630,
+            "2": 630,
+            "3": 630,
+            "4": 630,
+            "5": 630,
+            "6": 630,
+            "7": 630,
+            "8": 630,
+            "9": 630
+          },
+          "tnum_width_spread": 0
+        }
+      },
+      "godot_part2_notes": [
+        "HP/MP 状态栏数字、LV 与极限百分比建议使用 Bitter-Bold.ttf 配合 FontVariation（opentype_features = {\"tnum\": 1}），实现 630/1000 UPM 严格等宽、扣血动画零左右晃动。",
+        "弹跳伤害数字、CRIT!、MISS、治疗绿字与必杀数值使用 Bitter-ExtraBold.ttf，配合 4-6px 深暖棕描边 (#26160D) 与微阴影，在亮色草原背景下保持高对比度。"
+      ]
+    }
+  ],
+  "recommended_font_sizes": {
+    "1080p_baseline": {
+      "caption_hint": 16,
+      "dialogue_body": 20,
+      "hud_hp_mp_num": 20,
+      "button_and_name": 24,
+      "skill_banner": 32,
+      "damage_normal": 44,
+      "damage_crit_limit": 60
+    },
+    "1440p_scaled_1_333x": {
+      "caption_hint": 21,
+      "dialogue_body": 27,
+      "hud_hp_mp_num": 27,
+      "button_and_name": 32,
+      "skill_banner": 43,
+      "damage_normal": 58,
+      "damage_crit_limit": 80
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "pine_tree_vox",
+  "glb_file": "pine_tree_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    60,
+    110,
+    60
+  ],
+  "voxel_count": 54886,
+  "quad_count": 17947,
+  "used_palette_indices": [
+    27,
+    28,
+    37,
+    38,
+    39,
+    40
+  ],
+  "mesh_stats": {
+    "vertices": 71788,
+    "triangles": 35894,
+    "min": [
+      -1.2,
+      0.0,
+      -1.2
+    ],
+    "max": [
+      1.2,
+      4.4,
+      1.2
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.2,
+    0.0,
+    -1.2
+  ],
+  "aabb_max": [
+    1.2,
+    4.4,
+    1.2
+  ],
+  "size_m": [
+    2.4,
+    4.4,
+    2.4
+  ],
+  "category": "props",
+  "display_name": "草原苍松",
+  "glb_path": "res://assets/voxel_r11/props/pine_tree_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "pine_trunk",
+      "role": "trunk",
+      "center": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "size": [
+        0.48,
+        2.0,
+        0.48
+      ],
+      "min": [
+        -0.24,
+        0.0,
+        -0.24
+      ],
+      "max": [
+        0.24,
+        2.0,
+        0.24
+      ]
+    }
+  ]
+}

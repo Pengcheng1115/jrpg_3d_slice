@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "font_source": {
+    "family": "Ma Shan Zheng v2.003",
+    "license_spdx": "OFL-1.1",
+    "file": "res://assets/fonts/round5_ui/MaShanZheng-Regular.ttf"
+  },
+  "stroke_order_source": {
+    "dataset": "hanzi-writer-data@2.0.1 (derived from Make Me a Hanzi / Arphic PL)",
+    "official_url": "https://github.com/chanind/hanzi-writer-data",
+    "license_name": "Arphic Public License (ARPHICPL.TXT)",
+    "license_file": "res://assets/fonts/round5_ui/HanziWriterData-ARPHICPL.txt"
+  },
+  "shader_path": "res://shaders/ui_brush_stroke_reveal.gdshader",
+  "channel_layout": {
+    "R": "reveal_time in [0.02, 0.98] mapped to 0..255 (strict char -> stroke -> tip order; 12% adjacent char overlap)",
+    "G": "normalized interior distance to glyph edge 0..255 (for calligraphic bevel / gold relief)",
+    "B": "normalized character index 0..255",
+    "A": "4x supersampled MaShanZheng-Regular anti-aliased alpha mask"
+  },
+  "skills": {
+    "烈风斩": {
+      "id": "skill_liefengzhan",
+      "skill_name": "烈风斩",
+      "element": "wind",
+      "is_limit": false,
+      "filename": "skill_liefengzhan.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_liefengzhan.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_liefengzhan.png",
+      "width": 1024,
+      "height": 280,
+      "char_count": 3,
+      "stroke_counts": [
+        10,
+        4,
+        8
+      ],
+      "total_strokes": 22,
+      "bytes": 49648,
+      "sha256": "249c1e2986c9f90424f72cb244baecbe0719d9e3ffce2e279ef340a1ceeb9238"
+    },
+    "星辉愈疗": {
+      "id": "skill_xinghuiyuliao",
+      "skill_name": "星辉愈疗",
+      "element": "light",
+      "is_limit": false,
+      "filename": "skill_xinghuiyuliao.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_xinghuiyuliao.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_xinghuiyuliao.png",
+      "width": 1024,
+      "height": 280,
+      "char_count": 4,
+      "stroke_counts": [
+        9,
+        12,
+        13,
+        7
+      ],
+      "total_strokes": 41,
+      "bytes": 60156,
+      "sha256": "85892218f5df6b3994317c087e88f9f45b3d46f2fc14632f10735b4c06dc92fa"
+    },
+    "铁卫震击": {
+      "id": "skill_tieweizhenji",
+      "skill_name": "铁卫震击",
+      "element": "earth",
+      "is_limit": false,
+      "filename": "skill_tieweizhenji.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_tieweizhenji.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_tieweizhenji.png",
+      "width": 1024,
+      "height": 280,
+      "char_count": 4,
+      "stroke_counts": [
+        10,
+        3,
+        15,
+        5
+      ],
+      "total_strokes": 33,
+      "bytes": 57712,
+      "sha256": "07c4d15307f61f4e68f962ca323deaa6d926573fdd9c54e35083b9c1dcfdf160"
+    },
+    "晨风合击": {
+      "id": "skill_chenfengheji",
+      "skill_name": "晨风合击",
+      "element": "limit",
+      "is_limit": true,
+      "filename": "skill_chenfengheji.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_chenfengheji.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_chenfengheji.png",
+      "width": 1440,
+      "height": 380,
+      "char_count": 4,
+      "stroke_counts": [
+        11,
+        4,
+        6,
+        5
+      ],
+      "total_strokes": 26,
+      "bytes": 92441,
+      "sha256": "a8fddefb3fe34a4eef4d5f60b9d40562b47327c5bcbcf1097fda9df07e0f0314"
+    },
+    "火焰斩": {
+      "id": "skill_huoyanzhan",
+      "skill_name": "火焰斩",
+      "element": "fire",
+      "is_limit": false,
+      "filename": "skill_huoyanzhan.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_huoyanzhan.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_huoyanzhan.png",
+      "width": 1024,
+      "height": 280,
+      "char_count": 3,
+      "stroke_counts": [
+        4,
+        12,
+        8
+      ],
+      "total_strokes": 24,
+      "bytes": 50273,
+      "sha256": "5be0ea6f2331525484149ebb6d729ada50a5d90973f40b41af734c12d4ef8b55"
+    },
+    "寒冰箭": {
+      "id": "skill_hanbingjian",
+      "skill_name": "寒冰箭",
+      "element": "ice",
+      "is_limit": false,
+      "filename": "skill_hanbingjian.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_hanbingjian.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_hanbingjian.png",
+      "width": 1024,
+      "height": 280,
+      "char_count": 3,
+      "stroke_counts": [
+        12,
+        6,
+        15
+      ],
+      "total_strokes": 33,
+      "bytes": 52772,
+      "sha256": "2d300f90b73b107abced7bf19f7db3c4b79e1ec431193ab633ef7df7f8a42276"
+    },
+    "雷霆闪": {
+      "id": "skill_leitingshan",
+      "skill_name": "雷霆闪",
+      "element": "lightning",
+      "is_limit": false,
+      "filename": "skill_leitingshan.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_leitingshan.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_leitingshan.png",
+      "width": 1024,
+      "height": 280,
+      "char_count": 3,
+      "stroke_counts": [
+        13,
+        14,
+        5
+      ],
+      "total_strokes": 32,
+      "bytes": 53714,
+      "sha256": "75cc546b9e3c8f812281b9101ec3d0ed3465de4af49a3fabb81cd1bfcda4cc1a"
+    },
+    "圣光破": {
+      "id": "skill_shengguangpo",
+      "skill_name": "圣光破",
+      "element": "light",
+      "is_limit": false,
+      "filename": "skill_shengguangpo.png",
+      "godot_res_path": "res://assets/ui_round5/skill_banners/calligraphy/skill_shengguangpo.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/skill_banners/calligraphy/skill_shengguangpo.png",
+      "width": 1024,
+      "height": 280,
+      "char_count": 3,
+      "stroke_counts": [
+        5,
+        6,
+        10
+      ],
+      "total_strokes": 21,
+      "bytes": 52386,
+      "sha256": "d633141e67106600b18a457d0b5c81cbab1d7e458c8dbe3999f6494487965e52"
+    }
+  }
+}

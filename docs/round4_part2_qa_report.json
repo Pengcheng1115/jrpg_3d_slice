@@ -1,0 +1,501 @@
+{
+  "module": "verifier-r4-p2",
+  "round": "Round 4 Part 2 (Full Town 7-Camera + Grassland Battle v3 AI Upgrade)",
+  "verified_at": "2026-11-19T03:39:45+08:00",
+  "overall_status": "PASS",
+  "project_root": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice",
+  "godot_executable": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe",
+  "godot_version": "4.7.2.stable.official.ed1daf0bf",
+  "gpu_device": "NVIDIA GeForce RTX 3060 Laptop GPU (Vulkan 1.4.341 Forward+)",
+  "guardrails_check": {
+    "source_code_unmodified_by_verifier": true,
+    "dialogue_unmodified_by_verifier": true,
+    "用户要求清单.md_untouched": true,
+    "项目状态.md_untouched": true,
+    "only_report_written": "docs/round4_part2_qa_report.json"
+  },
+  "section1_godot_live_runs_1080p": {
+    "status": "PASS",
+    "benchmark": {
+      "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --path C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project -- --benchmark",
+      "exit_code": 0,
+      "error_count": 0,
+      "resolution": "1920x1080",
+      "town": {
+        "min_fps": 264.8,
+        "avg_fps": 383.3,
+        "max_fps": 529.7,
+        "draw_calls": 326,
+        "tris": 282823,
+        "frames": 1917,
+        "duration_s": 5.0,
+        "min_fps_ge_60": true,
+        "avg_fps_ge_60": true
+      },
+      "battle": {
+        "min_fps": 186.7,
+        "avg_fps": 222.9,
+        "max_fps": 265.7,
+        "draw_calls": 337,
+        "tris": 1119886,
+        "frames": 1115,
+        "duration_s": 5.0,
+        "min_fps_ge_60": true,
+        "avg_fps_ge_60": true
+      },
+      "raw_benchmark_json": {
+        "battle": {
+          "avg_fps": 222.9,
+          "draw_calls": 337,
+          "duration_s": 5.0,
+          "frames": 1115,
+          "max_fps": 265.7,
+          "min_fps": 186.7,
+          "primitives": 1119886
+        },
+        "resolution": "1920x1080",
+        "town": {
+          "avg_fps": 383.3,
+          "draw_calls": 326,
+          "duration_s": 5.0,
+          "frames": 1917,
+          "max_fps": 529.7,
+          "min_fps": 264.8,
+          "primitives": 282823
+        }
+      }
+    },
+    "auto_demo": {
+      "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --path C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project -- --auto-demo",
+      "exit_code": 0,
+      "error_count": 0,
+      "duration_s": 35.47,
+      "verified_steps": [
+        "Loaded all 7 2560x1440 pre-rendered backgrounds (cam_01..cam_07)",
+        "Mounted v3_morris_ai.glb (world_h=1.717) & v3_mia_ai.glb (world_h=1.665)",
+        "Step 2: Walked to Mayor Morris (2.4, 0, 1.4) + dialogue",
+        "Step 3: Ran East to Cam 02 Bakery Girl Mia (7.8, 0, 5.6) + dialogue",
+        "Step 4: Climbed central 4 steps into Cam 03 North Stone Gate -> Battle",
+        "Step 5: 3v3 Grassland Battle (Aren Attack -> Lina 星辉愈疗 -> Baron 治疗草药 -> Limit Break 晨风合击)",
+        "Step 6: Battle Victory -> Returned to Morningwind Hamlet north gate -> COMPLETE in 35.47s"
+      ]
+    },
+    "verify_edge": {
+      "command": "E:/Godot/4.7.2/Godot_v4.7.2-stable_win64_console.exe --path C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project -- --verify-edge",
+      "exit_code": 0,
+      "error_count": 0,
+      "verified_logs": {
+        "ether_mp_restore": "[VERIFY-EDGE] Ether MP restored -> 45/45",
+        "defend": "[VERIFY-EDGE] Defend executed on 莉娜 -> defending=true mp_delta=0",
+        "defeat": "[VERIFY-EDGE] Defeat modal active -> battle_over=true",
+        "return_to_town": "[VERIFY-EDGE] Returned to town pos=(0.0, 0.6, -12.2) yaw=3.14159274101257"
+      }
+    }
+  },
+  "section2_town_camera_audit": {
+    "status": "PASS",
+    "command": "python tools/audit_town_cameras.py",
+    "exit_code": 0,
+    "overall_status": "PASS",
+    "camera_count": 7,
+    "alerts": [],
+    "clearance_threshold_m": 0.85,
+    "angle_threshold_deg": 22.0,
+    "cameras": [
+      {
+        "id": "cam_01_plaza_main",
+        "check_a_passed": true,
+        "min_route_clearance_m": 1.1,
+        "navigable_pinch_traps": 0,
+        "check_b_passed": true,
+        "angle_err_deg": 12.69,
+        "x_sign_match": true
+      },
+      {
+        "id": "cam_02_bakery_east",
+        "check_a_passed": true,
+        "min_route_clearance_m": 1.1,
+        "navigable_pinch_traps": 0,
+        "check_b_passed": true,
+        "angle_err_deg": 21.12,
+        "x_sign_match": true
+      },
+      {
+        "id": "cam_03_north_gate",
+        "check_a_passed": true,
+        "min_route_clearance_m": 2.4,
+        "navigable_pinch_traps": 0,
+        "check_b_passed": true,
+        "angle_err_deg": 3.67,
+        "x_sign_match": true
+      },
+      {
+        "id": "cam_04_south_avenue",
+        "check_a_passed": true,
+        "min_route_clearance_m": 1.8788,
+        "navigable_pinch_traps": 0,
+        "check_b_passed": true,
+        "angle_err_deg": 16.33,
+        "x_sign_match": true
+      },
+      {
+        "id": "cam_05_inn_courtyard_sw",
+        "check_a_passed": true,
+        "min_route_clearance_m": 1.1,
+        "navigable_pinch_traps": 0,
+        "check_b_passed": true,
+        "angle_err_deg": 20.73,
+        "x_sign_match": true
+      },
+      {
+        "id": "cam_06_blacksmith_alley_nw",
+        "check_a_passed": true,
+        "min_route_clearance_m": 1.1,
+        "navigable_pinch_traps": 0,
+        "check_b_passed": true,
+        "angle_err_deg": 7.21,
+        "x_sign_match": true
+      },
+      {
+        "id": "cam_07_windmill_terrace_ne",
+        "check_a_passed": true,
+        "min_route_clearance_m": 1.1,
+        "navigable_pinch_traps": 0,
+        "check_b_passed": true,
+        "angle_err_deg": 21.12,
+        "x_sign_match": true
+      }
+    ]
+  },
+  "section3_realesrgan_backgrounds_and_imports": {
+    "status": "PASS",
+    "all_2560x1440_png": true,
+    "all_import_compress_mode_0": true,
+    "files": [
+      {
+        "path": "godot_project/assets/backgrounds/ff9_plaza/cam_01_bg.png",
+        "width": 2560,
+        "height": 1440,
+        "format": "PNG",
+        "mode": "RGB",
+        "bytes": 4584319,
+        "import_exists": true,
+        "compress_mode": 0
+      },
+      {
+        "path": "godot_project/assets/backgrounds/ff9_plaza/cam_02_bg.png",
+        "width": 2560,
+        "height": 1440,
+        "format": "PNG",
+        "mode": "RGB",
+        "bytes": 4222164,
+        "import_exists": true,
+        "compress_mode": 0
+      },
+      {
+        "path": "godot_project/assets/backgrounds/ff9_plaza/cam_03_bg.png",
+        "width": 2560,
+        "height": 1440,
+        "format": "PNG",
+        "mode": "RGB",
+        "bytes": 3935725,
+        "import_exists": true,
+        "compress_mode": 0
+      },
+      {
+        "path": "godot_project/assets/backgrounds/ff9_plaza/cam_04_bg.png",
+        "width": 2560,
+        "height": 1440,
+        "format": "PNG",
+        "mode": "RGB",
+        "bytes": 4475113,
+        "import_exists": true,
+        "compress_mode": 0
+      },
+      {
+        "path": "godot_project/assets/backgrounds/ff9_plaza/cam_05_bg.png",
+        "width": 2560,
+        "height": 1440,
+        "format": "PNG",
+        "mode": "RGB",
+        "bytes": 4367456,
+        "import_exists": true,
+        "compress_mode": 0
+      },
+      {
+        "path": "godot_project/assets/backgrounds/ff9_plaza/cam_06_bg.png",
+        "width": 2560,
+        "height": 1440,
+        "format": "PNG",
+        "mode": "RGB",
+        "bytes": 3478057,
+        "import_exists": true,
+        "compress_mode": 0
+      },
+      {
+        "path": "godot_project/assets/backgrounds/ff9_plaza/cam_07_bg.png",
+        "width": 2560,
+        "height": 1440,
+        "format": "PNG",
+        "mode": "RGB",
+        "bytes": 3629001,
+        "import_exists": true,
+        "compress_mode": 0
+      },
+      {
+        "path": "godot_project/assets/backgrounds/battle/grassland_panorama_bg.png",
+        "width": 2560,
+        "height": 1440,
+        "format": "PNG",
+        "mode": "RGB",
+        "bytes": 2781788,
+        "import_exists": true,
+        "compress_mode": 0
+      }
+    ]
+  },
+  "section4_ai_models_rule3_zero_legacy_and_rules": {
+    "status": "PASS",
+    "visual_recognition_audit": {
+      "source": "docs/visual_recognition_audit.json",
+      "all_9_passed": true,
+      "completed_6_all_passed": true,
+      "pending_3_status_all_empty": true,
+      "models_verified_on_disk": {
+        "aren": {
+          "glb": "godot_project/assets/chars_v3/v3_aren_ai.glb",
+          "exists": true,
+          "bytes": 5330420,
+          "version_tag": "v3_final_rigged",
+          "stale_vs_concept": false,
+          "recognizable_at_a_glance": true
+        },
+        "lina": {
+          "glb": "godot_project/assets/chars_v3/v3_lina_ai.glb",
+          "exists": true,
+          "bytes": 4872944,
+          "version_tag": "v3_final_rigged",
+          "stale_vs_concept": false,
+          "recognizable_at_a_glance": true
+        },
+        "baron": {
+          "glb": "godot_project/assets/chars_v3/v3_baron_ai.glb",
+          "exists": true,
+          "bytes": 5365272,
+          "version_tag": "v3_final_rigged",
+          "stale_vs_concept": false,
+          "recognizable_at_a_glance": true
+        },
+        "morris": {
+          "glb": "godot_project/assets/chars_v3/v3_morris_ai.glb",
+          "exists": true,
+          "bytes": 4712912,
+          "version_tag": "v3_final_rigged",
+          "stale_vs_concept": false,
+          "recognizable_at_a_glance": true
+        },
+        "mia": {
+          "glb": "godot_project/assets/chars_v3/v3_mia_ai.glb",
+          "exists": true,
+          "bytes": 4917644,
+          "version_tag": "v3_final_rigged",
+          "stale_vs_concept": false,
+          "recognizable_at_a_glance": true
+        },
+        "wolf": {
+          "glb": "godot_project/assets/monsters_v3/v3_wolf_ai.glb",
+          "exists": true,
+          "bytes": 5496980,
+          "version_tag": "v3_final_rigged",
+          "stale_vs_concept": false,
+          "recognizable_at_a_glance": true
+        },
+        "skeleton_warrior": {
+          "glb": "godot_project/assets/monsters_v3/v3_skeleton_warrior_ai.glb",
+          "exists": true,
+          "bytes": 5965924,
+          "version_tag": "v3_final_rigged",
+          "stale_vs_concept": false,
+          "recognizable_at_a_glance": true
+        },
+        "skeleton_mage": {
+          "glb": "godot_project/assets/monsters_v3/v3_skeleton_mage_ai.glb",
+          "exists": true,
+          "bytes": 5384200,
+          "version_tag": "v3_final_rigged",
+          "stale_vs_concept": false,
+          "recognizable_at_a_glance": true
+        },
+        "slime": {
+          "glb": "godot_project/assets/monsters_v3/v3_slime_ai.glb",
+          "exists": true,
+          "bytes": 2972096,
+          "version_tag": "v3_final_rigged",
+          "stale_vs_concept": false,
+          "recognizable_at_a_glance": true
+        }
+      }
+    },
+    "script_legacy_model_audit": {
+      "scanned_dirs": [
+        "godot_project/scripts/town/*.gd",
+        "godot_project/scripts/battle/*.gd"
+      ],
+      "patterns_checked": [
+        "chars_v2",
+        "monsters_v2",
+        "v2_",
+        "ai_v2",
+        "quat_"
+      ],
+      "town_and_battle_hits": 0,
+      "active_town_models": {
+        "player": "res://assets/chars_v3/v3_aren_ai.glb (town_player.gd)",
+        "morris": "res://assets/chars_v3/v3_morris_ai.glb (ff9_plaza_controller.gd)",
+        "mia": "res://assets/chars_v3/v3_mia_ai.glb (ff9_plaza_controller.gd)"
+      },
+      "active_battle_models": {
+        "allies": [
+          "res://assets/chars_v3/v3_baron_ai.glb",
+          "res://assets/chars_v3/v3_aren_ai.glb",
+          "res://assets/chars_v3/v3_lina_ai.glb"
+        ],
+        "enemies": [
+          "res://assets/monsters_v3/v3_slime_ai.glb",
+          "res://assets/monsters_v3/v3_skeleton_mage_ai.glb",
+          "res://assets/monsters_v3/v3_skeleton_warrior_ai.glb"
+        ],
+        "candidate_wolf": "res://assets/monsters_v3/v3_wolf_ai.glb"
+      },
+      "battle_kaykit_cleanup_note": "battle_visual_upgrader.gd hides blocky KayKit trees, Rock_1_A, Rock_3_A, and Bush_3_A in battle scene; zero KayKit characters or monsters in town or battle."
+    },
+    "portraits_audit": {
+      "dir": "godot_project/assets/portraits",
+      "expected_count": 20,
+      "actual_count": 20,
+      "all_512x512_png": true,
+      "files": [
+        "aren_0.png", "aren_1.png", "aren_2.png", "aren_3.png",
+        "baron_0.png", "baron_1.png", "baron_2.png", "baron_3.png",
+        "lina_0.png", "lina_1.png", "lina_2.png", "lina_3.png",
+        "mia_0.png", "mia_1.png", "mia_2.png", "mia_3.png",
+        "morris_0.png", "morris_1.png", "morris_2.png", "morris_3.png"
+      ]
+    },
+    "dialogue_and_battle_rules": {
+      "morris_expressions": [1, 0, 2, 1],
+      "mia_expressions": [1, 0, 2, 3],
+      "morris_lines_count": 4,
+      "mia_lines_count": 4,
+      "verbatim_8_lines_intact": true,
+      "morris_lines": [
+        "欢迎回到晨风镇，艾伦！最近北门外聚集了不少魔物，镇里的商队都暂时停下来了。",
+        "你看广场周围——西南边是老酒馆，东北石阶高台上的镇长官邸与风车磨坊今天也在迎风运转呢。",
+        "你的同伴莉娜和巴隆已经在北门外先一步侦察了，出发前可以去东南角的面包杂货铺找米娅问问补给。",
+        "沿着中央喷泉往北直走穿过石城门就能迎战魔物，祝你们凯旋！"
+      ],
+      "mia_lines": [
+        "早安，艾伦！刚出炉的蜂蜜面包香气飘满整条街呢，你准备出北门巡逻吗？",
+        "我往你的行囊里放好了 4 份治疗草药和 3 瓶魔力以太，战斗中按【道具】就能立刻使用哦。",
+        "还有个小诀窍：战斗中全队共享一条【极限槽】，攻击和受伤都会攒满它，100% 时能发动金色合击必杀！",
+        "巴隆会用重盾守住前排，莉娜的星辉愈疗能同时治疗全队，快去北门外和他们汇合吧！"
+      ],
+      "battle_party_on_right_rule": {
+        "intact": true,
+        "allies_right_side_plus_x": {
+          "baron": [3.3, 0.0, -1.6],
+          "aren": [3.8, 0.0, 0.1],
+          "lina": [4.3, 0.0, 1.8],
+          "unit_yaw_deg": 90.0
+        },
+        "enemies_left_side_minus_x": {
+          "ai_slime": [-2.45, 0.0, -1.85],
+          "skeleton_mage": [-4.85, 0.0, -0.15],
+          "skeleton_warrior": [-3.35, 0.0, 1.45],
+          "unit_yaw_deg": -90.0
+        }
+      }
+    },
+    "visual_read_file_review": {
+      "inspected_images": [
+        {
+          "path": "deliverables/round4_part2/r4_p2_battle_ingame.png",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 1654525,
+          "visual_verdict": "PASS — 3v3 battle renders clearly with Skeleton Mage/Warrior & Slime on left, Baron/Aren/Lina on right, wildflower grass sea, mossy rocks, rolling hills & windmill vista, and readable JRPG HUD."
+        },
+        {
+          "path": "deliverables/round4_part2/r4_p2_all_9_lineup.png",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 1617251,
+          "visual_verdict": "PASS — All 9 final v3 AI models (Aren 1.74m, Lina 1.69m, Baron 1.81m, Morris 1.72m, Mia 1.67m, Slime 0.90m, Wolf 1.02m, Skeleton Warrior 1.76m, Skeleton Mage 1.79m) cleanly aligned with unified lighting and 0 KayKit models."
+        },
+        {
+          "path": "deliverables/round4_part2/r4_p2_concept_vs_3d_visual_audit.png",
+          "width": 1536,
+          "height": 2710,
+          "bytes": 1946226,
+          "visual_verdict": "PASS — 9/9 side-by-side 2D concept vs 3D renders match at a glance, wolf 4 legs separated, slime symmetrical upright droplet with straight top leaf."
+        },
+        {
+          "path": "deliverables/round4_part2/r4_p2_cam01.png",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 2687301,
+          "visual_verdict": "PASS — Morningwind Plaza cam_01 pre-rendered painterly background seamless with real-time fountain water, Aren & Morris v3 models, and consistent directional shadows."
+        },
+        {
+          "path": "deliverables/round4_part2/r4_p2_dialogue_bubble_morris.png",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 2593398,
+          "visual_verdict": "PASS — FF9 overhead speech bubble with Morris smiling portrait (1/4) and fixed cam_01."
+        },
+        {
+          "path": "deliverables/round4_part2/r4_p2_dialogue_bubble_mia.png",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 2458656,
+          "visual_verdict": "PASS — FF9 overhead speech bubble with Mia smiling portrait (1/4) and fixed cam_02."
+        },
+        {
+          "path": "deliverables/round4_part2/r4_p2_clearance_lighting_audit.png",
+          "width": 2340,
+          "height": 3276,
+          "bytes": 4457976,
+          "visual_verdict": "PASS — All 7 cameras show clear walkable corridors >= 1.10m and aligned lighting azimuths."
+        }
+      ]
+    }
+  },
+  "section5_gameplay_video_mp4_audit": {
+    "status": "PASS",
+    "path": "deliverables/round4_part2/r4_p2_full_gameplay_50s.mp4",
+    "measured_via": "Python PyAV (av)",
+    "exists": true,
+    "size_bytes": 50832429,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "frames": 1303,
+    "duration_s": 43.4333,
+    "stream_duration_s": 43.4333,
+    "checks": {
+      "codec_is_h264": true,
+      "pix_fmt_is_yuv420p": true,
+      "resolution_is_1920x1080": true,
+      "duration_between_40_and_60s": true
+    },
+    "decoded_frame_luma_spot_check": {
+      "0": {"mean_luma": 145.65, "std": 67.12},
+      "300": {"mean_luma": 143.83, "std": 67.53},
+      "650": {"mean_luma": 141.3, "std": 64.42},
+      "1000": {"mean_luma": 102.66, "std": 66.01},
+      "1300": {"mean_luma": 162.94, "std": 58.64}
+    }
+  }
+}

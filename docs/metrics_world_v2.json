@@ -1,0 +1,197 @@
+{
+  "round": "round2_phase2",
+  "owner": "world-v2",
+  "godot_version": "4.7.2.stable.official.ed1daf0bf",
+  "renderer": "Forward+",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "style_guide": {
+    "zh": "docs/风格指南.md",
+    "en": "docs/style_guide_v2.md",
+    "version": "v2.0",
+    "chibi_head_to_body_target": "~2.1",
+    "outline_color_hex": "#2A1E1B",
+    "outline_width_m": {
+      "character_and_monster": 0.006,
+      "building": 0.010,
+      "prop": 0.007,
+      "foliage": 0.005,
+      "terrain_and_grass": 0.0,
+      "view_ray_depth_bias_m": 0.014
+    },
+    "shadow_tint_hex": "#6E6278",
+    "shadow_min_brightness": 0.56
+  },
+  "terrain3d_compatibility": {
+    "plugin": "Terrain3D v1.1.0-stable",
+    "source_zip": "Terrain3D_v1.1.0-stable.zip",
+    "zip_size_bytes": 45665295,
+    "install_path": "godot_project/addons/terrain_3d/",
+    "compatible_with_godot_4_7_2": true,
+    "fallback_mesh_needed": false,
+    "load_errors": 0,
+    "load_warnings": 0,
+    "verified_features": {
+      "gdextension_class_exists": true,
+      "scripted_import_images_ms": 89,
+      "region_size": 256,
+      "vertex_spacing_m": 0.5,
+      "total_span_m": [256.0, 256.0],
+      "full_game_collision_build_ms": 20,
+      "character_body_3d_collision_test": {
+        "is_on_floor": true,
+        "observed_y": 0.6858,
+        "expected_y": 0.6817
+      },
+      "custom_shader_override": "godot_project/shaders/jrpg_terrain_4layer.gdshader",
+      "shader_layers": [
+        "0_grass_meadow",
+        "1_sunlit_dirt",
+        "2_cobblestone_or_gravel",
+        "3_wildflower_meadow"
+      ]
+    }
+  },
+  "multimesh_grass_sea": {
+    "shader": "godot_project/shaders/jrpg_grass_multimesh.gdshader",
+    "manager": "godot_project/scripts/visual/grass_field_manager.gd",
+    "blades_per_tuft": 6,
+    "triangles_per_tuft": 18,
+    "chunk_grid": "4x4",
+    "town_bounds_half_m": 42.0,
+    "battle_bounds_half_m": 34.0,
+    "grid_spacing_m": 0.40,
+    "fade_start_m": 26.0,
+    "fade_end_m": 36.0,
+    "trampling_crush_radius_m": 1.15,
+    "tracked_actor_slots": 12,
+    "root_terrain_sync": true
+  },
+  "post_processing_and_lighting": {
+    "helper": "godot_project/scripts/visual/scene_environment.gd",
+    "sun_pitch_deg": -46.0,
+    "sun_yaw_deg": 32.0,
+    "sun_energy": 1.08,
+    "ssao": {
+      "enabled": true,
+      "radius": 1.15,
+      "intensity": 1.35
+    },
+    "glow": {
+      "enabled": true,
+      "intensity": 0.26,
+      "bloom": 0.05,
+      "hdr_threshold": 1.12
+    },
+    "tone_mapper": "TONE_MAPPER_ACES",
+    "tonemap_exposure": 1.00,
+    "tonemap_white": 1.25,
+    "depth_fog": {
+      "enabled": true,
+      "color_hex": "#D6EEF9",
+      "town_begin_end_m": [68.0, 185.0],
+      "battle_begin_end_m": [32.0, 115.0]
+    },
+    "battle_camera_far_dof": {
+      "enabled": true,
+      "distance_m": 19.0,
+      "transition_m": 14.0,
+      "amount": 0.065
+    }
+  },
+  "cameras_and_framing": {
+    "town_follow_camera": {
+      "distance_m": 6.2,
+      "pitch_deg": -28.0,
+      "fov_deg": 40.0,
+      "yaw_locked_deg": 0.0,
+      "round1_distance_m": 13.5,
+      "round1_fov_deg": 46.0,
+      "round1_screen_height_fraction": 0.1527,
+      "round2_screen_height_fraction": 0.3864,
+      "screen_height_zoom_ratio_vs_round1": 2.53
+    },
+    "battle_camera": {
+      "pos": [0.0, 2.95, 9.6],
+      "look_at": [0.0, 0.85, 0.0],
+      "fov_deg": 42.0,
+      "unit_screen_height_fractions": {
+        "baron": 0.2146,
+        "aren": 0.2372,
+        "lina": 0.2601,
+        "ai_slime": 0.1023,
+        "skeleton_mage": 0.2548,
+        "skeleton_warrior": 0.2977,
+        "humanoid_average": 0.2529
+      }
+    }
+  },
+  "assets_integrated": {
+    "town_buildings": [
+      "kaykit_library/hexagon_buildings/building_tavern_red.glb",
+      "kaykit_library/hexagon_buildings/building_blacksmith_blue.glb",
+      "kaykit_library/hexagon_buildings/building_home_B_red.glb",
+      "kaykit_library/hexagon_buildings/building_market_yellow.glb",
+      "kaykit_library/tinytreats_props/homely_house.glb",
+      "kaykit_library/hexagon_buildings/building_windmill_red.glb"
+    ],
+    "town_characters": [
+      "assets/chars_v2/v2_aren.glb",
+      "assets/chars_v2/v2_npc_morris.glb",
+      "assets/chars_v2/v2_npc_mia.glb"
+    ],
+    "battle_allies": [
+      "assets/chars_v2/v2_baron.glb",
+      "assets/chars_v2/v2_aren.glb",
+      "assets/chars_v2/v2_lina.glb"
+    ],
+    "battle_enemies": [
+      "assets/monsters_v2/v2_skeleton_warrior.glb",
+      "assets/monsters_v2/v2_skeleton_mage.glb",
+      "assets/ai_v2/ai_slime_clean.glb"
+    ],
+    "independent_grassland_battle_verified": true
+  },
+  "verification_runs": {
+    "benchmark_1080p": {
+      "resolution": "1920x1080",
+      "town": {
+        "min_fps": 170.4,
+        "avg_fps": 319.8,
+        "max_fps": 795.5,
+        "draw_calls": 576,
+        "primitives": 527635,
+        "duration_s": 5.0,
+        "frames": 1600
+      },
+      "battle": {
+        "min_fps": 154.3,
+        "avg_fps": 227.5,
+        "max_fps": 295.3,
+        "draw_calls": 559,
+        "primitives": 647114,
+        "duration_s": 5.0,
+        "frames": 1138
+      },
+      "passes_60fps_target": true
+    },
+    "auto_demo": {
+      "exit_code": 0,
+      "duration_s": 46.19,
+      "errors": 0
+    },
+    "verify_edge": {
+      "exit_code": 0,
+      "errors": 0,
+      "ether_mp_restored": "45/45",
+      "defend_mp_delta": 0,
+      "defeat_modal_verified": true,
+      "returned_to_town_pos": [0.0, 0.0165, -27.0]
+    },
+    "capture_after_screenshots": [
+      "deliverables/round2_final/after_01_town_overview.png",
+      "deliverables/round2_final/after_02_grass_closeup.png",
+      "deliverables/round2_final/after_03_char_closeup.png",
+      "deliverables/round2_final/after_04_battle.png"
+    ]
+  }
+}

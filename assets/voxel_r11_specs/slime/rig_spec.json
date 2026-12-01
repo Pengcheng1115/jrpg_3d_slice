@@ -1,0 +1,112 @@
+{
+  "id": "slime",
+  "vox_file": "slime.vox",
+  "vox_info": {
+    "vox_path": "C:\\Users\\82362\\.gemini\\antigravity\\scratch\\jrpg_3d_slice\\assets\\voxel_r11_specs\\slime\\slime.vox",
+    "mv_dims": [
+      21,
+      21,
+      23
+    ],
+    "voxel_count": 3294
+  },
+  "grid_dims": [
+    21,
+    23,
+    21
+  ],
+  "connectivity": {
+    "Part_torso": {
+      "components": 1,
+      "sizes": [
+        3260
+      ]
+    },
+    "Part_head": {
+      "components": 1,
+      "sizes": [
+        34
+      ]
+    }
+  },
+  "modular_rig": {
+    "archetype": "slime",
+    "rig_type": "slime",
+    "voxel_size_m": 0.04,
+    "parts": {
+      "Part_torso": {
+        "parent": null,
+        "role": "torso",
+        "pivot_vox": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pivot_rel_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.42,
+            0.0,
+            -0.42
+          ],
+          [
+            0.42,
+            0.64,
+            0.42
+          ]
+        ],
+        "voxels": 3260,
+        "plug_voxels": 0
+      },
+      "Part_head": {
+        "parent": "Part_torso",
+        "role": "sprout",
+        "pivot_vox": [
+          0.0,
+          16.0,
+          0.0
+        ],
+        "pivot_rel_m": [
+          0.0,
+          0.64,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          0.0,
+          0.64,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.26,
+            -0.0375,
+            -0.06
+          ],
+          [
+            0.26,
+            0.28,
+            0.06
+          ]
+        ],
+        "voxels": 34,
+        "plug_voxels": 10
+      }
+    },
+    "ik_chains": {},
+    "stride": {
+      "step_length_m": 0.64,
+      "run_step_length_m": 0.8,
+      "step_height_m": 0.16,
+      "run_step_height_m": 0.24
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "r22_plaza_notice_board",
+  "glb_file": "r22_plaza_notice_board_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    48,
+    62,
+    24
+  ],
+  "voxel_count": 21241,
+  "quad_count": 2854,
+  "used_palette_indices": [
+    6,
+    9,
+    10,
+    11,
+    13,
+    18,
+    20,
+    23,
+    26,
+    27,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 11416,
+    "triangles": 5708,
+    "min": [
+      -0.96,
+      0.0,
+      -0.48
+    ],
+    "max": [
+      0.96,
+      2.48,
+      0.48
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.96,
+    0.0,
+    -0.48
+  ],
+  "aabb_max": [
+    0.96,
+    2.48,
+    0.48
+  ],
+  "size_m": [
+    1.92,
+    2.48,
+    0.96
+  ],
+  "group": "plaza",
+  "zh_name": "红瓦顶城镇告示牌亭",
+  "source_glb": "scratch/round22_colab_raw/delit/hy3d_r22_plaza_notice_board_delit.glb",
+  "yaw_fix_deg": 0.0,
+  "fill_bottom": false,
+  "target_size_m": [
+    1.92,
+    2.48,
+    0.96
+  ],
+  "exposed_voxels": 8329
+}

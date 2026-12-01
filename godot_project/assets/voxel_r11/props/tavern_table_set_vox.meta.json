@@ -1,0 +1,85 @@
+{
+  "id": "tavern_table_set_vox",
+  "glb_file": "tavern_table_set_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    45,
+    22,
+    35
+  ],
+  "voxel_count": 3601,
+  "quad_count": 869,
+  "used_palette_indices": [
+    17,
+    26,
+    27,
+    28,
+    35,
+    36,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 3476,
+    "triangles": 1738,
+    "min": [
+      -0.82,
+      0.0,
+      -0.62
+    ],
+    "max": [
+      0.82,
+      0.88,
+      0.62
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.82,
+    0.0,
+    -0.62
+  ],
+  "aabb_max": [
+    0.82,
+    0.88,
+    0.62
+  ],
+  "size_m": [
+    1.64,
+    0.88,
+    1.24
+  ],
+  "category": "props",
+  "glb_path": "res://assets/voxel_r11/props/tavern_table_set_vox.glb",
+  "meta_path": "res://assets/voxel_r11/props/tavern_table_set_vox.meta.json",
+  "display_name": "酒馆户外橡木桌椅组",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "tavern_table_set_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "size": [
+        1.64,
+        0.8,
+        1.24
+      ],
+      "min": [
+        -0.82,
+        0.0,
+        -0.62
+      ],
+      "max": [
+        0.82,
+        0.8,
+        0.62
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.0464
+}

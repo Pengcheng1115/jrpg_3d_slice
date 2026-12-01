@@ -1,0 +1,514 @@
+{
+  "id": "skeleton_warrior",
+  "glb_file": "voxel_skeleton_warrior.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    20,
+    42,
+    16
+  ],
+  "voxel_count": 2189,
+  "quad_count": 1436,
+  "used_palette_indices": [
+    0,
+    1,
+    24,
+    25,
+    27,
+    28,
+    36,
+    49,
+    50,
+    51
+  ],
+  "mesh_stats": {
+    "vertices": 5744,
+    "triangles": 2872,
+    "min": [
+      -0.38,
+      -0.0,
+      -0.22
+    ],
+    "max": [
+      0.42,
+      1.68,
+      0.42
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.38,
+    -0.0,
+    -0.22
+  ],
+  "aabb_max": [
+    0.42,
+    1.68,
+    0.42
+  ],
+  "size_m": [
+    0.8,
+    1.68,
+    0.64
+  ],
+  "rigged": true,
+  "modular_rig": {
+    "archetype": "skeleton_warrior",
+    "rig_type": "humanoid",
+    "voxel_size_m": 0.04,
+    "parts": {
+      "Part_torso": {
+        "parent": null,
+        "role": "torso",
+        "pivot_vox": [
+          0.0,
+          14.0,
+          0.0
+        ],
+        "pivot_rel_m": [
+          0.0,
+          0.56,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          0.0,
+          0.56,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.18,
+            -0.16,
+            -0.1
+          ],
+          [
+            0.18,
+            0.52,
+            0.1
+          ]
+        ],
+        "voxels": 337,
+        "plug_voxels": 0
+      },
+      "Part_head": {
+        "parent": "Part_torso",
+        "role": "head",
+        "pivot_vox": [
+          0.0,
+          26.0,
+          0.0
+        ],
+        "pivot_rel_m": [
+          0.0,
+          0.48,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          0.0,
+          1.04,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.22,
+            -0.0375,
+            -0.22
+          ],
+          [
+            0.22,
+            0.64,
+            0.22
+          ]
+        ],
+        "voxels": 1287,
+        "plug_voxels": 10
+      },
+      "Part_upper_arm_l": {
+        "parent": "Part_torso",
+        "role": "upper_arm_l",
+        "pivot_vox": [
+          6.5,
+          24.0,
+          0.0
+        ],
+        "pivot_rel_m": [
+          0.26,
+          0.4,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          0.26,
+          0.96,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.08,
+            -0.2375,
+            -0.1
+          ],
+          [
+            0.12,
+            0.12,
+            0.1
+          ]
+        ],
+        "voxels": 69,
+        "plug_voxels": 22
+      },
+      "Part_lower_arm_l": {
+        "parent": "Part_upper_arm_l",
+        "role": "lower_arm_l",
+        "pivot_vox": [
+          6.5,
+          18.5,
+          0.0
+        ],
+        "pivot_rel_m": [
+          0.0,
+          -0.22,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          0.26,
+          0.74,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.08,
+            -0.26,
+            -0.06
+          ],
+          [
+            0.04,
+            0.0575,
+            0.06
+          ]
+        ],
+        "voxels": 47,
+        "plug_voxels": 12
+      },
+      "Part_upper_arm_r": {
+        "parent": "Part_torso",
+        "role": "upper_arm_r",
+        "pivot_vox": [
+          -6.5,
+          24.0,
+          0.0
+        ],
+        "pivot_rel_m": [
+          -0.26,
+          0.4,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          -0.26,
+          0.96,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.12,
+            -0.2375,
+            -0.1
+          ],
+          [
+            0.08,
+            0.12,
+            0.1
+          ]
+        ],
+        "voxels": 69,
+        "plug_voxels": 22
+      },
+      "Part_lower_arm_r": {
+        "parent": "Part_upper_arm_r",
+        "role": "lower_arm_r",
+        "pivot_vox": [
+          -6.5,
+          18.5,
+          0.0
+        ],
+        "pivot_rel_m": [
+          0.0,
+          -0.22,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          -0.26,
+          0.74,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.04,
+            -0.26,
+            -0.06
+          ],
+          [
+            0.08,
+            0.0575,
+            0.06
+          ]
+        ],
+        "voxels": 47,
+        "plug_voxels": 12
+      },
+      "Part_upper_leg_l": {
+        "parent": "Part_torso",
+        "role": "upper_leg_l",
+        "pivot_vox": [
+          3.0,
+          14.0,
+          0.0
+        ],
+        "pivot_rel_m": [
+          0.12,
+          0.0,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          0.12,
+          0.56,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.06,
+            -0.3175,
+            -0.06
+          ],
+          [
+            0.0575,
+            0.0775,
+            0.06
+          ]
+        ],
+        "voxels": 32,
+        "plug_voxels": 26
+      },
+      "Part_lower_leg_l": {
+        "parent": "Part_upper_leg_l",
+        "role": "lower_leg_l",
+        "pivot_vox": [
+          3.0,
+          7.0,
+          0.0
+        ],
+        "pivot_rel_m": [
+          0.0,
+          -0.28,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          0.12,
+          0.28,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.06,
+            -0.28,
+            -0.06
+          ],
+          [
+            0.06,
+            0.0775,
+            0.1
+          ]
+        ],
+        "voxels": 46,
+        "plug_voxels": 19
+      },
+      "Part_upper_leg_r": {
+        "parent": "Part_torso",
+        "role": "upper_leg_r",
+        "pivot_vox": [
+          -3.0,
+          14.0,
+          0.0
+        ],
+        "pivot_rel_m": [
+          -0.12,
+          0.0,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          -0.12,
+          0.56,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.0575,
+            -0.3175,
+            -0.06
+          ],
+          [
+            0.06,
+            0.0775,
+            0.06
+          ]
+        ],
+        "voxels": 32,
+        "plug_voxels": 26
+      },
+      "Part_lower_leg_r": {
+        "parent": "Part_upper_leg_r",
+        "role": "lower_leg_r",
+        "pivot_vox": [
+          -3.0,
+          7.0,
+          0.0
+        ],
+        "pivot_rel_m": [
+          0.0,
+          -0.28,
+          0.0
+        ],
+        "rest_world_pivot_m": [
+          -0.12,
+          0.28,
+          0.0
+        ],
+        "aabb_local_m": [
+          [
+            -0.06,
+            -0.28,
+            -0.06
+          ],
+          [
+            0.06,
+            0.0775,
+            0.1
+          ]
+        ],
+        "voxels": 46,
+        "plug_voxels": 19
+      },
+      "Part_weapon_r": {
+        "parent": "Part_lower_arm_r",
+        "role": "weapon_r",
+        "pivot_vox": [
+          -7.0,
+          12.5,
+          1.0
+        ],
+        "pivot_rel_m": [
+          -0.02,
+          -0.24,
+          0.04
+        ],
+        "rest_world_pivot_m": [
+          -0.28,
+          0.5,
+          0.04
+        ],
+        "aabb_local_m": [
+          [
+            -0.1,
+            -0.02,
+            -0.06
+          ],
+          [
+            0.1,
+            0.34,
+            0.38
+          ]
+        ],
+        "voxels": 42,
+        "plug_voxels": 0
+      },
+      "Part_weapon_l": {
+        "parent": "Part_lower_arm_l",
+        "role": "weapon_l",
+        "pivot_vox": [
+          7.5,
+          13.5,
+          1.5
+        ],
+        "pivot_rel_m": [
+          0.04,
+          -0.2,
+          0.06
+        ],
+        "rest_world_pivot_m": [
+          0.3,
+          0.54,
+          0.06
+        ],
+        "aabb_local_m": [
+          [
+            0.0,
+            -0.18,
+            -0.16
+          ],
+          [
+            0.12,
+            0.18,
+            0.12
+          ]
+        ],
+        "voxels": 135,
+        "plug_voxels": 0
+      }
+    },
+    "ik_chains": {
+      "leg_l": {
+        "upper": "Part_upper_leg_l",
+        "lower": "Part_lower_leg_l",
+        "upper_len_m": 0.28,
+        "lower_len_m": 0.28,
+        "tip_local_m": [
+          0.0,
+          -0.28,
+          0.0
+        ]
+      },
+      "leg_r": {
+        "upper": "Part_upper_leg_r",
+        "lower": "Part_lower_leg_r",
+        "upper_len_m": 0.28,
+        "lower_len_m": 0.28,
+        "tip_local_m": [
+          0.0,
+          -0.28,
+          0.0
+        ]
+      },
+      "arm_l": {
+        "upper": "Part_upper_arm_l",
+        "lower": "Part_lower_arm_l",
+        "upper_len_m": 0.22,
+        "lower_len_m": 0.24,
+        "tip_local_m": [
+          0.0,
+          -0.24,
+          0.0
+        ]
+      },
+      "arm_r": {
+        "upper": "Part_upper_arm_r",
+        "lower": "Part_lower_arm_r",
+        "upper_len_m": 0.22,
+        "lower_len_m": 0.24,
+        "tip_local_m": [
+          0.0,
+          -0.24,
+          0.0
+        ]
+      }
+    },
+    "stride": {
+      "step_length_m": 0.56,
+      "run_step_length_m": 0.72,
+      "step_height_m": 0.13,
+      "run_step_height_m": 0.21,
+      "stance_half_width_m": 0.12,
+      "rest_hip_y_m": 0.56
+    }
+  },
+  "category": "monsters",
+  "build_pipeline": "modular_voxel_r19"
+}

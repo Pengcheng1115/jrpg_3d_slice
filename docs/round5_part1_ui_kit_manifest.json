@@ -1,0 +1,933 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-11-18T23:13:22Z",
+  "project": "晨风镇物语 (Windbell Hamlet) — Round 5 Part 1 UI Kit",
+  "theme": "方案 A · 晨风羊皮手账 (Warm Parchment & Carved Wood + Brass)",
+  "kit_dir_godot": "res://assets/ui_round5/kit/",
+  "kit_dir_abs": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit",
+  "asset_count": 20,
+  "qa_summary": {
+    "total_magenta_fringe_px": 0,
+    "total_magenta_fringe_deep_px": 0,
+    "zero_magenta_fringe_all_20": true,
+    "all_3_turn_slot_holes_transparent": true,
+    "all_9slice_corners_1to1_exact": true,
+    "potion_red_liquid_integrity": {
+      "liquid_alpha_min": 255,
+      "liquid_mean_rgb": [
+        153.6,
+        14.6,
+        42.5
+      ],
+      "liquid_preserved_100pct": true
+    },
+    "overall_status": "PASS"
+  },
+  "nine_slice_verification": {
+    "window_frame_9slice": {
+      "wide_dialogue_620x160": {
+        "target_size": [
+          620,
+          160
+        ],
+        "corner_max_abs_diff": {
+          "top_left": 0,
+          "top_right": 0,
+          "bottom_left": 0,
+          "bottom_right": 0
+        },
+        "corners_1to1_exact": true
+      },
+      "tall_command_240x320": {
+        "target_size": [
+          240,
+          320
+        ],
+        "corner_max_abs_diff": {
+          "top_left": 0,
+          "top_right": 0,
+          "bottom_left": 0,
+          "bottom_right": 0
+        },
+        "corners_1to1_exact": true
+      },
+      "square_victory_340x240": {
+        "target_size": [
+          340,
+          240
+        ],
+        "corner_max_abs_diff": {
+          "top_left": 0,
+          "top_right": 0,
+          "bottom_left": 0,
+          "bottom_right": 0
+        },
+        "corners_1to1_exact": true
+      }
+    },
+    "btn_normal_9slice": {
+      "target_size": [
+        280,
+        64
+      ],
+      "corner_max_abs_diff": {
+        "top_left": 0,
+        "top_right": 0,
+        "bottom_left": 0,
+        "bottom_right": 0
+      },
+      "corners_1to1_exact": true
+    },
+    "btn_selected_9slice": {
+      "target_size": [
+        280,
+        64
+      ],
+      "corner_max_abs_diff": {
+        "top_left": 0,
+        "top_right": 0,
+        "bottom_left": 0,
+        "bottom_right": 0
+      },
+      "corners_1to1_exact": true
+    },
+    "btn_disabled_9slice": {
+      "target_size": [
+        280,
+        64
+      ],
+      "corner_max_abs_diff": {
+        "top_left": 0,
+        "top_right": 0,
+        "bottom_left": 0,
+        "bottom_right": 0
+      },
+      "corners_1to1_exact": true
+    },
+    "bar_track_9slice": {
+      "target_size": [
+        260,
+        32
+      ],
+      "corner_max_abs_diff": {
+        "top_left": 0,
+        "top_right": 0,
+        "bottom_left": 0,
+        "bottom_right": 0
+      },
+      "corners_1to1_exact": true
+    },
+    "bar_limit_track_9slice": {
+      "target_size": [
+        420,
+        68
+      ],
+      "corner_max_abs_diff": {
+        "top_left": 0,
+        "top_right": 0,
+        "bottom_left": 0,
+        "bottom_right": 0
+      },
+      "corners_1to1_exact": true
+    }
+  },
+  "assets": {
+    "window_frame_9slice": {
+      "id": "window_frame_9slice",
+      "filename": "window_frame_9slice.png",
+      "godot_res_path": "res://assets/ui_round5/kit/window_frame_9slice.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/window_frame_9slice.png",
+      "category": "frame_9slice",
+      "label_zh": "羊皮木框九宫格窗口",
+      "source_sheet": "sheet1",
+      "raw_bbox": [
+        28,
+        36,
+        678,
+        738
+      ],
+      "raw_tight_size": [
+        656,
+        707
+      ],
+      "size": [
+        256,
+        276
+      ],
+      "bytes": 104874,
+      "nine_slice": {
+        "left": 56,
+        "top": 60,
+        "right": 56,
+        "bottom": 60
+      },
+      "qa": {
+        "width": 256,
+        "height": 276,
+        "opaque_px": 65067,
+        "semi_alpha_px": 3425,
+        "transparent_px": 2164,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 0
+      }
+    },
+    "btn_normal_9slice": {
+      "id": "btn_normal_9slice",
+      "filename": "btn_normal_9slice.png",
+      "godot_res_path": "res://assets/ui_round5/kit/btn_normal_9slice.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/btn_normal_9slice.png",
+      "category": "button_9slice",
+      "label_zh": "指令按钮·常态",
+      "source_sheet": "sheet1",
+      "raw_bbox": [
+        716,
+        32,
+        1348,
+        236
+      ],
+      "raw_tight_size": [
+        638,
+        211
+      ],
+      "size": [
+        196,
+        64
+      ],
+      "bytes": 16889,
+      "nine_slice": {
+        "left": 18,
+        "top": 15,
+        "right": 18,
+        "bottom": 15
+      },
+      "qa": {
+        "width": 196,
+        "height": 64,
+        "opaque_px": 11008,
+        "semi_alpha_px": 1483,
+        "transparent_px": 53,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 0
+      }
+    },
+    "btn_selected_9slice": {
+      "id": "btn_selected_9slice",
+      "filename": "btn_selected_9slice.png",
+      "godot_res_path": "res://assets/ui_round5/kit/btn_selected_9slice.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/btn_selected_9slice.png",
+      "category": "button_9slice",
+      "label_zh": "指令按钮·选中态",
+      "source_sheet": "sheet1",
+      "raw_bbox": [
+        716,
+        286,
+        1348,
+        482
+      ],
+      "raw_tight_size": [
+        638,
+        202
+      ],
+      "size": [
+        196,
+        64
+      ],
+      "bytes": 17936,
+      "nine_slice": {
+        "left": 18,
+        "top": 15,
+        "right": 18,
+        "bottom": 15
+      },
+      "qa": {
+        "width": 196,
+        "height": 64,
+        "opaque_px": 11010,
+        "semi_alpha_px": 1489,
+        "transparent_px": 45,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": -28
+      }
+    },
+    "btn_disabled_9slice": {
+      "id": "btn_disabled_9slice",
+      "filename": "btn_disabled_9slice.png",
+      "godot_res_path": "res://assets/ui_round5/kit/btn_disabled_9slice.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/btn_disabled_9slice.png",
+      "category": "button_9slice",
+      "label_zh": "指令按钮·禁用态",
+      "source_sheet": "sheet1",
+      "raw_bbox": [
+        716,
+        520,
+        1348,
+        726
+      ],
+      "raw_tight_size": [
+        638,
+        210
+      ],
+      "size": [
+        196,
+        64
+      ],
+      "bytes": 17793,
+      "nine_slice": {
+        "left": 18,
+        "top": 15,
+        "right": 18,
+        "bottom": 15
+      },
+      "qa": {
+        "width": 196,
+        "height": 64,
+        "opaque_px": 11412,
+        "semi_alpha_px": 1095,
+        "transparent_px": 37,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 0
+      }
+    },
+    "cursor_menu_right": {
+      "id": "cursor_menu_right",
+      "filename": "cursor_menu_right.png",
+      "godot_res_path": "res://assets/ui_round5/kit/cursor_menu_right.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/cursor_menu_right.png",
+      "category": "cursor",
+      "label_zh": "风羽叶菜单光标",
+      "source_sheet": "sheet2",
+      "raw_bbox": [
+        54,
+        44,
+        532,
+        210
+      ],
+      "raw_tight_size": [
+        484,
+        170
+      ],
+      "size": [
+        224,
+        78
+      ],
+      "bytes": 30408,
+      "nine_slice": null,
+      "qa": {
+        "width": 224,
+        "height": 78,
+        "opaque_px": 8638,
+        "semi_alpha_px": 2241,
+        "transparent_px": 6593,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 2
+      }
+    },
+    "cursor_target_down": {
+      "id": "cursor_target_down",
+      "filename": "cursor_target_down.png",
+      "godot_res_path": "res://assets/ui_round5/kit/cursor_target_down.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/cursor_target_down.png",
+      "category": "cursor",
+      "label_zh": "风羽叶头顶目标光标",
+      "source_sheet": "sheet2",
+      "raw_bbox": [
+        176,
+        290,
+        324,
+        734
+      ],
+      "raw_tight_size": [
+        154,
+        447
+      ],
+      "size": [
+        76,
+        224
+      ],
+      "bytes": 29637,
+      "nine_slice": null,
+      "qa": {
+        "width": 76,
+        "height": 224,
+        "opaque_px": 8398,
+        "semi_alpha_px": 2167,
+        "transparent_px": 6459,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 0
+      }
+    },
+    "bar_track_9slice": {
+      "id": "bar_track_9slice",
+      "filename": "bar_track_9slice.png",
+      "godot_res_path": "res://assets/ui_round5/kit/bar_track_9slice.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/bar_track_9slice.png",
+      "category": "bar_9slice",
+      "label_zh": "HP/MP 通用槽底框",
+      "source_sheet": "sheet2",
+      "raw_bbox": [
+        626,
+        44,
+        1342,
+        130
+      ],
+      "raw_tight_size": [
+        722,
+        91
+      ],
+      "size": [
+        288,
+        36
+      ],
+      "bytes": 13699,
+      "nine_slice": {
+        "left": 18,
+        "top": 10,
+        "right": 18,
+        "bottom": 10
+      },
+      "qa": {
+        "width": 288,
+        "height": 36,
+        "opaque_px": 8426,
+        "semi_alpha_px": 1799,
+        "transparent_px": 143,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 0
+      }
+    },
+    "bar_hp_fill_9slice": {
+      "id": "bar_hp_fill_9slice",
+      "filename": "bar_hp_fill_9slice.png",
+      "godot_res_path": "res://assets/ui_round5/kit/bar_hp_fill_9slice.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/bar_hp_fill_9slice.png",
+      "category": "bar_9slice",
+      "label_zh": "HP 翠绿填充条",
+      "source_sheet": "sheet2",
+      "raw_bbox": [
+        630,
+        156,
+        1340,
+        226
+      ],
+      "raw_tight_size": [
+        714,
+        75
+      ],
+      "size": [
+        284,
+        30
+      ],
+      "bytes": 11664,
+      "nine_slice": {
+        "left": 16,
+        "top": 8,
+        "right": 16,
+        "bottom": 8
+      },
+      "qa": {
+        "width": 284,
+        "height": 30,
+        "opaque_px": 6610,
+        "semi_alpha_px": 1805,
+        "transparent_px": 105,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 1
+      }
+    },
+    "bar_hp_delay_fill_9slice": {
+      "id": "bar_hp_delay_fill_9slice",
+      "filename": "bar_hp_delay_fill_9slice.png",
+      "godot_res_path": "res://assets/ui_round5/kit/bar_hp_delay_fill_9slice.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/bar_hp_delay_fill_9slice.png",
+      "category": "bar_9slice",
+      "label_zh": "HP 延迟扣血警示条",
+      "source_sheet": "sheet2",
+      "raw_bbox": [
+        630,
+        252,
+        1340,
+        322
+      ],
+      "raw_tight_size": [
+        714,
+        76
+      ],
+      "size": [
+        284,
+        30
+      ],
+      "bytes": 11976,
+      "nine_slice": {
+        "left": 16,
+        "top": 8,
+        "right": 16,
+        "bottom": 8
+      },
+      "qa": {
+        "width": 284,
+        "height": 30,
+        "opaque_px": 6604,
+        "semi_alpha_px": 1806,
+        "transparent_px": 110,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 0
+      }
+    },
+    "bar_mp_fill_9slice": {
+      "id": "bar_mp_fill_9slice",
+      "filename": "bar_mp_fill_9slice.png",
+      "godot_res_path": "res://assets/ui_round5/kit/bar_mp_fill_9slice.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/bar_mp_fill_9slice.png",
+      "category": "bar_9slice",
+      "label_zh": "MP 天蓝填充条",
+      "source_sheet": "sheet2",
+      "raw_bbox": [
+        630,
+        348,
+        1338,
+        420
+      ],
+      "raw_tight_size": [
+        714,
+        75
+      ],
+      "size": [
+        284,
+        30
+      ],
+      "bytes": 12094,
+      "nine_slice": {
+        "left": 16,
+        "top": 8,
+        "right": 16,
+        "bottom": 8
+      },
+      "qa": {
+        "width": 284,
+        "height": 30,
+        "opaque_px": 6609,
+        "semi_alpha_px": 1804,
+        "transparent_px": 107,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 2
+      }
+    },
+    "bar_limit_track_9slice": {
+      "id": "bar_limit_track_9slice",
+      "filename": "bar_limit_track_9slice.png",
+      "godot_res_path": "res://assets/ui_round5/kit/bar_limit_track_9slice.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/bar_limit_track_9slice.png",
+      "category": "bar_9slice",
+      "label_zh": "极限槽太阳章底框",
+      "source_sheet": "sheet2",
+      "raw_bbox": [
+        630,
+        448,
+        1348,
+        596
+      ],
+      "raw_tight_size": [
+        722,
+        152
+      ],
+      "size": [
+        326,
+        68
+      ],
+      "bytes": 29128,
+      "nine_slice": {
+        "left": 54,
+        "top": 22,
+        "right": 68,
+        "bottom": 22
+      },
+      "qa": {
+        "width": 326,
+        "height": 68,
+        "opaque_px": 12380,
+        "semi_alpha_px": 2726,
+        "transparent_px": 7062,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 0
+      }
+    },
+    "bar_limit_fill_9slice": {
+      "id": "bar_limit_fill_9slice",
+      "filename": "bar_limit_fill_9slice.png",
+      "godot_res_path": "res://assets/ui_round5/kit/bar_limit_fill_9slice.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/bar_limit_fill_9slice.png",
+      "category": "bar_9slice",
+      "label_zh": "极限槽鎏金斜纹填充",
+      "source_sheet": "sheet2",
+      "raw_bbox": [
+        630,
+        616,
+        1340,
+        688
+      ],
+      "raw_tight_size": [
+        714,
+        77
+      ],
+      "size": [
+        284,
+        30
+      ],
+      "bytes": 12839,
+      "nine_slice": {
+        "left": 16,
+        "top": 8,
+        "right": 16,
+        "bottom": 8
+      },
+      "qa": {
+        "width": 284,
+        "height": 30,
+        "opaque_px": 6603,
+        "semi_alpha_px": 1799,
+        "transparent_px": 118,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 0
+      }
+    },
+    "icon_attack": {
+      "id": "icon_attack",
+      "filename": "icon_attack.png",
+      "godot_res_path": "res://assets/ui_round5/kit/icon_attack.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/icon_attack.png",
+      "category": "icon",
+      "label_zh": "攻击图标",
+      "source_sheet": "sheet3",
+      "raw_bbox": [
+        38,
+        38,
+        282,
+        274
+      ],
+      "raw_tight_size": [
+        249,
+        239
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 23963,
+      "nine_slice": null,
+      "qa": {
+        "width": 128,
+        "height": 128,
+        "opaque_px": 4942,
+        "semi_alpha_px": 2015,
+        "transparent_px": 9427,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 2
+      }
+    },
+    "icon_skill": {
+      "id": "icon_skill",
+      "filename": "icon_skill.png",
+      "godot_res_path": "res://assets/ui_round5/kit/icon_skill.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/icon_skill.png",
+      "category": "icon",
+      "label_zh": "技能图标",
+      "source_sheet": "sheet3",
+      "raw_bbox": [
+        316,
+        42,
+        550,
+        276
+      ],
+      "raw_tight_size": [
+        239,
+        241
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 27250,
+      "nine_slice": null,
+      "qa": {
+        "width": 128,
+        "height": 128,
+        "opaque_px": 5893,
+        "semi_alpha_px": 1950,
+        "transparent_px": 8541,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 0
+      }
+    },
+    "icon_item": {
+      "id": "icon_item",
+      "filename": "icon_item.png",
+      "godot_res_path": "res://assets/ui_round5/kit/icon_item.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/icon_item.png",
+      "category": "icon",
+      "label_zh": "道具图标",
+      "source_sheet": "sheet3",
+      "raw_bbox": [
+        616,
+        38,
+        774,
+        278
+      ],
+      "raw_tight_size": [
+        161,
+        243
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 17134,
+      "nine_slice": null,
+      "qa": {
+        "width": 128,
+        "height": 128,
+        "opaque_px": 5077,
+        "semi_alpha_px": 1061,
+        "transparent_px": 10246,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 17
+      }
+    },
+    "icon_defend": {
+      "id": "icon_defend",
+      "filename": "icon_defend.png",
+      "godot_res_path": "res://assets/ui_round5/kit/icon_defend.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/icon_defend.png",
+      "category": "icon",
+      "label_zh": "防御图标",
+      "source_sheet": "sheet3",
+      "raw_bbox": [
+        852,
+        38,
+        1054,
+        278
+      ],
+      "raw_tight_size": [
+        207,
+        245
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 21451,
+      "nine_slice": null,
+      "qa": {
+        "width": 128,
+        "height": 128,
+        "opaque_px": 7564,
+        "semi_alpha_px": 1104,
+        "transparent_px": 7716,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 0
+      }
+    },
+    "icon_limit": {
+      "id": "icon_limit",
+      "filename": "icon_limit.png",
+      "godot_res_path": "res://assets/ui_round5/kit/icon_limit.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/icon_limit.png",
+      "category": "icon",
+      "label_zh": "极限必杀图标",
+      "source_sheet": "sheet3",
+      "raw_bbox": [
+        1100,
+        40,
+        1340,
+        278
+      ],
+      "raw_tight_size": [
+        246,
+        244
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 24823,
+      "nine_slice": null,
+      "qa": {
+        "width": 128,
+        "height": 128,
+        "opaque_px": 5320,
+        "semi_alpha_px": 1784,
+        "transparent_px": 9280,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": -16
+      }
+    },
+    "turn_slot_active": {
+      "id": "turn_slot_active",
+      "filename": "turn_slot_active.png",
+      "godot_res_path": "res://assets/ui_round5/kit/turn_slot_active.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/turn_slot_active.png",
+      "category": "turn_slot",
+      "label_zh": "行动顺序·当前太阳框",
+      "source_sheet": "sheet3",
+      "raw_bbox": [
+        36,
+        298,
+        482,
+        748
+      ],
+      "raw_tight_size": [
+        452,
+        453
+      ],
+      "size": [
+        226,
+        226
+      ],
+      "bytes": 65305,
+      "nine_slice": null,
+      "qa": {
+        "width": 226,
+        "height": 226,
+        "opaque_px": 15685,
+        "semi_alpha_px": 4521,
+        "transparent_px": 30870,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 0,
+        "inner_hole_center_alpha_max": 0,
+        "inner_hole_clear": true
+      },
+      "inner_hole": {
+        "center_x": 112.47,
+        "center_y": 113.16,
+        "radius_x": 58.75,
+        "radius_y": 58.37,
+        "recommended_portrait_radius": 61
+      }
+    },
+    "turn_slot_ally": {
+      "id": "turn_slot_ally",
+      "filename": "turn_slot_ally.png",
+      "godot_res_path": "res://assets/ui_round5/kit/turn_slot_ally.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/turn_slot_ally.png",
+      "category": "turn_slot",
+      "label_zh": "行动顺序·我方木铜框",
+      "source_sheet": "sheet3",
+      "raw_bbox": [
+        566,
+        354,
+        908,
+        740
+      ],
+      "raw_tight_size": [
+        345,
+        391
+      ],
+      "size": [
+        172,
+        196
+      ],
+      "bytes": 40612,
+      "nine_slice": null,
+      "qa": {
+        "width": 172,
+        "height": 196,
+        "opaque_px": 10553,
+        "semi_alpha_px": 3365,
+        "transparent_px": 19794,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 0,
+        "inner_hole_center_alpha_max": 0,
+        "inner_hole_clear": true
+      },
+      "inner_hole": {
+        "center_x": 85.83,
+        "center_y": 85.77,
+        "radius_x": 59.33,
+        "radius_y": 59.15,
+        "recommended_portrait_radius": 62
+      }
+    },
+    "turn_slot_enemy": {
+      "id": "turn_slot_enemy",
+      "filename": "turn_slot_enemy.png",
+      "godot_res_path": "res://assets/ui_round5/kit/turn_slot_enemy.png",
+      "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/ui_round5/kit/turn_slot_enemy.png",
+      "category": "turn_slot",
+      "label_zh": "行动顺序·敌方铁红框",
+      "source_sheet": "sheet3",
+      "raw_bbox": [
+        994,
+        354,
+        1334,
+        740
+      ],
+      "raw_tight_size": [
+        344,
+        391
+      ],
+      "size": [
+        172,
+        196
+      ],
+      "bytes": 39335,
+      "nine_slice": null,
+      "qa": {
+        "width": 172,
+        "height": 196,
+        "opaque_px": 10551,
+        "semi_alpha_px": 3424,
+        "transparent_px": 19737,
+        "magenta_fringe_px": 0,
+        "magenta_fringe_deep_px": 0,
+        "max_boundary_m": 0,
+        "max_deep_band_m": 0,
+        "inner_hole_center_alpha_max": 0,
+        "inner_hole_clear": true
+      },
+      "inner_hole": {
+        "center_x": 85.75,
+        "center_y": 85.77,
+        "radius_x": 59.75,
+        "radius_y": 59.4,
+        "recommended_portrait_radius": 62
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "windmill_blades_vox",
+  "glb_file": "windmill_blades_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    97,
+    97,
+    12
+  ],
+  "voxel_count": 7991,
+  "quad_count": 4023,
+  "used_palette_indices": [
+    3,
+    17,
+    18,
+    27,
+    28,
+    36
+  ],
+  "mesh_stats": {
+    "vertices": 16092,
+    "triangles": 8046,
+    "min": [
+      -1.9,
+      -1.9,
+      -0.12
+    ],
+    "max": [
+      1.9,
+      1.9,
+      0.32
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.9,
+    -1.9,
+    -0.12
+  ],
+  "aabb_max": [
+    1.9,
+    1.9,
+    0.32
+  ],
+  "size_m": [
+    3.8,
+    3.8,
+    0.44
+  ],
+  "category": "buildings",
+  "display_name": "风车四翼扇叶",
+  "glb_path": "res://assets/voxel_r11/buildings/windmill_blades_vox.glb",
+  "hub_local_pos": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "chimney_top_pos": null,
+  "collider_boxes": []
+}

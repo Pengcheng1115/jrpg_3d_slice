@@ -1,0 +1,82 @@
+{
+  "id": "bakery_sign_vox",
+  "glb_file": "bakery_sign_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    26,
+    36,
+    9
+  ],
+  "voxel_count": 2112,
+  "quad_count": 582,
+  "used_palette_indices": [
+    9,
+    11,
+    17,
+    27,
+    28,
+    35,
+    36
+  ],
+  "mesh_stats": {
+    "vertices": 2328,
+    "triangles": 1164,
+    "min": [
+      -0.48,
+      0.0,
+      -0.14
+    ],
+    "max": [
+      0.48,
+      1.44,
+      0.14
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.48,
+    0.0,
+    -0.14
+  ],
+  "aabb_max": [
+    0.48,
+    1.44,
+    0.14
+  ],
+  "size_m": [
+    0.96,
+    1.44,
+    0.28
+  ],
+  "category": "props",
+  "display_name": "面包店像素木立牌",
+  "glb_path": "res://assets/voxel_r11/props/bakery_sign_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "bakery_sign_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.72,
+        0.0
+      ],
+      "size": [
+        0.96,
+        1.44,
+        0.28
+      ],
+      "min": [
+        -0.48,
+        0.0,
+        -0.14
+      ],
+      "max": [
+        0.48,
+        1.44,
+        0.14
+      ]
+    }
+  ]
+}

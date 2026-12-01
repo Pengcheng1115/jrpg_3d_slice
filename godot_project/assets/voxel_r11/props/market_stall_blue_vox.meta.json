@@ -1,0 +1,100 @@
+{
+  "id": "market_stall_blue_vox",
+  "glb_file": "market_stall_blue_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    70,
+    62,
+    45
+  ],
+  "voxel_count": 41544,
+  "quad_count": 10856,
+  "used_palette_indices": [
+    1,
+    11,
+    17,
+    18,
+    22,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    43,
+    46,
+    47,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 43424,
+    "triangles": 21712,
+    "min": [
+      -1.4,
+      0.0,
+      -0.86
+    ],
+    "max": [
+      1.4,
+      2.44,
+      0.9
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.4,
+    0.0,
+    -0.86
+  ],
+  "aabb_max": [
+    1.4,
+    2.44,
+    0.9
+  ],
+  "size_m": [
+    2.8,
+    2.44,
+    1.76
+  ],
+  "category": "props",
+  "glb_path": "res://assets/voxel_r11/props/market_stall_blue_vox.glb",
+  "meta_path": "res://assets/voxel_r11/props/market_stall_blue_vox.meta.json",
+  "display_name": "蓝白条纹集市木棚摊位",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "market_stall_blue_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        1.08,
+        0.02
+      ],
+      "size": [
+        2.64,
+        2.16,
+        1.6
+      ],
+      "min": [
+        -1.32,
+        0.0,
+        -0.78
+      ],
+      "max": [
+        1.32,
+        2.16,
+        0.82
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.2339
+}

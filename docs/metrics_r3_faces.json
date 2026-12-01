@@ -1,0 +1,166 @@
+{
+  "module": "faces-v3",
+  "round": 3,
+  "section": 2,
+  "blender_version": "5.2.1 LTS",
+  "godot_version": "4.7.2-stable",
+  "generated_at_utc": "2026-11-18T10:23:33Z",
+  "texture_atlas_spec": {
+    "resolution": "2048x2048",
+    "top_palette_rows_cy_0_to_2": "2048x1536 exact 2x-upscaled KayKit swatch grid + crisp 256x512 cell_overrides (uniform PALETTE['SKIN'] #FAD4B8 on skin cells (0,0) and (7,2) to eliminate chin/cheek UV transition zigzags)",
+    "bottom_expression_row_cy_3": "2048x512 (rows 1536..2048 top-down, Blender v in [0.0, 0.25], Godot UV.y in [0.75, 1.0])",
+    "tiles": [
+      {"index": 0, "label": "普通 Neutral", "cols_px": [0, 512], "blender_u": [0.0, 0.25]},
+      {"index": 1, "label": "笑 Happy", "cols_px": [512, 1024], "blender_u": [0.25, 0.50]},
+      {"index": 2, "label": "惊讶 Surprised", "cols_px": [1024, 1536], "blender_u": [0.50, 0.75]},
+      {"index": 3, "label": "生气 Angry", "cols_px": [1536, 2048], "blender_u": [0.75, 1.00]}
+    ],
+    "skin_seam_blend": "Perimeter ring background sampled per tile, harmonized via smooth RGB-distance weighting into exact PALETTE['SKIN'] (#FAD4B8 / [250, 212, 184]), plus outer 10-28px perimeter smoothstep feathering (border_max_err_255 = 0.0)."
+  },
+  "geometry_and_uv_spec": {
+    "tile0_uv_bounds": "u in [0.015, 0.235], Blender v in [0.015, 0.235] (Godot UV.y in [0.765, 0.985])",
+    "nose_softening": "Enabled across all 5 characters to tuck protruding blocky KayKit noses cleanly between eyes and above mouths.",
+    "baron_adaptations": "Adopted closed-chin Knight_Head + raised open-face Baron_Knight_Helmet visor cut (local z < 0.58) + chestnut temple fill + sculpted chestnut chin/jaw/corner-mustache beard (top <= z 1.305) so all 4 expressions show unobstructed.",
+    "morris_adaptations": "Tucked forehead white brow wisps above z 1.77, parted white mustache wider (|x| >= 0.105), and lowered central chin beard top (<= z 1.29) so all 4 expressions show unobstructed.",
+    "hair_bang_clearance": "Lifted bang tips slightly (+0.025..0.035m) on Aren, Lina, and Mia so Surprised/Angry eyebrows remain fully visible.",
+    "mage_back_hair_fix": "Restricted is_beard check to ymin < -0.10 so Mage's stray back-hair bun (+Y) is cleanly stripped."
+  },
+  "timing_summary": {
+    "total_blender_build_sec": 122.86,
+    "per_character_build_sec": {
+      "v2_aren": 25.23,
+      "v2_lina": 23.23,
+      "v2_baron": 27.05,
+      "v2_npc_morris": 23.58,
+      "v2_npc_mia": 23.76
+    }
+  },
+  "all_passed": true,
+  "characters": [
+    {
+      "id": "v2_aren",
+      "glb_path": "godot_project/assets/chars_v2/v2_aren.glb",
+      "size_bytes": 4141512,
+      "tris": 5832,
+      "bones": 41,
+      "animation_count": 83,
+      "missing_required_anims": [],
+      "embedded_images": 1,
+      "external_uris": [],
+      "texture_png": "godot_project/assets/chars_v2/textures/tex_v2_aren.png",
+      "texture_png_bytes": 974492,
+      "texture_res": "2048x2048",
+      "front_face_true_boundary_edges": [],
+      "tile0_uv_info": {"face_uv_verts": 288, "u_range": [0.015, 0.235], "v_range": [0.015, 0.235]},
+      "tile_border_max_err_255": 0.0,
+      "forward_godot": "+Z",
+      "build_sec": 25.23
+    },
+    {
+      "id": "v2_lina",
+      "glb_path": "godot_project/assets/chars_v2/v2_lina.glb",
+      "size_bytes": 4062884,
+      "tris": 6590,
+      "bones": 41,
+      "animation_count": 83,
+      "missing_required_anims": [],
+      "embedded_images": 1,
+      "external_uris": [],
+      "texture_png": "godot_project/assets/chars_v2/textures/tex_v2_lina.png",
+      "texture_png_bytes": 881169,
+      "texture_res": "2048x2048",
+      "front_face_true_boundary_edges": [],
+      "tile0_uv_info": {"face_uv_verts": 270, "u_range": [0.015, 0.235], "v_range": [0.015, 0.235]},
+      "tile_border_max_err_255": 0.0,
+      "forward_godot": "+Z",
+      "build_sec": 23.23
+    },
+    {
+      "id": "v2_baron",
+      "glb_path": "godot_project/assets/chars_v2/v2_baron.glb",
+      "size_bytes": 4161248,
+      "tris": 6116,
+      "bones": 41,
+      "animation_count": 83,
+      "missing_required_anims": [],
+      "embedded_images": 2,
+      "external_uris": [],
+      "texture_png": "godot_project/assets/chars_v2/textures/tex_v2_baron.png",
+      "texture_png_bytes": 968466,
+      "texture_res": "2048x2048",
+      "front_face_true_boundary_edges": [],
+      "tile0_uv_info": {"face_uv_verts": 276, "u_range": [0.015, 0.235], "v_range": [0.015, 0.235]},
+      "tile_border_max_err_255": 0.0,
+      "forward_godot": "+Z",
+      "build_sec": 27.05
+    },
+    {
+      "id": "v2_npc_morris",
+      "glb_path": "godot_project/assets/chars_v2/v2_npc_morris.glb",
+      "size_bytes": 3999608,
+      "tris": 6426,
+      "bones": 41,
+      "animation_count": 83,
+      "missing_required_anims": [],
+      "embedded_images": 1,
+      "external_uris": [],
+      "texture_png": "godot_project/assets/chars_v2/textures/tex_v2_npc_morris.png",
+      "texture_png_bytes": 842187,
+      "texture_res": "2048x2048",
+      "front_face_true_boundary_edges": [],
+      "tile0_uv_info": {"face_uv_verts": 270, "u_range": [0.015, 0.235], "v_range": [0.015, 0.235]},
+      "tile_border_max_err_255": 0.0,
+      "forward_godot": "+Z",
+      "build_sec": 23.58
+    },
+    {
+      "id": "v2_npc_mia",
+      "glb_path": "godot_project/assets/chars_v2/v2_npc_mia.glb",
+      "size_bytes": 4125924,
+      "tris": 7280,
+      "bones": 41,
+      "animation_count": 83,
+      "missing_required_anims": [],
+      "embedded_images": 2,
+      "external_uris": [],
+      "texture_png": "godot_project/assets/chars_v2/textures/tex_v2_npc_mia.png",
+      "texture_png_bytes": 910186,
+      "texture_res": "2048x2048",
+      "front_face_true_boundary_edges": [],
+      "tile0_uv_info": {"face_uv_verts": 270, "u_range": [0.015, 0.235], "v_range": [0.015, 0.235]},
+      "tile_border_max_err_255": 0.0,
+      "forward_godot": "+Z",
+      "build_sec": 23.76
+    }
+  ],
+  "deliverables": {
+    "r3_sec2_five_characters_face_closeups": {
+      "path": "deliverables/round3/r3_sec2_five_characters_face_closeups.png",
+      "size_bytes": 866153,
+      "visually_verified": true
+    },
+    "r3_sec2_expression_matrix_5x4": {
+      "path": "deliverables/round3/r3_sec2_expression_matrix_5x4.png",
+      "resolution": "1920x2200",
+      "size_bytes": 2798256,
+      "visually_verified": true
+    },
+    "r3_sec2_dialogue_expression_switch": {
+      "path": "deliverables/round3/r3_sec2_dialogue_expression_switch.png",
+      "resolution": "2448x1032",
+      "size_bytes": 2228821,
+      "visually_verified": true
+    }
+  },
+  "godot_verification": {
+    "import_exit_code": 0,
+    "verify_edge_exit_code": 0,
+    "auto_demo_exit_code": 0,
+    "auto_demo_sec": 44.61,
+    "benchmark_1080p": {
+      "resolution": "1920x1080",
+      "town": {"min_fps": 109.2, "avg_fps": 319.1, "max_fps": 832.6, "draw_calls": 580, "primitives": 568201},
+      "battle": {"min_fps": 192.1, "avg_fps": 244.9, "max_fps": 296.8, "draw_calls": 565, "primitives": 652958}
+    }
+  }
+}

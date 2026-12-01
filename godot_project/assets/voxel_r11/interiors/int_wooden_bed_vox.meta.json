@@ -1,0 +1,93 @@
+{
+  "id": "int_wooden_bed_vox",
+  "glb_file": "int_wooden_bed_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    35,
+    28,
+    53
+  ],
+  "voxel_count": 12368,
+  "quad_count": 802,
+  "used_palette_indices": [
+    12,
+    16,
+    17,
+    18,
+    24,
+    25,
+    26,
+    27,
+    28,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "mesh_stats": {
+    "vertices": 3208,
+    "triangles": 1604,
+    "min": [
+      -0.62,
+      0.0,
+      -1.02
+    ],
+    "max": [
+      0.62,
+      1.12,
+      1.02
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.62,
+    0.0,
+    -1.02
+  ],
+  "aabb_max": [
+    0.62,
+    1.12,
+    1.02
+  ],
+  "size_m": [
+    1.24,
+    1.12,
+    2.04
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_wooden_bed_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_wooden_bed_vox.meta.json",
+  "display_name": "欧式木框暖被单人床",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "wooden_bed_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "size": [
+        1.24,
+        0.8,
+        2.04
+      ],
+      "min": [
+        -0.62,
+        0.0,
+        -1.02
+      ],
+      "max": [
+        0.62,
+        0.8,
+        1.02
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.0356
+}

@@ -1,0 +1,704 @@
+{
+  "module": "colab-3d-r4",
+  "section": "Round 4 Part 2: 8 Native Hunyuan3D-2.1 AI Models (2048x2048 PBR)",
+  "engine": "Hunyuan3D-2.1 (Python 3.10 /content/hy310 native hy3dpaint)",
+  "blender_2d_projection_used": false,
+  "gpu": {
+    "name": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "torch": "2.5.1+cu124"
+  },
+  "env_reused": false,
+  "colab_timings_s": {
+    "env_setup_s": 314.18,
+    "shape_pipeline_load_s": 195.19,
+    "paint_pipeline_load_s": 196.47,
+    "total_batch_s": 2422.85
+  },
+  "colab_redo_timings_s": {
+    "env_setup_s": 5.68,
+    "shape_pipeline_load_s": 39.56,
+    "paint_pipeline_load_s": 21.69,
+    "total_batch_s": 708.63
+  },
+  "colab_failures": [
+    "bpy==4.0 default PyPI miss; using download.blender.org/pypi"
+  ],
+  "v1_replaced_history": {
+    "skeleton_warrior": {
+      "v1_sha256": "188771efc75b0b3070195406b25c6f8e35eadf3b314071a019d81dfbb856f0a1",
+      "v1_file_bytes": 5099568,
+      "v1_reason": "skeleton_warrior v1 lacked exposed ribcage/bone limbs per visual recognition rule"
+    },
+    "skeleton_mage": {
+      "v1_sha256": "34b48420a311902cdf085adb7ee8ff39c14e0c481d410de161adeeb7198a9b75",
+      "v1_file_bytes": 4535888,
+      "v1_reason": "skeleton_mage v1 lacked exposed ribcage/bone limbs per visual recognition rule"
+    },
+    "slime": {
+      "v1_sha256": "d36b45aef36b6f5268f7b15f0ae2f621bd717510f77c69fbf482ee94b8e9e74a",
+      "v1_file_bytes": 2968428,
+      "v1_reason": "slime v1 horizontal elongation (depth/height=3.228x)"
+    }
+  },
+  "preview_collage": "deliverables/round4_part2/r4_p2_raw_ai_models_preview.png",
+  "all_8_present": true,
+  "all_2048x2048_embedded": true,
+  "all_technical_passed": true,
+  "overall_passed": true,
+  "geometry_anomalies": {},
+  "models": {
+    "lina": {
+      "name": "lina",
+      "category": "character",
+      "target_faces": 17200,
+      "file": "third_party_packs/round4_ai_raw/hunyuan21_lina_2048_raw.glb",
+      "shape_s": 103.94,
+      "decimate_s": 17.83,
+      "paint_s": 88.0,
+      "dense_faces": 832266,
+      "dense_verts": 416114,
+      "decimated_faces": 17200,
+      "decimated_verts": 8584,
+      "rgba_opaque_pct": 31.2,
+      "attempts": [],
+      "present": true,
+      "file_bytes": 4247496,
+      "sha256": "991578de66bae5a17f5a47f5b5588bc8ca229d953a1574c078b06f3114fd15c5",
+      "vertex_count": 12387,
+      "triangle_count": 17200,
+      "embedded_images": [
+        {
+          "index": 0,
+          "name": "hunyuan21_lina_2048_raw",
+          "mime_type": "image/jpeg",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 775063
+        },
+        {
+          "index": 1,
+          "name": "hunyuan21_lina_2048_raw_metallic-hunyuan21_lina_2048_raw_roughness",
+          "mime_type": "image/png",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 2971016
+        }
+      ],
+      "has_2048x2048_embedded": true,
+      "all_textures_2048x2048": true,
+      "external_uris": [],
+      "bbox_yup_min": [
+        -0.6818,
+        -1.0004,
+        -0.3651
+      ],
+      "bbox_yup_max": [
+        0.679,
+        0.9941,
+        0.3687
+      ],
+      "bbox_yup_spans": [
+        1.3608,
+        1.9944,
+        0.7338
+      ],
+      "depth_to_height_ratio": 0.368,
+      "face_target_ok": true,
+      "texture_2048_ok": true,
+      "geometry_warnings": [],
+      "technical_passed": true,
+      "passed": true
+    },
+    "baron": {
+      "name": "baron",
+      "category": "character",
+      "target_faces": 17200,
+      "file": "third_party_packs/round4_ai_raw/hunyuan21_baron_2048_raw.glb",
+      "shape_s": 105.82,
+      "decimate_s": 15.02,
+      "paint_s": 86.53,
+      "dense_faces": 700106,
+      "dense_verts": 350019,
+      "decimated_faces": 17200,
+      "decimated_verts": 8570,
+      "rgba_opaque_pct": 29.3,
+      "attempts": [],
+      "present": true,
+      "file_bytes": 5348604,
+      "sha256": "f0a6b771ad039ced93340623bbf0d7a3918e62ec1a5fe6c4a3a33875098be309",
+      "vertex_count": 12797,
+      "triangle_count": 17200,
+      "embedded_images": [
+        {
+          "index": 0,
+          "name": "hunyuan21_baron_2048_raw",
+          "mime_type": "image/jpeg",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 843297
+        },
+        {
+          "index": 1,
+          "name": "hunyuan21_baron_2048_raw_metallic-hunyuan21_baron_2048_raw_roughness",
+          "mime_type": "image/png",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 3990758
+        }
+      ],
+      "has_2048x2048_embedded": true,
+      "all_textures_2048x2048": true,
+      "external_uris": [],
+      "bbox_yup_min": [
+        -0.8307,
+        -1.0,
+        -0.3431
+      ],
+      "bbox_yup_max": [
+        0.828,
+        0.9947,
+        0.3446
+      ],
+      "bbox_yup_spans": [
+        1.6587,
+        1.9947,
+        0.6878
+      ],
+      "depth_to_height_ratio": 0.345,
+      "face_target_ok": true,
+      "texture_2048_ok": true,
+      "geometry_warnings": [],
+      "technical_passed": true,
+      "passed": true
+    },
+    "morris": {
+      "name": "morris",
+      "category": "character",
+      "target_faces": 17200,
+      "file": "third_party_packs/round4_ai_raw/hunyuan21_morris_2048_raw.glb",
+      "shape_s": 105.61,
+      "decimate_s": 12.52,
+      "paint_s": 87.3,
+      "dense_faces": 596754,
+      "dense_verts": 298354,
+      "decimated_faces": 17200,
+      "decimated_verts": 8576,
+      "rgba_opaque_pct": 25.53,
+      "attempts": [],
+      "present": true,
+      "file_bytes": 4034312,
+      "sha256": "aeaff4fa3778ba48b8f3adcc4e4a66a20c525b16a5d43dab34264ab24c5236d6",
+      "vertex_count": 12351,
+      "triangle_count": 17200,
+      "embedded_images": [
+        {
+          "index": 0,
+          "name": "hunyuan21_morris_2048_raw",
+          "mime_type": "image/jpeg",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 725830
+        },
+        {
+          "index": 1,
+          "name": "hunyuan21_morris_2048_raw_metallic-hunyuan21_morris_2048_raw_roughness",
+          "mime_type": "image/png",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 2808202
+        }
+      ],
+      "has_2048x2048_embedded": true,
+      "all_textures_2048x2048": true,
+      "external_uris": [],
+      "bbox_yup_min": [
+        -0.6763,
+        -1.0,
+        -0.3614
+      ],
+      "bbox_yup_max": [
+        0.6695,
+        0.9945,
+        0.3525
+      ],
+      "bbox_yup_spans": [
+        1.3458,
+        1.9945,
+        0.7139
+      ],
+      "depth_to_height_ratio": 0.358,
+      "face_target_ok": true,
+      "texture_2048_ok": true,
+      "geometry_warnings": [],
+      "technical_passed": true,
+      "passed": true
+    },
+    "mia": {
+      "name": "mia",
+      "category": "character",
+      "target_faces": 17200,
+      "file": "third_party_packs/round4_ai_raw/hunyuan21_mia_2048_raw.glb",
+      "shape_s": 105.64,
+      "decimate_s": 11.05,
+      "paint_s": 85.93,
+      "dense_faces": 540132,
+      "dense_verts": 270068,
+      "decimated_faces": 17200,
+      "decimated_verts": 8602,
+      "rgba_opaque_pct": 22.88,
+      "attempts": [],
+      "present": true,
+      "file_bytes": 4319552,
+      "sha256": "63336c2c89aad1e029ab6c22c2d986c6306289e1d8f645299258ce406b0a0d5a",
+      "vertex_count": 12023,
+      "triangle_count": 17200,
+      "embedded_images": [
+        {
+          "index": 0,
+          "name": "hunyuan21_mia_2048_raw",
+          "mime_type": "image/jpeg",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 776392
+        },
+        {
+          "index": 1,
+          "name": "hunyuan21_mia_2048_raw_metallic-hunyuan21_mia_2048_raw_roughness",
+          "mime_type": "image/png",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 3053393
+        }
+      ],
+      "has_2048x2048_embedded": true,
+      "all_textures_2048x2048": true,
+      "external_uris": [],
+      "bbox_yup_min": [
+        -0.6017,
+        -1.0002,
+        -0.3619
+      ],
+      "bbox_yup_max": [
+        0.5946,
+        0.9945,
+        0.3504
+      ],
+      "bbox_yup_spans": [
+        1.1964,
+        1.9946,
+        0.7122
+      ],
+      "depth_to_height_ratio": 0.357,
+      "face_target_ok": true,
+      "texture_2048_ok": true,
+      "geometry_warnings": [],
+      "technical_passed": true,
+      "passed": true
+    },
+    "skeleton_warrior": {
+      "name": "skeleton_warrior",
+      "category": "monster",
+      "target_faces": 17200,
+      "file": "third_party_packs/round4_ai_raw/hunyuan21_skeleton_warrior_2048_raw.glb",
+      "shape_s": 103.87,
+      "decimate_s": 10.12,
+      "paint_s": 94.09,
+      "dense_faces": 488740,
+      "dense_verts": 244306,
+      "decimated_faces": 17200,
+      "decimated_verts": 8534,
+      "rgba_opaque_pct": 16.55,
+      "attempts": [],
+      "present": true,
+      "file_bytes": 6253080,
+      "sha256": "3994ce37c8fe973051ac9bae340b9171674ee1d63f584839f462254c0bcc1931",
+      "vertex_count": 13432,
+      "triangle_count": 17200,
+      "embedded_images": [
+        {
+          "index": 0,
+          "name": "hunyuan21_skeleton_warrior_2048_raw",
+          "mime_type": "image/jpeg",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 1113177
+        },
+        {
+          "index": 1,
+          "name": "hunyuan21_skeleton_warrior_2048_raw_metallic-hunyuan21_skeleton_warrior_2048_raw_roughness",
+          "mime_type": "image/png",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 4604978
+        }
+      ],
+      "has_2048x2048_embedded": true,
+      "all_textures_2048x2048": true,
+      "external_uris": [],
+      "bbox_yup_min": [
+        -0.6806,
+        -1.0006,
+        -0.3528
+      ],
+      "bbox_yup_max": [
+        0.6749,
+        0.9932,
+        0.3574
+      ],
+      "bbox_yup_spans": [
+        1.3555,
+        1.9938,
+        0.7102
+      ],
+      "depth_to_height_ratio": 0.356,
+      "face_target_ok": true,
+      "texture_2048_ok": true,
+      "geometry_warnings": [],
+      "technical_passed": true,
+      "passed": true
+    },
+    "skeleton_mage": {
+      "name": "skeleton_mage",
+      "category": "monster",
+      "target_faces": 17200,
+      "file": "third_party_packs/round4_ai_raw/hunyuan21_skeleton_mage_2048_raw.glb",
+      "shape_s": 106.33,
+      "decimate_s": 15.69,
+      "paint_s": 92.41,
+      "dense_faces": 731798,
+      "dense_verts": 365829,
+      "decimated_faces": 17200,
+      "decimated_verts": 8526,
+      "rgba_opaque_pct": 19.46,
+      "attempts": [],
+      "present": true,
+      "file_bytes": 5290664,
+      "sha256": "ed911cb1bd2eafc82abc4a49b6643d8d64fc8695aacfb63ebf76599613dcc60f",
+      "vertex_count": 13627,
+      "triangle_count": 17200,
+      "embedded_images": [
+        {
+          "index": 0,
+          "name": "hunyuan21_skeleton_mage_2048_raw",
+          "mime_type": "image/jpeg",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 937904
+        },
+        {
+          "index": 1,
+          "name": "hunyuan21_skeleton_mage_2048_raw_metallic-hunyuan21_skeleton_mage_2048_raw_roughness",
+          "mime_type": "image/png",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 3811620
+        }
+      ],
+      "has_2048x2048_embedded": true,
+      "all_textures_2048x2048": true,
+      "external_uris": [],
+      "bbox_yup_min": [
+        -0.6617,
+        -0.999,
+        -0.603
+      ],
+      "bbox_yup_max": [
+        0.6581,
+        0.992,
+        0.5795
+      ],
+      "bbox_yup_spans": [
+        1.3198,
+        1.991,
+        1.1825
+      ],
+      "depth_to_height_ratio": 0.594,
+      "face_target_ok": true,
+      "texture_2048_ok": true,
+      "geometry_warnings": [],
+      "technical_passed": true,
+      "passed": true
+    },
+    "slime": {
+      "name": "slime",
+      "category": "monster",
+      "target_faces": 13500,
+      "file": "third_party_packs/round4_ai_raw/hunyuan21_slime_2048_raw.glb",
+      "shape_s": 106.53,
+      "decimate_s": 23.46,
+      "paint_s": 75.43,
+      "dense_faces": 1102188,
+      "dense_verts": 551090,
+      "decimated_faces": 13500,
+      "decimated_verts": 6752,
+      "rgba_opaque_pct": 30.88,
+      "attempts": [],
+      "present": true,
+      "file_bytes": 2457256,
+      "sha256": "53e98917642ebdf6b1bfca3a0de1f3278ebcdc44aa2223edc64dd8c3a6fe75df",
+      "vertex_count": 7698,
+      "triangle_count": 13500,
+      "embedded_images": [
+        {
+          "index": 0,
+          "name": "hunyuan21_slime_2048_raw",
+          "mime_type": "image/jpeg",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 433324
+        },
+        {
+          "index": 1,
+          "name": "hunyuan21_slime_2048_raw_metallic-hunyuan21_slime_2048_raw_roughness",
+          "mime_type": "image/png",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 1694765
+        }
+      ],
+      "has_2048x2048_embedded": true,
+      "all_textures_2048x2048": true,
+      "external_uris": [],
+      "bbox_yup_min": [
+        -0.9136,
+        -0.9998,
+        -0.9009
+      ],
+      "bbox_yup_max": [
+        0.9086,
+        0.9934,
+        0.898
+      ],
+      "bbox_yup_spans": [
+        1.8223,
+        1.9931,
+        1.7988
+      ],
+      "depth_to_height_ratio": 0.903,
+      "face_target_ok": true,
+      "texture_2048_ok": true,
+      "geometry_warnings": [],
+      "technical_passed": true,
+      "passed": true
+    },
+    "wolf": {
+      "name": "wolf",
+      "category": "monster",
+      "target_faces": 17200,
+      "file": "third_party_packs/round4_ai_raw/hunyuan21_wolf_2048_raw.glb",
+      "shape_s": 105.34,
+      "decimate_s": 7.09,
+      "paint_s": 82.78,
+      "dense_faces": 360344,
+      "dense_verts": 180172,
+      "decimated_faces": 17200,
+      "decimated_verts": 8602,
+      "rgba_opaque_pct": 30.87,
+      "attempts": [],
+      "wolf_leg_check": {
+        "bbox_spans_xyz": [
+          0.5876,
+          1.0264,
+          1.9949
+        ],
+        "leg_band_island_counts": {
+          "10_18": 4,
+          "14_22": 4,
+          "18_26": 5,
+          "22_30": 8
+        },
+        "leg_band_island_faces": {
+          "10_18": [
+            138,
+            133,
+            113,
+            103
+          ],
+          "14_22": [
+            143,
+            134,
+            117,
+            112
+          ],
+          "18_26": [
+            203,
+            187,
+            134,
+            123,
+            99
+          ],
+          "22_30": [
+            298,
+            255,
+            228,
+            197,
+            176,
+            107,
+            41,
+            36
+          ]
+        },
+        "max_leg_islands": 8,
+        "four_legs_separated": true
+      },
+      "wolf_leg_check_attempt1": {
+        "bbox_spans_xyz": [
+          0.5876,
+          1.0264,
+          1.9949
+        ],
+        "leg_band_island_counts": {
+          "10_18": 4,
+          "14_22": 4,
+          "18_26": 5,
+          "22_30": 8
+        },
+        "leg_band_island_faces": {
+          "10_18": [
+            138,
+            133,
+            113,
+            103
+          ],
+          "14_22": [
+            143,
+            134,
+            117,
+            112
+          ],
+          "18_26": [
+            203,
+            187,
+            134,
+            123,
+            99
+          ],
+          "22_30": [
+            298,
+            255,
+            228,
+            197,
+            176,
+            107,
+            41,
+            36
+          ]
+        },
+        "max_leg_islands": 8,
+        "four_legs_separated": true
+      },
+      "wolf_leg_check_selected": "attempt1",
+      "present": true,
+      "file_bytes": 4507980,
+      "sha256": "5a7edbbc6dd9bb4ada7a9fd7d82acc2f8748593264d64798353e5a4c8eeea4b0",
+      "vertex_count": 11950,
+      "triangle_count": 17200,
+      "embedded_images": [
+        {
+          "index": 0,
+          "name": "hunyuan21_wolf_2048_raw",
+          "mime_type": "image/jpeg",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 801812
+        },
+        {
+          "index": 1,
+          "name": "hunyuan21_wolf_2048_raw_metallic-hunyuan21_wolf_2048_raw_roughness",
+          "mime_type": "image/png",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGB",
+          "embedded_bytes": 3218734
+        }
+      ],
+      "has_2048x2048_embedded": true,
+      "all_textures_2048x2048": true,
+      "external_uris": [],
+      "bbox_yup_min": [
+        -0.2962,
+        -0.5152,
+        -1.0006
+      ],
+      "bbox_yup_max": [
+        0.2913,
+        0.5112,
+        0.9943
+      ],
+      "bbox_yup_spans": [
+        0.5876,
+        1.0264,
+        1.9949
+      ],
+      "local_wolf_leg_audit": {
+        "max_leg_islands": 8,
+        "four_legs_separated": true,
+        "bands": {
+          "10_18": {
+            "island_count": 4,
+            "island_welded_verts": [
+              97,
+              94,
+              84,
+              79
+            ]
+          },
+          "14_22": {
+            "island_count": 4,
+            "island_welded_verts": [
+              99,
+              96,
+              90,
+              86
+            ]
+          },
+          "18_26": {
+            "island_count": 5,
+            "island_welded_verts": [
+              135,
+              124,
+              101,
+              92,
+              66
+            ]
+          },
+          "22_30": {
+            "island_count": 8,
+            "island_welded_verts": [
+              175,
+              160,
+              148,
+              135,
+              123,
+              71,
+              30,
+              28
+            ]
+          }
+        }
+      },
+      "depth_to_height_ratio": 1.944,
+      "face_target_ok": true,
+      "texture_2048_ok": true,
+      "geometry_warnings": [],
+      "technical_passed": true,
+      "passed": true
+    }
+  }
+}

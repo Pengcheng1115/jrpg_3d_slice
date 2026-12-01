@@ -1,0 +1,95 @@
+{
+  "id": "r22_plaza_stall_striped_item",
+  "glb_file": "r22_plaza_stall_striped_item_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    85,
+    80,
+    70
+  ],
+  "voxel_count": 192495,
+  "quad_count": 18602,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    38,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    48,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 74408,
+    "triangles": 37204,
+    "min": [
+      -1.7,
+      0.0,
+      -1.4
+    ],
+    "max": [
+      1.7,
+      3.2,
+      1.4
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.7,
+    0.0,
+    -1.4
+  ],
+  "aabb_max": [
+    1.7,
+    3.2,
+    1.4
+  ],
+  "size_m": [
+    3.4,
+    3.2,
+    2.8
+  ],
+  "group": "plaza",
+  "zh_name": "红白条纹杂货道具摊",
+  "source_glb": "scratch/round22_colab_raw/delit/hy3d_r22_plaza_stall_striped_item_delit.glb",
+  "yaw_fix_deg": 0.0,
+  "fill_bottom": false,
+  "target_size_m": [
+    3.4,
+    3.2,
+    2.8
+  ],
+  "exposed_voxels": 40997
+}

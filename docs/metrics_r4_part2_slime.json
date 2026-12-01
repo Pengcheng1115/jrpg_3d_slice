@@ -1,0 +1,48 @@
+{
+  "module": "rig-delight-r4",
+  "asset": "v3_slime_ai",
+  "passed": true,
+  "elapsed_sec": 37.97,
+  "tris": 13500,
+  "bones": 4,
+  "animations": [
+    "idle",
+    "walk",
+    "attack",
+    "hit",
+    "death"
+  ],
+  "height_m": 0.92,
+  "shadow_lift_cli_arg": 0.0,
+  "is_2048x2048": true,
+  "external_uris": [],
+  "depth_to_height_ratio": 0.903,
+  "delight_stats": {
+    "jelly_px": 2297582,
+    "leaf_px": 339701,
+    "protected_eye_px": 50092,
+    "jelly_before_srgb_mean": [
+      8.6,
+      130.4,
+      106.8
+    ],
+    "jelly_after_srgb_mean": [
+      8.7,
+      137.7,
+      112.5
+    ]
+  },
+  "rig_stats": {
+    "bones": 4,
+    "zero_weight_verts": 0,
+    "max_anim_bbox_ratio": 1.3531,
+    "anims": [
+      "idle",
+      "walk",
+      "attack",
+      "hit",
+      "death"
+    ]
+  },
+  "output_glb": "godot_project/assets/monsters_v3/v3_slime_ai.glb"
+}

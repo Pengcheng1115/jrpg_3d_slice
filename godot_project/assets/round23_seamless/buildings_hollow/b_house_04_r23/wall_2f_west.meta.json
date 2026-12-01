@@ -1,0 +1,56 @@
+{
+  "id": "b_house_04_r23_wall_2f_west",
+  "glb_file": "wall_2f_west.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    210,
+    195,
+    186
+  ],
+  "voxel_count": 32328,
+  "quad_count": 762,
+  "used_palette_indices": [
+    9,
+    10,
+    11,
+    18,
+    26,
+    27,
+    28,
+    29,
+    30,
+    33
+  ],
+  "mesh_stats": {
+    "vertices": 3048,
+    "triangles": 1524,
+    "min": [
+      -3.44,
+      3.4,
+      -2.6
+    ],
+    "max": [
+      -3.16,
+      5.64,
+      2.44
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -3.44,
+    3.4,
+    -2.6
+  ],
+  "aabb_max": [
+    -3.16,
+    5.64,
+    2.44
+  ],
+  "size_m": [
+    0.28,
+    2.24,
+    5.04
+  ],
+  "building_id": "plaza_house_04",
+  "part_name": "wall_2f_west"
+}

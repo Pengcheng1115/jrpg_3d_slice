@@ -1,0 +1,69 @@
+{
+  "id": "r22_tav_nightstand_desk",
+  "glb_file": "r22_tav_nightstand_desk_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    24,
+    29,
+    21
+  ],
+  "voxel_count": 6236,
+  "quad_count": 950,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    9,
+    10,
+    11,
+    13,
+    20,
+    27,
+    29,
+    30,
+    31,
+    32,
+    33
+  ],
+  "mesh_stats": {
+    "vertices": 3800,
+    "triangles": 1900,
+    "min": [
+      -0.48,
+      0.0,
+      -0.42
+    ],
+    "max": [
+      0.48,
+      1.16,
+      0.42
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.48,
+    0.0,
+    -0.42
+  ],
+  "aabb_max": [
+    0.48,
+    1.16,
+    0.42
+  ],
+  "size_m": [
+    0.96,
+    1.16,
+    0.84
+  ],
+  "group": "tavern",
+  "zh_name": "橡木写字台与烛台账本",
+  "source_glb": "scratch/round22_colab_raw/delit/hy3d_r22_tav_nightstand_desk_delit.glb",
+  "yaw_fix_deg": 0.0,
+  "fill_bottom": false,
+  "target_size_m": [
+    0.96,
+    1.16,
+    0.84
+  ],
+  "exposed_voxels": 2724
+}

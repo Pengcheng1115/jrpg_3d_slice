@@ -1,0 +1,33 @@
+{
+  "gpu_id": 0,
+  "count": 1,
+  "results": [
+    {
+      "src_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/assets/concept_art/round4_part2/battle_grassland_panorama_raw.png",
+      "dst_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/backgrounds/battle/grassland_panorama_bg.png",
+      "keep_4x_path": null,
+      "model": "realesrgan-x4plus-anime",
+      "gpu_id": 0,
+      "tta": false,
+      "src_resolution": "1376x768",
+      "upscaled_4x_resolution": "5504x3072",
+      "final_resolution": "2560x1440",
+      "dst_bytes": 2781788,
+      "esrgan_4x_time_s": 3.968,
+      "area_downsample_time_s": 1.764,
+      "total_time_s": 6.154,
+      "color_drift_mean_srgb": 3.0721,
+      "sharpness_realesrgan": {
+        "mean_grad": 2.295,
+        "p95_grad": 9.6557,
+        "laplacian_var": 204.72
+      },
+      "sharpness_lanczos_baseline": {
+        "mean_grad": 2.4969,
+        "p95_grad": 8.6635,
+        "laplacian_var": 19.807
+      },
+      "p95_grad_gain_vs_lanczos_pct": 11.45
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "d1_old_mill": {
+    "camera_hard_cuts": 0,
+    "companion_clip_details": [],
+    "companion_wall_clips": 0,
+    "floor_props_audited": 17,
+    "frames_sampled": 1944,
+    "max_frame_ang_delta_deg": 0.0,
+    "max_frame_pos_delta_m": 0.028,
+    "uncollided_details": [],
+    "uncollided_solid_props": 0,
+    "used_get_verifier_actors": true,
+    "waypoints_reached": 7,
+    "waypoints_total": 7,
+    "zone3_camera_hard_cuts": 0,
+    "zone3_frames": 561,
+    "zone3_max_frame_ang_delta_deg": 0.084,
+    "zone3_max_frame_pos_delta_m": 0.02,
+    "zone3_walk_reached": true
+  },
+  "errors": [],
+  "overall_status": "PASS",
+  "town": {
+    "camera_hard_cuts": 0,
+    "direction_latch_snaps": 0,
+    "floating_details": [],
+    "floating_props": 0,
+    "frames_sampled": 5174,
+    "ground_units_audited": 83,
+    "lookdev_toggle": {
+      "after_v1": "1b_tiltshift_diorama",
+      "after_v2": "1a_sunlit_cel",
+      "initial": "1a_sunlit_cel",
+      "passed": true
+    },
+    "max_frame_ang_delta_deg": 0.189,
+    "max_frame_pos_delta_m": 0.114,
+    "mia_interaction": {
+      "after_dist_m": 1.445,
+      "before_dist_m": 1.609,
+      "dialogue_ready": true,
+      "passed": true
+    },
+    "morris_stepback": {
+      "after_dist_m": 1.336,
+      "before_dist_m": 1.031,
+      "dialogue_ready": true,
+      "passed": true
+    },
+    "north_gate_final_y": 0.601,
+    "obstacle_colliders_audited": 57,
+    "solid_mesh_units_audited": 43,
+    "uncollided_details": [],
+    "uncollided_solid_props": 0,
+    "waypoints_reached": 30,
+    "waypoints_total": 30
+  },
+  "wall_time_s": 35.4
+}

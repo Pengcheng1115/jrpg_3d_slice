@@ -1,0 +1,117 @@
+{
+  "id": "int_pipe_organ_vox",
+  "glb_file": "int_pipe_organ_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    80,
+    85,
+    30
+  ],
+  "voxel_count": 75891,
+  "quad_count": 4797,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    9,
+    10,
+    12,
+    13,
+    17,
+    24,
+    26,
+    28,
+    29,
+    36,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 19188,
+    "triangles": 9594,
+    "min": [
+      -1.52,
+      0.0,
+      -0.52
+    ],
+    "max": [
+      1.52,
+      3.4,
+      0.56
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.52,
+    0.0,
+    -0.52
+  ],
+  "aabb_max": [
+    1.52,
+    3.4,
+    0.56
+  ],
+  "size_m": [
+    3.04,
+    3.4,
+    1.08
+  ],
+  "category": "interiors",
+  "glb_path": "res://assets/voxel_r11/interiors/int_pipe_organ_vox.glb",
+  "meta_path": "res://assets/voxel_r11/interiors/int_pipe_organ_vox.meta.json",
+  "display_name": "大圣堂金色巨型管风琴",
+  "facing": "+Z",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "pipe_organ_case",
+      "role": "solid",
+      "center": [
+        0.0,
+        1.68,
+        -0.16
+      ],
+      "size": [
+        3.04,
+        3.36,
+        0.72
+      ],
+      "min": [
+        -1.52,
+        0.0,
+        -0.52
+      ],
+      "max": [
+        1.52,
+        3.36,
+        0.2
+      ]
+    },
+    {
+      "name": "pipe_organ_console",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.56,
+        0.36
+      ],
+      "size": [
+        1.76,
+        1.12,
+        0.4
+      ],
+      "min": [
+        -0.88,
+        0.0,
+        0.16
+      ],
+      "max": [
+        0.88,
+        1.12,
+        0.56
+      ]
+    }
+  ],
+  "max_srgb": 230,
+  "build_time_s": 0.3851
+}

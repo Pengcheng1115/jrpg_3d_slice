@@ -1,0 +1,83 @@
+{
+  "id": "city_wall_seg_vox",
+  "glb_file": "city_wall_seg_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    160,
+    100,
+    35
+  ],
+  "voxel_count": 433944,
+  "quad_count": 10001,
+  "used_palette_indices": [
+    0,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "mesh_stats": {
+    "vertices": 40004,
+    "triangles": 20002,
+    "min": [
+      -3.2,
+      0.0,
+      -0.7
+    ],
+    "max": [
+      3.2,
+      4.0,
+      0.7
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -3.2,
+    0.0,
+    -0.7
+  ],
+  "aabb_max": [
+    3.2,
+    4.0,
+    0.7
+  ],
+  "size_m": [
+    6.4,
+    4.0,
+    1.4
+  ],
+  "category": "buildings",
+  "display_name": "环城暖砂岩城墙段",
+  "glb_path": "res://assets/voxel_r11/buildings/city_wall_seg_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "city_wall_body",
+      "role": "solid",
+      "center": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "size": [
+        6.4,
+        4.0,
+        1.4
+      ],
+      "min": [
+        -3.2,
+        0.0,
+        -0.7
+      ],
+      "max": [
+        3.2,
+        4.0,
+        0.7
+      ]
+    }
+  ],
+  "max_srgb": 222,
+  "build_time_s": 0.1936
+}

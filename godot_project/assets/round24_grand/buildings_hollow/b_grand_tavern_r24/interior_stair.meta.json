@@ -1,0 +1,48 @@
+{
+  "id": "b_grand_tavern_r24_interior_stair",
+  "glb_file": "interior_stair.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    350,
+    260,
+    360
+  ],
+  "voxel_count": 46242,
+  "quad_count": 3179,
+  "used_palette_indices": [
+    26,
+    27,
+    28,
+    36
+  ],
+  "mesh_stats": {
+    "vertices": 12716,
+    "triangles": 6358,
+    "min": [
+      1.96,
+      0.12,
+      -1.32
+    ],
+    "max": [
+      3.56,
+      4.56,
+      3.52
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    1.96,
+    0.12,
+    -1.32
+  ],
+  "aabb_max": [
+    3.56,
+    4.56,
+    3.52
+  ],
+  "size_m": [
+    1.6,
+    4.44,
+    4.84
+  ]
+}

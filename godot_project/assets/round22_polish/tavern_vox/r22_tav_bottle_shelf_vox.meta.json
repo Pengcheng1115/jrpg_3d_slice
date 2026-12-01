@@ -1,0 +1,79 @@
+{
+  "id": "r22_tav_bottle_shelf",
+  "glb_file": "r22_tav_bottle_shelf_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    46,
+    60,
+    18
+  ],
+  "voxel_count": 18128,
+  "quad_count": 6933,
+  "used_palette_indices": [
+    1,
+    2,
+    3,
+    9,
+    10,
+    11,
+    13,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46
+  ],
+  "mesh_stats": {
+    "vertices": 27732,
+    "triangles": 13866,
+    "min": [
+      -0.92,
+      0.0,
+      -0.36
+    ],
+    "max": [
+      0.92,
+      2.4,
+      0.36
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.92,
+    0.0,
+    -0.36
+  ],
+  "aabb_max": [
+    0.92,
+    2.4,
+    0.36
+  ],
+  "size_m": [
+    1.84,
+    2.4,
+    0.72
+  ],
+  "group": "tavern",
+  "zh_name": "高大橡木后吧酒瓶柜架",
+  "source_glb": "scratch/round22_colab_raw/delit/hy3d_r22_tav_bottle_shelf_delit.glb",
+  "yaw_fix_deg": 0.0,
+  "fill_bottom": true,
+  "target_size_m": [
+    1.84,
+    2.4,
+    0.72
+  ],
+  "exposed_voxels": 13512
+}

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/round20_stage25/capture_r20_stage25.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/round20_stage25/c25_plaza_scene_builder.gd" id="2_builder"]
+[ext_resource type="Script" path="res://scripts/round20_stage25/c25_golden_lighting_rig.gd" id="3_rig"]
+
+[node name="C25PlazaHero" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="C25PlazaSceneBuilder" type="Node3D" parent="."]
+script = ExtResource("2_builder")
+
+[node name="C25GoldenLightingRig" type="Node3D" parent="."]
+script = ExtResource("3_rig")
+
+[node name="HeroCamera" type="Camera3D" parent="."]
+position = Vector3(-9.6, 30.8, 15.6)
+fov = 48.0
+near = 0.2
+far = 480.0
+current = true

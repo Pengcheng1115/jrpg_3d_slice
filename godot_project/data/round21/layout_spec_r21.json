@@ -1,0 +1,1813 @@
+{
+  "meta": {
+    "version": "r21_v1",
+    "project": "晨风镇 (Windbell Town) - Round 21 Expanded 4-Tier Hillside City",
+    "coordinate_system": "Godot 3D Right-Handed Y-Up (+X East, -X West, +Z South/Harbor, -Z North/Summit, +Y Up)",
+    "voxel_size_m": 0.04,
+    "hero_height_m": 1.5,
+    "spec_reference": "docs/晨风镇尺寸规范.md",
+    "r20_baseline_reference": "deliverables/round21/baseline_r20_measurements.json"
+  },
+  "landmarks": {
+    "fountain": {
+      "id": "PlazaOctagonalFountain",
+      "tier": "+24m",
+      "x": 0.0,
+      "y": 24.0,
+      "z": -4.0,
+      "radius_m": 2.4,
+      "height_m": 2.85,
+      "required_clear_plaza_diameter_m": 32.0
+    },
+    "waterfall": {
+      "id": "CliffWaterfall",
+      "x": 22.0,
+      "crest_y": 22.2,
+      "crest_z": 10.8,
+      "plunge_y": -0.25,
+      "plunge_z": 14.8,
+      "width_m": 4.2,
+      "plunge_basin_bounds": {
+        "x0": 18.5,
+        "x1": 25.5,
+        "z0": 11.2,
+        "z1": 18.2
+      },
+      "dry_rock_gap_to_elevator_m": 5.5
+    },
+    "giant_windmill": {
+      "id": "GiantWindmill",
+      "tier": "+24m/+46m",
+      "base_x": 0.0,
+      "base_y": 26.8,
+      "base_z": -36.0,
+      "base_radius_m": 4.2,
+      "rotor_hub": [
+        -0.8,
+        41.0,
+        -31.8
+      ],
+      "rotor_yaw_deg": -15.0,
+      "blade_radius_m": 8.0,
+      "sail_x_range": [
+        -0.58,
+        1.22
+      ],
+      "required_min_blade_clearance_m": 6.5
+    },
+    "waterwheel_0m": {
+      "id": "UniqueRouteA16BladeWaterwheel",
+      "tier": "0m",
+      "x": -29.8,
+      "y": 2.55,
+      "z": 19.5,
+      "yaw_deg": 0.0,
+      "outer_radius_m": 2.65
+    }
+  },
+  "tiers": {
+    "0m": {
+      "label": "0m 河港下城",
+      "elevation_y": 0.25,
+      "water_y": -0.25,
+      "r20_gross_m2": 693.0,
+      "target_min_net_m2": 1450.0,
+      "target_min_gross_m2": 1525.0,
+      "walkable_decks": [
+        {
+          "id": "WestWharfMain",
+          "kind": "rect",
+          "x0": -59.0,
+          "x1": -28.0,
+          "z0": 25.0,
+          "z1": 44.0,
+          "y": 0.25,
+          "material": "cobble",
+          "label": "西磨坊南码头"
+        },
+        {
+          "id": "WestWharfMillTerrace",
+          "kind": "rect",
+          "x0": -59.0,
+          "x1": -31.0,
+          "z0": 14.0,
+          "z1": 25.0,
+          "y": 0.25,
+          "material": "cobble",
+          "label": "西水车磨坊台地"
+        },
+        {
+          "id": "ArchBridge0mApronW",
+          "kind": "rect",
+          "x0": -28.5,
+          "x1": -27.5,
+          "z0": 32.4,
+          "z1": 37.6,
+          "y": 0.25,
+          "material": "stone",
+          "label": "石拱桥西桥台"
+        },
+        {
+          "id": "ArchBridge0mDeck",
+          "kind": "rect",
+          "x0": -28.0,
+          "x1": -14.0,
+          "z0": 32.6,
+          "z1": 37.4,
+          "y": 0.25,
+          "material": "stone_arch",
+          "label": "4.8m 跨河石拱桥"
+        },
+        {
+          "id": "ArchBridge0mApronE",
+          "kind": "rect",
+          "x0": -14.5,
+          "x1": -13.5,
+          "z0": 32.4,
+          "z1": 37.6,
+          "y": 0.25,
+          "material": "stone",
+          "label": "石拱桥东桥台"
+        },
+        {
+          "id": "EastQuayMainPlaza",
+          "kind": "rect",
+          "x0": -14.0,
+          "x1": 20.0,
+          "z0": 22.5,
+          "z1": 45.5,
+          "y": 0.25,
+          "material": "cobble",
+          "label": "东河港广场码头"
+        },
+        {
+          "id": "EastQuayWaterfrontSE",
+          "kind": "rect",
+          "x0": 20.0,
+          "x1": 39.0,
+          "z0": 20.0,
+          "z1": 32.0,
+          "y": 0.25,
+          "material": "cobble",
+          "label": "东港瀑布观景码头"
+        },
+        {
+          "id": "Causeway0mElev",
+          "kind": "rect",
+          "x0": 31.6,
+          "x1": 36.4,
+          "z0": 14.0,
+          "z1": 20.5,
+          "y": 0.25,
+          "material": "timber",
+          "label": "4.8m 电梯栈桥"
+        },
+        {
+          "id": "ElevHall0m",
+          "kind": "rect",
+          "x0": 30.2,
+          "x1": 37.8,
+          "z0": 9.8,
+          "z1": 14.5,
+          "y": 0.25,
+          "material": "timber",
+          "label": "0m 电梯候梯厅"
+        }
+      ],
+      "r20_outline_shapes": [
+        {
+          "kind": "rect",
+          "x0": -39.0,
+          "x1": -23.8,
+          "z0": 12.8,
+          "z1": 24.8,
+          "label": "R20 WestQuayMain"
+        },
+        {
+          "kind": "rect",
+          "x0": -39.0,
+          "x1": -26.8,
+          "z0": 6.4,
+          "z1": 13.2,
+          "label": "R20 WestQuayMill"
+        },
+        {
+          "kind": "rect",
+          "x0": -24.2,
+          "x1": -12.2,
+          "z0": 14.8,
+          "z1": 18.2,
+          "label": "R20 ArchBridge"
+        },
+        {
+          "kind": "rect",
+          "x0": -12.5,
+          "x1": 13.0,
+          "z0": 10.0,
+          "z1": 23.6,
+          "label": "R20 EastQuayMain"
+        },
+        {
+          "kind": "rect",
+          "x0": 12.6,
+          "x1": 24.5,
+          "z0": 9.8,
+          "z1": 15.2,
+          "label": "R20 Causeway+Elev"
+        }
+      ],
+      "computed_metrics": {
+        "r20_gross_m2": 693.0,
+        "r21_decks_only_m2": 2067.1,
+        "r21_gross_m2": 2097.1,
+        "r21_net_strict_m2": 1879.8,
+        "r21_net_walkable_m2": 1879.8,
+        "building_footprint_m2": 217.4,
+        "expansion_gross_x": 3.03,
+        "expansion_net_x": 2.71
+      }
+    },
+    "+12m": {
+      "label": "+12m 崖壁中城",
+      "elevation_y": 12.5,
+      "r20_gross_m2": 708.3,
+      "target_min_net_m2": 1480.0,
+      "target_min_gross_m2": 1559.0,
+      "walkable_decks": [
+        {
+          "id": "WestBridgeheadPad",
+          "kind": "oriented_rect",
+          "cx": -70.36,
+          "cz": 18.85,
+          "w": 16.0,
+          "d": 10.0,
+          "yaw_deg": 37.304,
+          "y": 12.0,
+          "material": "stone",
+          "label": "七孔长桥西桥头广场"
+        },
+        {
+          "id": "Bridge7ArchDeck",
+          "kind": "oriented_rect",
+          "cx": -48.25,
+          "cz": 2.0,
+          "w": 40.5,
+          "d": 7.6,
+          "yaw_deg": 37.304,
+          "y": 12.25,
+          "material": "stone_arch",
+          "label": "7.6m 七孔入城长桥"
+        },
+        {
+          "id": "GatehouseBastionPad",
+          "kind": "oriented_rect",
+          "cx": -32.5,
+          "cz": -10.0,
+          "w": 10.6,
+          "d": 15.6,
+          "yaw_deg": 37.304,
+          "y": 12.5,
+          "material": "stone",
+          "label": "门楼石砌台基"
+        },
+        {
+          "id": "GatehouseForecourtPlaza",
+          "kind": "rect",
+          "x0": -42.0,
+          "x1": -22.5,
+          "z0": -20.0,
+          "z1": -2.0,
+          "y": 12.5,
+          "material": "cobble",
+          "label": "门楼宽前庭广场"
+        },
+        {
+          "id": "WestCliffPromenade",
+          "kind": "rect",
+          "x0": -42.0,
+          "x1": -22.5,
+          "z0": -2.0,
+          "z1": 15.5,
+          "y": 12.5,
+          "material": "timber_stone",
+          "label": "西崖宽商业栈道与露台"
+        },
+        {
+          "id": "SouthCliffTerrace",
+          "kind": "rect",
+          "x0": -35.0,
+          "x1": 28.5,
+          "z0": 15.5,
+          "z1": 22.0,
+          "y": 12.5,
+          "material": "timber_stone",
+          "label": "南崖6.5m宽商业平台"
+        },
+        {
+          "id": "Landing12mSW_StairApron",
+          "kind": "rect",
+          "x0": -13.5,
+          "x1": -9.5,
+          "z0": 21.5,
+          "z1": 25.0,
+          "y": 12.5,
+          "material": "stone",
+          "label": "0m->12m 阶梯上口平台"
+        },
+        {
+          "id": "Landing12mS_StairApproach",
+          "kind": "rect",
+          "x0": 7.5,
+          "x1": 11.5,
+          "z0": 12.5,
+          "z1": 15.5,
+          "y": 12.5,
+          "material": "stone",
+          "label": "12m->24m 南阶梯起踏平台"
+        },
+        {
+          "id": "EastCliffWingNorth",
+          "kind": "rect",
+          "x0": 31.0,
+          "x1": 48.5,
+          "z0": -6.5,
+          "z1": 9.8,
+          "y": 12.5,
+          "material": "timber_stone",
+          "label": "东翼北观景露台"
+        },
+        {
+          "id": "EastCliffWingEast",
+          "kind": "rect",
+          "x0": 36.2,
+          "x1": 48.5,
+          "z0": 9.8,
+          "z1": 26.0,
+          "y": 12.5,
+          "material": "timber_stone",
+          "label": "东翼崖壁民居观景台"
+        },
+        {
+          "id": "EastCliffWingSouthBypass",
+          "kind": "rect",
+          "x0": 28.5,
+          "x1": 36.2,
+          "z0": 14.2,
+          "z1": 26.0,
+          "y": 12.5,
+          "material": "timber_stone",
+          "label": "东翼南侧观景步廊"
+        },
+        {
+          "id": "ElevHall12m",
+          "kind": "rect",
+          "x0": 28.5,
+          "x1": 31.8,
+          "z0": 9.8,
+          "z1": 14.2,
+          "y": 12.5,
+          "material": "timber",
+          "label": "+12m 电梯候梯厅"
+        },
+        {
+          "id": "ElevCarDeck12m",
+          "kind": "rect",
+          "x0": 32.0,
+          "x1": 36.0,
+          "z0": 10.0,
+          "z1": 14.0,
+          "y": 12.5,
+          "material": "timber",
+          "label": "+12m 电梯停靠轿厢台"
+        },
+        {
+          "id": "Landing18m_S",
+          "kind": "rect",
+          "x0": -7.0,
+          "x1": -3.0,
+          "z0": 12.5,
+          "z1": 15.8,
+          "y": 18.25,
+          "material": "stone",
+          "label": "+18.25m 南崖中转石台"
+        },
+        {
+          "id": "Landing18m_NW",
+          "kind": "rect",
+          "x0": -31.0,
+          "x1": -23.0,
+          "z0": -34.5,
+          "z1": -30.5,
+          "y": 18.25,
+          "material": "stone",
+          "label": "+18.25m 西北崖壁中转石台"
+        }
+      ],
+      "r20_outline_shapes": [
+        {
+          "kind": "oriented_rect",
+          "cx": -36.1,
+          "cz": 5.6,
+          "w": 54.3,
+          "d": 6.0,
+          "yaw_deg": 32.89,
+          "label": "R20 7Arch+Bridgehead"
+        },
+        {
+          "kind": "oriented_rect",
+          "cx": -10.5,
+          "cz": -10.8,
+          "w": 8.8,
+          "d": 10.0,
+          "yaw_deg": 32.89,
+          "label": "R20 GatehouseCourt"
+        },
+        {
+          "kind": "poly",
+          "points": [
+            [
+              -14.1,
+              -7.8
+            ],
+            [
+              -13.3,
+              -1.0
+            ],
+            [
+              -12.9,
+              5.4
+            ],
+            [
+              -9.5,
+              9.5
+            ],
+            [
+              9.5,
+              9.5
+            ],
+            [
+              15.2,
+              9.9
+            ],
+            [
+              22.4,
+              9.3
+            ],
+            [
+              23.3,
+              18.0
+            ],
+            [
+              23.3,
+              28.5
+            ],
+            [
+              19.5,
+              28.5
+            ],
+            [
+              19.5,
+              18.0
+            ],
+            [
+              20.0,
+              13.2
+            ],
+            [
+              15.2,
+              13.7
+            ],
+            [
+              9.5,
+              13.3
+            ],
+            [
+              0.0,
+              13.5
+            ],
+            [
+              -9.2,
+              13.3
+            ],
+            [
+              -12.8,
+              6.0
+            ],
+            [
+              -10.3,
+              -1.0
+            ],
+            [
+              -10.3,
+              -7.8
+            ]
+          ],
+          "label": "R20 MainBoardwalk"
+        }
+      ],
+      "computed_metrics": {
+        "r20_gross_m2": 708.3,
+        "r21_decks_only_m2": 2148.1,
+        "r21_gross_m2": 2237.3,
+        "r21_net_strict_m2": 2015.6,
+        "r21_net_walkable_m2": 2045.4,
+        "building_footprint_m2": 221.8,
+        "expansion_gross_x": 3.16,
+        "expansion_net_x": 2.85
+      }
+    },
+    "+24m": {
+      "label": "+24m 台地主城",
+      "elevation_y": 24.0,
+      "r20_gross_m2": 772.9,
+      "target_min_net_m2": 1650.0,
+      "target_min_gross_m2": 1701.0,
+      "walkable_decks": [
+        {
+          "id": "MainPlazaWestPolygon",
+          "kind": "poly",
+          "points": [
+            [
+              -22.5,
+              12.5
+            ],
+            [
+              -22.0,
+              4.0
+            ],
+            [
+              -21.5,
+              -4.0
+            ],
+            [
+              -21.5,
+              -15.0
+            ],
+            [
+              -21.5,
+              -21.0
+            ],
+            [
+              -21.0,
+              -30.5
+            ],
+            [
+              19.0,
+              -30.5
+            ],
+            [
+              19.0,
+              12.5
+            ]
+          ],
+          "y": 24.0,
+          "material": "cobble",
+          "label": "黄金主广场核心台地"
+        },
+        {
+          "id": "MainPlazaEastDistrict",
+          "kind": "rect",
+          "x0": 19.0,
+          "x1": 31.0,
+          "z0": -30.5,
+          "z1": 7.5,
+          "y": 24.0,
+          "material": "cobble",
+          "label": "主广场东区商业街与民居台地"
+        },
+        {
+          "id": "MainPlazaSE_Setback",
+          "kind": "rect",
+          "x0": 19.0,
+          "x1": 24.8,
+          "z0": 7.5,
+          "z1": 9.5,
+          "y": 24.0,
+          "material": "cobble",
+          "label": "瀑布西侧南缘步廊"
+        },
+        {
+          "id": "MainPlazaSE_SkybridgeApron",
+          "kind": "rect",
+          "x0": 24.8,
+          "x1": 27.5,
+          "z0": 7.5,
+          "z1": 14.2,
+          "y": 24.0,
+          "material": "stone",
+          "label": "东南天桥汇入口平台"
+        },
+        {
+          "id": "Skybridge24mElev",
+          "kind": "rect",
+          "x0": 27.5,
+          "x1": 32.0,
+          "z0": 9.8,
+          "z1": 14.2,
+          "y": 24.0,
+          "material": "timber",
+          "label": "4.4m 东南高空电梯天桥"
+        },
+        {
+          "id": "ElevHall24m",
+          "kind": "rect",
+          "x0": 32.0,
+          "x1": 36.0,
+          "z0": 10.0,
+          "z1": 14.0,
+          "y": 24.0,
+          "material": "timber",
+          "label": "+24m 电梯停靠轿厢台"
+        },
+        {
+          "id": "PlazaSouthGatewayApron",
+          "kind": "rect",
+          "x0": -21.5,
+          "x1": -17.5,
+          "z0": 12.0,
+          "z1": 15.5,
+          "y": 24.0,
+          "material": "stone",
+          "label": "+24m 南石门阶梯上口"
+        },
+        {
+          "id": "PlazaNWGatewayBalcony",
+          "kind": "rect",
+          "x0": -26.2,
+          "x1": -21.5,
+          "z0": -20.0,
+          "z1": -15.0,
+          "y": 24.0,
+          "material": "stone",
+          "label": "+24m 西北门楼阶梯上口"
+        },
+        {
+          "id": "PlazaNE_ChapelApproach",
+          "kind": "rect",
+          "x0": 15.0,
+          "x1": 19.5,
+          "z0": -32.6,
+          "z1": -29.0,
+          "y": 24.0,
+          "material": "stone",
+          "label": "+24m 东北圣堂阶梯起踏平台"
+        }
+      ],
+      "r20_outline_shapes": [
+        {
+          "kind": "poly",
+          "points": [
+            [
+              -11.8,
+              7.6
+            ],
+            [
+              -11.8,
+              4.4
+            ],
+            [
+              -11.0,
+              3.2
+            ],
+            [
+              -9.5,
+              -2.6
+            ],
+            [
+              -7.4,
+              -8.2
+            ],
+            [
+              -6.2,
+              -13.8
+            ],
+            [
+              -5.4,
+              -18.5
+            ],
+            [
+              18.0,
+              -18.5
+            ],
+            [
+              18.0,
+              7.6
+            ]
+          ],
+          "label": "R20 MainPlaza"
+        },
+        {
+          "kind": "rect",
+          "x0": 16.2,
+          "x1": 21.8,
+          "z0": 8.0,
+          "z1": 10.8,
+          "label": "R20 Skybridge24m"
+        }
+      ],
+      "computed_metrics": {
+        "r20_gross_m2": 772.9,
+        "r21_decks_only_m2": 2314.4,
+        "r21_gross_m2": 2377.4,
+        "r21_net_strict_m2": 2125.7,
+        "r21_net_walkable_m2": 2125.7,
+        "building_footprint_m2": 234.0,
+        "expansion_gross_x": 3.08,
+        "expansion_net_x": 2.75
+      }
+    },
+    "+34m": {
+      "label": "+34m 崖顶圣堂层",
+      "elevation_y": 34.0,
+      "r20_gross_m2": 71.0,
+      "target_min_net_m2": 280.0,
+      "target_min_gross_m2": 157.0,
+      "walkable_decks": [
+        {
+          "id": "Terrace29m_Mid",
+          "kind": "rect",
+          "x0": 28.0,
+          "x1": 32.0,
+          "z0": -33.0,
+          "z1": -29.0,
+          "y": 29.0,
+          "material": "stone",
+          "label": "+29m 圣堂半山石转台"
+        },
+        {
+          "id": "ChapelBastionPlateau34m",
+          "kind": "rect",
+          "x0": 14.0,
+          "x1": 42.0,
+          "z0": -54.0,
+          "z1": -33.0,
+          "y": 34.0,
+          "material": "cobble",
+          "label": "+34m 圣堂大台地与环绕观景步廊"
+        },
+        {
+          "id": "ChapelSE_ArrivalApron34m",
+          "kind": "rect",
+          "x0": 38.0,
+          "x1": 42.0,
+          "z0": -33.0,
+          "z1": -29.4,
+          "y": 34.0,
+          "material": "stone",
+          "label": "+34m 圣堂东南梯口平台"
+        }
+      ],
+      "r20_outline_shapes": [
+        {
+          "kind": "rect",
+          "x0": 13.2,
+          "x1": 16.8,
+          "z0": -25.2,
+          "z1": -21.9,
+          "label": "R20 Terrace30m"
+        },
+        {
+          "kind": "rect",
+          "x0": 11.2,
+          "x1": 16.2,
+          "z0": -32.5,
+          "z1": -29.1,
+          "label": "R20 Terrace34m"
+        },
+        {
+          "kind": "rect",
+          "x0": 4.0,
+          "x1": 7.6,
+          "z0": -35.2,
+          "z1": -31.2,
+          "label": "R20 Terrace37m"
+        }
+      ],
+      "computed_metrics": {
+        "r20_gross_m2": 71.0,
+        "r21_decks_only_m2": 618.0,
+        "r21_gross_m2": 691.5,
+        "r21_net_strict_m2": 597.2,
+        "r21_net_walkable_m2": 597.2,
+        "building_footprint_m2": 94.2,
+        "expansion_gross_x": 9.74,
+        "expansion_net_x": 8.41
+      }
+    },
+    "+46m": {
+      "label": "+46m 巨风车顶层",
+      "elevation_y": 46.0,
+      "r20_gross_m2": 49.7,
+      "target_min_net_m2": 150.0,
+      "target_min_gross_m2": 110.0,
+      "walkable_decks": [
+        {
+          "id": "TowerGallery40m",
+          "kind": "rect",
+          "x0": -7.5,
+          "x1": 4.0,
+          "z0": -50.5,
+          "z1": -42.5,
+          "y": 40.0,
+          "material": "timber_stone",
+          "label": "+40m 巨石塔基中层环廊露台"
+        },
+        {
+          "id": "Tower40mNWApron",
+          "kind": "rect",
+          "x0": -7.5,
+          "x1": -4.8,
+          "z0": -53.8,
+          "z1": -50.5,
+          "y": 40.0,
+          "material": "timber_stone",
+          "label": "+40m 登顶阶梯起踏台"
+        },
+        {
+          "id": "SummitObservationDeck46m",
+          "kind": "rect",
+          "x0": 5.0,
+          "x1": 17.5,
+          "z0": -59.0,
+          "z1": -47.5,
+          "y": 46.0,
+          "material": "timber",
+          "label": "+46m 峰顶全景大观景台"
+        }
+      ],
+      "r20_outline_shapes": [
+        {
+          "kind": "rect",
+          "x0": -2.9,
+          "x1": -0.5,
+          "z0": -36.9,
+          "z1": -32.1,
+          "label": "R20 Landing41m"
+        },
+        {
+          "kind": "rect",
+          "x0": 3.4,
+          "x1": 7.8,
+          "z0": -36.3,
+          "z1": -31.3,
+          "label": "R20 Summit46m"
+        }
+      ],
+      "computed_metrics": {
+        "r20_gross_m2": 49.7,
+        "r21_decks_only_m2": 244.7,
+        "r21_gross_m2": 273.9,
+        "r21_net_strict_m2": 273.9,
+        "r21_net_walkable_m2": 273.9,
+        "building_footprint_m2": 0.0,
+        "expansion_gross_x": 5.51,
+        "expansion_net_x": 5.51
+      }
+    }
+  },
+  "buildings": [
+    {
+      "id": "harbor_mill",
+      "tier": "0m",
+      "asset_id": "b_mill_house",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_mill_house_r21_vox.glb",
+      "x": -38.5,
+      "y": 0.25,
+      "z": 19.5,
+      "yaw_deg": 0.0,
+      "w": 8.8,
+      "h": 7.6,
+      "d": 7.2,
+      "foundation_mode": "flush",
+      "role": "西码头水车磨坊主屋"
+    },
+    {
+      "id": "harbor_west_inn",
+      "tier": "0m",
+      "asset_id": "b_house_04",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_house_04_r21_vox.glb",
+      "x": -51.5,
+      "y": 0.25,
+      "z": 24.5,
+      "yaw_deg": 15.0,
+      "w": 7.4,
+      "h": 7.0,
+      "d": 6.2,
+      "foundation_mode": "flush",
+      "role": "西码头船员驿站"
+    },
+    {
+      "id": "harbor_corner_shop",
+      "tier": "0m",
+      "asset_id": "b_house_05",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_house_05_r21_vox.glb",
+      "x": -1.5,
+      "y": 0.25,
+      "z": 27.5,
+      "yaw_deg": 0.0,
+      "w": 7.2,
+      "h": 7.2,
+      "d": 6.0,
+      "foundation_mode": "flush",
+      "role": "东码头转角商铺"
+    },
+    {
+      "id": "harbor_warehouse_east",
+      "tier": "0m",
+      "asset_id": "b_harbor_warehouse",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_harbor_warehouse_r21_vox.glb",
+      "x": 11.5,
+      "y": 0.25,
+      "z": 29.0,
+      "yaw_deg": -90.0,
+      "w": 9.6,
+      "h": 7.6,
+      "d": 7.2,
+      "foundation_mode": "flush",
+      "role": "东河港双层大货仓（道具炼金坊入口）"
+    },
+    {
+      "id": "cliff_gatehouse",
+      "tier": "+12m",
+      "asset_id": "b_cliff_gatehouse_c",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_cliff_gatehouse_c_r21_vox.glb",
+      "x": -32.5,
+      "y": 12.5,
+      "z": -10.0,
+      "yaw_deg": -52.696,
+      "w": 11.6,
+      "h": 9.6,
+      "d": 6.8,
+      "foundation_mode": "plinth",
+      "archway_clear_w_m": 4.4,
+      "archway_clear_h_m": 4.2,
+      "role": "七孔长桥石拱门楼"
+    },
+    {
+      "id": "mid_west_stilt",
+      "tier": "+12m",
+      "asset_id": "b_cliff_stilt_a",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_cliff_stilt_a_r21_vox.glb",
+      "x": -37.0,
+      "y": 12.5,
+      "z": 4.5,
+      "yaw_deg": 90.0,
+      "w": 6.4,
+      "h": 6.6,
+      "d": 5.4,
+      "foundation_mode": "stilt",
+      "role": "西崖吊脚楼民居"
+    },
+    {
+      "id": "mid_east_ne_house",
+      "tier": "+12m",
+      "asset_id": "b_house_06",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_house_06_r21_vox.glb",
+      "x": 43.5,
+      "y": 12.5,
+      "z": -1.5,
+      "yaw_deg": -90.0,
+      "w": 6.2,
+      "h": 6.0,
+      "d": 5.4,
+      "foundation_mode": "plinth",
+      "role": "东翼崖台工坊民居"
+    },
+    {
+      "id": "mid_east_stilt",
+      "tier": "+12m",
+      "asset_id": "b_cliff_stilt_a",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_cliff_stilt_a_r21_vox.glb",
+      "x": 43.5,
+      "y": 12.5,
+      "z": 9.5,
+      "yaw_deg": -90.0,
+      "w": 6.4,
+      "h": 6.6,
+      "d": 5.4,
+      "foundation_mode": "stilt",
+      "role": "东翼升降梯旁吊脚楼"
+    },
+    {
+      "id": "mid_east_carved",
+      "tier": "+12m",
+      "asset_id": "b_cliff_carved_b",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_cliff_carved_b_r21_vox.glb",
+      "x": 43.5,
+      "y": 12.5,
+      "z": 20.5,
+      "yaw_deg": -90.0,
+      "w": 6.8,
+      "h": 6.4,
+      "d": 5.6,
+      "foundation_mode": "plinth",
+      "role": "东翼崖壁凿壁商铺"
+    },
+    {
+      "id": "plaza_house_01",
+      "tier": "+24m",
+      "asset_id": "b_house_01",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_house_01_r21_vox.glb",
+      "x": -13.0,
+      "y": 24.0,
+      "z": -25.0,
+      "yaw_deg": 18.0,
+      "w": 6.4,
+      "h": 6.2,
+      "d": 5.4,
+      "foundation_mode": "flush",
+      "role": "广场西北烘焙坊民居"
+    },
+    {
+      "id": "plaza_house_02",
+      "tier": "+24m",
+      "asset_id": "b_house_02",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_house_02_r21_vox.glb",
+      "x": -1.0,
+      "y": 24.0,
+      "z": -25.0,
+      "yaw_deg": 6.0,
+      "w": 6.8,
+      "h": 6.6,
+      "d": 5.8,
+      "foundation_mode": "flush",
+      "role": "广场北侧酒馆与旅社"
+    },
+    {
+      "id": "plaza_house_03",
+      "tier": "+24m",
+      "asset_id": "b_house_03",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_house_03_r21_vox.glb",
+      "x": 11.0,
+      "y": 24.0,
+      "z": -25.0,
+      "yaw_deg": -8.0,
+      "w": 6.6,
+      "h": 6.6,
+      "d": 5.6,
+      "foundation_mode": "flush",
+      "role": "广场中北武器锻造铺"
+    },
+    {
+      "id": "plaza_house_06",
+      "tier": "+24m",
+      "asset_id": "b_house_06",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_house_06_r21_vox.glb",
+      "x": 25.0,
+      "y": 24.0,
+      "z": -24.0,
+      "yaw_deg": -30.0,
+      "w": 6.2,
+      "h": 6.0,
+      "d": 5.4,
+      "foundation_mode": "flush",
+      "role": "广场东北工匠民居"
+    },
+    {
+      "id": "plaza_house_04",
+      "tier": "+24m",
+      "asset_id": "b_house_04",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_house_04_r21_vox.glb",
+      "x": 23.5,
+      "y": 24.0,
+      "z": -11.6,
+      "yaw_deg": -82.0,
+      "w": 7.4,
+      "h": 7.0,
+      "d": 6.2,
+      "foundation_mode": "flush",
+      "role": "广场东侧行会会馆"
+    },
+    {
+      "id": "plaza_house_05",
+      "tier": "+24m",
+      "asset_id": "b_house_05",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_house_05_r21_vox.glb",
+      "x": 23.5,
+      "y": 24.0,
+      "z": 0.8,
+      "yaw_deg": -78.0,
+      "w": 7.2,
+      "h": 7.2,
+      "d": 6.0,
+      "foundation_mode": "flush",
+      "role": "广场东南街角商铺"
+    },
+    {
+      "id": "summit_chapel",
+      "tier": "+34m",
+      "asset_id": "b_chapel_summit",
+      "glb_path": "res://assets/round21_expanded/buildings_vox/b_chapel_summit_r21_vox.glb",
+      "x": 26.5,
+      "y": 34.0,
+      "z": -43.5,
+      "yaw_deg": -15.0,
+      "w": 8.4,
+      "h": 9.6,
+      "d": 11.2,
+      "foundation_mode": "flush",
+      "role": "+34m 崖顶风铃圣堂"
+    }
+  ],
+  "connections": {
+    "elevator": {
+      "id": "CliffsideMechanicalElevator",
+      "shaft_x": 34.0,
+      "shaft_z": 12.0,
+      "car_w": 4.0,
+      "car_d": 4.0,
+      "shaft_bounds": {
+        "x0": 31.8,
+        "x1": 36.2,
+        "z0": 9.8,
+        "z1": 14.2
+      },
+      "stops": [
+        {
+          "tier": "0m",
+          "y": 0.25,
+          "door_side": "+Z",
+          "boarding_deck_id": "ElevHall0m"
+        },
+        {
+          "tier": "+12m",
+          "y": 12.5,
+          "door_side": "-X",
+          "boarding_deck_id": "ElevHall12m"
+        },
+        {
+          "tier": "+24m",
+          "y": 24.0,
+          "door_side": "-X",
+          "boarding_deck_id": "Skybridge24mElev"
+        }
+      ]
+    },
+    "bridges": [
+      {
+        "id": "ArchBridge0m",
+        "tier": "0m",
+        "p0": [
+          -28.0,
+          0.25,
+          35.0
+        ],
+        "p1": [
+          -14.0,
+          0.25,
+          35.0
+        ],
+        "width_m": 4.8,
+        "net_width_m": 4.2,
+        "arch_height_m": 1.65
+      },
+      {
+        "id": "Viaduct7Arch12m",
+        "tier": "+12m",
+        "p0": [
+          -64.0,
+          12.0,
+          14.0
+        ],
+        "p1": [
+          -32.5,
+          12.5,
+          -10.0
+        ],
+        "width_m": 7.6,
+        "net_width_m": 6.8,
+        "arches": 7
+      },
+      {
+        "id": "Skybridge24m",
+        "tier": "+24m",
+        "p0": [
+          27.5,
+          24.0,
+          12.0
+        ],
+        "p1": [
+          32.0,
+          24.0,
+          12.0
+        ],
+        "width_m": 4.4,
+        "net_width_m": 3.9
+      }
+    ],
+    "stairs": [
+      {
+        "id": "Stair_0m_6m",
+        "owner_tier": "0m",
+        "from_tier": "0m",
+        "to_tier": "+6.25m",
+        "p0": [
+          -14.0,
+          0.25,
+          26.2
+        ],
+        "p1": [
+          -24.0,
+          6.25,
+          26.2
+        ],
+        "width_m": 3.0,
+        "steps": 28,
+        "step_rise_m": 0.2143,
+        "step_run_m": 0.3571,
+        "material": "stone",
+        "support_bottom_y": -1.2,
+        "from_deck": "EastQuayMainPlaza",
+        "to_deck": "Landing_6m"
+      },
+      {
+        "id": "Stair_6m_12m",
+        "owner_tier": "+12m",
+        "from_tier": "+6.25m",
+        "to_tier": "+12.50m",
+        "p0": [
+          -24.0,
+          6.25,
+          23.0
+        ],
+        "p1": [
+          -13.5,
+          12.5,
+          23.0
+        ],
+        "width_m": 3.0,
+        "steps": 28,
+        "step_rise_m": 0.2232,
+        "step_run_m": 0.375,
+        "material": "stone",
+        "support_bottom_y": -1.2,
+        "from_deck": "Landing_6m",
+        "to_deck": "Landing12mSW_StairApron"
+      },
+      {
+        "id": "Stair_12m_18m_S",
+        "owner_tier": "+12m",
+        "from_tier": "+12.50m",
+        "to_tier": "+18.25m",
+        "p0": [
+          7.5,
+          12.5,
+          14.0
+        ],
+        "p1": [
+          -3.0,
+          18.25,
+          14.0
+        ],
+        "width_m": 3.0,
+        "steps": 27,
+        "step_rise_m": 0.213,
+        "step_run_m": 0.3889,
+        "material": "stone",
+        "support_bottom_y": 11.5,
+        "from_deck": "Landing12mS_StairApproach",
+        "to_deck": "Landing18m_S"
+      },
+      {
+        "id": "Stair_18m_24m_S",
+        "owner_tier": "+24m",
+        "from_tier": "+18.25m",
+        "to_tier": "+24.00m",
+        "p0": [
+          -7.0,
+          18.25,
+          14.0
+        ],
+        "p1": [
+          -17.5,
+          24.0,
+          14.0
+        ],
+        "width_m": 3.0,
+        "steps": 27,
+        "step_rise_m": 0.213,
+        "step_run_m": 0.3889,
+        "material": "stone",
+        "support_bottom_y": 11.5,
+        "from_deck": "Landing18m_S",
+        "to_deck": "PlazaSouthGatewayApron"
+      },
+      {
+        "id": "Stair_12m_18m_NW",
+        "owner_tier": "+12m",
+        "from_tier": "+12.50m",
+        "to_tier": "+18.25m",
+        "p0": [
+          -29.0,
+          12.5,
+          -20.0
+        ],
+        "p1": [
+          -29.0,
+          18.25,
+          -30.5
+        ],
+        "width_m": 3.0,
+        "steps": 27,
+        "step_rise_m": 0.213,
+        "step_run_m": 0.3889,
+        "material": "stone",
+        "support_bottom_y": 10.5,
+        "from_deck": "GatehouseForecourtPlaza",
+        "to_deck": "Landing18m_NW"
+      },
+      {
+        "id": "Stair_18m_24m_NW",
+        "owner_tier": "+24m",
+        "from_tier": "+18.25m",
+        "to_tier": "+24.00m",
+        "p0": [
+          -24.5,
+          18.25,
+          -30.5
+        ],
+        "p1": [
+          -24.5,
+          24.0,
+          -20.0
+        ],
+        "width_m": 3.0,
+        "steps": 27,
+        "step_rise_m": 0.213,
+        "step_run_m": 0.3889,
+        "material": "stone",
+        "support_bottom_y": 10.5,
+        "from_deck": "Landing18m_NW",
+        "to_deck": "PlazaNWGatewayBalcony"
+      },
+      {
+        "id": "Stair_24m_29m",
+        "owner_tier": "+34m",
+        "from_tier": "+24.00m",
+        "to_tier": "+29.00m",
+        "p0": [
+          19.5,
+          24.0,
+          -31.0
+        ],
+        "p1": [
+          28.0,
+          29.0,
+          -31.0
+        ],
+        "width_m": 3.2,
+        "steps": 23,
+        "step_rise_m": 0.2174,
+        "step_run_m": 0.3696,
+        "material": "stone",
+        "support_bottom_y": 23.0,
+        "from_deck": "PlazaNE_ChapelApproach",
+        "to_deck": "Terrace29m_Mid"
+      },
+      {
+        "id": "Stair_29m_34m",
+        "owner_tier": "+34m",
+        "from_tier": "+29.00m",
+        "to_tier": "+34.00m",
+        "p0": [
+          32.0,
+          29.0,
+          -31.0
+        ],
+        "p1": [
+          40.5,
+          34.0,
+          -31.0
+        ],
+        "width_m": 3.2,
+        "steps": 23,
+        "step_rise_m": 0.2174,
+        "step_run_m": 0.3696,
+        "material": "stone",
+        "support_bottom_y": 23.0,
+        "from_deck": "Terrace29m_Mid",
+        "to_deck": "ChapelSE_ArrivalApron34m"
+      },
+      {
+        "id": "Stair_34m_40m",
+        "owner_tier": "+34m",
+        "from_tier": "+34.00m",
+        "to_tier": "+40.00m",
+        "p0": [
+          14.0,
+          34.0,
+          -45.0
+        ],
+        "p1": [
+          4.0,
+          40.0,
+          -45.0
+        ],
+        "width_m": 3.0,
+        "steps": 28,
+        "step_rise_m": 0.2143,
+        "step_run_m": 0.3571,
+        "material": "stone",
+        "support_bottom_y": 23.0,
+        "from_deck": "ChapelBastionPlateau34m",
+        "to_deck": "TowerGallery40m"
+      },
+      {
+        "id": "Stair_40m_46m",
+        "owner_tier": "+46m",
+        "from_tier": "+40.00m",
+        "to_tier": "+46.00m",
+        "p0": [
+          -4.8,
+          40.0,
+          -52.2
+        ],
+        "p1": [
+          5.0,
+          46.0,
+          -52.2
+        ],
+        "width_m": 3.0,
+        "steps": 28,
+        "step_rise_m": 0.2143,
+        "step_run_m": 0.35,
+        "material": "timber_stone",
+        "support_bottom_y": 33.5,
+        "from_deck": "Tower40mNWApron",
+        "to_deck": "SummitObservationDeck46m"
+      }
+    ],
+    "extra_landings": [
+      {
+        "id": "Landing_6m",
+        "owner_tier": "0m",
+        "kind": "rect",
+        "x0": -28.0,
+        "x1": -24.0,
+        "z0": 21.2,
+        "z1": 28.0,
+        "y": 6.25,
+        "support_bottom_y": -1.2,
+        "material": "stone",
+        "label": "+6.25m 河岸石转台"
+      }
+    ]
+  },
+  "interactions": {
+    "npcs": [
+      {
+        "id": "morris",
+        "name": "镇长莫里斯",
+        "title": "晨风镇长",
+        "tier": "+24m",
+        "kind": "story",
+        "x": -3.2,
+        "y": 24.0,
+        "z": 0.4,
+        "yaw_deg": 165.0
+      },
+      {
+        "id": "mia",
+        "name": "面包坊主·米娅",
+        "title": "晨风烘焙坊",
+        "tier": "+24m",
+        "kind": "story",
+        "x": -11.5,
+        "y": 24.0,
+        "z": -19.5,
+        "yaw_deg": 18.0
+      },
+      {
+        "id": "guard_rain",
+        "name": "风铃巡逻卫兵·莱恩",
+        "title": "高台守望卫队",
+        "tier": "+24m",
+        "kind": "patrol",
+        "x": -9.0,
+        "y": 24.0,
+        "z": -17.5,
+        "yaw_deg": 90.0,
+        "patrol": [
+          [
+            -9.0,
+            24.0,
+            -17.5
+          ],
+          [
+            11.5,
+            24.0,
+            -17.5
+          ]
+        ],
+        "speed": 1.5
+      },
+      {
+        "id": "merchant_buck",
+        "name": "崖道商贩·巴克",
+        "title": "中城行商",
+        "tier": "+12m",
+        "kind": "patrol",
+        "x": -16.0,
+        "y": 12.5,
+        "z": 18.8,
+        "yaw_deg": 90.0,
+        "patrol": [
+          [
+            -16.0,
+            12.5,
+            18.8
+          ],
+          [
+            16.0,
+            12.5,
+            18.8
+          ]
+        ],
+        "speed": 1.4
+      },
+      {
+        "id": "sailor_owen",
+        "name": "河港水手·欧文",
+        "title": "东码头船员",
+        "tier": "0m",
+        "kind": "patrol",
+        "x": -8.0,
+        "y": 0.25,
+        "z": 38.5,
+        "yaw_deg": 90.0,
+        "patrol": [
+          [
+            -8.0,
+            0.25,
+            38.5
+          ],
+          [
+            14.0,
+            0.25,
+            38.5
+          ]
+        ],
+        "speed": 1.4
+      },
+      {
+        "id": "smith_glenn",
+        "name": "武器匠·格林",
+        "title": "风铃铁匠铺",
+        "tier": "+24m",
+        "kind": "resident",
+        "x": 15.4,
+        "y": 24.0,
+        "z": -19.2,
+        "yaw_deg": -165.0
+      },
+      {
+        "id": "sister_clara",
+        "name": "悬崖修女·克拉拉",
+        "title": "圣堂守望者",
+        "tier": "+34m",
+        "kind": "resident",
+        "x": 23.0,
+        "y": 34.0,
+        "z": -36.0,
+        "yaw_deg": -145.0
+      },
+      {
+        "id": "watcher_harold",
+        "name": "风车守望者·哈罗德",
+        "title": "+46m 了望台",
+        "tier": "+46m",
+        "kind": "resident",
+        "x": 11.2,
+        "y": 46.0,
+        "z": -50.2,
+        "yaw_deg": -160.0
+      }
+    ],
+    "shops": [
+      {
+        "id": "plaza_cart7_item",
+        "label": "[E] 杂货道具铺（药草 / 蜂蜜面包）",
+        "service": "item_shop",
+        "tier": "+24m",
+        "x": -14.8,
+        "y": 24.0,
+        "z": 7.5,
+        "yaw_deg": 25.0,
+        "counter_size": [
+          2.6,
+          1.1
+        ],
+        "awning_walkable_zone": {
+          "cx": -14.8,
+          "cz": 7.5,
+          "w": 3.4,
+          "d": 2.8,
+          "min_clearance_y": 2.25
+        }
+      },
+      {
+        "id": "plaza_stall5_weapon",
+        "label": "[E] 露台武器防具铺",
+        "service": "weapon_shop",
+        "tier": "+24m",
+        "x": 16.5,
+        "y": 24.0,
+        "z": 3.2,
+        "yaw_deg": -78.0,
+        "counter_size": [
+          2.4,
+          1.1
+        ],
+        "awning_walkable_zone": {
+          "cx": 16.5,
+          "cz": 3.2,
+          "w": 3.2,
+          "d": 2.6,
+          "min_clearance_y": 2.25
+        }
+      },
+      {
+        "id": "harbor_awning0_item",
+        "label": "[E] 河港海产补给摊",
+        "service": "item_shop",
+        "tier": "0m",
+        "x": 2.8,
+        "y": 0.25,
+        "z": 34.5,
+        "yaw_deg": -8.0,
+        "counter_size": [
+          2.9,
+          1.15
+        ],
+        "awning_walkable_zone": {
+          "cx": 2.8,
+          "cz": 34.5,
+          "w": 3.6,
+          "d": 2.8,
+          "min_clearance_y": 2.25
+        }
+      }
+    ],
+    "doors": [
+      {
+        "id": "door_tavern_inn",
+        "room_id": "tavern_inn",
+        "host_building": "plaza_house_02",
+        "tier": "+24m",
+        "label": "[E] 进入 晨风酒馆与旅馆",
+        "pos": [
+          -0.65,
+          24.0,
+          -21.65
+        ],
+        "exit_return": [
+          -0.5,
+          24.0,
+          -20.0
+        ],
+        "exit_yaw": 6.0,
+        "radius": 2.6
+      },
+      {
+        "id": "door_weapon_smith_shop",
+        "room_id": "weapon_smith_shop",
+        "host_building": "plaza_house_03",
+        "tier": "+24m",
+        "label": "[E] 进入 武器锻造铺",
+        "pos": [
+          10.55,
+          24.0,
+          -21.75
+        ],
+        "exit_return": [
+          10.35,
+          24.0,
+          -20.1
+        ],
+        "exit_yaw": -8.0,
+        "radius": 2.6
+      },
+      {
+        "id": "door_item_alchemy_shop",
+        "room_id": "item_alchemy_shop",
+        "host_building": "harbor_warehouse_east",
+        "tier": "0m",
+        "label": "[E] 进入 道具炼金坊（东仓库）",
+        "pos": [
+          11.5,
+          0.25,
+          34.15
+        ],
+        "exit_return": [
+          11.5,
+          0.25,
+          35.9
+        ],
+        "exit_yaw": 0.0,
+        "radius": 2.8
+      }
+    ],
+    "elevator_call_posts": [
+      {
+        "id": "elev_call_0",
+        "tier": "0m",
+        "pos": [
+          32.1,
+          0.25,
+          15.8
+        ],
+        "label": "0m 河港停靠站",
+        "stop_idx": 0
+      },
+      {
+        "id": "elev_call_1",
+        "tier": "+12m",
+        "pos": [
+          30.2,
+          12.5,
+          13.6
+        ],
+        "label": "+12m 崖壁停靠站",
+        "stop_idx": 1
+      },
+      {
+        "id": "elev_call_2",
+        "tier": "+24m",
+        "pos": [
+          30.2,
+          24.0,
+          13.7
+        ],
+        "label": "+24m 主广场停靠站",
+        "stop_idx": 2
+      }
+    ]
+  },
+  "validation_summary": {
+    "passed": true,
+    "errors": [],
+    "tier_metrics": {
+      "0m": {
+        "r20_gross_m2": 693.0,
+        "r21_decks_only_m2": 2067.1,
+        "r21_gross_m2": 2097.1,
+        "r21_net_strict_m2": 1879.8,
+        "r21_net_walkable_m2": 1879.8,
+        "building_footprint_m2": 217.4,
+        "expansion_gross_x": 3.03,
+        "expansion_net_x": 2.71
+      },
+      "+12m": {
+        "r20_gross_m2": 708.3,
+        "r21_decks_only_m2": 2148.1,
+        "r21_gross_m2": 2237.3,
+        "r21_net_strict_m2": 2015.6,
+        "r21_net_walkable_m2": 2045.4,
+        "building_footprint_m2": 221.8,
+        "expansion_gross_x": 3.16,
+        "expansion_net_x": 2.85
+      },
+      "+24m": {
+        "r20_gross_m2": 772.9,
+        "r21_decks_only_m2": 2314.4,
+        "r21_gross_m2": 2377.4,
+        "r21_net_strict_m2": 2125.7,
+        "r21_net_walkable_m2": 2125.7,
+        "building_footprint_m2": 234.0,
+        "expansion_gross_x": 3.08,
+        "expansion_net_x": 2.75
+      },
+      "+34m": {
+        "r20_gross_m2": 71.0,
+        "r21_decks_only_m2": 618.0,
+        "r21_gross_m2": 691.5,
+        "r21_net_strict_m2": 597.2,
+        "r21_net_walkable_m2": 597.2,
+        "building_footprint_m2": 94.2,
+        "expansion_gross_x": 9.74,
+        "expansion_net_x": 8.41
+      },
+      "+46m": {
+        "r20_gross_m2": 49.7,
+        "r21_decks_only_m2": 244.7,
+        "r21_gross_m2": 273.9,
+        "r21_net_strict_m2": 273.9,
+        "r21_net_walkable_m2": 273.9,
+        "building_footprint_m2": 0.0,
+        "expansion_gross_x": 5.51,
+        "expansion_net_x": 5.51
+      }
+    },
+    "min_alley_clearance_m": 4.4,
+    "min_alley_pair": "mid_east_stilt <-> mid_east_carved",
+    "min_building_corner_margin_m": 1.83,
+    "min_building_corner_target": "harbor_warehouse_east",
+    "plaza_unobstructed_diameter_m": 33.25,
+    "plaza_min_building_radius_m": 18.09,
+    "plaza_min_rim_radius_m": 16.63,
+    "windmill_min_blade_clearance_m": 8.86,
+    "windmill_worst_target": "TowerGallery40m@80deg",
+    "building_count": 16,
+    "stair_count": 10
+  }
+}

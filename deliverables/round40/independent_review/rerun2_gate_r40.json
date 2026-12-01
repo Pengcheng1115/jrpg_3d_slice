@@ -1,0 +1,1286 @@
+{
+  "all_pass": true,
+  "g3_anti_shimmer_v2": {
+    "binary_visibility_pops": 0,
+    "bursts": [
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp01_ext_plaza_ovh_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp01_ext_plaza_ovh_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp02_ext_crown_free3d_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp02_ext_crown_free3d_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp03_ext_upper_east_ovh_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp03_ext_upper_east_ovh_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp04_ext_mid_bakery_ovh_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp04_ext_mid_bakery_ovh_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp05_ext_harbor_arcade_f3_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp05_ext_harbor_arcade_f3_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp06_ext_waterfall_ovh_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp06_ext_waterfall_ovh_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp13_bridge_harbor_ovh_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp13_bridge_harbor_ovh_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp14_bridge_north_sea_ovh_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp14_bridge_north_sea_ovh_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp15_ext_grass_relief_ovh_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp15_ext_grass_relief_ovh_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp16_ext_outskirts_wheat_f3_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp16_ext_outskirts_wheat_f3_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp07_int_tavern_1f_ovh_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp07_int_tavern_1f_ovh_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp08_int_tavern_b1_ovh_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp08_int_tavern_b1_ovh_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp09_int_smithy_2f_ovh_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp09_int_smithy_2f_ovh_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp10_int_chapel_1f_f3_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp10_int_chapel_1f_f3_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp11_roof_bakery_ovh_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp11_roof_bakery_ovh_move",
+        "width": 1920
+      },
+      {
+        "frames": 20,
+        "height": 1080,
+        "name": "vp12_roof_alchemy_ovh_static",
+        "width": 1920
+      },
+      {
+        "frames": 30,
+        "height": 1080,
+        "name": "vp12_roof_alchemy_ovh_move",
+        "width": 1920
+      }
+    ],
+    "dither_fade_nodes": 0,
+    "pass": true,
+    "viewpoints_tested": 16
+  },
+  "g4_real_play_perf": {
+    "avg_fps": 109.0,
+    "cold_start": {
+      "avg_fps": 117.2,
+      "frames": 60,
+      "low_01pct_fps": 72.5,
+      "low_1pct_fps": 72.5,
+      "max_ms": 13.78,
+      "p99_ms": 13.78,
+      "spikes_over_33ms": 0
+    },
+    "draw_calls_avg": 500,
+    "draw_calls_max": 5384,
+    "frames": 1560,
+    "low_01pct_fps": 49.0,
+    "low_1pct_fps": 65.6,
+    "max_ms": 22.44,
+    "pass": true,
+    "post_f1_spikes_over_33ms": 0,
+    "r39_world_roads_perf": {
+      "avg_fps": 120.1,
+      "frames": 452,
+      "low_01pct_fps": 71.0,
+      "low_1pct_fps": 84.0,
+      "max_ms": 14.08,
+      "p99_ms": 11.08,
+      "spikes_over_33ms": 0
+    },
+    "r40_ch1_areas_perf": {
+      "avg_fps": 113.1,
+      "frames": 284,
+      "low_01pct_fps": 76.7,
+      "low_1pct_fps": 77.5,
+      "max_ms": 13.04,
+      "p99_ms": 12.78,
+      "spikes_over_33ms": 0
+    },
+    "spikes_over_33ms": 0,
+    "steady_state": {
+      "avg_fps": 108.7,
+      "frames": 1500,
+      "low_01pct_fps": 49.0,
+      "low_1pct_fps": 65.2,
+      "max_ms": 22.44,
+      "p99_ms": 13.62,
+      "spikes_over_33ms": 0
+    }
+  },
+  "g_collision_v2": {
+    "meshes_probed": 7721,
+    "pass": true,
+    "push_samples": [],
+    "samples": [],
+    "uncollided_items": 0,
+    "uncollided_obb_meshes": 0,
+    "uncollided_solid_meshes": 0,
+    "uncollided_trees": 0,
+    "wall_push_penetrations": 0,
+    "wall_push_tests": 14
+  },
+  "g_r39_world_and_systems": {
+    "checks": {
+      "anti_cardboard_closeup": true,
+      "bidirectional_shops_items_36chests": true,
+      "gather_44_nodes_and_respawn": true,
+      "local_shore_rescue_no_center_tp": true,
+      "persistent_npc_quests_and_badges": true,
+      "three_side_world_roads_grounded": true,
+      "ui_sell_questlog_hud_live": true
+    },
+    "gather_diag": {
+      "available": 50,
+      "by_kind": {
+        "crop": 11,
+        "herb": 14,
+        "ore": 15,
+        "sea": 10
+      },
+      "depleted": 0,
+      "respawn_duration_s": 180.0,
+      "total": 50,
+      "total_gathers": 0
+    },
+    "hud_diag": {
+      "active_ally_skill_bubbles": 0,
+      "active_icons": 15,
+      "ally_feed_line_count": 0,
+      "ally_feed_visible": false,
+      "audio_muted": false,
+      "buff_tags_count": 1,
+      "chests_opened": 0,
+      "chests_total": 44,
+      "cinema_mode_active": false,
+      "combat_icons_non_null": 21,
+      "cutin_active": false,
+      "cutin_last_art": "星辉群愈",
+      "cutin_last_hero": "lina",
+      "cutin_visible": false,
+      "east_road_static_drawn": false,
+      "explore_icons_non_null": 15,
+      "gather_marker_count": 50,
+      "highlands_domain": false,
+      "highlands_static_drawn": false,
+      "leash_banner_visible": false,
+      "legacy_clutter_hidden": true,
+      "minimap_domain": "south_bay",
+      "mode": "explore",
+      "mute_button_visible": true,
+      "north_world_static_drawn": false,
+      "objective_text": "[主线] 四方通途的序章 · 击败任意 2 组野外魔物 0/2",
+      "offscreen_controls": 0,
+      "offscreen_details": [],
+      "party_card_upgrade_count": 3,
+      "quest_btn_visible": true,
+      "quest_waypoint_active": true,
+      "r38_theme_active": true,
+      "readiness_pills_count": 6,
+      "result_banner_nonblocking": true,
+      "result_banner_visible": false,
+      "retreat_button_visible": false,
+      "settings_popover_open": false,
+      "south_bay_domain": true,
+      "south_bay_static_drawn": false,
+      "synergy_highlights_active": 0,
+      "victory_modal_open": false,
+      "viewport_size": [
+        1920,
+        1080
+      ],
+      "visible_ally_banners": 3,
+      "visible_mode": "explore",
+      "west_road_static_drawn": false
+    },
+    "lighting_summary": {
+      "bird_instances": 30,
+      "cinema_t": 0.0,
+      "combat_t": 0.0,
+      "fog_density": 0.239999994635582,
+      "fog_depth_begin": 280.0,
+      "fog_depth_end": 1350.0,
+      "fog_height": 10.0,
+      "glow_hdr_threshold": 1.32000005245209,
+      "glow_intensity": 0.180000007152557,
+      "godray_count": 7,
+      "indoor_blend": 0.0,
+      "msaa": "MSAA_4X",
+      "north_hills_repositioned": 5,
+      "outer_wheat_filtered": 0,
+      "r36_post_shader_active": true,
+      "r37_north_hills_repositioned": 5,
+      "r37_north_peaks_repositioned": 5,
+      "r37_outer_wheat_filtered": 0,
+      "r38_south_islands_repositioned": 6,
+      "r38_south_peaks_repositioned": 5,
+      "r39_continental_plains_built": true,
+      "r39_pushed_east_hills": 3,
+      "r39_pushed_north_hills": 7,
+      "r39_pushed_west_hills": 3,
+      "r39_south_only_sea_built": true,
+      "r39_wheat_filtered": 94,
+      "r40_closest_west_hill_x": -418.0,
+      "r40_filtered_mill_wheat": 0,
+      "r40_pushed_west_hills": 4,
+      "r40_west_mill_clearance_ok": true,
+      "screen_space_aa": "DISABLED",
+      "shadow_max_distance": 74.0,
+      "shadow_mode": "SHADOW_PARALLEL_4_SPLITS",
+      "sun_energy": 1.44000005722046,
+      "taa": false,
+      "tilt_shift_enabled": true,
+      "wheat_instances": 54
+    },
+    "pass": true,
+    "physics_diag": {
+      "cam_dist_m": 7.6,
+      "center_fall_teleports": 0,
+      "companion_min_sep_m": 0.95,
+      "cur_tilt_deg": 0.37,
+      "local_rescue_count": 1,
+      "relief_actors_count": 4,
+      "safe_land_history_size": 2,
+      "world_bounds": {
+        "max_x": 265.0,
+        "max_z": 330.0,
+        "min_x": -342.0,
+        "min_z": -545.0
+      }
+    },
+    "quest_markers_diag": {
+      "accept": 8,
+      "progress": 1,
+      "total_npcs": 59,
+      "turnin": 0
+    },
+    "roads_ground_hits": 8,
+    "roads_ground_total": 8
+  },
+  "g_r40_polish_and_ch1": {
+    "ch1_world_stats": {
+      "campfires": 2,
+      "chests": 8,
+      "extra_gather_nodes": 6,
+      "has_contract": true,
+      "interacts": 5,
+      "lights": 6,
+      "plaza_center": "(-304.0, 0.0)",
+      "plaza_radius": 18.0,
+      "r39_ext_cleaned_count": 42,
+      "trees": 18,
+      "waystones": 2,
+      "west_gate_opened_count": 1,
+      "windmill_rotor_ok": true,
+      "x_range": [
+        -336.0,
+        -242.08
+      ],
+      "z_range": [
+        -44.0,
+        44.0
+      ],
+      "zone_id": "d1_west_old_windmill"
+    },
+    "checks": {
+      "ch1_world_boss_awakening_ok": true,
+      "dialogue_zero_lag_ime_ok": true,
+      "npc_proportions_ok": true,
+      "ooc_auto_recovery_ok": true,
+      "ui_typography_ok": true
+    },
+    "dialogue_diag": {
+      "advance_count": 4,
+      "debounce_msec": 80,
+      "debounced_count": 0,
+      "ime_physical_keycode_enabled": true,
+      "last_adv_msec": 146412,
+      "last_adv_source": "hud_key",
+      "locked_mia_lines_intact": true,
+      "locked_morris_lines_intact": true,
+      "seq_active": false,
+      "seq_idx": 4,
+      "seq_opened_frame": 7881,
+      "seq_portrait_id": "morris",
+      "seq_speaker": "镇长 莫里斯",
+      "seq_total": 4
+    },
+    "gather_diag": {
+      "available": 50,
+      "by_kind": {
+        "crop": 11,
+        "herb": 14,
+        "ore": 15,
+        "sea": 10
+      },
+      "depleted": 0,
+      "respawn_duration_s": 180.0,
+      "total": 50,
+      "total_gathers": 2
+    },
+    "hm_icon_frames": {
+      "bad_count": 0,
+      "count": 18
+    },
+    "hud_dialogue_diag": {
+      "active_ally_skill_bubbles": 0,
+      "active_icons": 15,
+      "ally_feed_line_count": 0,
+      "ally_feed_visible": false,
+      "audio_muted": false,
+      "buff_tags_count": 1,
+      "chests_opened": 0,
+      "chests_total": 44,
+      "cinema_mode_active": false,
+      "combat_icons_non_null": 21,
+      "cutin_active": false,
+      "cutin_last_art": "星辉群愈",
+      "cutin_last_hero": "lina",
+      "cutin_visible": false,
+      "dlg_body_font_px": 24,
+      "dlg_esc_font_px": 15,
+      "dlg_hint_font_px": 15,
+      "dlg_hitbox_bound": true,
+      "dlg_name_font_px": 22,
+      "dlg_portrait_cached_count": 3,
+      "east_road_static_drawn": true,
+      "exp_quick_wrap_visible": true,
+      "explore_icons_non_null": 15,
+      "fast_travel_btn_visible": true,
+      "gather_marker_count": 50,
+      "highlands_domain": false,
+      "highlands_static_drawn": true,
+      "leash_banner_visible": false,
+      "legacy_clutter_hidden": true,
+      "minimap_domain": "town",
+      "mode": "explore",
+      "mute_button_visible": true,
+      "north_world_static_drawn": true,
+      "objective_text": "[主线] 四方通途的序章 · 在城外采集任意 2 处素材 0/2",
+      "offscreen_controls": 0,
+      "offscreen_details": [],
+      "party_card_upgrade_count": 3,
+      "quest_btn_visible": true,
+      "quest_waypoint_active": true,
+      "r38_theme_active": true,
+      "r40_dlg_alloc_count": 0,
+      "r40_dlg_styles_ready": true,
+      "readiness_pills_count": 6,
+      "regen_badge_visible": false,
+      "result_banner_nonblocking": true,
+      "result_banner_visible": false,
+      "retreat_button_visible": false,
+      "seal_banner_visible": false,
+      "settings_popover_open": false,
+      "single_handler_dialogue_mode": true,
+      "south_bay_domain": false,
+      "south_bay_static_drawn": true,
+      "synergy_highlights_active": 0,
+      "victory_modal_open": false,
+      "viewport_size": [
+        1920,
+        1080
+      ],
+      "visible_ally_banners": 3,
+      "visible_mode": "explore",
+      "west_domain_x_range": [
+        -345,
+        -96
+      ],
+      "west_road_static_drawn": true
+    },
+    "monster_diag": {
+      "active_alert_count": 0,
+      "active_combat_ids": [],
+      "active_states": {
+        "bandit_boss_east_1": "patrol",
+        "bandit_east_1": "patrol",
+        "bandit_east_2": "patrol",
+        "bandit_east_3": "patrol",
+        "bandit_east_4": "patrol",
+        "boar_gate_1": "patrol",
+        "boar_terrace1_1": "patrol",
+        "boar_terrace2_1": "patrol",
+        "cliff_golem_boss_1": "patrol",
+        "crab_reef_lower_1": "patrol",
+        "crab_shipwreck_1": "patrol",
+        "crab_west_cove_1": "patrol",
+        "hawk_lake_west_1": "patrol",
+        "hawk_pavilion_shore_1": "patrol",
+        "hawk_windmill_ridge_1": "patrol",
+        "jelly_reef_mid_1": "patrol",
+        "jelly_south_shoal_1": "patrol",
+        "jelly_village_1": "patrol",
+        "ruin_knight_boss_1": "patrol",
+        "siphon_golem_boss_1": "patrol",
+        "siren_east_path_1": "patrol",
+        "siren_west_path_1": "patrol",
+        "skeleton_ruin_1": "patrol",
+        "skeleton_ruin_2": "patrol",
+        "slime_terrace_1": "patrol",
+        "slime_terrace_2": "patrol",
+        "slime_west_1": "patrol",
+        "slime_west_2": "patrol",
+        "slime_west_3": "patrol",
+        "stalker_mill_4": "patrol",
+        "stalker_west_1": "patrol",
+        "stalker_west_2": "patrol",
+        "stalker_west_3": "patrol",
+        "tide_leviathan_boss_1": "patrol",
+        "wolf_east_1": "patrol",
+        "wolf_east_2": "patrol"
+      },
+      "alert_count": 4,
+      "calibrated_heights": {
+        "measured_by_id": {
+          "bandit_boss_east_1": 1.92,
+          "bandit_east_1": 1.74,
+          "bandit_east_2": 1.74,
+          "bandit_east_3": 1.74,
+          "bandit_east_4": 1.74,
+          "boar_gate_1": 1.18,
+          "boar_terrace1_1": 1.18,
+          "boar_terrace2_1": 1.18,
+          "cliff_golem_boss_1": 2.45,
+          "crab_reef_lower_1": 1.05,
+          "crab_shipwreck_1": 1.05,
+          "crab_west_cove_1": 1.05,
+          "hawk_lake_west_1": 1.32,
+          "hawk_pavilion_shore_1": 1.32,
+          "hawk_windmill_ridge_1": 1.32,
+          "jelly_reef_mid_1": 1.38,
+          "jelly_south_shoal_1": 1.38,
+          "jelly_village_1": 1.38,
+          "ruin_knight_boss_1": 2.05,
+          "siphon_golem_boss_1": 2.48,
+          "siren_east_path_1": 1.72,
+          "siren_west_path_1": 1.72,
+          "skeleton_ruin_1": 1.64,
+          "skeleton_ruin_2": 1.64,
+          "slime_terrace_1": 0.85,
+          "slime_terrace_2": 0.85,
+          "slime_west_1": 0.85,
+          "slime_west_2": 0.85,
+          "slime_west_3": 0.85,
+          "stalker_mill_4": 1.58,
+          "stalker_west_1": 1.58,
+          "stalker_west_2": 1.58,
+          "stalker_west_3": 1.58,
+          "tide_leviathan_boss_1": 3.15,
+          "wolf_east_1": 1.05,
+          "wolf_east_2": 1.05
+        },
+        "measured_by_species": {
+          "mon_boar": 1.18,
+          "mon_cliff_golem": 2.45,
+          "mon_coral_crab": 1.05,
+          "mon_moss_stalker": 1.58,
+          "mon_reef_siren": 1.72,
+          "mon_road_bandit": 1.74,
+          "mon_road_bandit_boss": 1.92,
+          "mon_ruin_knight": 2.05,
+          "mon_siphon_golem": 2.48,
+          "mon_skeleton": 1.64,
+          "mon_slime": 0.85,
+          "mon_tide_jelly": 1.38,
+          "mon_tide_leviathan": 3.15,
+          "mon_wind_hawk": 1.32,
+          "mon_wolf": 1.05
+        },
+        "mon_boar": 1.18,
+        "mon_cliff_golem": 2.45,
+        "mon_coral_crab": 1.05,
+        "mon_moss_stalker": 1.58,
+        "mon_reef_siren": 1.72,
+        "mon_road_bandit": 1.74,
+        "mon_road_bandit_boss": 1.92,
+        "mon_ruin_knight": 2.05,
+        "mon_siphon_golem": 2.48,
+        "mon_skeleton": 1.64,
+        "mon_slime": 0.85,
+        "mon_tide_jelly": 1.38,
+        "mon_tide_leviathan": 3.15,
+        "mon_wind_hawk": 1.32,
+        "mon_wolf": 1.05,
+        "species_target_heights_m": {
+          "mon_boar": 1.18,
+          "mon_cliff_golem": 2.45,
+          "mon_coral_crab": 1.05,
+          "mon_moss_stalker": 1.58,
+          "mon_reef_siren": 1.72,
+          "mon_road_bandit": 1.74,
+          "mon_road_bandit_boss": 1.92,
+          "mon_ruin_knight": 2.05,
+          "mon_siphon_golem": 2.48,
+          "mon_skeleton": 1.64,
+          "mon_slime": 0.85,
+          "mon_tide_jelly": 1.38,
+          "mon_tide_leviathan": 3.15,
+          "mon_wind_hawk": 1.32,
+          "mon_wolf": 1.05
+        }
+      },
+      "ch1_monster_count": 10,
+      "defeated_count": 0,
+      "east_road_monster_count": 5,
+      "encounter_count": 36,
+      "highlands_monster_count": 7,
+      "kinds": {
+        "mon_boar": 3,
+        "mon_cliff_golem": 1,
+        "mon_coral_crab": 3,
+        "mon_moss_stalker": 4,
+        "mon_reef_siren": 2,
+        "mon_road_bandit": 4,
+        "mon_road_bandit_boss": 1,
+        "mon_ruin_knight": 1,
+        "mon_siphon_golem": 1,
+        "mon_skeleton": 2,
+        "mon_slime": 5,
+        "mon_tide_jelly": 3,
+        "mon_tide_leviathan": 1,
+        "mon_wind_hawk": 3,
+        "mon_wolf": 2
+      },
+      "positions": {
+        "bandit_boss_east_1": [
+          206.0,
+          9.0,
+          -10.0
+        ],
+        "bandit_east_1": [
+          126.0,
+          9.02,
+          -2.5
+        ],
+        "bandit_east_2": [
+          152.0,
+          9.0,
+          10.0
+        ],
+        "bandit_east_3": [
+          179.0,
+          9.0,
+          -11.5
+        ],
+        "bandit_east_4": [
+          192.0,
+          9.02,
+          -2.5
+        ],
+        "boar_gate_1": [
+          9.5,
+          14.0,
+          -316.0
+        ],
+        "boar_terrace1_1": [
+          -24.5,
+          14.0,
+          -354.5
+        ],
+        "boar_terrace2_1": [
+          -46.5,
+          17.5,
+          -342.0
+        ],
+        "cliff_golem_boss_1": [
+          0.0,
+          26.0,
+          -430.0
+        ],
+        "crab_reef_lower_1": [
+          52.0,
+          4.8,
+          206.0
+        ],
+        "crab_shipwreck_1": [
+          14.0,
+          0.88,
+          200.0
+        ],
+        "crab_west_cove_1": [
+          -26.0,
+          0.85,
+          188.0
+        ],
+        "hawk_lake_west_1": [
+          14.2,
+          14.0,
+          -351.0
+        ],
+        "hawk_pavilion_shore_1": [
+          46.0,
+          14.0,
+          -397.5
+        ],
+        "hawk_windmill_ridge_1": [
+          -35.5,
+          17.5,
+          -393.0
+        ],
+        "jelly_reef_mid_1": [
+          74.0,
+          8.4,
+          220.0
+        ],
+        "jelly_south_shoal_1": [
+          -14.0,
+          0.88,
+          206.0
+        ],
+        "jelly_village_1": [
+          -60.0,
+          3.6,
+          216.0
+        ],
+        "ruin_knight_boss_1": [
+          0.0,
+          12.0,
+          -264.0
+        ],
+        "siphon_golem_boss_1": [
+          -304.0,
+          9.03,
+          0.0
+        ],
+        "siren_east_path_1": [
+          18.0,
+          2.4,
+          266.0
+        ],
+        "siren_west_path_1": [
+          -18.0,
+          2.4,
+          266.0
+        ],
+        "skeleton_ruin_1": [
+          -13.0,
+          12.0,
+          -248.0
+        ],
+        "skeleton_ruin_2": [
+          13.0,
+          12.0,
+          -248.0
+        ],
+        "slime_terrace_1": [
+          -60.0,
+          12.2,
+          -228.0
+        ],
+        "slime_terrace_2": [
+          -22.0,
+          9.0,
+          -210.0
+        ],
+        "slime_west_1": [
+          -33.5,
+          9.0,
+          -184.5
+        ],
+        "slime_west_2": [
+          -44.0,
+          10.8,
+          -194.0
+        ],
+        "slime_west_3": [
+          -68.0,
+          10.8,
+          -192.0
+        ],
+        "stalker_mill_4": [
+          -268.0,
+          9.02,
+          -2.5
+        ],
+        "stalker_west_1": [
+          -132.0,
+          9.02,
+          0.0
+        ],
+        "stalker_west_2": [
+          -164.0,
+          9.02,
+          -2.5
+        ],
+        "stalker_west_3": [
+          -206.0,
+          9.02,
+          -2.0
+        ],
+        "tide_leviathan_boss_1": [
+          0.0,
+          2.43,
+          284.0
+        ],
+        "wolf_east_1": [
+          36.0,
+          9.0,
+          -188.0
+        ],
+        "wolf_east_2": [
+          64.0,
+          9.0,
+          -204.0
+        ]
+      },
+      "post_combat_grace_sec": 0.0,
+      "r35_live_combat_bridge": true,
+      "solid_colliders": 0,
+      "south_bay_monster_count": 9,
+      "species_heights_m": {
+        "bandit_boss_east_1": 1.92,
+        "bandit_east_1": 1.74,
+        "bandit_east_2": 1.74,
+        "bandit_east_3": 1.74,
+        "bandit_east_4": 1.74,
+        "boar_gate_1": 1.18,
+        "boar_terrace1_1": 1.18,
+        "boar_terrace2_1": 1.18,
+        "cliff_golem_boss_1": 2.45,
+        "crab_reef_lower_1": 1.05,
+        "crab_shipwreck_1": 1.05,
+        "crab_west_cove_1": 1.05,
+        "hawk_lake_west_1": 1.32,
+        "hawk_pavilion_shore_1": 1.32,
+        "hawk_windmill_ridge_1": 1.32,
+        "jelly_reef_mid_1": 1.38,
+        "jelly_south_shoal_1": 1.38,
+        "jelly_village_1": 1.38,
+        "ruin_knight_boss_1": 2.05,
+        "siphon_golem_boss_1": 2.48,
+        "siren_east_path_1": 1.72,
+        "siren_west_path_1": 1.72,
+        "skeleton_ruin_1": 1.64,
+        "skeleton_ruin_2": 1.64,
+        "slime_terrace_1": 0.85,
+        "slime_terrace_2": 0.85,
+        "slime_west_1": 0.85,
+        "slime_west_2": 0.85,
+        "slime_west_3": 0.85,
+        "stalker_mill_4": 1.58,
+        "stalker_west_1": 1.58,
+        "stalker_west_2": 1.58,
+        "stalker_west_3": 1.58,
+        "tide_leviathan_boss_1": 3.15,
+        "wolf_east_1": 1.05,
+        "wolf_east_2": 1.05
+      },
+      "state_counts": {
+        "alert": 0,
+        "chase": 0,
+        "cooldown": 0,
+        "patrol": 36,
+        "return": 0
+      },
+      "total_monster_count": 36,
+      "total_monsters": 36,
+      "unique_count": 5,
+      "west_mill_monster_count": 5
+    },
+    "npc_proportions": {
+      "all_128_cells": true,
+      "all_cols_matched": true,
+      "all_heights_calibrated": true,
+      "all_mip0": true,
+      "all_r39_actors": true,
+      "all_r39_shaders": true,
+      "by_key": {
+        "bard": {
+          "cell_px": [
+            128,
+            128
+          ],
+          "cols": 8,
+          "has_mipmaps": false,
+          "hframes": 8,
+          "px_h": 108,
+          "r39_shader_ok": true,
+          "target_h_m": 1.68,
+          "visual_h_m": 1.68,
+          "world_pixel_size_m": 0.0156
+        },
+        "clara": {
+          "cell_px": [
+            128,
+            128
+          ],
+          "cols": 8,
+          "has_mipmaps": false,
+          "hframes": 8,
+          "px_h": 103,
+          "r39_shader_ok": true,
+          "target_h_m": 1.6,
+          "visual_h_m": 1.6,
+          "world_pixel_size_m": 0.0155
+        },
+        "guard_rain": {
+          "cell_px": [
+            128,
+            128
+          ],
+          "cols": 8,
+          "has_mipmaps": false,
+          "hframes": 8,
+          "px_h": 109,
+          "r39_shader_ok": true,
+          "target_h_m": 1.74,
+          "visual_h_m": 1.74,
+          "world_pixel_size_m": 0.016
+        },
+        "harold": {
+          "cell_px": [
+            128,
+            128
+          ],
+          "cols": 8,
+          "has_mipmaps": false,
+          "hframes": 8,
+          "px_h": 108,
+          "r39_shader_ok": true,
+          "target_h_m": 1.67,
+          "visual_h_m": 1.67,
+          "world_pixel_size_m": 0.0155
+        },
+        "hawk": {
+          "cell_px": [
+            128,
+            128
+          ],
+          "cols": 8,
+          "has_mipmaps": false,
+          "hframes": 8,
+          "px_h": 116,
+          "r39_shader_ok": true,
+          "target_h_m": 1.8,
+          "visual_h_m": 1.8,
+          "world_pixel_size_m": 0.0155
+        },
+        "marta": {
+          "cell_px": [
+            128,
+            128
+          ],
+          "cols": 8,
+          "has_mipmaps": false,
+          "hframes": 8,
+          "px_h": 105,
+          "r39_shader_ok": true,
+          "target_h_m": 1.62,
+          "visual_h_m": 1.62,
+          "world_pixel_size_m": 0.0154
+        },
+        "merchant": {
+          "cell_px": [
+            128,
+            128
+          ],
+          "cols": 8,
+          "has_mipmaps": false,
+          "hframes": 8,
+          "px_h": 110,
+          "r39_shader_ok": true,
+          "target_h_m": 1.7,
+          "visual_h_m": 1.7,
+          "world_pixel_size_m": 0.0155
+        },
+        "mia": {
+          "cell_px": [
+            128,
+            128
+          ],
+          "cols": 8,
+          "has_mipmaps": false,
+          "hframes": 8,
+          "px_h": 99,
+          "r39_shader_ok": true,
+          "target_h_m": 1.56,
+          "visual_h_m": 1.56,
+          "world_pixel_size_m": 0.0158
+        },
+        "morris": {
+          "cell_px": [
+            128,
+            128
+          ],
+          "cols": 8,
+          "has_mipmaps": false,
+          "hframes": 8,
+          "px_h": 108,
+          "r39_shader_ok": true,
+          "target_h_m": 1.68,
+          "visual_h_m": 1.68,
+          "world_pixel_size_m": 0.0156
+        },
+        "owen": {
+          "cell_px": [
+            128,
+            128
+          ],
+          "cols": 8,
+          "has_mipmaps": false,
+          "hframes": 8,
+          "px_h": 109,
+          "r39_shader_ok": true,
+          "target_h_m": 1.69,
+          "visual_h_m": 1.69,
+          "world_pixel_size_m": 0.0155
+        },
+        "patron_a": {
+          "cell_px": [
+            128,
+            128
+          ],
+          "cols": 8,
+          "has_mipmaps": false,
+          "hframes": 8,
+          "px_h": 107,
+          "r39_shader_ok": true,
+          "target_h_m": 1.66,
+          "visual_h_m": 1.66,
+          "world_pixel_size_m": 0.0155
+        },
+        "patron_b": {
+          "cell_px": [
+            128,
+            128
+          ],
+          "cols": 8,
+          "has_mipmaps": false,
+          "hframes": 8,
+          "px_h": 112,
+          "r39_shader_ok": true,
+          "target_h_m": 1.73,
+          "visual_h_m": 1.73,
+          "world_pixel_size_m": 0.0154
+        },
+        "villager_f": {
+          "cell_px": [
+            128,
+            128
+          ],
+          "cols": 8,
+          "has_mipmaps": false,
+          "hframes": 8,
+          "px_h": 102,
+          "r39_shader_ok": true,
+          "target_h_m": 1.58,
+          "visual_h_m": 1.58,
+          "world_pixel_size_m": 0.0155
+        }
+      },
+      "cell_128_count": 59,
+      "cols_match_count": 59,
+      "heights_match_count": 59,
+      "mip0_ok_count": 59,
+      "npc_count": 59,
+      "r39_actor_count": 59,
+      "r39_shader_ok_count": 59,
+      "unique_char_keys": 13
+    },
+    "pass": true,
+    "rpg_diag": {
+      "aren_gale_flash_unlocked": false,
+      "chests_count": 44,
+      "enemies_count": 15,
+      "equipment_count": 73,
+      "gems_count": 22,
+      "items_count": 70,
+      "ooc_delay_sec": 0.5,
+      "ooc_hp_pct_per_sec": 0.24,
+      "ooc_idle_sec": 3.3,
+      "ooc_recovering": false,
+      "party_full_hp": true,
+      "post_combat_revive_hp_pct": 0.35,
+      "quests_active": 1,
+      "quests_completed": 0,
+      "quests_count": 18,
+      "quests_locked": 4,
+      "quests_ready": 0,
+      "recipes_count": 20,
+      "save_version": 3,
+      "schema_version": "r40_ch1_wind_seal_v1",
+      "waystones_total": 7,
+      "waystones_unlocked": 7,
+      "wind_seal_stage": 0
+    },
+    "seq_trace": [
+      0,
+      1,
+      2,
+      3,
+      -1
+    ],
+    "ui_growth_items": {
+      "active_tab": "items",
+      "all_equip_slots_have_icons": false,
+      "equip_slot_icon_count": 0,
+      "frame_rect": [
+        48,
+        30,
+        1824,
+        1020
+      ],
+      "gem_slot_icon_count": 0,
+      "is_open": true,
+      "item_desc_font_px": 19,
+      "item_title_font_px": 24,
+      "max_font_px": 24,
+      "min_font_px": 14,
+      "offscreen_controls": [],
+      "offscreen_count": 0,
+      "picker_icon_count": 0,
+      "selected_equip_slot": "weapon",
+      "selected_hero": "aren",
+      "tiny_controls": [],
+      "tiny_label_count": 0,
+      "viewport_size": [
+        1920,
+        1080
+      ],
+      "visible_icon_count": 11,
+      "waystone_count": 7,
+      "wind_seal_stage": 0
+    },
+    "ui_growth_quests": {
+      "active_tab": "quests",
+      "all_equip_slots_have_icons": false,
+      "equip_slot_icon_count": 0,
+      "frame_rect": [
+        48,
+        30,
+        1824,
+        1020
+      ],
+      "gem_slot_icon_count": 0,
+      "is_open": true,
+      "item_desc_font_px": 18,
+      "item_title_font_px": 24,
+      "max_font_px": 24,
+      "min_font_px": 14,
+      "offscreen_controls": [],
+      "offscreen_count": 0,
+      "picker_icon_count": 0,
+      "selected_equip_slot": "weapon",
+      "selected_hero": "aren",
+      "tiny_controls": [],
+      "tiny_label_count": 0,
+      "viewport_size": [
+        1920,
+        1080
+      ],
+      "visible_icon_count": 2,
+      "waystone_count": 7,
+      "wind_seal_stage": 0
+    },
+    "ui_harbor_market": {
+      "active_service": "harbor_market",
+      "is_open": true,
+      "item_desc_font_px": 15,
+      "item_title_font_px": 19,
+      "max_font_px": 24,
+      "min_font_px": 14,
+      "offscreen_controls": [],
+      "offscreen_count": 0,
+      "subtab_id": "gear",
+      "tiny_controls": [],
+      "tiny_label_count": 0,
+      "visible_icon_count": 19
+    },
+    "ui_weapon_shop": {
+      "active_service": "weapon_shop",
+      "is_open": true,
+      "item_desc_font_px": 15,
+      "item_title_font_px": 19,
+      "max_font_px": 24,
+      "min_font_px": 14,
+      "offscreen_controls": [],
+      "offscreen_count": 0,
+      "subtab_id": "buy",
+      "tiny_controls": [],
+      "tiny_label_count": 0,
+      "visible_icon_count": 24
+    },
+    "waystone_count": 7,
+    "west_ground_hits": 6,
+    "west_ground_total": 6,
+    "ws_icon_frames": {
+      "bad_count": 0,
+      "count": 23
+    }
+  },
+  "g_sprite_mip0_and_doors": {
+    "char_mipmap_samples": [],
+    "char_sheets_checked": 21,
+    "char_sheets_with_mipmaps": 0,
+    "door_oak_arched_meshes": 0,
+    "door_oak_arched_samples": [],
+    "non_hd2d_char_shader_samples": [],
+    "non_hd2d_char_shaders": 0,
+    "pass": true,
+    "r36_8col_sheets_ok": true,
+    "r36_samples": [],
+    "r37_8col_sheets_ok": true,
+    "r37_samples": [],
+    "r38_128_hero_sheets_ok": true,
+    "r38_hero_samples": [],
+    "r38_sea_samples": [],
+    "r38_south_sea_sheets_ok": true,
+    "r40_monster_sheets_bad": [],
+    "r40_monster_sheets_ok": true,
+    "r40_monster_sheets_ok_count": 3,
+    "r40_npc_sheets_bad": [],
+    "r40_npc_sheets_ok": true,
+    "r40_npc_sheets_ok_count": 13,
+    "wall_stretch_nodes": 0,
+    "wall_stretch_samples": []
+  },
+  "g_zfight_v2": {
+    "coplanar_zfight_pairs": 0,
+    "meshes_scanned": 20255,
+    "pass": true,
+    "sample_pairs": []
+  },
+  "gate_version": "r40_polish_and_ch1_v1",
+  "timestamp_unix": 1796119867.896
+}

@@ -1,0 +1,212 @@
+{
+  "schema_version": "r28_grand_capital_5p5x_v2",
+  "texel_density_px_per_m": 32,
+  "tile_world_span_m": 4.0,
+  "batch_chunk_size_m": 76.0,
+  "shared_r28_assets_root": "res://assets/round28_expanded_city",
+  "shared_r27_assets_root": "res://assets/round27_nextgen",
+  "shared_r25_assets_root": "res://assets/round25_hd2d_xc2",
+  "r26_extra_assets_root": "res://assets/round26_hd2d_full",
+  "minimap_bounds": {
+    "min_x": -166.0,
+    "max_x": 166.0,
+    "min_z": -156.0,
+    "max_z": 160.0
+  },
+  "tiers": {
+    "tier0_harbor": {
+      "y": 0.0,
+      "water_y": -0.55,
+      "bounds_x": [-156.0, 158.0],
+      "bounds_z": [46.0, 152.0],
+      "central_quay_x": [-36.0, 34.0],
+      "central_quay_z": [48.0, 82.0],
+      "mill_pos": [-30.0, 0.0, 66.0],
+      "waterwheel_pos": [-24.2, 1.3, 66.0],
+      "waterfall_plunge_pos": [36.0, -0.55, 60.0],
+      "elevator_stop_pos": [22.0, 0.0, 48.0],
+      "west_stair_bottom": [-22.2, 0.0, 54.6],
+      "west_stair_mid": [-33.0, 6.0, 51.6],
+      "west_stair_top": [-18.0, 12.0, 48.4],
+      "west_stair_promenade_entry": [-18.0, 12.0, 45.6],
+      "west_farmstead_valley": {
+        "bounds_x": [-156.0, -43.0],
+        "bounds_z": [46.0, 128.0],
+        "bridge_x": [-43.0, -35.0],
+        "bridge_z": [63.0, 69.0],
+        "farmhouse_pos": [-66.0, 0.0, 64.0],
+        "barn_pos": [-84.0, 0.0, 74.0],
+        "orchard_center": [-56.0, 0.0, 82.0],
+        "covered_bridge_pos": [-116.0, 0.0, 72.0],
+        "valley_windmill_pos": [-136.0, 0.0, 96.0],
+        "west_coastal_pier_pos": [-126.0, 0.0, 126.0],
+        "west_ramp_from_t1_bottom": [-124.0, 0.0, 62.0],
+        "center_walk": [-126.0, 0.0, 84.0]
+      },
+      "east_maritime_port": {
+        "bounds_x": [43.0, 158.0],
+        "bounds_z": [50.0, 148.0],
+        "footbridge_x": [32.5, 43.0],
+        "footbridge_z": [70.0, 76.0],
+        "shipyard_pos": [58.0, 0.0, 66.0],
+        "inner_lighthouse_pos": [86.0, 0.0, 92.0],
+        "canal_bridge_x": [90.0, 102.0],
+        "canal_bridge_z": [74.0, 82.0],
+        "customs_hall_pos": [118.0, 0.0, 76.0],
+        "seafood_bazaar_center": [124.0, 0.0, 96.0],
+        "outer_cape_fort_pos": [146.0, 0.0, 132.0],
+        "east_stair_from_t1_bottom": [116.0, 0.0, 64.0],
+        "pier_walk": [122.0, 0.0, 94.0]
+      }
+    },
+    "tier1_mid_cliff": {
+      "y": 12.0,
+      "bounds_x": [-158.0, 144.0],
+      "bounds_z": [14.0, 54.0],
+      "viaduct_bridge": {"x_start": -92.0, "x_end": -34.0, "z_center": 32.0, "width": 6.4, "arches": 7},
+      "west_gatehouse_pos": [-34.0, 12.0, 32.0],
+      "west_upper_stair_landing": {"x_range": [-46.0, -32.0], "z_range": [18.0, 30.0], "connect_point": [-40.0, 12.0, 22.0]},
+      "west_caravan_town": {
+        "bounds_x": [-158.0, -90.0],
+        "bounds_z": [14.0, 52.0],
+        "waystation_pos": [-103.0, 12.0, 24.0],
+        "frontier_gate_pos": [-150.0, 12.0, 32.0],
+        "west_ramp_to_t0": {"top": [-124.0, 12.0, 46.0], "mid": [-124.0, 6.0, 54.0], "bottom": [-124.0, 0.0, 62.0]},
+        "center_walk": [-122.0, 12.0, 32.0]
+      },
+      "elevator_stop_pos": [22.0, 12.0, 46.0],
+      "waterfall_overlook_pos": [32.0, 12.0, 42.0],
+      "east_cliff_promenade": {
+        "viewing_bridge_x": [34.5, 44.0],
+        "viewing_bridge_z": [39.0, 45.0],
+        "bounds_x": [44.0, 142.0],
+        "bounds_z": [22.0, 52.0],
+        "center_walk": [60.0, 12.0, 38.0],
+        "winery_loggia_center": [108.0, 12.0, 34.0],
+        "east_stair_to_t2": {"bottom": [72.0, 12.0, 36.0], "mid": [72.0, 18.0, 29.0], "top": [72.0, 24.0, 22.0]},
+        "east_stair_to_t0": {"top": [116.0, 12.0, 48.0], "mid": [116.0, 6.0, 56.0], "bottom": [116.0, 0.0, 64.0]}
+      },
+      "center_stair_bottom": [0.0, 12.0, 36.0],
+      "center_stair_mid": [0.0, 18.0, 27.4],
+      "center_stair_top": [0.0, 24.0, 19.8]
+    },
+    "tier2_main_plaza": {
+      "market_y": 24.0,
+      "plaza_y": 26.4,
+      "skybridge_y": 28.8,
+      "bounds_x": [-144.0, 146.0],
+      "bounds_z": [-54.0, 26.0],
+      "market_bounds_z": [-4.0, 20.0],
+      "grand_stairs_z": [-9.0, -4.0],
+      "plaza_bounds_x": [-32.0, 32.0],
+      "plaza_bounds_z": [-42.0, -9.0],
+      "fountain_center": [0.0, 26.4, -15.0],
+      "elevator_stop_pos": [22.0, 24.0, 14.0],
+      "west_clocktower_academy": {
+        "y": 26.4,
+        "bounds_x": [-144.0, -30.0],
+        "bounds_z": [-50.0, 16.0],
+        "courtyard_center": [-56.0, 26.4, -16.0],
+        "clocktower_pos": [-66.0, 26.4, -34.0],
+        "academy_hall_pos": [-118.0, 26.4, -26.0],
+        "academy_courtyard_walk": [-114.0, 26.4, -8.0],
+        "west_stair_to_t1": {"top": [-40.0, 26.4, 10.0], "mid": [-40.0, 19.2, 16.0], "bottom": [-40.0, 12.0, 22.0]},
+        "west_stair_to_t3": {"bottom": [-41.0, 26.4, -38.0], "mid": [-41.0, 30.2, -43.0], "top": [-41.0, 34.0, -48.0]}
+      },
+      "east_artisan_starlight_theater": {
+        "park_y": 26.4,
+        "artisan_y": 24.0,
+        "park_bounds_x": [30.0, 146.0],
+        "park_bounds_z": [-48.0, -8.0],
+        "starlight_tower_pos": [58.0, 26.4, -30.0],
+        "conservatory_pos": [74.0, 26.4, -26.0],
+        "amphitheater_center": [116.0, 26.4, -22.0],
+        "artisan_bounds_x": [30.0, 146.0],
+        "artisan_bounds_z": [-6.0, 24.0],
+        "foundry_center": [48.0, 24.0, 6.0],
+        "spice_promenade_walk": [116.0, 24.0, 8.0],
+        "east_stair_top_join": [72.0, 24.0, 22.0]
+      },
+      "grand_tavern": {
+        "center": [0.0, 26.4, -30.0],
+        "width_x": 22.0,
+        "depth_z": 16.0,
+        "floor_1f_y": 26.44,
+        "floor_2f_y": 30.60,
+        "atrium_height": 7.6,
+        "front_door_world": [0.0, 26.44, -22.0],
+        "rear_patio_door_world": [0.0, 26.44, -38.0],
+        "reserved_bounds_x": [-11.4, 11.4],
+        "reserved_bounds_z": [-42.5, -19.2],
+        "cam_dist": 8.4,
+        "cam_pitch_deg": -18.5,
+        "cam_fov": 52.0
+      },
+      "guild_hall": {
+        "center": [21.5, 26.4, -24.0],
+        "width_x": 14.0,
+        "depth_z": 11.0,
+        "floor_y": 26.44,
+        "door_world": [14.5, 26.44, -24.0]
+      },
+      "ne_sanctuary_stair": {
+        "bottom": [16.0, 26.4, -34.0],
+        "mid": [20.0, 30.2, -42.0],
+        "top": [20.0, 34.0, -48.0]
+      }
+    },
+    "tier3_chapel_summit": {
+      "chapel_y": 34.0,
+      "chapel_bounds_x": [-112.0, 116.0],
+      "chapel_bounds_z": [-84.0, -42.0],
+      "chapel_pos": [18.0, 34.0, -58.0],
+      "west_cloister_center": [-38.0, 34.0, -58.0],
+      "west_monastery_pos": [-88.0, 34.0, -60.0],
+      "east_gazebo_pos": [54.0, 34.0, -56.0],
+      "east_chime_pavilion_pos": [94.0, 34.0, -60.0],
+      "summit_y": 46.0,
+      "summit_bounds_x": [-96.0, 96.0],
+      "summit_bounds_z": [-114.0, -68.0],
+      "summit_stair": {
+        "bottom": [-4.0, 34.0, -54.0],
+        "mid": [-10.0, 40.0, -62.0],
+        "top": [-4.0, 46.0, -70.0]
+      },
+      "giant_windmill_pos": [0.0, 46.0, -88.0],
+      "west_minor_windmill_pos": [-56.0, 46.0, -96.0],
+      "east_minor_windmill_pos": [56.0, 46.0, -96.0],
+      "windmill_tower_height": 22.0,
+      "windmill_sail_radius": 13.5,
+      "citadel_y": 54.0,
+      "citadel_bounds_x": [-36.0, 36.0],
+      "citadel_bounds_z": [-146.0, -112.0],
+      "observatory_pos": [0.0, 54.0, -132.5],
+      "citadel_stairs": {
+        "west": {"bottom": [-18.0, 46.0, -102.0], "top": [-18.0, 54.0, -114.0]},
+        "east": {"bottom": [18.0, 46.0, -102.0], "top": [18.0, 54.0, -114.0]}
+      }
+    }
+  },
+  "elevator_shaft": {
+    "x": 22.0,
+    "z": 46.0,
+    "stops": [
+      {"idx": 0, "y": 0.0, "label": "0m 河港商业码头", "exit_pos": [18.5, 0.0, 46.0]},
+      {"idx": 1, "y": 12.0, "label": "+12m 崖壁中城栈道", "exit_pos": [18.5, 12.0, 46.0]},
+      {"idx": 2, "y": 24.0, "label": "+24m 台地拱廊主城", "exit_pos": [18.5, 24.0, 46.0]}
+    ]
+  },
+  "teleport_spots": {
+    "1": {"label": "0m 河港大道与三桅帆船", "pos": [0.0, 0.0, 68.0], "yaw": 180.0, "cam_yaw": 0.0},
+    "2": {"label": "+12m 崖壁中城·七孔桥头", "pos": [-28.0, 12.0, 34.0], "yaw": 90.0, "cam_yaw": -75.0},
+    "3": {"label": "+24m 拱廊集市主街", "pos": [0.0, 24.0, 16.5], "yaw": 180.0, "cam_yaw": 0.0},
+    "4": {"label": "+26.4m 晨风大酒馆 1F 大厅", "pos": [0.0, 26.44, -26.5], "yaw": 180.0, "cam_yaw": 0.0},
+    "5": {"label": "+34m 晨风圣堂与西修道回廊", "pos": [6.0, 34.0, -52.0], "yaw": 45.0, "cam_yaw": -35.0},
+    "6": {"label": "+54m 皇家观星塔与三风车高地", "pos": [0.0, 54.0, -118.0], "yaw": 180.0, "cam_yaw": 0.0},
+    "7": {"label": "+26.4m 西城钟楼与风铃学院", "pos": [-96.0, 26.4, -14.0], "yaw": 180.0, "cam_yaw": 15.0},
+    "8": {"label": "+26.4m 星光温室公园与石剧场", "pos": [94.0, 26.4, -18.0], "yaw": 180.0, "cam_yaw": -20.0},
+    "9": {"label": "0m 东港灯塔与海关海鲜集市", "pos": [116.0, 0.0, 88.0], "yaw": -90.0, "cam_yaw": -45.0},
+    "0": {"label": "0m 西谷风车麦田与葡萄梯田", "pos": [-120.0, 0.0, 82.0], "yaw": 90.0, "cam_yaw": 45.0}
+  },
+  "default_spawn": {"pos": [0.0, 24.0, 16.5], "yaw": 180.0, "cam_yaw": 0.0}
+}

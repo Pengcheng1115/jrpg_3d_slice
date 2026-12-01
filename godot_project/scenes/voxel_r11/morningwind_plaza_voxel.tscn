@@ -1,0 +1,112 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/voxel_r11/morningwind_plaza_voxel_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/voxel_r11/voxel_environment_rig.gd" id="2_env_rig"]
+[ext_resource type="Script" path="res://scripts/voxel_r11/voxel_town_builder.gd" id="3_town_builder"]
+[ext_resource type="Theme" path="res://assets/ui_round5/windbell_parchment_theme.tres" id="4_theme"]
+
+[node name="MorningwindPlazaVoxel" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="VoxelEnvironmentRig" type="Node3D" parent="."]
+script = ExtResource("2_env_rig")
+
+[node name="VoxelTownBuilder" type="Node3D" parent="."]
+script = ExtResource("3_town_builder")
+
+[node name="FollowCamera" type="Camera3D" parent="."]
+transform = Transform3D(0.984808, 0.080123, -0.153988, 0, 0.887011, 0.461749, 0.173648, -0.454734, 0.873535, -3.0, 12.6, 64.0)
+fov = 34.0
+near = 0.2
+far = 480.0
+current = true
+
+[node name="ActorsRoot" type="Node3D" parent="."]
+
+[node name="Player" type="CharacterBody3D" parent="ActorsRoot"]
+position = Vector3(0, 0, 45.5)
+
+[node name="NPCsRoot" type="Node3D" parent="ActorsRoot"]
+
+[node name="TownHUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="HUDRoot" type="Control" parent="TownHUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("4_theme")
+
+[node name="LocationPanel" type="PanelContainer" parent="TownHUD/HUDRoot"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 22.0
+offset_right = 840.0
+offset_bottom = 148.0
+mouse_filter = 2
+theme_type_variation = &"LocationPanel"
+
+[node name="TopVBox" type="VBoxContainer" parent="TownHUD/HUDRoot/LocationPanel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="TitleRow" type="HBoxContainer" parent="TownHUD/HUDRoot/LocationPanel/TopVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ZoneTitleLabel" type="Label" parent="TownHUD/HUDRoot/LocationPanel/TopVBox/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TitleLabel"
+text = "晨风镇 · 南门迎宾大道"
+
+[node name="StatusLabel" type="Label" parent="TownHUD/HUDRoot/LocationPanel/TopVBox"]
+layout_mode = 2
+text = "目标：与风铃喷泉旁的镇长莫里斯交谈"
+
+[node name="HintLabel" type="Label" parent="TownHUD/HUDRoot/LocationPanel/TopVBox"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "[WASD] 移动  [Q/E] 转向  [R] 复位  [滚轮] 缩放  [空格] 跳/滑翔  [F] 交互  [B] 行囊  [V] 俯瞰  [Tab] 地图"
+
+[node name="AudioSettingsBtn" type="Button" parent="TownHUD/HUDRoot"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -232.0
+offset_top = 22.0
+offset_right = -28.0
+offset_bottom = 64.0
+grow_horizontal = 0
+focus_mode = 0
+theme_type_variation = &"SubCommandButton"
+text = "♪ [M] 音量设置"
+
+[node name="InteractPromptPanel" type="PanelContainer" parent="TownHUD/HUDRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -126.0
+offset_right = 280.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"ParchmentCompact"
+
+[node name="InteractPromptLabel" type="Label" parent="TownHUD/HUDRoot/InteractPromptPanel"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "[F] 交谈"
+horizontal_alignment = 1
+vertical_alignment = 1

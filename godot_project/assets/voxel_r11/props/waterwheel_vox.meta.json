@@ -1,0 +1,66 @@
+{
+  "id": "waterwheel_vox",
+  "glb_file": "waterwheel_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    14,
+    60,
+    60
+  ],
+  "voxel_count": 6762,
+  "quad_count": 5237,
+  "used_palette_indices": [
+    3,
+    26,
+    27,
+    28,
+    36,
+    44
+  ],
+  "mesh_stats": {
+    "vertices": 20948,
+    "triangles": 10474,
+    "min": [
+      -0.28,
+      -1.2,
+      -1.2
+    ],
+    "max": [
+      0.28,
+      1.2,
+      1.2
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -0.28,
+    -1.2,
+    -1.2
+  ],
+  "aabb_max": [
+    0.28,
+    1.2,
+    1.2
+  ],
+  "size_m": [
+    0.56,
+    2.4,
+    2.4
+  ],
+  "category": "props",
+  "glb_path": "res://assets/voxel_r11/props/waterwheel_vox.glb",
+  "meta_path": "res://assets/voxel_r11/props/waterwheel_vox.meta.json",
+  "display_name": "木质旋转水车",
+  "rotation_axis": "X",
+  "wheel_plane": "YZ",
+  "radius_m": 1.2,
+  "hub_local_pos": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "chimney_top_pos": null,
+  "collider_boxes": [],
+  "max_srgb": 215,
+  "build_time_s": 0.1081
+}

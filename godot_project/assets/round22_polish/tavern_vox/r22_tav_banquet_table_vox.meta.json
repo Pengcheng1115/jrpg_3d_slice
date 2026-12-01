@@ -1,0 +1,79 @@
+{
+  "id": "r22_tav_banquet_table",
+  "glb_file": "r22_tav_banquet_table_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    54,
+    26,
+    42
+  ],
+  "voxel_count": 16292,
+  "quad_count": 3741,
+  "used_palette_indices": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    17,
+    18,
+    19,
+    21,
+    22,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35,
+    36,
+    49,
+    52,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 14964,
+    "triangles": 7482,
+    "min": [
+      -1.08,
+      0.0,
+      -0.84
+    ],
+    "max": [
+      1.08,
+      1.04,
+      0.84
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.08,
+    0.0,
+    -0.84
+  ],
+  "aabb_max": [
+    1.08,
+    1.04,
+    0.84
+  ],
+  "size_m": [
+    2.16,
+    1.04,
+    1.68
+  ],
+  "group": "tavern",
+  "zh_name": "乡村橡木长餐桌配长椅",
+  "repair_note": "repaired_r22_tav_banquet_table",
+  "target_size_m": [
+    2.16,
+    1.04,
+    1.68
+  ]
+}

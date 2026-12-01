@@ -1,0 +1,203 @@
+{
+  "schema_version": "r28_3d_trees_v1",
+  "blender_version": "5.2.1",
+  "mesh_count": 5,
+  "meshes": [
+    {
+      "filename": "r28_oak_tree_3d.glb",
+      "bbox": [
+        [
+          -3.1299,
+          -0.3136,
+          -2.8463
+        ],
+        [
+          3.1711,
+          6.5339,
+          2.5426
+        ]
+      ],
+      "dimensions_m": [
+        6.301,
+        6.8475,
+        5.389
+      ],
+      "triangle_count": 2624,
+      "vertex_count": 4768,
+      "has_color_0": true,
+      "has_uvs": true,
+      "has_normals": true,
+      "color0_luma_range": [
+        0.7352,
+        0.9924
+      ],
+      "materials": [
+        "mat_r28_bark",
+        "mat_r28_oak_core",
+        "mat_r28_oak_leaves"
+      ],
+      "file_size_bytes": 209820,
+      "tri_budget": [
+        2400,
+        3600
+      ]
+    },
+    {
+      "filename": "r28_pine_tall_3d.glb",
+      "bbox": [
+        [
+          -2.5421,
+          -0.2963,
+          -2.7026
+        ],
+        [
+          2.3063,
+          8.3512,
+          2.5916
+        ]
+      ],
+      "dimensions_m": [
+        4.8484,
+        8.6476,
+        5.2941
+      ],
+      "triangle_count": 2670,
+      "vertex_count": 5463,
+      "has_color_0": true,
+      "has_uvs": true,
+      "has_normals": true,
+      "color0_luma_range": [
+        0.7252,
+        0.9954
+      ],
+      "materials": [
+        "mat_r28_bark",
+        "mat_r28_pine_core",
+        "mat_r28_pine_leaves"
+      ],
+      "file_size_bytes": 237912,
+      "tri_budget": [
+        2000,
+        3000
+      ]
+    },
+    {
+      "filename": "r28_pine_cluster_3d.glb",
+      "bbox": [
+        [
+          -2.2461,
+          -0.2894,
+          -2.2978
+        ],
+        [
+          2.3659,
+          7.5774,
+          1.7716
+        ]
+      ],
+      "dimensions_m": [
+        4.612,
+        7.8669,
+        4.0694
+      ],
+      "triangle_count": 3910,
+      "vertex_count": 8041,
+      "has_color_0": true,
+      "has_uvs": true,
+      "has_normals": true,
+      "color0_luma_range": [
+        0.7252,
+        0.9954
+      ],
+      "materials": [
+        "mat_r28_bark",
+        "mat_r28_pine_core",
+        "mat_r28_pine_leaves"
+      ],
+      "file_size_bytes": 348488,
+      "tri_budget": [
+        3000,
+        4200
+      ]
+    },
+    {
+      "filename": "r28_cypress_3d.glb",
+      "bbox": [
+        [
+          -0.7891,
+          -0.25,
+          -0.7971
+        ],
+        [
+          0.7886,
+          3.7972,
+          0.7971
+        ]
+      ],
+      "dimensions_m": [
+        1.5778,
+        4.0472,
+        1.5943
+      ],
+      "triangle_count": 1088,
+      "vertex_count": 2203,
+      "has_color_0": true,
+      "has_uvs": true,
+      "has_normals": true,
+      "color0_luma_range": [
+        0.7252,
+        0.9954
+      ],
+      "materials": [
+        "mat_r28_bark",
+        "mat_r28_cypress_core",
+        "mat_r28_cypress_leaves"
+      ],
+      "file_size_bytes": 97996,
+      "tri_budget": [
+        900,
+        1400
+      ]
+    },
+    {
+      "filename": "r28_shrub_3d.glb",
+      "bbox": [
+        [
+          -0.9195,
+          -0.1936,
+          -0.8084
+        ],
+        [
+          0.9736,
+          1.0846,
+          0.783
+        ]
+      ],
+      "dimensions_m": [
+        1.8931,
+        1.2782,
+        1.5913
+      ],
+      "triangle_count": 512,
+      "vertex_count": 1146,
+      "has_color_0": true,
+      "has_uvs": true,
+      "has_normals": true,
+      "color0_luma_range": [
+        0.7655,
+        0.9762
+      ],
+      "materials": [
+        "mat_r28_bark",
+        "mat_r28_shrub_core",
+        "mat_r28_shrub_blossoms"
+      ],
+      "file_size_bytes": 52252,
+      "tri_budget": [
+        400,
+        700
+      ]
+    }
+  ],
+  "elapsed_sec": 0.57
+}

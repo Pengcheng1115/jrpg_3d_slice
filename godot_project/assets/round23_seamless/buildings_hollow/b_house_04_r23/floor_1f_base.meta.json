@@ -1,0 +1,50 @@
+{
+  "id": "b_house_04_r23_floor_1f_base",
+  "glb_file": "floor_1f_base.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    210,
+    195,
+    186
+  ],
+  "voxel_count": 95608,
+  "quad_count": 2050,
+  "used_palette_indices": [
+    19,
+    20,
+    21,
+    22
+  ],
+  "mesh_stats": {
+    "vertices": 8200,
+    "triangles": 4100,
+    "min": [
+      -4.2,
+      0.0,
+      -3.72
+    ],
+    "max": [
+      4.2,
+      0.12,
+      3.72
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -4.2,
+    0.0,
+    -3.72
+  ],
+  "aabb_max": [
+    4.2,
+    0.12,
+    3.72
+  ],
+  "size_m": [
+    8.4,
+    0.12,
+    7.44
+  ],
+  "building_id": "plaza_house_04",
+  "part_name": "floor_1f_base"
+}

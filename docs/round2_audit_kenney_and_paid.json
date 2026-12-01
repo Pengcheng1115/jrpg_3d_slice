@@ -1,0 +1,1415 @@
+{
+  "pack_family": "Kenney 3D CC0 Series (by Kenney.nl)",
+  "audit_date": "2026-11-18",
+  "license": {
+    "name": "Creative Commons Zero v1.0 Universal (CC0 1.0 Public Domain)",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url_in_license_txt": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": true,
+    "attribution_required": false
+  },
+  "download_summary": {
+    "total_packs": 5,
+    "total_zip_bytes": 23836627,
+    "total_zip_mb": 22.7324,
+    "total_unique_glb_models": 660
+  },
+  "downloaded_zips": [
+    {
+      "pack_slug": "fantasy-town-kit",
+      "pack_title": "Fantasy Town Kit",
+      "official_page_url": "https://kenney.nl/assets/fantasy-town-kit",
+      "download_id": "6173736574732f66616e746173792d746f776e2d6b6974",
+      "license": "CC0 1.0 Universal",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file_in_zip": "third_party_packs/kenney/fantasy-town-kit/License.txt",
+      "license_header": [
+        "Fantasy Town Kit (2.0)",
+        "Created/distributed by Kenney (www.kenney.nl)",
+        "Creation date: 03-08-2025 13:56",
+        "------------------------------",
+        "License: (Creative Commons Zero, CC0)"
+      ],
+      "local_zip_path": "third_party_packs/kenney/kenney_fantasy-town-kit.zip",
+      "zip_size_bytes": 3854691,
+      "zip_size_mb": 3.6761,
+      "zip_entries": 856,
+      "model_count_glb": 167,
+      "formats_included": [
+        "GLB",
+        "FBX",
+        "OBJ"
+      ],
+      "model_names_all_or_summary": {
+        "count": 167,
+        "sample_first_30": [
+          "balcony-wall-fence",
+          "balcony-wall",
+          "banner-green",
+          "banner-red",
+          "blade",
+          "cart-high",
+          "cart",
+          "chimney-base",
+          "chimney-top",
+          "chimney",
+          "fence-broken",
+          "fence-curved",
+          "fence-gate",
+          "fence",
+          "fountain-center",
+          "fountain-corner-inner-square",
+          "fountain-corner-inner",
+          "fountain-corner",
+          "fountain-curved",
+          "fountain-edge",
+          "fountain-round-detail",
+          "fountain-round",
+          "fountain-square-detail",
+          "fountain-square",
+          "hedge-curved",
+          "hedge-gate",
+          "hedge-large-curved",
+          "hedge-large-gate",
+          "hedge-large",
+          "hedge"
+        ],
+        "sample_last_20": [
+          "wall-wood-doorway-base",
+          "wall-wood-doorway-round",
+          "wall-wood-doorway-square-wide-curved",
+          "wall-wood-doorway-square-wide",
+          "wall-wood-doorway-square",
+          "wall-wood-half",
+          "wall-wood-rounded",
+          "wall-wood-side",
+          "wall-wood-slope",
+          "wall-wood-window-glass",
+          "wall-wood-window-round",
+          "wall-wood-window-shutters",
+          "wall-wood-window-small",
+          "wall-wood-window-stone",
+          "wall-wood",
+          "wall",
+          "watermill-wide",
+          "watermill",
+          "wheel",
+          "windmill"
+        ]
+      }
+    },
+    {
+      "pack_slug": "mini-dungeon",
+      "pack_title": "Mini Dungeon",
+      "official_page_url": "https://kenney.nl/assets/mini-dungeon",
+      "download_id": "6173736574732f6d696e692d64756e67656f6e",
+      "license": "CC0 1.0 Universal",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file_in_zip": "third_party_packs/kenney/mini-dungeon/License.txt",
+      "license_header": [
+        "Mini Dungeon (2.0)",
+        "Created/distributed by Kenney (www.kenney.nl)",
+        "Creation date: 29-07-2026 10:35",
+        "------------------------------",
+        "License: (Creative Commons Zero, CC0)"
+      ],
+      "local_zip_path": "third_party_packs/kenney/kenney_mini-dungeon.zip",
+      "zip_size_bytes": 1796820,
+      "zip_size_mb": 1.7136,
+      "zip_entries": 171,
+      "model_count_glb": 30,
+      "formats_included": [
+        "GLB",
+        "FBX",
+        "OBJ"
+      ],
+      "model_names_all_or_summary": [
+        "banner",
+        "barrel",
+        "chair",
+        "character-human",
+        "character-orc",
+        "chest",
+        "coin",
+        "column",
+        "dirt",
+        "floor-detail",
+        "floor",
+        "gate",
+        "key",
+        "pot",
+        "potion",
+        "rocks",
+        "shield-rectangle",
+        "shield-round",
+        "stairs",
+        "stones",
+        "table",
+        "trap",
+        "wall-half",
+        "wall-narrow",
+        "wall-opening",
+        "wall",
+        "weapon-spear",
+        "weapon-sword",
+        "wood-structure",
+        "wood-support"
+      ]
+    },
+    {
+      "pack_slug": "mini-characters-1",
+      "pack_title": "Mini Characters",
+      "official_page_url": "https://kenney.nl/assets/mini-characters-1",
+      "download_id": "6173736574732f6d696e692d63686172616374657273",
+      "license": "CC0 1.0 Universal",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file_in_zip": "third_party_packs/kenney/mini-characters-1/License.txt",
+      "license_header": [
+        "Mini Characters (2.0)",
+        "Created/distributed by Kenney (www.kenney.nl)",
+        "Creation date: 07-11-2026 11:14",
+        "------------------------------",
+        "License: (Creative Commons Zero, CC0)"
+      ],
+      "local_zip_path": "third_party_packs/kenney/kenney_mini-characters-1.zip",
+      "zip_size_bytes": 4024187,
+      "zip_size_mb": 3.8378,
+      "zip_entries": 233,
+      "model_count_glb": 43,
+      "formats_included": [
+        "GLB",
+        "FBX",
+        "OBJ"
+      ],
+      "model_names_all_or_summary": [
+        "aid-cane-blind",
+        "aid-cane-low-vision",
+        "aid-cane",
+        "aid-crutch",
+        "aid-defibrillator-green",
+        "aid-defibrillator-red",
+        "aid-glasses",
+        "aid-mask",
+        "aid-sunglasses",
+        "aid_hearing",
+        "character-alien",
+        "character-female-a",
+        "character-female-b",
+        "character-female-c",
+        "character-female-d",
+        "character-female-e",
+        "character-female-f",
+        "character-knight",
+        "character-male-a",
+        "character-male-b",
+        "character-male-c",
+        "character-male-d",
+        "character-male-e",
+        "character-male-f",
+        "character-male-g",
+        "character-raider",
+        "character-robot",
+        "character-soldier",
+        "character-worker",
+        "character-zombie",
+        "item-luggage-upright",
+        "item-luggage",
+        "shield-rectangle",
+        "shield-round",
+        "weapon-arrow",
+        "weapon-bow",
+        "weapon-shooter",
+        "weapon-spear",
+        "weapon-sword",
+        "wheelchair-deluxe",
+        "wheelchair-power-deluxe",
+        "wheelchair-power",
+        "wheelchair"
+      ]
+    },
+    {
+      "pack_slug": "nature-kit",
+      "pack_title": "Nature Kit",
+      "official_page_url": "https://kenney.nl/assets/nature-kit",
+      "download_id": "6173736574732f6e61747572652d6b6974",
+      "license": "CC0 1.0 Universal",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file_in_zip": "third_party_packs/kenney/nature-kit/License.txt",
+      "license_header": [
+        "Nature Kit (2.1)",
+        "Created/distributed by Kenney (www.kenney.nl)",
+        "Creation date: 29-04-2020 01:02",
+        "------------------------------",
+        "License: (Creative Commons Zero, CC0)"
+      ],
+      "local_zip_path": "third_party_packs/kenney/kenney_nature-kit.zip",
+      "zip_size_bytes": 10537521,
+      "zip_size_mb": 10.0494,
+      "zip_entries": 3626,
+      "model_count_glb": 329,
+      "formats_included": [
+        "GLB",
+        "FBX",
+        "OBJ"
+      ],
+      "model_names_all_or_summary": {
+        "count": 329,
+        "sample_first_30": [
+          "bed",
+          "bed_floor",
+          "bridge_center_stone",
+          "bridge_center_stoneRound",
+          "bridge_center_wood",
+          "bridge_center_woodRound",
+          "bridge_side_stone",
+          "bridge_side_stoneRound",
+          "bridge_side_wood",
+          "bridge_side_woodRound",
+          "bridge_stone",
+          "bridge_stoneNarrow",
+          "bridge_stoneRound",
+          "bridge_stoneRoundNarrow",
+          "bridge_wood",
+          "bridge_woodNarrow",
+          "bridge_woodRound",
+          "bridge_woodRoundNarrow",
+          "cactus_short",
+          "cactus_tall",
+          "campfire_bricks",
+          "campfire_logs",
+          "campfire_planks",
+          "campfire_stones",
+          "canoe",
+          "canoe_paddle",
+          "cliff_blockCave_rock",
+          "cliff_blockCave_stone",
+          "cliff_blockDiagonal_rock",
+          "cliff_blockDiagonal_stone"
+        ],
+        "sample_last_20": [
+          "tree_pineTallB_detailed",
+          "tree_pineTallC",
+          "tree_pineTallC_detailed",
+          "tree_pineTallD",
+          "tree_pineTallD_detailed",
+          "tree_plateau",
+          "tree_plateau_dark",
+          "tree_plateau_fall",
+          "tree_simple",
+          "tree_simple_dark",
+          "tree_simple_fall",
+          "tree_small",
+          "tree_small_dark",
+          "tree_small_fall",
+          "tree_tall",
+          "tree_tall_dark",
+          "tree_tall_fall",
+          "tree_thin",
+          "tree_thin_dark",
+          "tree_thin_fall"
+        ]
+      }
+    },
+    {
+      "pack_slug": "graveyard-kit",
+      "pack_title": "Graveyard Kit",
+      "official_page_url": "https://kenney.nl/assets/graveyard-kit",
+      "download_id": "6173736574732f6772617665796172642d6b6974",
+      "license": "CC0 1.0 Universal",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file_in_zip": "third_party_packs/kenney/graveyard-kit/License.txt",
+      "license_header": [
+        "Graveyard Kit (5.0)",
+        "Created/distributed by Kenney (www.kenney.nl)",
+        "Creation date: 17-10-2025 11:00",
+        "------------------------------",
+        "License: (Creative Commons Zero, CC0)"
+      ],
+      "local_zip_path": "third_party_packs/kenney/kenney_graveyard-kit.zip",
+      "zip_size_bytes": 3623408,
+      "zip_size_mb": 3.4556,
+      "zip_entries": 474,
+      "model_count_glb": 91,
+      "formats_included": [
+        "GLB",
+        "FBX",
+        "OBJ"
+      ],
+      "model_names_all_or_summary": {
+        "count": 91,
+        "sample_first_30": [
+          "altar-stone",
+          "altar-wood",
+          "bench-damaged",
+          "bench",
+          "border-pillar",
+          "brick-wall-curve-small",
+          "brick-wall-curve",
+          "brick-wall-end",
+          "brick-wall",
+          "candle-multiple",
+          "candle",
+          "character-ghost",
+          "character-keeper",
+          "character-skeleton",
+          "character-vampire",
+          "character-zombie",
+          "coffin-old",
+          "coffin",
+          "column-large",
+          "cross-column",
+          "cross-wood",
+          "cross",
+          "crypt-a",
+          "crypt-b",
+          "crypt-door",
+          "crypt-large-door",
+          "crypt-large-roof",
+          "crypt-large",
+          "crypt-small-roof",
+          "crypt-small"
+        ],
+        "sample_last_20": [
+          "pine-fall-crooked",
+          "pine-fall",
+          "pine",
+          "pumpkin-carved",
+          "pumpkin-tall-carved",
+          "pumpkin-tall",
+          "pumpkin",
+          "road",
+          "rocks-tall",
+          "rocks",
+          "shovel-dirt",
+          "shovel",
+          "stone-wall-column",
+          "stone-wall-curve",
+          "stone-wall-damaged",
+          "stone-wall",
+          "trunk-long",
+          "trunk",
+          "urn-round",
+          "urn-square"
+        ]
+      }
+    }
+  ],
+  "characters_and_rigging": {
+    "mini_characters_1_and_mini_dungeon": {
+      "character_count_mini_characters_1": 20,
+      "character_count_mini_dungeon": 2,
+      "rigged_with_armature": true,
+      "skeleton_bone_count": 7,
+      "bone_hierarchy_7": [
+        "root",
+        "leg-left",
+        "leg-right",
+        "torso",
+        "arm-left",
+        "arm-right",
+        "head"
+      ],
+      "gltf_skins_count": 2,
+      "meshes_per_character": [
+        "body-mesh",
+        "head-mesh"
+      ],
+      "has_weapon_socket_bones": false,
+      "native_height_range_m": [
+        0.6713,
+        0.8241
+      ],
+      "head_to_body_proportion": "~2.0 head-to-body blocky toy-chibi (very boxy/cube head, stubby limbs; much stubbier than target 3.5-head JRPG anime chibi)"
+    },
+    "graveyard_kit_characters": {
+      "character_count": 5,
+      "characters": [
+        "character-ghost",
+        "character-keeper",
+        "character-skeleton",
+        "character-vampire",
+        "character-zombie"
+      ],
+      "rigged_with_armature": false,
+      "animation_mechanism": "Rigid node-hierarchy transforms (root -> torso, head, arm-left, arm-right, leg-left, leg-right; ghost omits head/legs)",
+      "native_height_range_m": [
+        0.6622,
+        0.8472
+      ]
+    },
+    "customizability_and_swapping": {
+      "modular_hair_or_outfits_supported": false,
+      "explanation": "Each character's hair, hat, helmet, outfit, and facial expression are baked into body-mesh and head-mesh UV-mapped onto a shared 512x512 colormap.png. Runtime outfit/hair swapping is NOT supported natively without Blender editing, though full head-mesh swaps or standalone hand/head prop attachments (weapon-sword, weapon-bow, weapon-spear, shield-round, aid-glasses) can be manually parented to arm/head bones."
+    },
+    "animation_audit_vs_required_7": {
+      "total_native_clips_per_character": 32,
+      "full_native_clip_list": [
+        "static",
+        "idle",
+        "walk",
+        "sprint",
+        "jump",
+        "fall",
+        "crouch",
+        "sit",
+        "drive",
+        "die",
+        "pick-up",
+        "emote-yes",
+        "emote-no",
+        "holding-right",
+        "holding-left",
+        "holding-both",
+        "holding-right-shoot",
+        "holding-left-shoot",
+        "holding-both-shoot",
+        "attack-melee-right",
+        "attack-melee-left",
+        "attack-kick-right",
+        "attack-kick-left",
+        "interact-right",
+        "interact-left",
+        "wheelchair-sit",
+        "wheelchair-look-left",
+        "wheelchair-look-right",
+        "wheelchair-move-forward",
+        "wheelchair-move-back",
+        "wheelchair-move-left",
+        "wheelchair-move-right"
+      ],
+      "required_7_mapping": {
+        "idle": {
+          "present": true,
+          "native_clip": "idle",
+          "duration_s": 1.333,
+          "status": "原生支持"
+        },
+        "walk": {
+          "present": true,
+          "native_clip": "walk",
+          "duration_s": 0.667,
+          "status": "原生支持"
+        },
+        "run": {
+          "present": true,
+          "native_clip": "sprint",
+          "duration_s": 0.5,
+          "status": "原生支持（命名为 sprint）"
+        },
+        "attack": {
+          "present": true,
+          "native_clip": "attack-melee-right / attack-melee-left / attack-kick-right / attack-kick-left",
+          "duration_s": 0.417,
+          "status": "原生支持（分左右手/脚攻击，需代码按武器选 clip）"
+        },
+        "cast": {
+          "present": false,
+          "native_clip": null,
+          "fallback_suggestion": "interact-right (0.667s) / emote-yes (0.667s) / holding-both (0.167s)",
+          "status": "缺失原生施法动作"
+        },
+        "hit": {
+          "present": false,
+          "native_clip": null,
+          "fallback_suggestion": "crouch / emote-no 或程序受击后仰/闪白",
+          "status": "缺失原生受击动作"
+        },
+        "death": {
+          "present": true,
+          "native_clip": "die",
+          "duration_s": 0.333,
+          "status": "原生支持（命名为 die）"
+        }
+      },
+      "summary": "7 个核心动作中原生具备 5 个（idle, walk, sprint->run, attack-melee-*, die->death），缺少专门的施法（cast）与受击（hit）动作。"
+    }
+  },
+  "monsters_and_enemies_audit": {
+    "total_distinct_monster_models": 6,
+    "breakdown": {
+      "mini_dungeon": [
+        "character-orc (绿色兽人，7骨绑骨+32动作)"
+      ],
+      "graveyard_kit": [
+        "character-skeleton (骷髅)",
+        "character-ghost (幽灵)",
+        "character-vampire (吸血鬼)",
+        "character-zombie (丧尸，以上均节点层级32动作)"
+      ],
+      "mini_characters_1": [
+        "character-zombie (绑骨版丧尸)",
+        "character-alien (紫皮外星人，偏科幻)"
+      ]
+    },
+    "non_humanoid_beast_slime_count": 0,
+    "gap_analysis": "所有怪物均为同一种 2 头身方头人类骨架变体（兽人/骷髅/幽灵/吸血鬼/丧尸），完全缺少史莱姆、野兽、魔植、飞行怪、Boss 巨怪等非人形 JRPG 魔物。"
+  },
+  "scene_and_style_audit": {
+    "town_buildings": {
+      "pack": "fantasy-town-kit",
+      "total_models": 167,
+      "preassembled_buildings": 0,
+      "coverage": "纯模块化组件（石墙/木墙/门窗/红顶与青顶屋面/山墙/烟囱/水车/风车叶/摊位/喷泉/路灯/马车/道路/围栏），无整栋成品房屋，需先在 Blender 或 Godot 拼装。",
+      "palette_variants": [
+        "Textures/colormap.png (暖红/青绿屋顶)",
+        "Models/Textures/variation-a.png (蓝紫屋顶备选贴图)"
+      ]
+    },
+    "dungeon": {
+      "pack": "mini-dungeon",
+      "total_models": 30,
+      "coverage": "基础地牢组件齐全（墙、拱门洞、可开关铁门 gate、可开关宝箱 chest、尖刺陷阱 trap、柱子、楼梯、木桶、药水、钥匙、金币、桌椅、剑矛盾），偏迷你方形尺寸（1x1m 网格）。"
+    },
+    "nature": {
+      "pack": "nature-kit",
+      "total_models": 329,
+      "coverage": "极丰富（多种橡树/松树/棕榈/枯树、岩石/悬崖/瀑布/溪流/桥、花草/蘑菇/农作物/帐篷篝火），但属于 2020 年 v2.1 旧版管线。"
+    },
+    "graveyard_supplement": {
+      "pack": "graveyard-kit",
+      "total_models": 91,
+      "coverage": "补充亡灵怪物（幽灵/骷髅/吸血鬼/丧尸）及墓室、石墙、铁栅栏、南瓜、蜡烛、祭坛，可直接作迷宫/幽暗郊区道具。"
+    },
+    "cross_pack_style_and_scale_consistency": {
+      "consistency_rating": "中上（4 套新版 2025-2026 Mini/Town/Graveyard 完全统一；Nature Kit 存在材质与色板差异）",
+      "findings": [
+        "1. 比例体系为迷你 1:3 尺寸：角色高约 0.72–0.81m（比 KayKit 2.45m / Quaternius 约 1.8m 小得多），城镇建筑层高 1.0m（门洞 0.75m），同包内部比例自洽，但与标准 1.65m 场景混搭时需整体统一缩放约 2.1x。",
+        "2. 防白模关键陷阱：fantasy-town-kit、mini-dungeon、mini-characters-1、graveyard-kit 的原始 .glb 全部通过外部相对 URI `Textures/colormap.png` 引用贴图，且每个包都有各自不同的 colormap.png！直接把多个包的 .glb 拷入同一个 Godot 目录不仅会变白模，还会互相覆盖 colormap.png 导致串色；必须像本轮导出包一样将 PNG 写入 GLB bufferView 实现自包含。",
+        "3. nature-kit 技术陷阱：nature-kit (v2.1) 使用纯色材质而非 colormap.png，且其原始 GLB 中所有材质的 `metallicFactor` 被旧导出器设为 `1`（Full Metallic），在 Godot 4 Forward+ 中会导致树叶和石头发黑发暗；对比包中已将其修正为 `metallicFactor=0.0, roughnessFactor=0.9` 以还原 Kenney 原生明亮扁平色彩。",
+        "4. 美术风格适配度：偏极简积木/玩具风（~2 头身方脑袋），与第一轮确立的 3.5 头身日系 Q 版冒险感相比显得过于幼儿积木化。"
+      ]
+    }
+  },
+  "pack_compare_kenney_manifest": {
+    "output_dir": "godot_project/assets/pack_compare/kenney/",
+    "scale_note_for_compare_stage": "All Kenney assets are kept at authentic native 1:1 scale (characters 0.72-0.81m tall, buildings 2.63-3.31m tall, trees 1.23-1.55m tall). In compare-stage Overview, scaling Kenney buildings and nature props uniformly by ~2.1x (matching the character ~1.65m normalization factor ~2.03-2.30x) keeps Kenney buildings proportionate alongside Quaternius/KayKit.",
+    "total_glb_files": 18,
+    "files": [
+      {
+        "rel_path": "buildings/building_cottage.glb",
+        "category": "buildings",
+        "godot_res_path": "res://assets/pack_compare/kenney/buildings/building_cottage.glb",
+        "bytes": 142668,
+        "mb": 0.1361,
+        "verts": 3635,
+        "tris": 2308,
+        "bbox_xyz_m_blender": [
+          2.602,
+          2.5036,
+          2.625
+        ],
+        "native_width_m": 2.602,
+        "native_depth_m": 2.5036,
+        "native_height_m": 2.625,
+        "min_z_blender": 0.0,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [
+          "colormap (512x512 PNG embedded in GLB bufferView)"
+        ],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 0,
+        "has_idle": false,
+        "animations": [],
+        "source_note": "Assembled in Blender 5.2.1 from fantasy-town-kit modular pieces with embedded colormap.png"
+      },
+      {
+        "rel_path": "buildings/building_tavern_mill.glb",
+        "category": "buildings",
+        "godot_res_path": "res://assets/pack_compare/kenney/buildings/building_tavern_mill.glb",
+        "bytes": 245808,
+        "mb": 0.2344,
+        "verts": 6539,
+        "tris": 4008,
+        "bbox_xyz_m_blender": [
+          4.2188,
+          3.2842,
+          2.6759
+        ],
+        "native_width_m": 4.2188,
+        "native_depth_m": 3.2842,
+        "native_height_m": 2.6759,
+        "min_z_blender": 0.0,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [
+          "colormap (512x512 PNG embedded in GLB bufferView)"
+        ],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 0,
+        "has_idle": false,
+        "animations": [],
+        "source_note": "Assembled in Blender 5.2.1 from fantasy-town-kit modular pieces with embedded colormap.png"
+      },
+      {
+        "rel_path": "buildings/building_windmill.glb",
+        "category": "buildings",
+        "godot_res_path": "res://assets/pack_compare/kenney/buildings/building_windmill.glb",
+        "bytes": 147540,
+        "mb": 0.1407,
+        "verts": 3796,
+        "tris": 2260,
+        "bbox_xyz_m_blender": [
+          3.1132,
+          2.4662,
+          3.3066
+        ],
+        "native_width_m": 3.1132,
+        "native_depth_m": 2.4662,
+        "native_height_m": 3.3066,
+        "min_z_blender": 0.0,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [
+          "colormap (512x512 PNG embedded in GLB bufferView)"
+        ],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 0,
+        "has_idle": false,
+        "animations": [],
+        "source_note": "Assembled in Blender 5.2.1 from fantasy-town-kit modular pieces with embedded colormap.png"
+      },
+      {
+        "rel_path": "characters/char_female_c.glb",
+        "category": "characters",
+        "godot_res_path": "res://assets/pack_compare/kenney/characters/char_female_c.glb",
+        "bytes": 260356,
+        "mb": 0.2483,
+        "verts": 1418,
+        "tris": 780,
+        "bbox_xyz_m_blender": [
+          0.7672,
+          0.4995,
+          0.7755
+        ],
+        "native_width_m": 0.7672,
+        "native_depth_m": 0.4995,
+        "native_height_m": 0.7755,
+        "min_z_blender": -0.0,
+        "armatures": [
+          "character-female-c"
+        ],
+        "bones": [
+          "root",
+          "leg-left",
+          "leg-right",
+          "torso",
+          "arm-left",
+          "arm-right",
+          "head"
+        ],
+        "embedded_textures": [
+          "colormap (512x512 PNG embedded in GLB bufferView)"
+        ],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 32,
+        "has_idle": true,
+        "animations": [
+          "attack-kick-left",
+          "attack-kick-right",
+          "attack-melee-left",
+          "attack-melee-right",
+          "crouch",
+          "die",
+          "drive",
+          "emote-no",
+          "emote-yes",
+          "fall",
+          "holding-both",
+          "holding-both-shoot",
+          "holding-left",
+          "holding-left-shoot",
+          "holding-right",
+          "holding-right-shoot",
+          "idle",
+          "interact-left",
+          "interact-right",
+          "jump",
+          "pick-up",
+          "sit",
+          "sprint",
+          "static",
+          "walk",
+          "wheelchair-look-left",
+          "wheelchair-look-right",
+          "wheelchair-move-back",
+          "wheelchair-move-forward",
+          "wheelchair-move-left",
+          "wheelchair-move-right",
+          "wheelchair-sit"
+        ],
+        "source_note": "mini-characters-1 (embedded colormap.png into GLB)"
+      },
+      {
+        "rel_path": "characters/char_knight.glb",
+        "category": "characters",
+        "godot_res_path": "res://assets/pack_compare/kenney/characters/char_knight.glb",
+        "bytes": 268704,
+        "mb": 0.2563,
+        "verts": 1533,
+        "tris": 780,
+        "bbox_xyz_m_blender": [
+          0.7672,
+          0.4852,
+          0.8136
+        ],
+        "native_width_m": 0.7672,
+        "native_depth_m": 0.4852,
+        "native_height_m": 0.8136,
+        "min_z_blender": 0.0,
+        "armatures": [
+          "character-knight"
+        ],
+        "bones": [
+          "root",
+          "leg-left",
+          "leg-right",
+          "torso",
+          "arm-left",
+          "arm-right",
+          "head"
+        ],
+        "embedded_textures": [
+          "colormap (512x512 PNG embedded in GLB bufferView)"
+        ],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 32,
+        "has_idle": true,
+        "animations": [
+          "attack-kick-left",
+          "attack-kick-right",
+          "attack-melee-left",
+          "attack-melee-right",
+          "crouch",
+          "die",
+          "drive",
+          "emote-no",
+          "emote-yes",
+          "fall",
+          "holding-both",
+          "holding-both-shoot",
+          "holding-left",
+          "holding-left-shoot",
+          "holding-right",
+          "holding-right-shoot",
+          "idle",
+          "interact-left",
+          "interact-right",
+          "jump",
+          "pick-up",
+          "sit",
+          "sprint",
+          "static",
+          "walk",
+          "wheelchair-look-left",
+          "wheelchair-look-right",
+          "wheelchair-move-back",
+          "wheelchair-move-forward",
+          "wheelchair-move-left",
+          "wheelchair-move-right",
+          "wheelchair-sit"
+        ],
+        "source_note": "mini-characters-1 (embedded colormap.png into GLB)"
+      },
+      {
+        "rel_path": "characters/char_raider.glb",
+        "category": "characters",
+        "godot_res_path": "res://assets/pack_compare/kenney/characters/char_raider.glb",
+        "bytes": 275200,
+        "mb": 0.2625,
+        "verts": 1614,
+        "tris": 880,
+        "bbox_xyz_m_blender": [
+          0.7672,
+          0.5271,
+          0.7165
+        ],
+        "native_width_m": 0.7672,
+        "native_depth_m": 0.5271,
+        "native_height_m": 0.7165,
+        "min_z_blender": 0.0,
+        "armatures": [
+          "character-raider"
+        ],
+        "bones": [
+          "root",
+          "leg-left",
+          "leg-right",
+          "torso",
+          "arm-left",
+          "arm-right",
+          "head"
+        ],
+        "embedded_textures": [
+          "colormap (512x512 PNG embedded in GLB bufferView)"
+        ],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 32,
+        "has_idle": true,
+        "animations": [
+          "attack-kick-left",
+          "attack-kick-right",
+          "attack-melee-left",
+          "attack-melee-right",
+          "crouch",
+          "die",
+          "drive",
+          "emote-no",
+          "emote-yes",
+          "fall",
+          "holding-both",
+          "holding-both-shoot",
+          "holding-left",
+          "holding-left-shoot",
+          "holding-right",
+          "holding-right-shoot",
+          "idle",
+          "interact-left",
+          "interact-right",
+          "jump",
+          "pick-up",
+          "sit",
+          "sprint",
+          "static",
+          "walk",
+          "wheelchair-look-left",
+          "wheelchair-look-right",
+          "wheelchair-move-back",
+          "wheelchair-move-forward",
+          "wheelchair-move-left",
+          "wheelchair-move-right",
+          "wheelchair-sit"
+        ],
+        "source_note": "mini-characters-1 (embedded colormap.png into GLB)"
+      },
+      {
+        "rel_path": "dungeon/dungeon_arch_gate.glb",
+        "category": "dungeon",
+        "godot_res_path": "res://assets/pack_compare/kenney/dungeon/dungeon_arch_gate.glb",
+        "bytes": 87600,
+        "mb": 0.0835,
+        "verts": 1926,
+        "tris": 1062,
+        "bbox_xyz_m_blender": [
+          3.0,
+          1.2,
+          1.489
+        ],
+        "native_width_m": 3.0,
+        "native_depth_m": 1.2,
+        "native_height_m": 1.489,
+        "min_z_blender": 0.0,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [
+          "colormap (512x512 PNG embedded in GLB bufferView)"
+        ],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 3,
+        "has_idle": false,
+        "animations": [
+          "close",
+          "open",
+          "open-close"
+        ],
+        "source_note": "Assembled in Blender 5.2.1 from mini-dungeon floor/wall/wall-opening/gate/column with embedded colormap.png"
+      },
+      {
+        "rel_path": "dungeon/dungeon_barrel.glb",
+        "category": "dungeon",
+        "godot_res_path": "res://assets/pack_compare/kenney/dungeon/dungeon_barrel.glb",
+        "bytes": 24992,
+        "mb": 0.0238,
+        "verts": 248,
+        "tris": 148,
+        "bbox_xyz_m_blender": [
+          0.5176,
+          0.5176,
+          0.4762
+        ],
+        "native_width_m": 0.5176,
+        "native_depth_m": 0.5176,
+        "native_height_m": 0.4762,
+        "min_z_blender": 0.0,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [
+          "colormap (512x512 PNG embedded in GLB bufferView)"
+        ],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 0,
+        "has_idle": false,
+        "animations": [],
+        "source_note": "mini-dungeon prop (embedded colormap.png into GLB)"
+      },
+      {
+        "rel_path": "dungeon/dungeon_chest.glb",
+        "category": "dungeon",
+        "godot_res_path": "res://assets/pack_compare/kenney/dungeon/dungeon_chest.glb",
+        "bytes": 44936,
+        "mb": 0.0429,
+        "verts": 490,
+        "tris": 288,
+        "bbox_xyz_m_blender": [
+          0.5,
+          0.5152,
+          0.5286
+        ],
+        "native_width_m": 0.5,
+        "native_depth_m": 0.5152,
+        "native_height_m": 0.5286,
+        "min_z_blender": 0.0,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [
+          "colormap (512x512 PNG embedded in GLB bufferView)"
+        ],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 3,
+        "has_idle": false,
+        "animations": [
+          "close",
+          "open",
+          "open-close"
+        ],
+        "source_note": "mini-dungeon prop (embedded colormap.png into GLB)"
+      },
+      {
+        "rel_path": "dungeon/dungeon_column.glb",
+        "category": "dungeon",
+        "godot_res_path": "res://assets/pack_compare/kenney/dungeon/dungeon_column.glb",
+        "bytes": 22160,
+        "mb": 0.0211,
+        "verts": 192,
+        "tris": 104,
+        "bbox_xyz_m_blender": [
+          0.5,
+          0.5,
+          1.1
+        ],
+        "native_width_m": 0.5,
+        "native_depth_m": 0.5,
+        "native_height_m": 1.1,
+        "min_z_blender": 0.0,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [
+          "colormap (512x512 PNG embedded in GLB bufferView)"
+        ],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 0,
+        "has_idle": false,
+        "animations": [],
+        "source_note": "mini-dungeon prop (embedded colormap.png into GLB)"
+      },
+      {
+        "rel_path": "monsters/monster_orc.glb",
+        "category": "monsters",
+        "godot_res_path": "res://assets/pack_compare/kenney/monsters/monster_orc.glb",
+        "bytes": 210048,
+        "mb": 0.2003,
+        "verts": 678,
+        "tris": 374,
+        "bbox_xyz_m_blender": [
+          0.7806,
+          0.3325,
+          0.7803
+        ],
+        "native_width_m": 0.7806,
+        "native_depth_m": 0.3325,
+        "native_height_m": 0.7803,
+        "min_z_blender": -0.0,
+        "armatures": [
+          "character-orc"
+        ],
+        "bones": [
+          "root",
+          "leg-left",
+          "leg-right",
+          "torso",
+          "arm-left",
+          "arm-right",
+          "head"
+        ],
+        "embedded_textures": [
+          "colormap (512x512 PNG embedded in GLB bufferView)"
+        ],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 32,
+        "has_idle": true,
+        "animations": [
+          "attack-kick-left",
+          "attack-kick-right",
+          "attack-melee-left",
+          "attack-melee-right",
+          "crouch",
+          "die",
+          "drive",
+          "emote-no",
+          "emote-yes",
+          "fall",
+          "holding-both",
+          "holding-both-shoot",
+          "holding-left",
+          "holding-left-shoot",
+          "holding-right",
+          "holding-right-shoot",
+          "idle",
+          "interact-left",
+          "interact-right",
+          "jump",
+          "pick-up",
+          "sit",
+          "sprint",
+          "static",
+          "walk",
+          "wheelchair-look-left",
+          "wheelchair-look-right",
+          "wheelchair-move-back",
+          "wheelchair-move-forward",
+          "wheelchair-move-left",
+          "wheelchair-move-right",
+          "wheelchair-sit"
+        ],
+        "source_note": "mini-dungeon/character-orc.glb (embedded colormap.png into GLB)"
+      },
+      {
+        "rel_path": "monsters/monster_skeleton.glb",
+        "category": "monsters",
+        "godot_res_path": "res://assets/pack_compare/kenney/monsters/monster_skeleton.glb",
+        "bytes": 213316,
+        "mb": 0.2034,
+        "verts": 1156,
+        "tris": 658,
+        "bbox_xyz_m_blender": [
+          0.7608,
+          0.3159,
+          0.7001
+        ],
+        "native_width_m": 0.7608,
+        "native_depth_m": 0.3159,
+        "native_height_m": 0.7001,
+        "min_z_blender": 0.022,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [
+          "colormap (512x512 PNG embedded in GLB bufferView)"
+        ],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 32,
+        "has_idle": true,
+        "animations": [
+          "attack-kick-left",
+          "attack-kick-right",
+          "attack-melee-left",
+          "attack-melee-right",
+          "crouch",
+          "die",
+          "drive",
+          "emote-no",
+          "emote-yes",
+          "fall",
+          "holding-both",
+          "holding-both-shoot",
+          "holding-left",
+          "holding-left-shoot",
+          "holding-right",
+          "holding-right-shoot",
+          "idle",
+          "interact-left",
+          "interact-right",
+          "jump",
+          "pick-up",
+          "sit",
+          "sprint",
+          "static",
+          "walk",
+          "wheelchair-look-left",
+          "wheelchair-look-right",
+          "wheelchair-move-back",
+          "wheelchair-move-forward",
+          "wheelchair-move-left",
+          "wheelchair-move-right",
+          "wheelchair-sit"
+        ],
+        "source_note": "graveyard-kit/character-skeleton.glb (embedded colormap.png into GLB)"
+      },
+      {
+        "rel_path": "nature/bush_detailed.glb",
+        "category": "nature",
+        "godot_res_path": "res://assets/pack_compare/kenney/nature/bush_detailed.glb",
+        "bytes": 10176,
+        "mb": 0.0097,
+        "verts": 232,
+        "tris": 104,
+        "bbox_xyz_m_blender": [
+          0.6025,
+          0.6025,
+          0.3604
+        ],
+        "native_width_m": 0.6025,
+        "native_depth_m": 0.6025,
+        "native_height_m": 0.3604,
+        "min_z_blender": -0.05,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 0,
+        "has_idle": false,
+        "animations": [],
+        "source_note": "nature-kit GLTF/GLB with legacy metallicFactor patched from 1.0 to 0.0 (roughnessFactor=0.9) to prevent dark PBR rendering in Godot 4"
+      },
+      {
+        "rel_path": "nature/flower_red.glb",
+        "category": "nature",
+        "godot_res_path": "res://assets/pack_compare/kenney/nature/flower_red.glb",
+        "bytes": 7112,
+        "mb": 0.0068,
+        "verts": 134,
+        "tris": 76,
+        "bbox_xyz_m_blender": [
+          0.1591,
+          0.1811,
+          0.2925
+        ],
+        "native_width_m": 0.1591,
+        "native_depth_m": 0.1811,
+        "native_height_m": 0.2925,
+        "min_z_blender": -0.05,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 0,
+        "has_idle": false,
+        "animations": [],
+        "source_note": "nature-kit GLTF/GLB with legacy metallicFactor patched from 1.0 to 0.0 (roughnessFactor=0.9) to prevent dark PBR rendering in Godot 4"
+      },
+      {
+        "rel_path": "nature/grass_large.glb",
+        "category": "nature",
+        "godot_res_path": "res://assets/pack_compare/kenney/nature/grass_large.glb",
+        "bytes": 18508,
+        "mb": 0.0177,
+        "verts": 448,
+        "tris": 224,
+        "bbox_xyz_m_blender": [
+          0.409,
+          0.4079,
+          0.254
+        ],
+        "native_width_m": 0.409,
+        "native_depth_m": 0.4079,
+        "native_height_m": 0.254,
+        "min_z_blender": -0.05,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 0,
+        "has_idle": false,
+        "animations": [],
+        "source_note": "nature-kit GLTF/GLB with legacy metallicFactor patched from 1.0 to 0.0 (roughnessFactor=0.9) to prevent dark PBR rendering in Godot 4"
+      },
+      {
+        "rel_path": "nature/rock_large.glb",
+        "category": "nature",
+        "godot_res_path": "res://assets/pack_compare/kenney/nature/rock_large.glb",
+        "bytes": 7560,
+        "mb": 0.0072,
+        "verts": 146,
+        "tris": 80,
+        "bbox_xyz_m_blender": [
+          0.7849,
+          1.0155,
+          0.2598
+        ],
+        "native_width_m": 0.7849,
+        "native_depth_m": 1.0155,
+        "native_height_m": 0.2598,
+        "min_z_blender": -0.05,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 0,
+        "has_idle": false,
+        "animations": [],
+        "source_note": "nature-kit GLTF/GLB with legacy metallicFactor patched from 1.0 to 0.0 (roughnessFactor=0.9) to prevent dark PBR rendering in Godot 4"
+      },
+      {
+        "rel_path": "nature/tree_oak.glb",
+        "category": "nature",
+        "godot_res_path": "res://assets/pack_compare/kenney/nature/tree_oak.glb",
+        "bytes": 14652,
+        "mb": 0.014,
+        "verts": 324,
+        "tris": 196,
+        "bbox_xyz_m_blender": [
+          0.6406,
+          0.7396,
+          1.2262
+        ],
+        "native_width_m": 0.6406,
+        "native_depth_m": 0.7396,
+        "native_height_m": 1.2262,
+        "min_z_blender": -0.05,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 0,
+        "has_idle": false,
+        "animations": [],
+        "source_note": "nature-kit GLTF/GLB with legacy metallicFactor patched from 1.0 to 0.0 (roughnessFactor=0.9) to prevent dark PBR rendering in Godot 4"
+      },
+      {
+        "rel_path": "nature/tree_pine.glb",
+        "category": "nature",
+        "godot_res_path": "res://assets/pack_compare/kenney/nature/tree_pine.glb",
+        "bytes": 17228,
+        "mb": 0.0164,
+        "verts": 392,
+        "tris": 230,
+        "bbox_xyz_m_blender": [
+          0.532,
+          0.532,
+          1.5458
+        ],
+        "native_width_m": 0.532,
+        "native_depth_m": 0.532,
+        "native_height_m": 1.5458,
+        "min_z_blender": -0.05,
+        "armatures": [],
+        "bones": [],
+        "embedded_textures": [],
+        "external_uri_dependencies": [],
+        "material_verified_non_white": true,
+        "animation_count": 0,
+        "has_idle": false,
+        "animations": [],
+        "source_note": "nature-kit GLTF/GLB with legacy metallicFactor patched from 1.0 to 0.0 (roughnessFactor=0.9) to prevent dark PBR rendering in Godot 4"
+      }
+    ]
+  },
+  "paid_and_other_references": {
+    "disclaimer": "仅作调研参考、未购买任何付费资源（STRICTLY RESEARCH ONLY - NOT PURCHASED）。所有 URL 与美金价格均于 2026-11-18 通过官方页面或检索实测核对。",
+    "free_cc0_supplements": [
+      {
+        "name": "Tiny Treats Free CC0 Sets (Baked Goods / Pretty Park / House Plants / Charming Kitchen / Homely House 等)",
+        "creator": "Tiny Treats (Isa)",
+        "license": "CC0 1.0 (Game-ready .OBJ/.FBX/.GLTF 免费商用免署名；.blend 源文件可选付费 $3.95 USD)",
+        "price_usd": "$0.00 USD (可选源码升级 $3.95 USD)",
+        "verified_urls": [
+          "https://tinytreats.itch.io/",
+          "https://tinytreats.itch.io/baked-goods",
+          "https://tinytreats.itch.io/pretty-park",
+          "https://tinytreats.itch.io/house-plants"
+        ],
+        "suitability_evaluation": "与 KayKit 同工作室（Kay 与 Isa 夫妻协作）出品，比例、材质渐变与卡通圆润度与 KayKit 100% 无缝兼容，极适合作为城镇烘焙道具、公园长椅喷泉、盆栽绿植的免费补充。"
+      },
+      {
+        "name": "Poly Pizza Fantasy & Low-Poly CC0 Collections (e.g., Ultimate Fantasy RTS bundle)",
+        "creator": "Poly Pizza (汇集 Quaternius 等 CC0 作者)",
+        "license": "CC0 1.0 (免登录直接下载 GLTF/OBJ/FBX)",
+        "price_usd": "$0.00 USD",
+        "verified_urls": [
+          "https://poly.pizza/",
+          "https://poly.pizza/bundle/Ultimate-Fantasy-RTS"
+        ],
+        "http_note": "poly.pizza 启用了 Cloudflare 防护对 Python 请求返回 403，已通过 search_web 验证站点与免费 CC0 打包下载说明。",
+        "suitability_evaluation": "适合按单个道具按需检索补充（如药水、火把、木桶、武器等小物件），但不同作者模型色板与缩放不统一，不宜作整套主力包。"
+      },
+      {
+        "name": "Kenney 其他免费 3D CC0 补充包 (Castle Kit / Retro Fantasy Kit / Mini Arena / Blocky Characters / Animated Characters / Pirate Kit / Survival Kit)",
+        "creator": "Kenney.nl",
+        "license": "CC0 1.0 (官网直接免费下载；可选 $3.99 支持捐赠)",
+        "price_usd": "$0.00 USD",
+        "verified_urls": [
+          "https://kenney.nl/assets/castle-kit",
+          "https://kenney.nl/assets/retro-fantasy-kit",
+          "https://kenney.nl/assets/mini-arena",
+          "https://kenney.nl/assets/blocky-characters",
+          "https://kenney.nl/assets/animated-characters-protagonists",
+          "https://kenney.nl/assets/pirate-kit",
+          "https://kenney.nl/assets/survival-kit"
+        ],
+        "suitability_evaluation": "若主选 Kenney 生态，Castle Kit 与 Retro Fantasy Kit 可补足城堡城墙与复古奇幻建筑，Mini Arena 可作竞技场/战斗台，但角色仍偏积木块风格。"
+      },
+      {
+        "name": "KayKit - Medieval Builder Pack (Legacy Free)",
+        "creator": "Kay Lousberg",
+        "license": "CC0 1.0 (Legacy 免费版)",
+        "price_usd": "$0.00 USD",
+        "verified_urls": [
+          "https://kaylousberg.itch.io/kaykit-medieval-builder-pack"
+        ],
+        "suitability_evaluation": "可作 KayKit 城镇的早期免费城墙/房屋结构补充（与新版 Medieval Hexagon 存在细节迭代差异）。"
+      }
+    ],
+    "paid_reference_packs_not_purchased": [
+      {
+        "name": "The Complete KayKit (All Current & Future KayKit Assets)",
+        "platform": "itch.io",
+        "creator": "Kay Lousberg",
+        "official_url": "https://kaylousberg.itch.io/kaykit-complete",
+        "price_usd": "$150.00 USD (一次性买断，含全部现存与未来 KayKit 扩展包及 .blend 源码层级)",
+        "purchased": false,
+        "included_highlights": "包含 Character Animations、Adventurers、Skeletons、Mystery Monthly 怪物/NPC 系列、Dungeon、Medieval Hexagon、Forest Nature、Platformer、Bits Bundle 1 & 2 等全部源码档。",
+        "suitability_evaluation": "若阶段二选定 KayKit 作为主画风，该合集性价比极高：直接解锁全套 Source 扩展角色/怪物/RPG道具与后续更新，解决免费版怪物偏单一（只有骷髅）与城镇细节不足的问题。"
+      },
+      {
+        "name": "Tiny Treats - Collection 1 (及单主题付费包如 Bakery Building)",
+        "platform": "itch.io",
+        "creator": "Tiny Treats (Isa)",
+        "official_url": "https://tinytreats.itch.io/collection-1",
+        "single_pack_example_url": "https://tinytreats.itch.io/bakery-building",
+        "price_usd": "$19.95 USD (Collection 1 含 12 套主题，原总价约 $60) / 单主题付费包 $7.95 USD",
+        "purchased": false,
+        "suitability_evaluation": "与 KayKit 同源同比例、材质 100% 匹配，补齐高颜值室内家具（厨房/卧室/客厅/烘焙坊外立面与室内），非常适合为 KayKit 城镇增加可进入建筑内饰。"
+      },
+      {
+        "name": "Meshtint Cute Series / Monsters Ultimate Pack",
+        "platform": "Unity Asset Store & Meshtint Official Store",
+        "creator": "Meshtint Studio",
+        "official_urls": [
+          "https://assetstore.unity.com/publishers/3867",
+          "https://www.meshtint.com/collections/cute-series",
+          "https://www.meshtint.com/products/silly-slime-cute-series",
+          "https://www.meshtint.com/products/monsters-ultimate-pack-01-cute-series",
+          "https://www.meshtint.com/products/monsters-ultimate-pack-04-cute-series"
+        ],
+        "price_usd": "单包常规 $4.99–$19.99 USD（Unity Asset Store 促销可低至 $2.49–$9.99；迷你帽饰 $1.99）；Monsters Ultimate Pack 大合集常规 $109.90–$159.90 USD（UAS 50%–70% 促销区间约 $35.97–$119.90 USD）",
+        "purchased": false,
+        "suitability_evaluation": "日系 Q 版怪物生态最强（史莱姆、蝙蝠、宝箱怪、魔花、幼龙等带 3 阶进化形态与全套战斗动画），非常契合 JRPG 刷怪体验；但主要依托 Unity Asset Store 分发，入 Godot 需额外抽离 FBX 与重建材质，且城镇建筑与村民覆盖较少。"
+      },
+      {
+        "name": "POLYGON - Fantasy Kingdom Pack - Art by Synty",
+        "platform": "Unity Asset Store",
+        "creator": "Synty Studios",
+        "official_url": "https://assetstore.unity.com/packages/3d/environments/fantasy/polygon-fantasy-kingdom-pack-art-by-synty-164532",
+        "price_usd": "$349.99 USD 常规价（2026-11-18 实测官方页同时存在 50% 促销价 $174.99 USD）",
+        "purchased": false,
+        "suitability_evaluation": "体量庞大（2,100+ 预制体、600+ 可进入建筑模块、22 名角色、790+ 道具），但存在三大不匹配：1) 角色是 6.5–7 头身写实低模而非 3.5 头身 Q 版；2) 不自带动画（需另配 Mixamo/动画库）；3) 单包常规价 $349.99 USD 过高且以 Unity 管线为主，性价比与画风均不如 KayKit / Quaternius。"
+      }
+    ]
+  }
+}

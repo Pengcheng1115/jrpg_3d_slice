@@ -1,0 +1,55 @@
+{
+  "id": "b_house_04_r23_exterior_stair",
+  "glb_file": "exterior_stair.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    210,
+    195,
+    186
+  ],
+  "voxel_count": 109742,
+  "quad_count": 1731,
+  "used_palette_indices": [
+    9,
+    10,
+    18,
+    20,
+    21,
+    22,
+    26,
+    27,
+    28
+  ],
+  "mesh_stats": {
+    "vertices": 6924,
+    "triangles": 3462,
+    "min": [
+      1.56,
+      0.0,
+      -3.68
+    ],
+    "max": [
+      4.16,
+      3.88,
+      2.64
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    1.56,
+    0.0,
+    -3.68
+  ],
+  "aabb_max": [
+    4.16,
+    3.88,
+    2.64
+  ],
+  "size_m": [
+    2.6,
+    3.88,
+    6.32
+  ],
+  "building_id": "plaza_house_04",
+  "part_name": "exterior_stair"
+}

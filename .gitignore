@@ -1,0 +1,59 @@
+# Godot engine cache
+godot_project/.godot/
+
+# Historical directory-copy backups (replaced by git branches/tags from R41)
+backups/
+
+# Video recordings
+*.mp4
+
+# Raw AI generation intermediates inside deliverables
+deliverables/**/gen_raw/
+
+# Colab caches and large archives/weights
+colab/cache/
+colab/downloads/
+*.ckpt
+*.safetensors
+*.zip
+
+# Python bytecode caches
+__pycache__/
+*.pyc
+
+# Huge scratch / raw third-party packs / heavy binary tools
+scratch/
+third_party_packs/
+tools/audio_round6/
+tools/realesrgan/
+
+# Pre-R40 binary screenshot dumps (keep deliverables/round40/ minus gen_raw/ and deliverables/round41/)
+deliverables/round[1-9]/
+deliverables/round[1-3][0-9]/
+deliverables/round4_*/
+deliverables/round5_*/
+deliverables/round7_*/
+deliverables/round8_*/
+deliverables/round9_*/
+deliverables/round1*_*/
+deliverables/round2*_*/
+deliverables/r26_full_city_showcase/
+deliverables/city_concept_trailer/
+deliverables/screenshots/
+
+# Strictly 0-reference asset directories audited at R40->R41 and archived outside repo
+# Archived list (12 dirs, 2957 files, 789.84 MB):
+#   ai_v2, anims_round6, backgrounds, cg, chars_v2, chars_v3,
+#   kaykit_library, monsters_v2, monsters_v3, pack_compare, plan_a_2d, textures
+godot_project/assets/ai_v2/
+godot_project/assets/anims_round6/
+godot_project/assets/backgrounds/
+godot_project/assets/cg/
+godot_project/assets/chars_v2/
+godot_project/assets/chars_v3/
+godot_project/assets/kaykit_library/
+godot_project/assets/monsters_v2/
+godot_project/assets/monsters_v3/
+godot_project/assets/pack_compare/
+godot_project/assets/plan_a_2d/
+godot_project/assets/textures/

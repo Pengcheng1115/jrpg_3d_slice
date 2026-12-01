@@ -1,0 +1,1869 @@
+{
+  "schema_version": "round6.unified.v1",
+  "generated_at_utc": "2026-11-19T06:43:09Z",
+  "project": "Windbell Hamlet (晨风镇物语) - Round 6 Audio, Animation, VFX & Camera Integration",
+  "summary": {
+    "audio": {
+      "bgm_primary_count": 7,
+      "bgm_backup_count": 7,
+      "bgm_loop_count": 5,
+      "bgm_oneshot_count": 2,
+      "ambient_loop_count": 5,
+      "sfx_total_count": 36,
+      "sfx_round5_preserved_count": 6,
+      "sfx_round6_new_count": 30,
+      "all_licenses_cc0_or_cc_by": true,
+      "max_loop_seam_jump": 0.0
+    },
+    "animations": {
+      "bundle_glb": "godot_project/assets/anims_round6/r6_hero_exclusive_anims.glb",
+      "bundle_bytes": 1117692,
+      "bundle_sha256": "6DF2C4C5BE6949AA53C74425259A5954187F4558BD46AE3C68A506849A768393",
+      "action_count": 9,
+      "fps": 60,
+      "tracks_per_animation": 30,
+      "source_cc0_libraries": 3
+    },
+    "shaders_count": 6,
+    "core_scripts_count": 7
+  },
+  "audio": {
+    "source_manifest": "docs/round6_audio_manifest_part.json",
+    "bgm_primary": [
+      {
+        "key": "title",
+        "filename": "bgm_title.wav",
+        "godot_res_path": "res://assets/audio/bgm_round6/bgm_title.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/bgm_round6/bgm_title.wav",
+        "loop": true,
+        "title": "A Tale of Wind (RPG Orchestral Essentials)",
+        "author": "Jonathan Shaw (InspectorJ)",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/a-tale-of-wind-and-water-rpg-orchestral-essentials-peace-music",
+        "attribution_text": "\"A Tale of Wind\" Composed by Jonathan Shaw (www.jshaw.co.uk)",
+        "role_zh": "标题界面背景音乐（宏阔温暖的晨风序曲）",
+        "original_source_file": "A Tale of Wind - MP3.mp3",
+        "loop_processing": {
+          "loop_samples": 4683747,
+          "crossfade_sec": 2.0,
+          "coarse_env_corr": 0.5948,
+          "fine_wave_corr": 0.0912
+        },
+        "audio_stats": {
+          "samples": 4683747,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 106.2074,
+          "rms": 0.10469,
+          "peak": 0.88,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 18735032,
+          "sha256": "94c5714560094d8dd33d8ad172e847e3385c9b6c4f314f7c43526089193ebd05"
+        }
+      },
+      {
+        "key": "town",
+        "filename": "bgm_town.wav",
+        "godot_res_path": "res://assets/audio/bgm_round6/bgm_town.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/bgm_round6/bgm_town.wav",
+        "loop": true,
+        "title": "Town Theme RPG",
+        "author": "cynicmusic (pixelsphere.org)",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/town-theme-rpg",
+        "attribution_text": "Town Theme RPG by cynicmusic (CC0 Public Domain)",
+        "role_zh": "晨风镇探索背景音乐（轻快温暖的竖琴与木笛小镇旋律）",
+        "original_source_file": "TownTheme.mp3",
+        "loop_processing": {
+          "loop_samples": 3352695,
+          "crossfade_sec": 2.0,
+          "coarse_env_corr": 0.965,
+          "fine_wave_corr": 0.4493
+        },
+        "audio_stats": {
+          "samples": 3352695,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 76.0248,
+          "rms": 0.13935,
+          "peak": 0.87027,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 13410824,
+          "sha256": "56af807bcbc733925f31df15f6ddf66c7c9d2c224f59e0bea7681f0978896b69"
+        }
+      },
+      {
+        "key": "field",
+        "filename": "bgm_field.wav",
+        "godot_res_path": "res://assets/audio/bgm_round6/bgm_field.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/bgm_round6/bgm_field.wav",
+        "loop": true,
+        "title": "Woodland Fantasy",
+        "author": "Matthew Pablo",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/woodland-fantasy",
+        "attribution_text": "\"Woodland Fantasy\" by Matthew Pablo (https://opengameart.org/content/woodland-fantasy)",
+        "role_zh": "镇外草原/原野探索背景音乐（清澈灵动的管弦原野主题）",
+        "original_source_file": "Woodland Fantasy_0.mp3",
+        "loop_processing": {
+          "loop_samples": 2667823,
+          "crossfade_sec": 2.0,
+          "coarse_env_corr": 0.5791,
+          "fine_wave_corr": 0.3383
+        },
+        "audio_stats": {
+          "samples": 2667823,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 60.4949,
+          "rms": 0.09652,
+          "peak": 0.76489,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 10671336,
+          "sha256": "3bd70595ac859ca7576d8bdbb0d9035c2806a5fce9867e5bd2ffe3a0ad741dde"
+        }
+      },
+      {
+        "key": "battle_normal",
+        "filename": "bgm_battle_normal.wav",
+        "godot_res_path": "res://assets/audio/bgm_round6/bgm_battle_normal.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/bgm_round6/bgm_battle_normal.wav",
+        "loop": true,
+        "title": "A Fight in the Fields (RPG Orchestral Essentials)",
+        "author": "Jonathan Shaw (InspectorJ)",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/a-fight-in-the-fields-rpg-orchestral-essentials-combat-music",
+        "attribution_text": "\"A Fight in the Fields\" Composed by Jonathan Shaw (www.jshaw.co.uk)",
+        "role_zh": "普通战斗背景音乐（紧张明快、富有节奏感的草原遭遇战管弦乐）",
+        "original_source_file": "A Fight in the Fields - MP3.mp3",
+        "loop_processing": {
+          "loop_samples": 4552683,
+          "crossfade_sec": 2.0,
+          "coarse_env_corr": 0.6422,
+          "fine_wave_corr": 0.0741
+        },
+        "audio_stats": {
+          "samples": 4552683,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 103.2354,
+          "rms": 0.15544,
+          "peak": 0.86258,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 18210776,
+          "sha256": "bf6f9a9123ce481ee1376707441e859220707133e86ceefb294cd2dca1b89f1b"
+        }
+      },
+      {
+        "key": "battle_boss",
+        "filename": "bgm_battle_boss.wav",
+        "godot_res_path": "res://assets/audio/bgm_round6/bgm_battle_boss.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/bgm_round6/bgm_battle_boss.wav",
+        "loop": true,
+        "title": "Colossal Boss Battle Theme (Blackmoor Colossus)",
+        "author": "Matthew Pablo",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/colossal-boss-battle-theme",
+        "attribution_text": "\"Colossal Boss Battle Theme\" by Matthew Pablo (https://opengameart.org/content/colossal-boss-battle-theme)",
+        "role_zh": "首领战背景音乐（史诗铜管与重鼓冲击的交响 Boss 战）",
+        "original_source_file": "Blackmoor Colossus Loop (No Vocals).wav",
+        "loop_processing": {
+          "loop_samples": 4652855,
+          "crossfade_sec": 2.0,
+          "coarse_env_corr": 0.5905,
+          "fine_wave_corr": 0.1558
+        },
+        "audio_stats": {
+          "samples": 4652855,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 105.5069,
+          "rms": 0.16832,
+          "peak": 0.76638,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 18611464,
+          "sha256": "1fc569d6e25ac9a3e4a7d761cb9cf2736aa24d77c32aeee29e1d1fb5302cf435"
+        }
+      },
+      {
+        "key": "victory",
+        "filename": "bgm_victory.wav",
+        "godot_res_path": "res://assets/audio/bgm_round6/bgm_victory.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/bgm_round6/bgm_victory.wav",
+        "loop": false,
+        "title": "Lively Meadow (Victory Fanfare)",
+        "author": "Matthew Pablo",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/lively-meadow-victory-fanfare-and-song",
+        "attribution_text": "\"Lively Meadow (Victory Fanfare)\" by Matthew Pablo (https://opengameart.org/content/lively-meadow-victory-fanfare-and-song)",
+        "role_zh": "战斗胜利凯旋号角（短促欢快、不循环）",
+        "original_source_file": "Lively Meadow Victory Fanfare.wav",
+        "loop_processing": {
+          "loop_samples": 0,
+          "crossfade_sec": 0.0
+        },
+        "audio_stats": {
+          "samples": 313542,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 7.1098,
+          "rms": 0.14703,
+          "peak": 0.88,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 1254212,
+          "sha256": "4fe24d8790cdbb8589b358dc3369ff3d64f134a377d809cdb60795eff75ffec3"
+        }
+      },
+      {
+        "key": "game_over",
+        "filename": "bgm_game_over.wav",
+        "godot_res_path": "res://assets/audio/bgm_round6/bgm_game_over.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/bgm_round6/bgm_game_over.wav",
+        "loop": false,
+        "title": "Game Over Theme (No Hope)",
+        "author": "Cleyton Kauffman",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/game-over-theme",
+        "attribution_text": "Music by Cleyton Kauffman - https://soundcloud.com/cleytonkauffman (CC0)",
+        "role_zh": "战败/全灭退场主题（短促抒情、不循环）",
+        "original_source_file": "No Hope.ogg",
+        "loop_processing": {
+          "loop_samples": 0,
+          "crossfade_sec": 0.0
+        },
+        "audio_stats": {
+          "samples": 569057,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 12.9038,
+          "rms": 0.1131,
+          "peak": 0.88,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 2276272,
+          "sha256": "acf5ac7f7754a6e19328225f92e7cb747f52b081493cbf257e8ca16fa7e9ab1f"
+        }
+      }
+    ],
+    "bgm_backups": [
+      {
+        "key": "title_backup",
+        "for_primary_key": "title",
+        "title": "The Field Of Dreams",
+        "author": "pauliuw",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/the-field-of-dreams",
+        "attribution_text": "The Field Of Dreams by pauliuw (CC0 Public Domain)",
+        "downloaded_local_file": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/tools/audio_round6/raw_downloads/bgm/the_field_of_dreams/the_field_of_dreams.mp3",
+        "duration_sec": 84.64
+      },
+      {
+        "key": "town_backup",
+        "for_primary_key": "town",
+        "title": "Market on the Sea (RPG Orchestral Essentials)",
+        "author": "Jonathan Shaw (InspectorJ)",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/market-on-the-sea-rpg-orchestral-essentials-village-music",
+        "attribution_text": "\"Market on the Sea\" Composed by Jonathan Shaw (www.jshaw.co.uk)",
+        "downloaded_local_file": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/tools/audio_round6/raw_downloads/bgm/market_on_the_sea/market_on_the_sea_mp3_extracted/Market on the Sea - MP3.mp3",
+        "duration_sec": 146.16
+      },
+      {
+        "key": "field_backup",
+        "for_primary_key": "field",
+        "title": "Path to Lake Land",
+        "author": "Alexandr Zhelanov",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/path-to-lake-land",
+        "attribution_text": "Alexandr Zhelanov, https://soundcloud.com/alexandr-zhelanov",
+        "downloaded_local_file": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/tools/audio_round6/raw_downloads/bgm/path_to_lake_land/Path to Lake Land.ogg",
+        "duration_sec": 254.77
+      },
+      {
+        "key": "battle_normal_backup",
+        "for_primary_key": "battle_normal",
+        "title": "Battle Theme A",
+        "author": "cynicmusic",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/battle-theme-a",
+        "attribution_text": "Battle Theme A by cynicmusic (CC0 Public Domain)",
+        "downloaded_local_file": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/tools/audio_round6/raw_downloads/bgm/battle_theme_a/battleThemeA.mp3",
+        "duration_sec": 95.85
+      },
+      {
+        "key": "battle_boss_backup",
+        "for_primary_key": "battle_boss",
+        "title": "Epic Boss Battle [Seamlessly Looping]",
+        "author": "Juhani Junkala (SubspaceAudio)",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/boss-battle-music",
+        "attribution_text": "Epic Boss Battle by Juhani Junkala / SubspaceAudio (CC0 Public Domain)",
+        "downloaded_local_file": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/tools/audio_round6/raw_downloads/bgm/epic_boss_junkala/Juhani Junkala - Epic Boss Battle [Seamlessly Looping].wav",
+        "duration_sec": 123.43
+      },
+      {
+        "key": "victory_backup",
+        "for_primary_key": "victory",
+        "title": "Victory Fanfare Short",
+        "author": "cynicmusic",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/victory-fanfare-short",
+        "attribution_text": "Victory Fanfare Short by cynicmusic (http://pixelsphere.org, CC0)",
+        "downloaded_local_file": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/tools/audio_round6/raw_downloads/bgm/victory_fanfare_short/Heavy_ConceptB.wav",
+        "duration_sec": 11.84
+      },
+      {
+        "key": "game_over_backup",
+        "for_primary_key": "game_over",
+        "title": "The Fallen (RPG Orchestral Essentials)",
+        "author": "Jonathan Shaw (InspectorJ)",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/the-fallen-rpg-orchestral-essentials-defeated-music",
+        "attribution_text": "\"The Fallen\" Composed by Jonathan Shaw (www.jshaw.co.uk)",
+        "downloaded_local_file": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/tools/audio_round6/raw_downloads/bgm/the_fallen/The Fallen MP3_0_extracted/The Fallen MP3.mp3",
+        "duration_sec": 77.14
+      }
+    ],
+    "ambient_loops": [
+      {
+        "key": "fountain_water",
+        "filename": "amb_fountain_water.wav",
+        "godot_res_path": "res://assets/audio/ambient_round6/amb_fountain_water.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ambient_round6/amb_fountain_water.wav",
+        "loop": true,
+        "title": "Water Loop 02 (100 CC0 SFX #2)",
+        "author": "rubberduck",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "attribution_text": "100 CC0 SFX #2 by rubberduck (CC0 Public Domain)",
+        "role_zh": "喷泉与铁匠铺水槽 3D 空间水流循环音",
+        "original_source_file": "sfx100v2_loop_water_02.ogg",
+        "audio_stats": {
+          "samples": 615689,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 13.9612,
+          "rms": 0.055,
+          "peak": 0.38453,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 2462800,
+          "sha256": "4bdb1a1f6f2f575c20e0d04cbf9f28b4213a36232421248d4f59a7bf169b8a2b"
+        }
+      },
+      {
+        "key": "town_birds",
+        "filename": "amb_town_birds.wav",
+        "godot_res_path": "res://assets/audio/ambient_round6/amb_town_birds.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ambient_round6/amb_town_birds.wav",
+        "loop": true,
+        "title": "Ambient Bird Sounds",
+        "author": "isaiah658",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/ambient-bird-sounds",
+        "attribution_text": "Ambient Bird Sounds by isaiah658 (CC0 Public Domain)",
+        "role_zh": "晨风镇白天鸟鸣环境循环音",
+        "original_source_file": "birds-isaiah658_0.ogg",
+        "audio_stats": {
+          "samples": 968489,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 21.9612,
+          "rms": 0.03916,
+          "peak": 0.65001,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 3874000,
+          "sha256": "234d48677b8241b7a08f53d4997438322bc403328c3031d9e70ef3def078d41d"
+        }
+      },
+      {
+        "key": "town_wind",
+        "filename": "amb_town_wind.wav",
+        "godot_res_path": "res://assets/audio/ambient_round6/amb_town_wind.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ambient_round6/amb_town_wind.wav",
+        "loop": true,
+        "title": "Wind 1 (PureData Wind Loop)",
+        "author": "Luke.RUSTLTD",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/wind1",
+        "attribution_text": "wind1 by Luke.RUSTLTD (CC0 Public Domain)",
+        "role_zh": "晨风镇轻柔微风与风车环境循环音",
+        "original_source_file": "wind1.wav",
+        "audio_stats": {
+          "samples": 795296,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 18.0339,
+          "rms": 0.036,
+          "peak": 0.24903,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 3181228,
+          "sha256": "504d7d88329f0e11fdd848daa16531b618160ed53deb95c538fb269a1d043019"
+        }
+      },
+      {
+        "key": "field_wind",
+        "filename": "amb_field_wind.wav",
+        "godot_res_path": "res://assets/audio/ambient_round6/amb_field_wind.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ambient_round6/amb_field_wind.wav",
+        "loop": true,
+        "title": "Park Ambiences - Wind",
+        "author": "Thimras",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/park-ambiences",
+        "attribution_text": "Park ambiences by Thimras (CC0 Public Domain)",
+        "role_zh": "草原战场开阔山风环境循环音",
+        "original_source_file": "park_ambience_wind.wav",
+        "audio_stats": {
+          "samples": 881418,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 19.9868,
+          "rms": 0.045,
+          "peak": 0.5103,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 3525716,
+          "sha256": "87ee771a1f012235c0b914f346fad4d05574c5ce42eeb13466669ffd87d82ceb"
+        }
+      },
+      {
+        "key": "field_grass",
+        "filename": "amb_field_grass.wav",
+        "godot_res_path": "res://assets/audio/ambient_round6/amb_field_grass.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ambient_round6/amb_field_grass.wav",
+        "loop": true,
+        "title": "Moving Leaves Stereo (Random Sounds Samples)",
+        "author": "HaelDB",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/random-sounds-samples",
+        "attribution_text": "Random Sounds Samples by HaelDB (CC0 / OGA-BY 3.0)",
+        "role_zh": "草原风吹草叶沙沙环境循环音",
+        "original_source_file": "moving leaves stereo.ogg",
+        "audio_stats": {
+          "samples": 528882,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 11.9928,
+          "rms": 0.03195,
+          "peak": 0.65001,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 2115572,
+          "sha256": "2a03832d7d56e59c186d8ed57e246ba7b093dda7a19885ef37ecf12d1d82ac68"
+        }
+      }
+    ],
+    "sfx": [
+      {
+        "key": "cursor_move",
+        "filename": "sfx_cursor_move.ogg",
+        "godot_res_path": "res://assets/audio/ui_round5/sfx_cursor_move.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/sfx_cursor_move.ogg",
+        "preserved_round5": true,
+        "pack_name": "Kenney Interface Sounds",
+        "author": "Kenney (www.kenney.nl)",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/interface-sounds",
+        "attribution_text": "Kenney Interface Sounds by Kenney (www.kenney.nl) (CC0-1.0)",
+        "role_zh": "光标切换",
+        "audio_stats": {
+          "samples": 1781,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.0404,
+          "rms": 0.13603,
+          "peak": 0.87847,
+          "bytes": 5468,
+          "sha256": "aec0c31ea934a35936ae0d2ab8fac8123c93aa5647f935853a58dbaf90278b7a"
+        }
+      },
+      {
+        "key": "confirm",
+        "filename": "sfx_confirm.ogg",
+        "godot_res_path": "res://assets/audio/ui_round5/sfx_confirm.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/sfx_confirm.ogg",
+        "preserved_round5": true,
+        "pack_name": "Kenney Interface Sounds",
+        "author": "Kenney (www.kenney.nl)",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/interface-sounds",
+        "attribution_text": "Kenney Interface Sounds by Kenney (www.kenney.nl) (CC0-1.0)",
+        "role_zh": "确认点击",
+        "audio_stats": {
+          "samples": 12782,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.2898,
+          "rms": 0.19224,
+          "peak": 0.63532,
+          "bytes": 8968,
+          "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+        }
+      },
+      {
+        "key": "cancel",
+        "filename": "sfx_cancel.ogg",
+        "godot_res_path": "res://assets/audio/ui_round5/sfx_cancel.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/sfx_cancel.ogg",
+        "preserved_round5": true,
+        "pack_name": "Kenney Interface Sounds",
+        "author": "Kenney (www.kenney.nl)",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/interface-sounds",
+        "attribution_text": "Kenney Interface Sounds by Kenney (www.kenney.nl) (CC0-1.0)",
+        "role_zh": "取消返回",
+        "audio_stats": {
+          "samples": 4160,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.0943,
+          "rms": 0.09125,
+          "peak": 0.63468,
+          "bytes": 6923,
+          "sha256": "c22e3c49f42c2a5ba6748e91283efe124f32822469c1258c3e5d7b3d7ab9361c"
+        }
+      },
+      {
+        "key": "invalid",
+        "filename": "sfx_invalid.ogg",
+        "godot_res_path": "res://assets/audio/ui_round5/sfx_invalid.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/sfx_invalid.ogg",
+        "preserved_round5": true,
+        "pack_name": "Kenney Interface Sounds",
+        "author": "Kenney (www.kenney.nl)",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/interface-sounds",
+        "attribution_text": "Kenney Interface Sounds by Kenney (www.kenney.nl) (CC0-1.0)",
+        "role_zh": "禁用提示",
+        "audio_stats": {
+          "samples": 8467,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.192,
+          "rms": 0.1567,
+          "peak": 0.63804,
+          "bytes": 10225,
+          "sha256": "f1ee4c1ac8bfe1a82eacb54b26f49e8974bab93bcf10c01800bc10dbf730f559"
+        }
+      },
+      {
+        "key": "skill_scroll",
+        "filename": "sfx_skill_scroll.ogg",
+        "godot_res_path": "res://assets/audio/ui_round5/sfx_skill_scroll.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/sfx_skill_scroll.ogg",
+        "preserved_round5": true,
+        "pack_name": "Kenney Interface Sounds",
+        "author": "Kenney (www.kenney.nl)",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/interface-sounds",
+        "attribution_text": "Kenney Interface Sounds by Kenney (www.kenney.nl) (CC0-1.0)",
+        "role_zh": "技能卷轴展开",
+        "audio_stats": {
+          "samples": 13838,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.3138,
+          "rms": 0.10748,
+          "peak": 0.63578,
+          "bytes": 14975,
+          "sha256": "24ff224fe2c09c6aed1b41249825382dc74cf324b887ff279d8494912ce2beee"
+        }
+      },
+      {
+        "key": "limit_burst",
+        "filename": "sfx_limit_burst.ogg",
+        "godot_res_path": "res://assets/audio/ui_round5/sfx_limit_burst.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/ui_round5/sfx_limit_burst.ogg",
+        "preserved_round5": true,
+        "pack_name": "80 CC0 RPG SFX",
+        "author": "rubberduck (OpenGameArt)",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+        "attribution_text": "80 CC0 RPG SFX by rubberduck (OpenGameArt) (CC0-1.0)",
+        "role_zh": "极限技爆发",
+        "audio_stats": {
+          "samples": 27915,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.633,
+          "rms": 0.11531,
+          "peak": 1.04339,
+          "bytes": 29121,
+          "sha256": "09821a53c418c5eeeac4fa25bada9d245e822fed302eeeae9ae4151522a45ae5"
+        }
+      },
+      {
+        "key": "menu_open",
+        "filename": "sfx_menu_open.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_menu_open.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_menu_open.ogg",
+        "preserved_round5": false,
+        "pack_name": "Kenney RPG Audio",
+        "author": "Kenney",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/rpg-audio",
+        "attribution_text": "Kenney RPG Audio by Kenney (CC0-1.0)",
+        "role_zh": "打开子菜单/手账",
+        "original_source_file": "bookOpen.ogg",
+        "audio_stats": {
+          "samples": 6662,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.1511,
+          "rms": 0.02095,
+          "peak": 0.26472,
+          "bytes": 8273,
+          "sha256": "953390534377222bee89ac8cd9e60a58fdc037c71a4d7c18c43cd647c7f34ba8"
+        }
+      },
+      {
+        "key": "battle_transition",
+        "filename": "sfx_battle_transition.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_battle_transition.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_battle_transition.ogg",
+        "preserved_round5": false,
+        "pack_name": "80 CC0 RPG SFX",
+        "author": "rubberduck",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+        "attribution_text": "80 CC0 RPG SFX by rubberduck (CC0-1.0)",
+        "role_zh": "入战漩涡转场音效",
+        "original_source_file": "spell_02.ogg",
+        "audio_stats": {
+          "samples": 24095,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.5464,
+          "rms": 0.09132,
+          "peak": 0.9286,
+          "bytes": 25118,
+          "sha256": "bf9c48b76921e56aa266172d969a2c08215d6ce0ffae7c3584f23fa05d3f8bd4"
+        }
+      },
+      {
+        "key": "turn_ready",
+        "filename": "sfx_turn_ready.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_turn_ready.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_turn_ready.ogg",
+        "preserved_round5": false,
+        "pack_name": "Kenney Interface Sounds",
+        "author": "Kenney",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/interface-sounds",
+        "attribution_text": "Kenney Interface Sounds by Kenney (CC0-1.0)",
+        "role_zh": "我方回合就绪提示音",
+        "original_source_file": "glass_001.ogg",
+        "audio_stats": {
+          "samples": 12151,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.2755,
+          "rms": 0.07035,
+          "peak": 0.62833,
+          "bytes": 6103,
+          "sha256": "183eebee20eb0a532b0b85104d139cbf2673eb66d95c3cc733ac9ea98362e7e8"
+        }
+      },
+      {
+        "key": "swing_sword_1",
+        "filename": "sfx_swing_sword_1.wav",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_swing_sword_1.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_swing_sword_1.wav",
+        "preserved_round5": false,
+        "pack_name": "RPG Sound Pack",
+        "author": "artisticdude",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/rpg-sound-pack",
+        "attribution_text": "RPG Sound Pack by artisticdude (CC0-1.0)",
+        "role_zh": "剑挥舞斩击 1",
+        "original_source_file": "swing.wav",
+        "audio_stats": {
+          "samples": 5671,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.1286,
+          "rms": 0.11981,
+          "peak": 0.88,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 22728,
+          "sha256": "59eb138a046f74ea14c40804d9f6ddd672c1ef232db53952814de3f25dfd1f30"
+        }
+      },
+      {
+        "key": "swing_sword_2",
+        "filename": "sfx_swing_sword_2.wav",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_swing_sword_2.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_swing_sword_2.wav",
+        "preserved_round5": false,
+        "pack_name": "RPG Sound Pack",
+        "author": "artisticdude",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/rpg-sound-pack",
+        "attribution_text": "RPG Sound Pack by artisticdude (CC0-1.0)",
+        "role_zh": "剑挥舞斩击 2",
+        "original_source_file": "swing2.wav",
+        "audio_stats": {
+          "samples": 4022,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.0912,
+          "rms": 0.14604,
+          "peak": 0.88,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 16132,
+          "sha256": "70ca1e9f26dc78a1c14ab606d8c59d5407359451f22491430f8317d8837fcd64"
+        }
+      },
+      {
+        "key": "swing_heavy",
+        "filename": "sfx_swing_heavy.wav",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_swing_heavy.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_swing_heavy.wav",
+        "preserved_round5": false,
+        "pack_name": "RPG Sound Pack",
+        "author": "artisticdude",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/rpg-sound-pack",
+        "attribution_text": "RPG Sound Pack by artisticdude (CC0-1.0)",
+        "role_zh": "重斧蓄力挥砍",
+        "original_source_file": "swing3.wav",
+        "audio_stats": {
+          "samples": 4622,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.1048,
+          "rms": 0.15127,
+          "peak": 0.88,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 18532,
+          "sha256": "0e2222b8f082117b1c5591743486086b166276145f064bcace881b109b43b920"
+        }
+      },
+      {
+        "key": "swing_staff",
+        "filename": "sfx_swing_staff.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_swing_staff.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_swing_staff.ogg",
+        "preserved_round5": false,
+        "pack_name": "100 CC0 SFX #2",
+        "author": "rubberduck",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/100-cc0-sfx-2",
+        "attribution_text": "100 CC0 SFX #2 by rubberduck (CC0-1.0)",
+        "role_zh": "法杖轻盈挥舞",
+        "original_source_file": "sfx100v2_air_03.ogg",
+        "audio_stats": {
+          "samples": 12435,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.282,
+          "rms": 0.11264,
+          "peak": 0.87343,
+          "bytes": 8034,
+          "sha256": "df32019155c3a8b5fc77244126261695f762ba7018a4fc4c6d9ad201cedeb985"
+        }
+      },
+      {
+        "key": "hit_slash",
+        "filename": "sfx_hit_slash.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_hit_slash.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_hit_slash.ogg",
+        "preserved_round5": false,
+        "pack_name": "80 CC0 RPG SFX",
+        "author": "rubberduck",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+        "attribution_text": "80 CC0 RPG SFX by rubberduck (CC0-1.0)",
+        "role_zh": "利刃斩击命中",
+        "original_source_file": "blade_01.ogg",
+        "audio_stats": {
+          "samples": 12830,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.2909,
+          "rms": 0.07382,
+          "peak": 0.8602,
+          "bytes": 15142,
+          "sha256": "caf7a7cb9b25cda4bd487c1d12d18b74a34bb18c816fd67277cf3c8d7ef32a3a"
+        }
+      },
+      {
+        "key": "hit_heavy",
+        "filename": "sfx_hit_heavy.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_hit_heavy.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_hit_heavy.ogg",
+        "preserved_round5": false,
+        "pack_name": "Kenney Impact Sounds",
+        "author": "Kenney",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/impact-sounds",
+        "attribution_text": "Kenney Impact Sounds by Kenney (CC0-1.0)",
+        "role_zh": "重武器强力打击命中",
+        "original_source_file": "impactPunch_heavy_002.ogg",
+        "audio_stats": {
+          "samples": 20175,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.4575,
+          "rms": 0.14801,
+          "peak": 0.89418,
+          "bytes": 9025,
+          "sha256": "7993dd4c156b9979ad69f17be5ebe31850b16039a3857f8477141be54dfee1b3"
+        }
+      },
+      {
+        "key": "hit_enemy",
+        "filename": "sfx_hit_enemy.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_hit_enemy.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_hit_enemy.ogg",
+        "preserved_round5": false,
+        "pack_name": "Kenney Impact Sounds",
+        "author": "Kenney",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/impact-sounds",
+        "attribution_text": "Kenney Impact Sounds by Kenney (CC0-1.0)",
+        "role_zh": "普通受击命中",
+        "original_source_file": "impactPunch_medium_001.ogg",
+        "audio_stats": {
+          "samples": 17715,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.4017,
+          "rms": 0.14347,
+          "peak": 0.87727,
+          "bytes": 8701,
+          "sha256": "e71d23abcc3f10d9d6bc9615b2a431fff70b12333a5fcdd9964457564ace4349"
+        }
+      },
+      {
+        "key": "hit_crit",
+        "filename": "sfx_hit_crit.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_hit_crit.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_hit_crit.ogg",
+        "preserved_round5": false,
+        "pack_name": "80 CC0 RPG SFX",
+        "author": "rubberduck",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+        "attribution_text": "80 CC0 RPG SFX by rubberduck (CC0-1.0)",
+        "role_zh": "暴击清脆重响",
+        "original_source_file": "metal_02.ogg",
+        "audio_stats": {
+          "samples": 24887,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.5643,
+          "rms": 0.09791,
+          "peak": 0.85011,
+          "bytes": 26586,
+          "sha256": "30fcaab83dc3fff5335b78f87f9df305f6f8bd7316e2b46e2a4eaed85ee21768"
+        }
+      },
+      {
+        "key": "miss_whoosh",
+        "filename": "sfx_miss_whoosh.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_miss_whoosh.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_miss_whoosh.ogg",
+        "preserved_round5": false,
+        "pack_name": "Kenney RPG Audio",
+        "author": "Kenney",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/rpg-audio",
+        "attribution_text": "Kenney RPG Audio by Kenney (CC0-1.0)",
+        "role_zh": "闪避/挥空呼啸",
+        "original_source_file": "cloth1.ogg",
+        "audio_stats": {
+          "samples": 29152,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.661,
+          "rms": 0.05915,
+          "peak": 0.66862,
+          "bytes": 16508,
+          "sha256": "ddb93a3671233f95da0e0b10367f082f7eb42fa6caaddcf776410aa8833c747d"
+        }
+      },
+      {
+        "key": "defend_guard",
+        "filename": "sfx_defend_guard.wav",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_defend_guard.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_defend_guard.wav",
+        "preserved_round5": false,
+        "pack_name": "RPG Sound Pack",
+        "author": "artisticdude",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/rpg-sound-pack",
+        "attribution_text": "RPG Sound Pack by artisticdude (CC0-1.0)",
+        "role_zh": "举盾防御姿态",
+        "original_source_file": "armor-light.wav",
+        "audio_stats": {
+          "samples": 15821,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.3588,
+          "rms": 0.09635,
+          "peak": 0.88,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 63328,
+          "sha256": "67511d4198ade5d90c7b0af92ce58b75e62fdfad3bd5722beda520d1b66a9696"
+        }
+      },
+      {
+        "key": "block_clink",
+        "filename": "sfx_block_clink.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_block_clink.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_block_clink.ogg",
+        "preserved_round5": false,
+        "pack_name": "80 CC0 RPG SFX",
+        "author": "rubberduck",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+        "attribution_text": "80 CC0 RPG SFX by rubberduck (CC0-1.0)",
+        "role_zh": "盾牌格挡铿锵",
+        "original_source_file": "metal_03.ogg",
+        "audio_stats": {
+          "samples": 18790,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.4261,
+          "rms": 0.09279,
+          "peak": 1.02436,
+          "bytes": 18753,
+          "sha256": "e780e2c2125161ed84fad0501af74bccc19ee9075dc9fac1d7d6f292ab3e81e2"
+        }
+      },
+      {
+        "key": "item_use",
+        "filename": "sfx_item_use.wav",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_item_use.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_item_use.wav",
+        "preserved_round5": false,
+        "pack_name": "RPG Sound Pack",
+        "author": "artisticdude",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/rpg-sound-pack",
+        "attribution_text": "RPG Sound Pack by artisticdude (CC0-1.0)",
+        "role_zh": "使用草药/以太药水",
+        "original_source_file": "bubble.wav",
+        "audio_stats": {
+          "samples": 15368,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.3485,
+          "rms": 0.11783,
+          "peak": 0.88,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 61516,
+          "sha256": "0d4c153082a9a422507fe432e4f2c351c60942b37be9073d7af3fb7db2fbb353"
+        }
+      },
+      {
+        "key": "monster_slime_atk",
+        "filename": "sfx_monster_slime_atk.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_monster_slime_atk.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_monster_slime_atk.ogg",
+        "preserved_round5": false,
+        "pack_name": "80 CC0 RPG SFX",
+        "author": "rubberduck",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+        "attribution_text": "80 CC0 RPG SFX by rubberduck (CC0-1.0)",
+        "role_zh": "史莱姆弹跳攻击",
+        "original_source_file": "creature_slime_01.ogg",
+        "audio_stats": {
+          "samples": 29653,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.6724,
+          "rms": 0.06491,
+          "peak": 0.62211,
+          "bytes": 35353,
+          "sha256": "746d6ef073abfadd43fe184c50c6a2528350d4f566f2c0f54cd51ff0eb665118"
+        }
+      },
+      {
+        "key": "monster_die",
+        "filename": "sfx_monster_die.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_monster_die.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_monster_die.ogg",
+        "preserved_round5": false,
+        "pack_name": "80 CC0 RPG SFX",
+        "author": "rubberduck",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+        "attribution_text": "80 CC0 RPG SFX by rubberduck (CC0-1.0)",
+        "role_zh": "魔物消散退场",
+        "original_source_file": "creature_die_01.ogg",
+        "audio_stats": {
+          "samples": 46739,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 1.0598,
+          "rms": 0.1702,
+          "peak": 0.84849,
+          "bytes": 15883,
+          "sha256": "b34a816a401c5d80c77a61dabbedef7d1918a01320bbb67286c70f22db4acd43"
+        }
+      },
+      {
+        "key": "level_up",
+        "filename": "sfx_level_up.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_level_up.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_level_up.ogg",
+        "preserved_round5": false,
+        "pack_name": "Kenney Music Jingles",
+        "author": "Kenney",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/music-jingles",
+        "attribution_text": "Kenney Music Jingles by Kenney (CC0-1.0)",
+        "role_zh": "升级/强化提示短号",
+        "original_source_file": "jingles_STEEL02.ogg",
+        "audio_stats": {
+          "samples": 61178,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 1.3873,
+          "rms": 0.16195,
+          "peak": 0.9119,
+          "bytes": 21919,
+          "sha256": "891c2b48d3586744b38be18b8c5a35f46ac30fe06efb48f70f3f5528a0cec0c3"
+        }
+      },
+      {
+        "key": "cast_charge",
+        "filename": "sfx_cast_charge.wav",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_cast_charge.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_cast_charge.wav",
+        "preserved_round5": false,
+        "pack_name": "RPG Sound Pack",
+        "author": "artisticdude",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://opengameart.org/content/rpg-sound-pack",
+        "attribution_text": "RPG Sound Pack by artisticdude (CC0-1.0)",
+        "role_zh": "魔法阵蓄力咏唱",
+        "original_source_file": "magic1.wav",
+        "audio_stats": {
+          "samples": 27460,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.6227,
+          "rms": 0.14,
+          "peak": 0.70666,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 109884,
+          "sha256": "abf987743a458c1de4d032fabfad842f610ff543bb9d128d1eaec4da72695daa"
+        }
+      },
+      {
+        "key": "magic_wind",
+        "filename": "sfx_magic_wind.wav",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_magic_wind.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_magic_wind.wav",
+        "preserved_round5": false,
+        "pack_name": "Magic SFX Sample",
+        "author": "ViRiX (David McKee)",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/magic-sfx-sample",
+        "attribution_text": "Magic SFX Sample by ViRiX (David McKee) (CC-BY-3.0)",
+        "role_zh": "风属性魔法烈风斩",
+        "original_source_file": "Wind effects 5.wav",
+        "audio_stats": {
+          "samples": 49333,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 1.1187,
+          "rms": 0.15,
+          "peak": 0.78948,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 197376,
+          "sha256": "80d546d58e6699987bda11761ec985d45862502f1122e2f8d06ce5b8c979ffe0"
+        }
+      },
+      {
+        "key": "magic_fire",
+        "filename": "sfx_magic_fire.wav",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_magic_fire.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_magic_fire.wav",
+        "preserved_round5": false,
+        "pack_name": "Magic SFX Sample",
+        "author": "ViRiX (David McKee)",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/magic-sfx-sample",
+        "attribution_text": "Magic SFX Sample by ViRiX (David McKee) (CC-BY-3.0)",
+        "role_zh": "火属性爆裂冲击",
+        "original_source_file": "Fire impact 1.wav",
+        "audio_stats": {
+          "samples": 97020,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 2.2,
+          "rms": 0.15999,
+          "peak": 0.58162,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 388124,
+          "sha256": "b5ea930dd77b259331e85716324e036de4b2a3ec5ac765610af89c2440353988"
+        }
+      },
+      {
+        "key": "magic_ice",
+        "filename": "sfx_magic_ice.wav",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_magic_ice.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_magic_ice.wav",
+        "preserved_round5": false,
+        "pack_name": "Magic SFX Sample",
+        "author": "ViRiX (David McKee)",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/magic-sfx-sample",
+        "attribution_text": "Magic SFX Sample by ViRiX (David McKee) (CC-BY-3.0)",
+        "role_zh": "冰属性晶刺凝结迸裂",
+        "original_source_file": "Ice attack 2.wav",
+        "audio_stats": {
+          "samples": 67776,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 1.5369,
+          "rms": 0.11293,
+          "peak": 0.88,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 271148,
+          "sha256": "6c78e352e74044fbff2c2f95263e4f32891056bbf976eb786bd900b5ed6f031c"
+        }
+      },
+      {
+        "key": "magic_lightning",
+        "filename": "sfx_magic_lightning.wav",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_magic_lightning.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_magic_lightning.wav",
+        "preserved_round5": false,
+        "pack_name": "Thunder",
+        "author": "Jerimee",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/thunder",
+        "attribution_text": "Thunder by Jerimee (CC-BY-3.0)",
+        "role_zh": "雷属性天雷落击",
+        "original_source_file": "thunderclap_0.ogg",
+        "audio_stats": {
+          "samples": 114660,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 2.6,
+          "rms": 0.14205,
+          "peak": 0.88,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 458684,
+          "sha256": "801a2c4a4b5a3679bb4f5a2b7342556c30357e5988cc1fd275e3f281438b1c3e"
+        }
+      },
+      {
+        "key": "magic_light",
+        "filename": "sfx_magic_light.wav",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_magic_light.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_magic_light.wav",
+        "preserved_round5": false,
+        "pack_name": "Fantasy Sound Effects Library",
+        "author": "Little Robot Sound Factory (www.littlerobotsoundfactory.com)",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/fantasy-sound-effects-library",
+        "attribution_text": "Fantasy Sound Effects Library by Little Robot Sound Factory (www.littlerobotsoundfactory.com) (CC-BY-3.0)",
+        "role_zh": "光属性圣辉爆发",
+        "original_source_file": "Spell_00.wav",
+        "audio_stats": {
+          "samples": 79754,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 1.8085,
+          "rms": 0.12323,
+          "peak": 0.88,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 319060,
+          "sha256": "5c3a060b1ed54c7622f29fb796907ab6fe64e6f019bb8c7a62f8e2125cd814da"
+        }
+      },
+      {
+        "key": "heal_chime",
+        "filename": "sfx_heal_chime.wav",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_heal_chime.wav",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_heal_chime.wav",
+        "preserved_round5": false,
+        "pack_name": "Replenish Life Force Sound",
+        "author": "qubodup",
+        "license_spdx": "CC-BY-3.0",
+        "license_display": "CC-BY 3.0",
+        "source_url": "https://opengameart.org/content/replenish-life-force-sound",
+        "attribution_text": "Replenish Life Force Sound by qubodup (CC-BY-3.0)",
+        "role_zh": "星辉愈疗回复铃音",
+        "original_source_file": "Replenish.wav",
+        "audio_stats": {
+          "samples": 51095,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 1.1586,
+          "rms": 0.14,
+          "peak": 0.84283,
+          "end_to_start_jump": 0.0,
+          "start_abs": 0.0,
+          "end_abs": 0.0,
+          "bytes": 204424,
+          "sha256": "8741a6d51b69747818b6f7c05ad6d420a1c75f0c4b7f29c32705850f01d0708c"
+        }
+      },
+      {
+        "key": "footstep_stone_1",
+        "filename": "sfx_footstep_stone_1.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_footstep_stone_1.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_footstep_stone_1.ogg",
+        "preserved_round5": false,
+        "pack_name": "Kenney Impact Sounds",
+        "author": "Kenney",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/impact-sounds",
+        "attribution_text": "Kenney Impact Sounds by Kenney (CC0-1.0)",
+        "role_zh": "石板路脚步声 1",
+        "original_source_file": "footstep_concrete_000.ogg",
+        "audio_stats": {
+          "samples": 4543,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.103,
+          "rms": 0.09067,
+          "peak": 0.89895,
+          "bytes": 5808,
+          "sha256": "d7267e183067757c92c169de2a379abea592cfca6b39bb2e8feea15221ad79fe"
+        }
+      },
+      {
+        "key": "footstep_stone_2",
+        "filename": "sfx_footstep_stone_2.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_footstep_stone_2.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_footstep_stone_2.ogg",
+        "preserved_round5": false,
+        "pack_name": "Kenney Impact Sounds",
+        "author": "Kenney",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/impact-sounds",
+        "attribution_text": "Kenney Impact Sounds by Kenney (CC0-1.0)",
+        "role_zh": "石板路脚步声 2",
+        "original_source_file": "footstep_concrete_002.ogg",
+        "audio_stats": {
+          "samples": 4846,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.1099,
+          "rms": 0.07359,
+          "peak": 0.89191,
+          "bytes": 6255,
+          "sha256": "b21fa546d74941196b25da8a20b7010abd8c05c4fcf93545d1f344e66a664e13"
+        }
+      },
+      {
+        "key": "footstep_wood",
+        "filename": "sfx_footstep_wood.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_footstep_wood.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_footstep_wood.ogg",
+        "preserved_round5": false,
+        "pack_name": "Kenney Impact Sounds",
+        "author": "Kenney",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/impact-sounds",
+        "attribution_text": "Kenney Impact Sounds by Kenney (CC0-1.0)",
+        "role_zh": "木桥/木平台脚步声",
+        "original_source_file": "footstep_wood_000.ogg",
+        "audio_stats": {
+          "samples": 11968,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.2714,
+          "rms": 0.08754,
+          "peak": 0.89901,
+          "bytes": 5949,
+          "sha256": "5f1c252942a220d658121bd9417448cd19649ded9fff2ff15f6e50899373ce8e"
+        }
+      },
+      {
+        "key": "door_open",
+        "filename": "sfx_door_open.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_door_open.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_door_open.ogg",
+        "preserved_round5": false,
+        "pack_name": "Kenney RPG Audio",
+        "author": "Kenney",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/rpg-audio",
+        "attribution_text": "Kenney RPG Audio by Kenney (CC0-1.0)",
+        "role_zh": "建筑门廊/北门开启音效",
+        "original_source_file": "doorOpen_1.ogg",
+        "audio_stats": {
+          "samples": 40527,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.919,
+          "rms": 0.09763,
+          "peak": 1.06687,
+          "bytes": 22848,
+          "sha256": "4ab93bab96522d8eb109ff96dc57cb6765deb02448fe14c10472084be5bb2a0b"
+        }
+      },
+      {
+        "key": "dialogue_pop",
+        "filename": "sfx_dialogue_pop.ogg",
+        "godot_res_path": "res://assets/audio/sfx_round6/sfx_dialogue_pop.ogg",
+        "abs_path": "C:/Users/82362/.gemini/antigravity/scratch/jrpg_3d_slice/godot_project/assets/audio/sfx_round6/sfx_dialogue_pop.ogg",
+        "preserved_round5": false,
+        "pack_name": "Kenney Interface Sounds",
+        "author": "Kenney",
+        "license_spdx": "CC0-1.0",
+        "license_display": "CC0",
+        "source_url": "https://kenney.nl/assets/interface-sounds",
+        "attribution_text": "Kenney Interface Sounds by Kenney (CC0-1.0)",
+        "role_zh": "NPC 对话气泡弹出音",
+        "original_source_file": "pluck_001.ogg",
+        "audio_stats": {
+          "samples": 4389,
+          "sample_rate_hz": 44100,
+          "channels": 2,
+          "duration_sec": 0.0995,
+          "rms": 0.09515,
+          "peak": 1.05023,
+          "bytes": 6317,
+          "sha256": "be97ec4893a02d6eccfb678daa76c83e34cb2583b834ec2593d2641def739fa4"
+        }
+      }
+    ]
+  },
+  "animations": {
+    "source_manifest": "docs/round6_anim_manifest_part.json",
+    "output_asset": {
+      "path": "godot_project/assets/anims_round6/r6_hero_exclusive_anims.glb",
+      "format": "glTF Binary (.glb)",
+      "sha256": "6DF2C4C5BE6949AA53C74425259A5954187F4558BD46AE3C68A506849A768393",
+      "file_bytes": 1117692,
+      "skeleton_rig": "41-bone KayKit Rig (Knight.glb canonical rest hierarchy, T-pose rest)",
+      "forward_convention": "+Z forward in Godot / -Y forward in Blender (export_yup=true)",
+      "fps": 60,
+      "animation_count": 9,
+      "tracks_per_animation": 30,
+      "loop_mode_in_godot": "LOOP_NONE (0)",
+      "mounting_api": "MaterialStylizer.setup_character_animations(inst, true) -> AnimationLibrary 'r6', resolved via MaterialStylizer.resolve_anim_name(ap, '<hero>_<action>')"
+    },
+    "cc0_source_libraries": [
+      {
+        "id": "quaternius_ual1",
+        "name": "Quaternius Universal Animation Library [Standard]",
+        "author": "Quaternius",
+        "url": "https://quaternius.itch.io/universal-animation-library",
+        "itch_id": 17958403,
+        "archive": "Universal Animation Library[Standard].zip",
+        "local_glb": "third_party_packs/quaternius/extracted/universal-animation-library/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb",
+        "license": "CC0 1.0 Universal",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "clips_used": [
+          "Sword_Attack",
+          "Sword_Idle",
+          "Spell_Simple_Enter",
+          "Spell_Simple_Shoot",
+          "Spell_Simple_Idle_Loop",
+          "Interact",
+          "Jump_Start",
+          "Jump_Land",
+          "Idle_Loop"
+        ]
+      },
+      {
+        "id": "kaykit_character_animations",
+        "name": "KayKit : Character Animations (1.1)",
+        "author": "Kay Lousberg (www.kaylousberg.com)",
+        "url": "https://kaylousberg.itch.io/kaykit-character-animations",
+        "itch_id": 15799903,
+        "archive": "KayKit_Character_Animations_1.1.zip",
+        "local_glbs": [
+          "third_party_packs/itch_free_kaykit/extracted/kaykit-character-animations/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_CombatMelee.glb",
+          "third_party_packs/itch_free_kaykit/extracted/kaykit-character-animations/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_CombatRanged.glb",
+          "third_party_packs/itch_free_kaykit/extracted/kaykit-character-animations/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_Simulation.glb",
+          "third_party_packs/itch_free_kaykit/extracted/kaykit-character-animations/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Large/Rig_Large_CombatMelee.glb",
+          "third_party_packs/itch_free_kaykit/extracted/kaykit-character-animations/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Large/Rig_Large_Simulation.glb"
+        ],
+        "license": "Creative Commons Zero (CC0 1.0)",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "clips_used": [
+          "Melee_1H_Attack_Slice_Horizontal",
+          "Melee_1H_Attack_Slice_Diagonal",
+          "Melee_1H_Attack_Jump_Chop",
+          "Ranged_Magic_Shoot",
+          "Ranged_Magic_Raise",
+          "Waving",
+          "Melee_2H_Slam",
+          "Melee_Block",
+          "Flexing"
+        ]
+      },
+      {
+        "id": "kaykit_adventurers_knight",
+        "name": "KayKit : Adventurers Character Pack (1.0)",
+        "author": "Kay Lousberg (www.kaylousberg.com)",
+        "url": "https://www.kaylousberg.com",
+        "local_glb": "third_party_packs/kaykit/extracted/KayKit-Character-Pack-Adventures-1.0/KayKit-Character-Pack-Adventures-1.0-main/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+        "license": "Creative Commons Zero (CC0 1.0)",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "clips_used": [
+          "Idle (base combat ready pose)"
+        ],
+        "notes": "Also provided the clean 41-bone Rig_Medium armature definition; all 76 pre-existing Knight NLA tracks were stripped prior to exporting the standalone R6 library."
+      }
+    ],
+    "retargeting_and_grounding_pipeline": {
+      "ual1_apose_to_tpose_retarget": "World-space rotation delta solved per bone as R_dst_pose = M_src_pose @ M_src_rest^-1 @ B_dst_rest (applied cleanly across pelvis/spine/limbs without A-pose->T-pose shoulder offset distortion).",
+      "sagittal_mirroring": "Used X-axis world reflection on UAL1 Spell_Simple_Enter, Spell_Simple_Shoot, and KayKit Waving so Lina casts with her right staff hand and waves with her free left hand.",
+      "weapon_handslot_basis_solver": "_aim_handslot_by_local_basis() solves exact SO(3) handslot orientation from measured weapon-local vertices on v3_*_ai.glb (1H_Sword +boneY tip, Baron_1H_Axe +boneY/-boneX, Baron_Round_Shield +boneZ painted front face, Lina_Staff (-0.829, +0.559, 0) crystal orb axis).",
+      "ground_clamping": "_ground_clamp_sequence_on_real_hero() evaluates Blender deformed meshes of v3_aren_ai.glb (hips rest Z=0.673159), v3_baron_ai.glb (0.699720), and v3_lina_ai.glb (0.651168) every frame and shifts hips Z so grounded frames touch z=0.000m without floor sinking or floating."
+    },
+    "actions": {
+      "aren_attack": {
+        "hero": "aren",
+        "hero_glb": "godot_project/assets/chars_v3/v3_aren_ai.glb",
+        "resolved_godot_name": "r6/aren_attack",
+        "duration_sec": 1.083,
+        "frames": 66,
+        "hit_times_sec": [
+          0.3,
+          0.567
+        ],
+        "original_source_clips": [
+          "quaternius_ual1::Sword_Attack (windup + diagonal slash 1)",
+          "kaykit_character_animations::Melee_1H_Attack_Slice_Horizontal (footwork & torso base for horizontal reverse sweep 2)",
+          "kaykit_adventurers_knight::Idle (start/recover blend)"
+        ],
+        "modifications_and_notes": "Chained trimmed UAL1 Sword_Attack [0.14..0.54] diagonal slash with KayKit horizontal backhand sweep driven smoothly from low-left across center-front (-Y) to wide-right follow-through; zero UAL1 backward root drift.",
+        "ground_audit": {
+          "grounded_min_z": 0.0,
+          "grounded_max_z": 0.0,
+          "max_jump_foot_z": 0.0,
+          "max_body_span_ratio": 1.0009
+        },
+        "godot_verify": {
+          "tracks": 30,
+          "orphan_tracks": 0,
+          "upperarm_r_delta_deg_at_0_45s": 111.2
+        }
+      },
+      "aren_skill": {
+        "hero": "aren",
+        "hero_glb": "godot_project/assets/chars_v3/v3_aren_ai.glb",
+        "resolved_godot_name": "r6/aren_skill",
+        "duration_sec": 1.35,
+        "frames": 82,
+        "hit_times_sec": [
+          0.267,
+          0.533,
+          0.933
+        ],
+        "original_source_clips": [
+          "quaternius_ual1::Sword_Attack, Jump_Start, Jump_Land",
+          "kaykit_character_animations::Melee_1H_Attack_Slice_Horizontal, Melee_1H_Attack_Jump_Chop",
+          "kaykit_adventurers_knight::Idle"
+        ],
+        "modifications_and_notes": "Gale Whirlwind + Aerial Leap Finisher (烈风斩): 720-degree incremental vertical spin (fr 9..40) with sword locked horizontally outward via _aim_handslot_sword, 0.428m aerial leap apex @ fr 48, crash-landed grounded gale cleave @ fr 56..57 (minZ=0.000m), and forward-cleared absorb landing.",
+        "ground_audit": {
+          "grounded_min_z": 0.0,
+          "grounded_max_z": 0.0,
+          "max_jump_foot_z": 0.7831,
+          "max_body_span_ratio": 1.0008
+        },
+        "godot_verify": {
+          "tracks": 30,
+          "orphan_tracks": 0,
+          "upperarm_r_delta_deg_at_0_45s": 78.0
+        }
+      },
+      "aren_victory": {
+        "hero": "aren",
+        "hero_glb": "godot_project/assets/chars_v3/v3_aren_ai.glb",
+        "resolved_godot_name": "r6/aren_victory",
+        "duration_sec": 1.483,
+        "frames": 90,
+        "peak_pose_sec": 0.75,
+        "original_source_clips": [
+          "quaternius_ual1::Sword_Idle (base stance)",
+          "kaykit_character_animations::Melee_1H_Attack_Slice_Horizontal (flourish arc)",
+          "kaykit_adventurers_knight::Idle"
+        ],
+        "modifications_and_notes": "Outward-up sword arc flourish (fr 0..18) drawing into proud forward right-chest upright-diagonal salute & breathing hold (fr 42..89) angled clear of chin and face.",
+        "ground_audit": {
+          "grounded_min_z": 0.0,
+          "grounded_max_z": 0.0,
+          "max_jump_foot_z": 0.0,
+          "max_body_span_ratio": 1.0081
+        },
+        "godot_verify": {
+          "tracks": 30,
+          "orphan_tracks": 0,
+          "upperarm_r_delta_deg_at_0_45s": 69.9
+        }
+      },
+      "baron_attack": {
+        "hero": "baron",
+        "hero_glb": "godot_project/assets/chars_v3/v3_baron_ai.glb",
+        "resolved_godot_name": "r6/baron_attack",
+        "duration_sec": 1.15,
+        "frames": 70,
+        "hit_times_sec": [
+          0.533
+        ],
+        "original_source_clips": [
+          "quaternius_ual1::Sword_Attack (windup footwork & torso twist)",
+          "kaykit_character_animations::Melee_2H_Slam (Rig_Large heavy cleave inertia)",
+          "kaykit_adventurers_knight::Idle"
+        ],
+        "modifications_and_notes": "Heavy overhead battleaxe windup behind right shoulder -> diagonal forward-down cleave @ fr 32 with _aim_handslot_axe keeping the broad axe head vertical and well forward clear of legs/knees, followed by heavy rebound inertia.",
+        "ground_audit": {
+          "grounded_min_z": 0.0,
+          "grounded_max_z": 0.0,
+          "max_jump_foot_z": 0.0,
+          "max_body_span_ratio": 1.1141
+        },
+        "godot_verify": {
+          "tracks": 30,
+          "orphan_tracks": 0,
+          "upperarm_r_delta_deg_at_0_45s": 108.4
+        }
+      },
+      "baron_skill": {
+        "hero": "baron",
+        "hero_glb": "godot_project/assets/chars_v3/v3_baron_ai.glb",
+        "resolved_godot_name": "r6/baron_skill",
+        "duration_sec": 1.35,
+        "frames": 82,
+        "hit_times_sec": [
+          0.65
+        ],
+        "guard_pose_sec": 0.933,
+        "original_source_clips": [
+          "quaternius_ual1::Jump_Start, Jump_Land (leap & heavy ground slam)",
+          "kaykit_character_animations::Melee_Block (Rig_Large shield bastion stance)",
+          "kaykit_adventurers_knight::Idle"
+        ],
+        "modifications_and_notes": "Iron Guard Quake (铁卫震击): aerial leap apex @ fr 26 (minZ=+0.553m), grounded earthquake axe slam @ fr 39 (minZ=0.000m), then immediate snap into upright forward-facing Baron_Round_Shield bastion guard (+boneZ solved forward via _aim_handslot_shield_face).",
+        "ground_audit": {
+          "grounded_min_z": 0.0,
+          "grounded_max_z": 0.0,
+          "max_jump_foot_z": 0.5527,
+          "max_body_span_ratio": 1.0944
+        },
+        "godot_verify": {
+          "tracks": 30,
+          "orphan_tracks": 0,
+          "upperarm_r_delta_deg_at_0_45s": 119.7
+        }
+      },
+      "baron_victory": {
+        "hero": "baron",
+        "hero_glb": "godot_project/assets/chars_v3/v3_baron_ai.glb",
+        "resolved_godot_name": "r6/baron_victory",
+        "duration_sec": 1.483,
+        "frames": 90,
+        "peak_pose_sec": 0.533,
+        "original_source_clips": [
+          "kaykit_character_animations::Flexing (Rig_Large chest power base)",
+          "quaternius_ual1::Idle_Loop (footing)",
+          "kaykit_adventurers_knight::Idle"
+        ],
+        "modifications_and_notes": "Squat gather -> double-pump wide V warcry raising broad battleaxe and red-white round shield outward-up clear of helmet with both weapon silhouettes oriented toward front/side cameras.",
+        "ground_audit": {
+          "grounded_min_z": 0.0,
+          "grounded_max_z": 0.0,
+          "max_jump_foot_z": 0.0,
+          "max_body_span_ratio": 1.0646
+        },
+        "godot_verify": {
+          "tracks": 30,
+          "orphan_tracks": 0,
+          "upperarm_r_delta_deg_at_0_45s": 115.9
+        }
+      },
+      "lina_attack": {
+        "hero": "lina",
+        "hero_glb": "godot_project/assets/chars_v3/v3_lina_ai.glb",
+        "resolved_godot_name": "r6/lina_attack",
+        "duration_sec": 1.05,
+        "frames": 64,
+        "cast_release_sec": 0.45,
+        "original_source_clips": [
+          "quaternius_ual1::Spell_Simple_Enter, Spell_Simple_Shoot (X-mirrored to right staff hand)",
+          "kaykit_character_animations::Ranged_Magic_Shoot (cast timing & poise)",
+          "kaykit_adventurers_knight::Idle"
+        ],
+        "modifications_and_notes": "Graceful mage spell cast (non-melee): high right-shoulder gather @ fr 16 -> forward center-aimed arcane bolt staff sweep @ fr 27 solving Lina_Staff crystal orb vector forward-up while flaring bottom shaft outward clear of hips/skirt.",
+        "ground_audit": {
+          "grounded_min_z": 0.0,
+          "grounded_max_z": 0.0,
+          "max_jump_foot_z": 0.0,
+          "max_body_span_ratio": 1.0028
+        },
+        "godot_verify": {
+          "tracks": 30,
+          "orphan_tracks": 0,
+          "upperarm_r_delta_deg_at_0_45s": 42.7
+        }
+      },
+      "lina_skill": {
+        "hero": "lina",
+        "hero_glb": "godot_project/assets/chars_v3/v3_lina_ai.glb",
+        "resolved_godot_name": "r6/lina_skill",
+        "duration_sec": 1.383,
+        "frames": 84,
+        "heal_peak_sec": 0.7,
+        "original_source_clips": [
+          "quaternius_ual1::Spell_Simple_Idle_Loop (channeling base)",
+          "kaykit_character_animations::Ranged_Magic_Raise (skyward cast timing)",
+          "kaykit_adventurers_knight::Idle"
+        ],
+        "modifications_and_notes": "Starlight Heal (星辉愈疗): right staff raised high beside shoulder/crown with subtle skyward crystal sway & open-air shaft clearance while left hand rests in lower-chest blessing pose below chin, keeping Lina's eyes and face 100% unobstructed.",
+        "ground_audit": {
+          "grounded_min_z": 0.0,
+          "grounded_max_z": 0.0,
+          "max_jump_foot_z": 0.0,
+          "max_body_span_ratio": 1.0241
+        },
+        "godot_verify": {
+          "tracks": 30,
+          "orphan_tracks": 0,
+          "upperarm_r_delta_deg_at_0_45s": 74.9
+        }
+      },
+      "lina_victory": {
+        "hero": "lina",
+        "hero_glb": "godot_project/assets/chars_v3/v3_lina_ai.glb",
+        "resolved_godot_name": "r6/lina_victory",
+        "duration_sec": 1.483,
+        "frames": 90,
+        "peak_pose_sec": 1.2,
+        "original_source_clips": [
+          "quaternius_ual1::Interact (cheerful posture)",
+          "kaykit_character_animations::Waving (X-mirrored cheerful left-hand wave)",
+          "kaykit_adventurers_knight::Idle"
+        ],
+        "modifications_and_notes": "Lighthearted hop (fr 0..18 via wide-right waypoint avoiding face/skirt cross) into upright right-side staff banner hold + cheerful double left-hand wave (fr 18..58) and steady cheering hold (fr 72..89).",
+        "ground_audit": {
+          "grounded_min_z": 0.0,
+          "grounded_max_z": 0.0,
+          "max_jump_foot_z": 0.039,
+          "max_body_span_ratio": 1.0331
+        },
+        "godot_verify": {
+          "tracks": 30,
+          "orphan_tracks": 0,
+          "upperarm_r_delta_deg_at_0_45s": 23.7
+        }
+      }
+    }
+  },
+  "shaders_and_vfx": [
+    {
+      "path": "godot_project/shaders/battle_wind_transition.gdshader",
+      "exists": true,
+      "bytes": 6779,
+      "sha256": "09E93B3B33A368785059182E0F95515868E160998CCFF4A725F39DE5C0A8721E",
+      "role": "Morningwind swirling turquoise-gold battle transition vortex shader",
+      "author": "Project Original (Windbell Hamlet Round 6)",
+      "license_spdx": "MIT / Project Original"
+    },
+    {
+      "path": "godot_project/shaders/vfx_elemental.gdshader",
+      "exists": true,
+      "bytes": 5105,
+      "sha256": "425BBD9719B62E1611D469328C1CFB56F08B4578BA9A9B7F160EC571244FCAEE",
+      "role": "Multi-mode 3D elemental VFX shader (0=wind, 1=fire, 2=ice, 3=lightning, 4=light)",
+      "author": "Project Original (Windbell Hamlet Round 6)",
+      "license_spdx": "MIT / Project Original"
+    },
+    {
+      "path": "godot_project/shaders/vfx_magic_circle.gdshader",
+      "exists": true,
+      "bytes": 3251,
+      "sha256": "9F11192A38471EF31DBE35EF955C4000416D4CCC77104F1F2B384E580E5F333F",
+      "role": "Procedural rotating concentric runes magic circle shader",
+      "author": "Project Original (Windbell Hamlet Round 6)",
+      "license_spdx": "MIT / Project Original"
+    },
+    {
+      "path": "godot_project/shaders/vfx_slash_trail.gdshader",
+      "exists": true,
+      "bytes": 2010,
+      "sha256": "CB55495A06261D848EDD5C96AF7FD9A9942DB3E6BCF5BACB9B5F7EF39F699582",
+      "role": "Additive ribbon sword/axe slash arc trail shader",
+      "author": "Project Original (Windbell Hamlet Round 6)",
+      "license_spdx": "MIT / Project Original"
+    },
+    {
+      "path": "godot_project/shaders/jrpg_toon.gdshader",
+      "exists": true,
+      "bytes": 5934,
+      "sha256": "BA63EB8CFC3B26497D07962B4B0D892C32988F7FEB1AF9BADE8439F583033FF5",
+      "role": "Stylized cel toon character/monster shader with hit-flash & golden dissolve",
+      "author": "Project Original (Windbell Hamlet Round 6)",
+      "license_spdx": "MIT / Project Original"
+    },
+    {
+      "path": "godot_project/shaders/jrpg_outline.gdshader",
+      "exists": true,
+      "bytes": 3122,
+      "sha256": "FFB629920A3CB69F8B517B057430C8D0BACD13DA29B20FC655DE531B68A55C1D",
+      "role": "Inverted-hull ink outline shader synchronized with dissolve_amount",
+      "author": "Project Original (Windbell Hamlet Round 6)",
+      "license_spdx": "MIT / Project Original"
+    }
+  ],
+  "integrated_scripts": [
+    {
+      "path": "godot_project/scripts/autoload/audio_manager.gd",
+      "exists": true,
+      "bytes": 36881,
+      "sha256": "C2E55375282D164AF98D4EA969EB642325A3A89948B1E9E2A0E68414CB4DA9FF",
+      "role": "4-bus AudioManager with dual-disc BGM crossfade, position memory, ambient bed & WAV recorder",
+      "license_spdx": "Project Original"
+    },
+    {
+      "path": "godot_project/scripts/ui/audio_settings_overlay.gd",
+      "exists": true,
+      "bytes": 15436,
+      "sha256": "39EC59B5FB79F821B820F750DE506D5656B90420E00A1A201A490B1EC9F6BBC4",
+      "role": "4-bus mixer sliders, BGM audition panel & CC-BY/CC0 credits viewer",
+      "license_spdx": "Project Original"
+    },
+    {
+      "path": "godot_project/scripts/battle/battle_vfx_manager.gd",
+      "exists": true,
+      "bytes": 43487,
+      "sha256": "E3B63F572433BCCB00808F04E7DB975513CF18AE79237B70C1BA259B93BFE5BD",
+      "role": "5-element 3D VFX, magic circles, slash trails, heal motes, hitstop & monster dissolve",
+      "license_spdx": "Project Original"
+    },
+    {
+      "path": "godot_project/scripts/battle/battle_camera_director.gd",
+      "exists": true,
+      "bytes": 11329,
+      "sha256": "4E6CA27518E571855DDFAF1B84F96BACB043396B0C0DF2DFEDBEEB1762B5A130",
+      "role": "Opening sweep, per-hero focus, 3-stage Limit Break choreography & non-drifting screen shake",
+      "license_spdx": "Project Original"
+    },
+    {
+      "path": "godot_project/scripts/battle/battle_controller.gd",
+      "exists": true,
+      "bytes": 154057,
+      "sha256": "D1899EEA0E1E489DA61769C33CCB773C5C4691E49545B8795FB992FE649EC8F5",
+      "role": "Round 6 integrated 1.25x battle HUD, VFX, camera, hero animations, audio & victory ceremony",
+      "license_spdx": "Project Original"
+    },
+    {
+      "path": "godot_project/scripts/town/ff9_plaza_controller.gd",
+      "exists": true,
+      "bytes": 81412,
+      "sha256": "80DFCAFE38591163418D59921C3E6D2ACA57AE604DD9E41F123848002BBFEE8D",
+      "role": "1.25x town HUD, NPC proximity step-back >=1.2m, footsteps/door/dialogue audio & vortex trigger",
+      "license_spdx": "Project Original"
+    },
+    {
+      "path": "godot_project/scripts/qa/auto_demo_runner.gd",
+      "exists": true,
+      "bytes": 37114,
+      "sha256": "3058964CB5E08A14C48BF5C10A81D9E7C8EA1442C588404309EA172B14826911",
+      "role": "Round 6 benchmark (Town/Battle/VFX-Stress/1440p), 60s showcase & --capture-r6 suite",
+      "license_spdx": "Project Original"
+    }
+  ]
+}

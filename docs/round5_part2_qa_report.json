@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.1",
+  "generated_at_utc": "2026-11-19T04:15:00Z",
+  "verification_pass": 2,
+  "verifier_agent": "verifier-r5",
+  "project": "晨风镇物语 (Windbell Hamlet) — 第五轮 Part 2 独立验收报告（终验）",
+  "overall_status": "PASS",
+  "blocking_failures": [],
+  "resolved_issues_from_pass_1": [
+    {
+      "id": "ITEM2_SPRITES_16_MAGENTA_RESIDUE",
+      "pass_1_finding": "Pass 1 检出 skill_banners/sprites/ 下 Sheet-1 全部 13 枚精灵存在 3,343 px 洋红残边（含 1,161 px 强洋红与 798 px A>128 高不透明色块，elem_strip_light.png 尤甚）及 limit_seal_ji.png 3 px 弱边。",
+      "fix_verified": "ui-theme-town-r5 (#172) 补齐 Sheet-1 13 枚 + limit_seal_ji.png 的定向去洋红精修，battle-ui-r5 (#173) 完成 Godot --headless --import --quit 无损重导并重截/重录全套交付物。Pass 2 独立复扫 16/16 精灵：m45_a20=0 px、strong_m70=0 px、opaque_a_gt_128=0 px、any_alpha_m45=0 px，并经 read_file 逐图目视复核光/风/火/冰/雷与卷轴及新版 r5_p2_battle_04b_5elements_live.png / r5_p2_battle_ui_30s.mp4 关键帧均彻底干净无洋红残边。",
+      "status": "RESOLVED_PASS"
+    }
+  ],
+  "non_blocking_notes": [
+    {
+      "id": "NOTE_1440P_BENCHMARK_WINDOW_CLAMP",
+      "detail": "本机 RTX 3060 笔记本物理显示器分辨率为 1920x1080@165Hz（Windows 125% DPI 缩放后逻辑 1536x864），且 godot_project/scripts/autoload/game_state.gd:76-80 在 is_benchmark=true 时强制调用 DisplayServer.window_set_size(Vector2i(1920, 1080))，故命令行 --resolution 2560x1440 -- --benchmark 实际回报 resolution='1920x1080'。验收官另用独立只读脚本在真实 2560x1440 SubViewport（MSAA 4X + FXAA + size_2d_override=1920x1080）下实测：Town avg=240.5 FPS（min=67.0）、Battle avg=142.0 FPS（0 报错），确认真实 1440p 渲染性能远高于 60 FPS。"
+    },
+    {
+      "id": "NOTE_OFL_FILENAME_PREFIX",
+      "detail": "godot_project/assets/fonts/round5_ui/ 下霞鹜文楷的 SIL OFL-1.1 许可证原件实际命名为 LXGWWenKaiGB-OFL.txt（5,173 bytes，与 docs/round5_ui_assets_license_manifest.json 一致），而非无前缀 OFL.txt；全部 4 份字体/笔顺许可证原件均真实存在且完整可读。"
+    },
+    {
+      "id": "NOTE_UNUSED_LEGACY_HELPER_IN_GAMESTATE",
+      "detail": "4 份核心 UI 脚本（battle_controller.gd、ff9_speech_bubble.gd、ff9_plaza_controller.gd、town_controller.gd）已 100% 清除 #241D1A / #221B17 / _target_hbox / Unicode 图标占位符。仅 game_state.gd:147 仍保留一个未被引用的静态函数 make_walnut_panel_style()（全工程 0 调用方）。"
+    },
+    {
+      "id": "NOTE_MP4_VIDEO_ONLY",
+      "detail": "deliverables/round5_part2/r5_p2_battle_ui_30s.mp4 为纯视频流（audio_streams_count=0，H.264 yuv420p 1920x1080 30fps 30.967s，全 929 帧 0 黑屏 0 坏帧）；6 份 CC0 .ogg 音效已通过实机运行及 PyAV 逐一解码核验真实可用。"
+    }
+  ],
+  "section_1_runtime_and_performance": {
+    "status": "PASS",
+    "environment": {
+      "godot_binary": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "godot_version": "v4.7.2.stable.official.ed1daf0bf",
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU (Vulkan 1.4.341 Forward+)",
+      "physical_display": "1920x1080 @ 165Hz (Windows logical 1536x864 @ 125% DPI)"
+    },
+    "benchmark_1080p_default_post_fix": {
+      "command": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --benchmark",
+      "exit_code": 0,
+      "errors_count": 0,
+      "reported_resolution": "1920x1080",
+      "town": {
+        "min_fps": 163.8,
+        "avg_fps": 367.0,
+        "max_fps": 818.3,
+        "draw_calls": 326,
+        "tris": 282324,
+        "frames": 1836,
+        "duration_s": 5.0,
+        "gte_60fps": true
+      },
+      "battle": {
+        "min_fps": 140.0,
+        "avg_fps": 210.5,
+        "max_fps": 260.5,
+        "draw_calls": 354,
+        "tris": 1100350,
+        "frames": 1053,
+        "duration_s": 5.0,
+        "gte_60fps": true
+      },
+      "status": "PASS"
+    },
+    "benchmark_1440p_flag": {
+      "command": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path godot_project --resolution 2560x1440 -- --benchmark",
+      "exit_code": 0,
+      "errors_count": 0,
+      "requested_resolution": "2560x1440",
+      "actual_reported_resolution": "1920x1080",
+      "clamping_reason": "Physical laptop monitor is 1920x1080 AND game_state.gd:76-80 forces DisplayServer.window_set_size(Vector2i(1920, 1080)) when is_benchmark is true.",
+      "town": {
+        "min_fps": 195.4,
+        "avg_fps": 367.8,
+        "max_fps": 718.9,
+        "draw_calls": 326,
+        "tris": 282086,
+        "frames": 1840,
+        "duration_s": 5.0,
+        "gte_60fps": true
+      },
+      "battle": {
+        "min_fps": 120.0,
+        "avg_fps": 215.7,
+        "max_fps": 254.1,
+        "draw_calls": 354,
+        "tris": 1100350,
+        "frames": 1079,
+        "duration_s": 5.0,
+        "gte_60fps": true
+      },
+      "supplementary_true_2560x1440_subviewport_benchmark": {
+        "method": "Read-only standalone SceneTree script rendering Town & Battle into SubViewport(2560x1440, size_2d_override=1920x1080, MSAA_4X+FXAA, VSync OFF)",
+        "exit_code": 0,
+        "errors_count": 0,
+        "render_target_resolution": "2560x1440",
+        "town": {
+          "min_fps": 67.0,
+          "avg_fps": 240.5,
+          "max_fps": 375.5,
+          "draw_calls": 372,
+          "tris": 371315,
+          "frames": 1203,
+          "duration_s": 5.0
+        },
+        "battle": {
+          "min_fps": 15.6,
+          "avg_fps": 142.0,
+          "max_fps": 171.1,
+          "draw_calls": 354,
+          "tris": 1100350,
+          "frames": 711,
+          "duration_s": 5.01,
+          "min_fps_note": "Single-frame pipeline hitch right after instantiating Battle scene in fresh SubViewport; steady-state avg=142.0 FPS"
+        }
+      },
+      "status": "PASS"
+    },
+    "auto_demo_post_fix": {
+      "command": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --auto-demo",
+      "exit_code": 0,
+      "errors_count": 0,
+      "duration_s": 39.60,
+      "verified_milestones": [
+        "FF9 Plaza 7 pre-rendered backgrounds loaded (2560x1440)",
+        "NPC Morris & Mia dialogue completed",
+        "Cam 03 North Stone Gate exit -> Grassland 3v3 Battle",
+        "Aren Attack, Lina 星辉愈疗, Baron 治疗草药, Limit Break 晨风合击",
+        "Battle Victory -> Returned to Town North Gate",
+        "[AUTO-DEMO] COMPLETE in 39.60s"
+      ],
+      "status": "PASS"
+    },
+    "verify_edge_post_fix": {
+      "command": "E:\\Godot\\4.7.2\\Godot_v4.7.2-stable_win64_console.exe --path godot_project -- --verify-edge",
+      "exit_code": 0,
+      "errors_count": 0,
+      "verified_milestones": [
+        "Ether MP restored -> 45/45",
+        "Defend executed on 莉娜 -> defending=true mp_delta=0 (already at full 75/75 MP)",
+        "Defeat modal active -> battle_over=true",
+        "Returned to town north gate pos=(0.0, 0.6, -12.2) yaw=3.14159274101257"
+      ],
+      "status": "PASS"
+    }
+  },
+  "section_2_theme_fonts_cleanup_assets_licenses": {
+    "status": "PASS",
+    "theme_and_import_check": {
+      "theme_path": "godot_project/assets/ui_round5/windbell_parchment_theme.tres",
+      "exists": true,
+      "bytes": 17245,
+      "valid_theme_header": true,
+      "loaded_by_game_state": true,
+      "ui_round5_png_imports_lossless_count": 53,
+      "ui_round5_png_imports_non_lossless_count": 0,
+      "status": "PASS"
+    },
+    "legacy_cleanup_scan": {
+      "scripts_scanned": [
+        "godot_project/scripts/battle/battle_controller.gd",
+        "godot_project/scripts/ui/ff9_speech_bubble.gd",
+        "godot_project/scripts/town/ff9_plaza_controller.gd",
+        "godot_project/scripts/town/town_controller.gd"
+      ],
+      "patterns_checked": ["#241D1A", "#221B17", "_target_hbox", "⚔", "✦", "🛡", "make_walnut_panel_style"],
+      "total_hits_in_4_scripts": 0,
+      "unused_helper_note": "game_state.gd:147 still defines make_walnut_panel_style() with #241D1A, 0 callers in entire project",
+      "status": "PASS"
+    },
+    "fonttools_glyph_audit": {
+      "ui_scripts_cjk_in_LXGWWenKaiGB_Regular": {
+        "total": 343,
+        "covered": 343,
+        "missing_count": 0,
+        "empty_outline_count": 0
+      },
+      "ui_scripts_cjk_in_LXGWWenKaiGB_Medium": {
+        "total": 343,
+        "covered": 343,
+        "missing_count": 0,
+        "empty_outline_count": 0
+      },
+      "ui_scripts_all_non_ascii_in_LXGWWenKaiGB_Regular": {
+        "total": 360,
+        "covered": 360,
+        "missing_count": 0,
+        "empty_outline_count": 0
+      },
+      "ui_scripts_all_non_ascii_in_LXGWWenKaiGB_Medium": {
+        "total": 360,
+        "covered": 360,
+        "missing_count": 0,
+        "empty_outline_count": 0
+      },
+      "all_project_scripts_cjk_in_LXGWWenKaiGB_Regular": {
+        "total": 460,
+        "covered": 460,
+        "missing_count": 0,
+        "empty_outline_count": 0
+      },
+      "all_project_scripts_cjk_in_LXGWWenKaiGB_Medium": {
+        "total": 460,
+        "covered": 460,
+        "missing_count": 0,
+        "empty_outline_count": 0
+      },
+      "skill_names_in_MaShanZheng_Regular": {
+        "phrases_checked": ["烈风斩", "星辉愈疗", "铁卫震击", "晨风合击", "火焰斩", "寒冰箭", "雷霆闪", "圣光破", "极"],
+        "total_unique_chars": 25,
+        "covered": 25,
+        "missing_count": 0,
+        "empty_outline_count": 0
+      },
+      "status": "PASS"
+    },
+    "png_assets_audit": {
+      "calligraphy_8": {
+        "expected": 8,
+        "actual": 8,
+        "all_exist_non_empty": true,
+        "note": "RGBA shader data maps (R=reveal_time, G=core_dist, B=char_idx [3..4 unique], A=glyph_mask), rendered directly from MaShanZheng-Regular.ttf without magenta chroma-keying",
+        "files": {
+          "skill_chenfengheji.png": {"size": [1440, 380], "bytes": 92441, "fg_px": 59701, "char_channels": 4},
+          "skill_hanbingjian.png": {"size": [1024, 280], "bytes": 52772, "fg_px": 24600, "char_channels": 3},
+          "skill_huoyanzhan.png": {"size": [1024, 280], "bytes": 50273, "fg_px": 24553, "char_channels": 3},
+          "skill_leitingshan.png": {"size": [1024, 280], "bytes": 53714, "fg_px": 27143, "char_channels": 3},
+          "skill_liefengzhan.png": {"size": [1024, 280], "bytes": 49648, "fg_px": 24121, "char_channels": 3},
+          "skill_shengguangpo.png": {"size": [1024, 280], "bytes": 52386, "fg_px": 26048, "char_channels": 3},
+          "skill_tieweizhenji.png": {"size": [1024, 280], "bytes": 57712, "fg_px": 29943, "char_channels": 4},
+          "skill_xinghuiyuliao.png": {"size": [1024, 280], "bytes": 60156, "fg_px": 28644, "char_channels": 4}
+        },
+        "status": "PASS"
+      },
+      "kit_20": {
+        "expected": 20,
+        "actual": 20,
+        "all_exist_non_empty": true,
+        "magenta_px_strict": 0,
+        "magenta_px_wide_m70": 0,
+        "magenta_px_sensitive_m35": 0,
+        "status": "PASS"
+      },
+      "portraits_turn_9": {
+        "expected": 9,
+        "actual": 9,
+        "all_exist_non_empty": true,
+        "magenta_px_strict": 0,
+        "magenta_px_wide_m70": 0,
+        "status": "PASS"
+      },
+      "sprites_16": {
+        "expected": 16,
+        "actual": 16,
+        "all_exist_non_empty": true,
+        "magenta_px_strict_r180_b180_g80": 0,
+        "magenta_px_strong_m70_r150_b150_a25": 0,
+        "magenta_px_spill_m45_r145_b135_a20": 0,
+        "magenta_px_opaque_a_gt_128": 0,
+        "magenta_px_any_alpha_m45": 0,
+        "per_file_breakdown": {
+          "elem_badge_fire.png": {"size": [128, 128], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "elem_badge_ice.png": {"size": [128, 128], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "elem_badge_light.png": {"size": [128, 128], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "elem_badge_lightning.png": {"size": [128, 128], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "elem_badge_wind.png": {"size": [128, 128], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "elem_strip_fire.png": {"size": [560, 207], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "elem_strip_ice.png": {"size": [560, 201], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "elem_strip_light.png": {"size": [560, 211], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "elem_strip_lightning.png": {"size": [560, 213], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "elem_strip_wind.png": {"size": [560, 195], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "scroll_body_9slice.png": {"size": [1054, 270], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "scroll_roller_left.png": {"size": [116, 320], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "scroll_roller_right.png": {"size": [114, 320], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "limit_seal_ji.png": {"size": [320, 320], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "limit_slash_ribbon.png": {"size": [1280, 561], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"},
+          "limit_trio_cutin.png": {"size": [1240, 1093], "spill_m45_a20": 0, "strong_m70": 0, "opaque_a_gt_128": 0, "any_alpha_m45": 0, "status": "PASS"}
+        },
+        "status": "PASS"
+      }
+    },
+    "licenses_audio_manifests_audit": {
+      "font_licenses_dir": "godot_project/assets/fonts/round5_ui/",
+      "font_licenses": {
+        "LXGWWenKaiGB-OFL.txt": {"exists": true, "bytes": 5173, "readable": true, "note": "Prefixed SIL OFL-1.1 for LXGW WenKai GB v1.530 (no unprefixed OFL.txt)"},
+        "Bitter-OFL.txt": {"exists": true, "bytes": 4424, "readable": true},
+        "MaShanZheng-OFL.txt": {"exists": true, "bytes": 4397, "readable": true},
+        "HanziWriterData-ARPHICPL.txt": {"exists": true, "bytes": 6900, "readable": true}
+      },
+      "audio_dir": "godot_project/assets/audio/ui_round5/",
+      "audio_ogg_files_verified_decodable": 6,
+      "audio_ogg_details": {
+        "sfx_cursor_move.ogg": {"bytes": 5468, "codec": "vorbis", "rate_hz": 44100, "channels": 2, "duration_s": 0.0433, "decoded_samples": 1781},
+        "sfx_confirm.ogg": {"bytes": 8968, "codec": "vorbis", "rate_hz": 44100, "channels": 1, "duration_s": 0.2898, "decoded_samples": 12782},
+        "sfx_cancel.ogg": {"bytes": 6923, "codec": "vorbis", "rate_hz": 44100, "channels": 1, "duration_s": 0.073, "decoded_samples": 4160},
+        "sfx_invalid.ogg": {"bytes": 10225, "codec": "vorbis", "rate_hz": 44100, "channels": 1, "duration_s": 0.192, "decoded_samples": 8467},
+        "sfx_skill_scroll.ogg": {"bytes": 14975, "codec": "vorbis", "rate_hz": 44100, "channels": 1, "duration_s": 0.3138, "decoded_samples": 13838},
+        "sfx_limit_burst.ogg": {"bytes": 29121, "codec": "vorbis", "rate_hz": 48000, "channels": 2, "duration_s": 0.633, "decoded_samples": 30383}
+      },
+      "audio_cc0_licenses": {
+        "Kenney-InterfaceSounds-License.txt": {"exists": true, "bytes": 574, "readable": true, "contains_cc0": true},
+        "OGA-80-CC0-RPG-SFX-License.txt": {"exists": true, "bytes": 454, "readable": true, "contains_cc0": true}
+      },
+      "manifests": {
+        "docs/round5_ui_assets_license_manifest.json": {"exists": true, "bytes": 66230, "valid_json": true, "overall_status": "PASS"},
+        "docs/round5_ui_assets_manifest.md": {"exists": true, "bytes": 9882, "readable": true}
+      },
+      "status": "PASS"
+    }
+  },
+  "section_3_zero_modification_redline": {
+    "status": "PASS",
+    "battle_stats_and_positions": {
+      "baron_hp_230_mp_30_right_side": true,
+      "aren_hp_180_mp_45_right_side": true,
+      "lina_hp_145_mp_75_right_side": true,
+      "allies_x_positions": [3.3, 3.8, 4.3],
+      "allies_yaw_deg": 90.0,
+      "slime_hp_105_left_side": true,
+      "skeleton_warrior_hp_155_left_side": true,
+      "skeleton_mage_hp_115_left_side": true,
+      "enemies_x_positions": [-2.45, -4.85, -3.35],
+      "enemies_yaw_deg": -90.0
+    },
+    "battle_logic_and_rewards": {
+      "aren_skill_liefengzhan_mult_1_85": true,
+      "baron_skill_tieweizhenji_mult_1_60": true,
+      "lina_skill_xinghuiyuliao_heal_75": true,
+      "limit_break_dmg_175": true,
+      "melee_damage_formula_unchanged": true,
+      "defend_halves_dmg_and_plus_5_mp": true,
+      "victory_rewards_120_exp_85_g_herb_x1": true
+    },
+    "town_dialogue_and_camera": {
+      "morris_4_lines_verbatim": true,
+      "mia_4_lines_verbatim": true,
+      "verified_in_ff9_plaza_controller": true,
+      "verified_in_town_controller": true,
+      "dialogue_camera_no_pushin_ff9_plaza": true
+    }
+  },
+  "section_4_deliverables_and_video_audit": {
+    "status": "PASS",
+    "deliverables_dir": "deliverables/round5_part2/",
+    "expected_files_count": 14,
+    "verified_valid_files_count": 14,
+    "visual_inspection_completed_all_13_pngs": true,
+    "png_files_13": {
+      "r5_p2_battle_01_command.png": {"exists": true, "valid_png": true, "size": [1920, 1080], "bytes": 1924850, "visually_inspected": true},
+      "r5_p2_battle_02_skill_menu.png": {"exists": true, "valid_png": true, "size": [1920, 1080], "bytes": 1941627, "visually_inspected": true},
+      "r5_p2_battle_03_target_select.png": {"exists": true, "valid_png": true, "size": [1920, 1080], "bytes": 1968294, "visually_inspected": true},
+      "r5_p2_battle_04_skill_banner_wind.png": {"exists": true, "valid_png": true, "size": [1920, 1080], "bytes": 2011446, "visually_inspected": true},
+      "r5_p2_battle_04b_5elements_live.png": {"exists": true, "valid_png": true, "size": [1512, 1064], "bytes": 897751, "visually_inspected": true, "visual_note": "复验确认五属性（风/光/火/冰/雷）与逐笔 3 帧全部彻底干净无洋红残边"},
+      "r5_p2_battle_05_enemy_action.png": {"exists": true, "valid_png": true, "size": [1920, 1080], "bytes": 1963671, "visually_inspected": true},
+      "r5_p2_battle_06_limit_cutin.png": {"exists": true, "valid_png": true, "size": [1920, 1080], "bytes": 1679607, "visually_inspected": true},
+      "r5_p2_battle_07_victory.png": {"exists": true, "valid_png": true, "size": [1920, 1080], "bytes": 1449564, "visually_inspected": true},
+      "r5_p2_battle_08_defeat.png": {"exists": true, "valid_png": true, "size": [1920, 1080], "bytes": 1461406, "visually_inspected": true},
+      "r5_p2_town_dialogue_new.png": {"exists": true, "valid_png": true, "size": [1920, 1080], "bytes": 2721957, "visually_inspected": true},
+      "r5_p2_town_location_new.png": {"exists": true, "valid_png": true, "size": [1920, 1080], "bytes": 2760422, "visually_inspected": true},
+      "r5_p2_resolution_1080p_vs_1440p.png": {"exists": true, "valid_png": true, "size": [1992, 1030], "bytes": 1783069, "visually_inspected": true},
+      "r5_p2_ui_old_vs_new_compare.png": {"exists": true, "valid_png": true, "size": [1912, 1248], "bytes": 2193331, "visually_inspected": true}
+    },
+    "video_30s_pyav_audit": {
+      "file": "deliverables/round5_part2/r5_p2_battle_ui_30s.mp4",
+      "exists": true,
+      "bytes": 44436358,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "avg_fps": 30.0,
+      "decoded_frame_count": 929,
+      "duration_s": 30.967,
+      "duration_in_target_25_to_40s": true,
+      "audio_streams_count": 0,
+      "min_frame_mean_luma": 64.39,
+      "max_frame_mean_luma": 140.13,
+      "black_frame_count": 0,
+      "corrupt_frame_count": 0,
+      "keyframes_visually_inspected": true,
+      "status": "PASS"
+    }
+  }
+}

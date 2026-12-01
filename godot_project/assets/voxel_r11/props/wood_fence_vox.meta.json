@@ -1,0 +1,78 @@
+{
+  "id": "wood_fence_vox",
+  "glb_file": "wood_fence_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    60,
+    25,
+    7
+  ],
+  "voxel_count": 2382,
+  "quad_count": 662,
+  "used_palette_indices": [
+    26,
+    27,
+    28
+  ],
+  "mesh_stats": {
+    "vertices": 2648,
+    "triangles": 1324,
+    "min": [
+      -1.2,
+      0.0,
+      -0.1
+    ],
+    "max": [
+      1.2,
+      1.0,
+      0.1
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -1.2,
+    0.0,
+    -0.1
+  ],
+  "aabb_max": [
+    1.2,
+    1.0,
+    0.1
+  ],
+  "size_m": [
+    2.4,
+    1.0,
+    0.2
+  ],
+  "category": "props",
+  "display_name": "草原木栅栏分段",
+  "glb_path": "res://assets/voxel_r11/props/wood_fence_vox.glb",
+  "hub_local_pos": null,
+  "chimney_top_pos": null,
+  "collider_boxes": [
+    {
+      "name": "wood_fence",
+      "role": "solid",
+      "center": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "size": [
+        2.4,
+        1.0,
+        0.2
+      ],
+      "min": [
+        -1.2,
+        0.0,
+        -0.1
+      ],
+      "max": [
+        1.2,
+        1.0,
+        0.1
+      ]
+    }
+  ]
+}

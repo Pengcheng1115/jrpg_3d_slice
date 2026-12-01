@@ -1,0 +1,95 @@
+{
+  "id": "b_house_01",
+  "glb_file": "b_house_01_r21_vox.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    160,
+    155,
+    135
+  ],
+  "voxel_count": 1563974,
+  "quad_count": 56837,
+  "used_palette_indices": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    13,
+    15,
+    19,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    48,
+    51,
+    53,
+    55
+  ],
+  "mesh_stats": {
+    "vertices": 227348,
+    "triangles": 113674,
+    "min": [
+      -3.2,
+      0.0,
+      -2.7
+    ],
+    "max": [
+      3.2,
+      6.2,
+      2.7
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -3.2,
+    0.0,
+    -2.7
+  ],
+  "aabb_max": [
+    3.2,
+    6.2,
+    2.7
+  ],
+  "size_m": [
+    6.4,
+    6.2,
+    5.4
+  ],
+  "zh_name": "广场西北烘焙民居",
+  "tier": "+24m",
+  "source_glb": "scratch/round20_stage25_colab_raw/hy3d_house_01_delit.glb",
+  "r20_size_m": [
+    3.8,
+    4.48,
+    3.44
+  ],
+  "target_size_m": [
+    6.4,
+    6.2,
+    5.4
+  ],
+  "exposed_voxels": 135650
+}

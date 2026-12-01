@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/voxel_r11/battle_voxel_controller.gd" id="1_battle_voxel"]
+
+[node name="BattleSceneVoxel" type="Node3D"]
+script = ExtResource("1_battle_voxel")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+
+[node name="SkyFillLight" type="DirectionalLight3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="BattleCamera" type="Camera3D" parent="."]
+
+[node name="StageRoot" type="Node3D" parent="."]
+
+[node name="CombatantsRoot" type="Node3D" parent="."]
+
+[node name="VFXRoot" type="Node3D" parent="."]

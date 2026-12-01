@@ -1,0 +1,55 @@
+{
+  "id": "b_grand_tavern_r24_roof",
+  "glb_file": "roof.glb",
+  "voxel_size_m": 0.04,
+  "grid_dims": [
+    350,
+    260,
+    360
+  ],
+  "voxel_count": 1256680,
+  "quad_count": 26780,
+  "used_palette_indices": [
+    3,
+    17,
+    20,
+    22,
+    23,
+    28,
+    31,
+    32,
+    33,
+    35,
+    36
+  ],
+  "mesh_stats": {
+    "vertices": 107120,
+    "triangles": 53560,
+    "min": [
+      -6.8,
+      7.08,
+      -5.8
+    ],
+    "max": [
+      6.84,
+      9.96,
+      5.8
+    ],
+    "out_of_palette": 0
+  },
+  "aabb_min": [
+    -6.8,
+    7.08,
+    -5.8
+  ],
+  "aabb_max": [
+    6.84,
+    9.96,
+    5.8
+  ],
+  "size_m": [
+    13.64,
+    2.88,
+    11.6
+  ]
+}
