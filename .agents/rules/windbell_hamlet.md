@@ -2,13 +2,14 @@
 
 > 本规则仅作用于 `jrpg_3d_slice` 项目目录；通用行为与多智能体防套娃约束见全局 `GEMINI.md`。
 
-## 1. 玩法、数值与台词红线（美术与 UI 轮次不可更改）
-- **战斗数值与回合机制锁定**：严禁擅自修改 `battle_controller.gd` / `game_state.gd` 中的角色/怪物 HP、MP、ATK、DEF、SPD、技能倍率、道具效果、行动条速度排序、共享极限槽机制或“我方固定站在右侧、敌方固定站在左侧”的站位规则。
-- **城镇剧情台词锁定**：镇长莫里斯（`[1,0,2,1]`）与面包少女米娅（`[1,0,2,3]`）共 8 句原中文台词必须一字不动保留；城镇 NPC 对话沿用 FF9 式头顶气泡 + 2D 表情头像，保持固定机位（禁止 3D 推近特写）。
+## 1. 玩法、数值、台词与工程架构红线
+- **R35+ 实时动作战技与模块化养成基线**：当前主线战斗与养成系统基于 R35 起建立的实时动作战技引擎（`CombatEngine`：`R35CombatEngine` ~ `R40CombatEngine`，由 `godot_project/core/` 承接）与模块化 8 槽位成长/任务状态机（`RPGState`：`R35RPGState` ~ `R40RPGState`，涵盖 `weapon/offhand/head/body/hands/feet/acc1/acc2` 8 装备槽、晶石槽、4 人小队、300 点协奏槽/时停连携、风鸣接技、`[Space]` 闪避、三段破衡连击、脱战自动回复、任务链与 7 域传世路碑快速传送，支持存档向下兼容）；严禁在未做数值平衡评审的情况下擅自破坏核心战斗倍率、成长曲线与存档兼容性（早期回合制 `battle_controller.gd` 已退役）。
+- **城镇剧情台词锁定**：镇长莫里斯（`LOCKED_MORRIS_EXPRS = [1,0,2,1]`）与面包坊主米娅（`LOCKED_MIA_EXPRS = [1,0,2,3]`）共 8 句原中文台词（`LOCKED_MORRIS_LINES` / `LOCKED_MIA_LINES`）必须一字不动保留；城镇 NPC 对话采用 2D 表情头像 + 底部对话框（单通道 `physical_keycode` 防抖），保持平稳跟随机位（禁止 3D 推近特写）。
+- **永久工程架构红线（R41 起生效）**：**以后新功能与修复直接修改 `godot_project/core/`，严禁再按轮次叠继承链；旧 `round25_*` ~ `round40_*` 永久冻结只读。** 备份一律使用 Git 分支与 `tag`（基线 `r40-baseline`），严禁再复制 `backups/` 目录。
 
 ## 2. 资产与 UI 视觉基线
-- **全员 3D 模型 v3**：城镇与战斗活跃场景仅加载 `res://assets/chars_v3/v3_*_ai.glb` 与 `res://assets/monsters_v3/v3_*_ai.glb`（严禁回退 `chars_v2` / `monsters_v2` / KayKit 角色怪物）；城镇（晨风镇）采用第九轮全 3D 风格化箱庭架构（`morningwind_town_3d_builder.gd` + `ff9_cloud_sky.gdshader` + 单机位平滑跟随 3D 相机，支持 `[V]` 键实时切换 `1A 暖阳卡通` / `1B 微缩箱庭`），战斗远景保留 `2560 x 1440` Real-ESRGAN 无损 PNG（`compress/mode = 0`）。
-- **第五轮 UI 主题锁定**：采用已选定的 **方案 A（晨风羊皮手账）**——统一通过 `Godot Theme`（`windbell_parchment_theme.tres`）管理窗口、按钮、字体与城镇气泡/地名框；主中文字体 `霞鹜文楷 GB`（SIL OFL-1.1）+ 数字字体 `Bitter`（`tnum` 等宽）+ `马善政毛笔楷书` 等可商用开源字体及 `CC0` 音效须随包附带许可清单。
+- **HD-2D `128x128` 精灵表与多层级立体世界管线**：城镇、野外与战斗活跃角色/NPC/怪物均使用 HD-2D `128x128` 单元格 Mip-0 精灵表（`6x4` / `8x4`、`filter_nearest`、`r39_hd2d_sprite.gdshader` 2.5D 法线浮雕与 `BattleSpriteActor`，按真实身高 `1.56m–1.80m` 及 Boss 缩放校准 `world_pixel_size_m`）；世界采用多层级立体晨风镇与无缝大陆大地图（海港、崖壁中城、主城广场/圣堂/风车、北郊、翡翠高地、南湾群岛、东境商道、西境古磨坊风脉遗迹），保留 `ff9_cloud_sky.gdshader` / `ff9_water.gdshader` 与平滑跟随 3D 相机；严禁回退已归档的 `chars_v3` glb / `chars_v2` / `monsters_v2` / `monsters_v3` / KayKit 等旧 3D 模型与 `morningwind_town_3d_builder.gd`。
+- **UI 视觉基线与字体规范**：当前运行期采用 **晴空海风琉璃·明亮地中海基调**（`R35UITheme` / `R38UITheme` `design_B_bright` 配色体系，最小字号 `>= 14px`、方形稀有度图标框，已废止第五轮羊皮手账 `windbell_parchment_theme.tres` 锁定），正待 R41 两版奇幻质感原创 UI 设计稿审定换皮；主中文字体 `霞鹜文楷 GB`（SIL OFL-1.1）+ 数字字体 `Bitter`（`tnum` 等宽）+ `马善政毛笔楷书` 等可商用开源字体及随包 `CC0` 音效须保持完整许可清单与 0 缺字。
 
 ## 3. 验证与交付门槛
 - 重大改动后必须在本地实机严禁并发多个 Godot GPU 进程、按顺序跑通：

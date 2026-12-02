@@ -1,0 +1,321 @@
+{
+  "version": 3,
+  "gold": 2450,
+  "bonus_exp_pool": 640,
+  "active_squad": ["aren", "baron", "lina"],
+  "leader_id": "aren",
+  "heroes": {
+    "aren": {
+      "level": 12,
+      "exp": 120,
+      "wp": 180,
+      "sp": 4,
+      "hp": 9999,
+      "free_potential_pts": 4,
+      "allocated_potential": {
+        "max_hp": 4,
+        "atk": 6,
+        "mag": 0,
+        "def": 2,
+        "agi": 6
+      },
+      "equipped": {
+        "weapon": "eq_wpn_cloudcliff_greatsword",
+        "offhand": "eq_off_ruin_aegis",
+        "head": "eq_head_ruin_crest",
+        "body": "eq_body_ruin_cuirass",
+        "hands": "eq_hand_ruin_gauntlets",
+        "feet": "eq_feet_steel_sabatons",
+        "acc1": "eq_acc_caravan_compass",
+        "acc2": "eq_acc_sentinel_seal"
+      },
+      "gems": ["gem_ruin_tempest", "gem_break_chisel"],
+      "active_arts": [
+        "art_aren_gale_slash",
+        "art_aren_break_thrust",
+        "art_aren_back_fang",
+        "art_aren_flame_whirl"
+      ],
+      "talent_art": "art_aren_talent_tempest",
+      "unlocked_arts": [
+        "art_aren_gale_slash",
+        "art_aren_break_thrust",
+        "art_aren_back_fang",
+        "art_aren_flame_whirl",
+        "art_aren_windstep",
+        "art_aren_sky_cleave"
+      ],
+      "art_levels": {
+        "art_aren_gale_slash": 2,
+        "art_aren_break_thrust": 2,
+        "art_aren_back_fang": 2,
+        "art_aren_flame_whirl": 2,
+        "art_aren_windstep": 1,
+        "art_aren_sky_cleave": 2,
+        "art_aren_talent_tempest": 1
+      },
+      "unlocked_passives": [
+        "aren_node_gale_1",
+        "aren_node_gale_2",
+        "aren_node_flank_1"
+      ]
+    },
+    "baron": {
+      "level": 12,
+      "exp": 120,
+      "wp": 140,
+      "sp": 4,
+      "hp": 9999,
+      "free_potential_pts": 4,
+      "allocated_potential": {
+        "max_hp": 6,
+        "atk": 3,
+        "mag": 0,
+        "def": 6,
+        "agi": 3
+      },
+      "equipped": {
+        "weapon": "eq_wpn_ruin_hammer",
+        "offhand": "eq_off_emerald_bastion_shield",
+        "head": "eq_head_bandit_hood",
+        "body": "eq_body_windwatch_mail",
+        "hands": "eq_hand_iron_vanguard",
+        "feet": "eq_feet_caravan_boots",
+        "acc1": "eq_acc_taunt_emblem",
+        "acc2": "eq_acc_vital_anklet"
+      },
+      "gems": ["gem_iron_bell", "gem_bulwark_gold"],
+      "active_arts": [
+        "art_baron_war_cry",
+        "art_baron_shield_bash",
+        "art_baron_quake_hammer",
+        "art_baron_aegis_vow"
+      ],
+      "talent_art": "art_baron_talent_citadel",
+      "unlocked_arts": [
+        "art_baron_war_cry",
+        "art_baron_shield_bash",
+        "art_baron_quake_hammer",
+        "art_baron_aegis_vow",
+        "art_baron_guard_crush",
+        "art_baron_bastion_slam"
+      ],
+      "art_levels": {
+        "art_baron_war_cry": 2,
+        "art_baron_shield_bash": 2,
+        "art_baron_quake_hammer": 2,
+        "art_baron_aegis_vow": 1,
+        "art_baron_guard_crush": 1,
+        "art_baron_bastion_slam": 1,
+        "art_baron_talent_citadel": 1
+      },
+      "unlocked_passives": [
+        "baron_node_bulwark_1",
+        "baron_node_bulwark_2"
+      ]
+    },
+    "lina": {
+      "level": 12,
+      "exp": 120,
+      "wp": 140,
+      "sp": 4,
+      "hp": 9999,
+      "free_potential_pts": 4,
+      "allocated_potential": {
+        "max_hp": 4,
+        "atk": 0,
+        "mag": 7,
+        "def": 3,
+        "agi": 4
+      },
+      "equipped": {
+        "weapon": "eq_wpn_starmithril_rod",
+        "offhand": "eq_off_starmithril_grimoire",
+        "head": "eq_head_harbor_tricorn",
+        "body": "eq_body_windbell_robe",
+        "hands": "eq_hand_starmithril_cuffs",
+        "feet": "eq_feet_harbor_deckboots",
+        "acc1": "eq_acc_ruby_brooch",
+        "acc2": "eq_acc_pearl_pendant"
+      },
+      "gems": ["gem_emerald_resonance", "gem_vital_heart"],
+      "active_arts": [
+        "art_lina_star_heal",
+        "art_lina_wind_grace",
+        "art_lina_holy_lance",
+        "art_lina_sanctuary_bell"
+      ],
+      "talent_art": "art_lina_talent_chorale",
+      "unlocked_arts": [
+        "art_lina_star_heal",
+        "art_lina_wind_grace",
+        "art_lina_holy_lance",
+        "art_lina_sanctuary_bell",
+        "art_lina_sunfire_verse",
+        "art_lina_purge_chime"
+      ],
+      "art_levels": {
+        "art_lina_star_heal": 2,
+        "art_lina_wind_grace": 2,
+        "art_lina_holy_lance": 2,
+        "art_lina_sanctuary_bell": 1,
+        "art_lina_sunfire_verse": 1,
+        "art_lina_purge_chime": 1,
+        "art_lina_talent_chorale": 1
+      },
+      "unlocked_passives": [
+        "lina_node_star_1",
+        "lina_node_star_2"
+      ]
+    },
+    "mia": {
+      "level": 12,
+      "exp": 120,
+      "wp": 140,
+      "sp": 4,
+      "hp": 9999,
+      "free_potential_pts": 4,
+      "allocated_potential": {
+        "max_hp": 3,
+        "atk": 6,
+        "mag": 2,
+        "def": 2,
+        "agi": 5
+      },
+      "equipped": {
+        "weapon": "eq_wpn_galehawk_bow",
+        "offhand": "eq_off_harbor_compass",
+        "head": "eq_head_fisher_sunhat",
+        "body": "eq_body_caravan_cloak",
+        "hands": "eq_hand_coral_gloves",
+        "feet": "eq_feet_windwatch_greaves",
+        "acc1": "eq_acc_gale_feather",
+        "acc2": "eq_acc_jade_windbell"
+      },
+      "gems": ["gem_swift_breeze", "gem_concert_dawn"],
+      "active_arts": [
+        "art_mia_gale_arrow",
+        "art_mia_shatter_shot",
+        "art_mia_honey_cheer",
+        "art_mia_spark_trap"
+      ],
+      "talent_art": "art_mia_talent_hurricane",
+      "unlocked_arts": [
+        "art_mia_gale_arrow",
+        "art_mia_shatter_shot",
+        "art_mia_honey_cheer",
+        "art_mia_spark_trap",
+        "art_mia_pin_volley",
+        "art_mia_herbal_mist"
+      ],
+      "art_levels": {
+        "art_mia_gale_arrow": 2,
+        "art_mia_shatter_shot": 2,
+        "art_mia_honey_cheer": 1,
+        "art_mia_spark_trap": 1,
+        "art_mia_pin_volley": 1,
+        "art_mia_herbal_mist": 1,
+        "art_mia_talent_hurricane": 1
+      },
+      "unlocked_passives": [
+        "mia_node_ranger_1",
+        "mia_node_wind_1"
+      ]
+    }
+  },
+  "owned_equipment": {
+    "eq_wpn_cloudcliff_greatsword": {"count": 1, "enhance_lv": 2},
+    "eq_off_ruin_aegis": {"count": 1, "enhance_lv": 2},
+    "eq_head_ruin_crest": {"count": 1, "enhance_lv": 1},
+    "eq_body_ruin_cuirass": {"count": 1, "enhance_lv": 2},
+    "eq_hand_ruin_gauntlets": {"count": 1, "enhance_lv": 1},
+    "eq_feet_steel_sabatons": {"count": 1, "enhance_lv": 1},
+    "eq_acc_caravan_compass": {"count": 1, "enhance_lv": 1},
+    "eq_acc_sentinel_seal": {"count": 1, "enhance_lv": 2},
+    "eq_wpn_ruin_hammer": {"count": 1, "enhance_lv": 2},
+    "eq_off_emerald_bastion_shield": {"count": 1, "enhance_lv": 2},
+    "eq_head_bandit_hood": {"count": 1, "enhance_lv": 1},
+    "eq_body_windwatch_mail": {"count": 1, "enhance_lv": 2},
+    "eq_hand_iron_vanguard": {"count": 1, "enhance_lv": 1},
+    "eq_feet_caravan_boots": {"count": 1, "enhance_lv": 1},
+    "eq_acc_taunt_emblem": {"count": 1, "enhance_lv": 1},
+    "eq_acc_vital_anklet": {"count": 1, "enhance_lv": 1},
+    "eq_wpn_starmithril_rod": {"count": 1, "enhance_lv": 2},
+    "eq_off_starmithril_grimoire": {"count": 1, "enhance_lv": 2},
+    "eq_head_harbor_tricorn": {"count": 1, "enhance_lv": 1},
+    "eq_body_windbell_robe": {"count": 1, "enhance_lv": 2},
+    "eq_hand_starmithril_cuffs": {"count": 1, "enhance_lv": 1},
+    "eq_feet_harbor_deckboots": {"count": 1, "enhance_lv": 1},
+    "eq_acc_ruby_brooch": {"count": 1, "enhance_lv": 1},
+    "eq_acc_pearl_pendant": {"count": 1, "enhance_lv": 1},
+    "eq_wpn_galehawk_bow": {"count": 1, "enhance_lv": 2},
+    "eq_off_harbor_compass": {"count": 1, "enhance_lv": 1},
+    "eq_head_fisher_sunhat": {"count": 1, "enhance_lv": 1},
+    "eq_body_caravan_cloak": {"count": 1, "enhance_lv": 1},
+    "eq_hand_coral_gloves": {"count": 1, "enhance_lv": 1},
+    "eq_feet_windwatch_greaves": {"count": 1, "enhance_lv": 1},
+    "eq_acc_gale_feather": {"count": 1, "enhance_lv": 1},
+    "eq_acc_jade_windbell": {"count": 1, "enhance_lv": 1}
+  },
+  "owned_gems": {
+    "gem_ruin_tempest": 1,
+    "gem_break_chisel": 1,
+    "gem_iron_bell": 1,
+    "gem_bulwark_gold": 1,
+    "gem_emerald_resonance": 1,
+    "gem_vital_heart": 1,
+    "gem_swift_breeze": 1,
+    "gem_concert_dawn": 1
+  },
+  "inventory": {
+    "item_hi_potion": 8,
+    "item_gold_honey_elixir": 6,
+    "item_highland_elixir": 4,
+    "item_star_nectar": 3,
+    "item_gale_bomb": 4,
+    "item_pouch_herb_cheese": 2
+  },
+  "pouch_slots": [
+    {"item_id": "", "remaining_sec": 0.0, "duration_sec": 0.0},
+    {"item_id": "", "remaining_sec": 0.0, "duration_sec": 0.0}
+  ],
+  "quick_items": [
+    "item_highland_elixir",
+    "item_gold_honey_elixir",
+    "item_hi_potion",
+    "item_gale_bomb"
+  ],
+  "opened_chests": {},
+  "quest_states": {
+    "q_main_windbell_journey": "completed",
+    "q_main_ch1_east_escort": "completed",
+    "q_main_ch1_west_mill_ruin": "active",
+    "q_main_ch1_siphon_boss": "locked",
+    "q_main_ch1_report_morris": "locked"
+  },
+  "quest_progress": {
+    "q_main_ch1_west_mill_ruin": {
+      "obj_ch1_inspect_organ": 0,
+      "obj_ch1_moss_stalkers": 0
+    }
+  },
+  "tracked_quest_id": "q_main_ch1_west_mill_ruin",
+  "gather_stats": {
+    "total": 2,
+    "items_total": 4,
+    "by_kind": {"herb": 2},
+    "by_item": {"item_mat_wind_herb": 4}
+  },
+  "visited_world_gates": ["world_gate_east", "world_gate_west"],
+  "wind_seal_stage": 0,
+  "discovered_waystones": {
+    "waystone_town_plaza": true,
+    "waystone_harbor_market": true,
+    "waystone_north_outskirts": true,
+    "waystone_east_gate": true,
+    "waystone_west_mill": true,
+    "waystone_emerald_highlands": true,
+    "waystone_south_bay": true
+  },
+  "saved_at_unix": 1796100000
+}

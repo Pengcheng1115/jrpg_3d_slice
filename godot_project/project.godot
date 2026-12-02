@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="晨风镇物语 (Windbell Hamlet)"
-run/main_scene="res://scenes/voxel_r11/morningwind_plaza_voxel.tscn"
+run/main_scene="res://scenes/round41/r41_windbell_city.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]

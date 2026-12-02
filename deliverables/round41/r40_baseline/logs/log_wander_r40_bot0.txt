@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[R40 CH1 WORLD] west_gate_opened_count=1
+[R40 BATCH] {"batched":true,"chunk_meshes":389,"chunk_size_m":120.0,"collider_bodies":138,"elapsed_ms":3716.5,"source_colliders_batched":9346,"source_meshes_batched":12118}
+[R40 GATHER] extra_added=6
+[R33 FOLIAGE_MM] batches=14 converted=307
+[R33 BLD_BATCH] merged_meshes=8978 into_batches=1185
+[WANDER_BOT_0] sim_sec=630.00 wall_s=148.05 frames=3122 phys_ticks=37824 region=City_Tiers_And_Harbor
+[R41 WANDER] sim_min=10.50 stuck=1 fall=4 clip=7

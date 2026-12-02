@@ -1,0 +1,90 @@
+{
+  "all_pass": true,
+  "ref_dir": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round41\\r40_baseline\\fixed_cams",
+  "cur_dir": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round41\\r41_c4_equivalence\\fixed_cams",
+  "max_mae_threshold_pct": 5.0,
+  "worst_mean_abs_diff_pct": 1.8545,
+  "camera_count": 8,
+  "cameras": [
+    {
+      "name": "cam01_town_plaza.png",
+      "ok": true,
+      "size_match": true,
+      "mean_abs_diff_pct": 1.1095,
+      "rmse": 7.3106,
+      "max_channel_diff": 221,
+      "pct_pixels_diff_gt_2": 42.52,
+      "diff_png": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round41\\r41_c4_equivalence\\pixel_diff\\diff_cam01_town_plaza.png"
+    },
+    {
+      "name": "cam02_hero_npc_lineup.png",
+      "ok": true,
+      "size_match": true,
+      "mean_abs_diff_pct": 1.4669,
+      "rmse": 9.5611,
+      "max_channel_diff": 224,
+      "pct_pixels_diff_gt_2": 46.211,
+      "diff_png": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round41\\r41_c4_equivalence\\pixel_diff\\diff_cam02_hero_npc_lineup.png"
+    },
+    {
+      "name": "cam03_harbor_market.png",
+      "ok": true,
+      "size_match": true,
+      "mean_abs_diff_pct": 0.6813,
+      "rmse": 5.0823,
+      "max_channel_diff": 186,
+      "pct_pixels_diff_gt_2": 27.965,
+      "diff_png": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round41\\r41_c4_equivalence\\pixel_diff\\diff_cam03_harbor_market.png"
+    },
+    {
+      "name": "cam04_north_outskirts.png",
+      "ok": true,
+      "size_match": true,
+      "mean_abs_diff_pct": 1.0101,
+      "rmse": 5.9591,
+      "max_channel_diff": 223,
+      "pct_pixels_diff_gt_2": 48.291,
+      "diff_png": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round41\\r41_c4_equivalence\\pixel_diff\\diff_cam04_north_outskirts.png"
+    },
+    {
+      "name": "cam05_east_road_camp.png",
+      "ok": true,
+      "size_match": true,
+      "mean_abs_diff_pct": 1.5542,
+      "rmse": 7.7545,
+      "max_channel_diff": 225,
+      "pct_pixels_diff_gt_2": 57.554,
+      "diff_png": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round41\\r41_c4_equivalence\\pixel_diff\\diff_cam05_east_road_camp.png"
+    },
+    {
+      "name": "cam06_west_gate_mill.png",
+      "ok": true,
+      "size_match": true,
+      "mean_abs_diff_pct": 1.04,
+      "rmse": 7.2649,
+      "max_channel_diff": 211,
+      "pct_pixels_diff_gt_2": 37.63,
+      "diff_png": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round41\\r41_c4_equivalence\\pixel_diff\\diff_cam06_west_gate_mill.png"
+    },
+    {
+      "name": "cam07_organ_stele_shot09.png",
+      "ok": true,
+      "size_match": true,
+      "mean_abs_diff_pct": 1.8545,
+      "rmse": 11.0645,
+      "max_channel_diff": 218,
+      "pct_pixels_diff_gt_2": 53.703,
+      "diff_png": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round41\\r41_c4_equivalence\\pixel_diff\\diff_cam07_organ_stele_shot09.png"
+    },
+    {
+      "name": "cam08_boss_clearing_shot10.png",
+      "ok": true,
+      "size_match": true,
+      "mean_abs_diff_pct": 1.5503,
+      "rmse": 9.0396,
+      "max_channel_diff": 235,
+      "pct_pixels_diff_gt_2": 53.248,
+      "diff_png": "E:\\Antigravity_Projects\\jrpg_3d_slice\\deliverables\\round41\\r41_c4_equivalence\\pixel_diff\\diff_cam08_boss_clearing_shot10.png"
+    }
+  ]
+}

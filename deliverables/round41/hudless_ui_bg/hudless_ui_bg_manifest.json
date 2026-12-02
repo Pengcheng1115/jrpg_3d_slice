@@ -1,0 +1,29 @@
+{
+	"all_pass": true,
+	"backdrops": [
+		{
+			"name": "bg_01_dialogue_plaza",
+			"ok": true,
+			"path": "E:/Antigravity_Projects/jrpg_3d_slice/deliverables/round41/hudless_ui_bg/bg_01_dialogue_plaza.png"
+		},
+		{
+			"name": "bg_02_shop_harbor",
+			"ok": true,
+			"path": "E:/Antigravity_Projects/jrpg_3d_slice/deliverables/round41/hudless_ui_bg/bg_02_shop_harbor.png"
+		},
+		{
+			"name": "bg_03_growth_overlook",
+			"ok": true,
+			"path": "E:/Antigravity_Projects/jrpg_3d_slice/deliverables/round41/hudless_ui_bg/bg_03_growth_overlook.png"
+		},
+		{
+			"in_combat": true,
+			"name": "bg_04_combat_field",
+			"ok": true,
+			"path": "E:/Antigravity_Projects/jrpg_3d_slice/deliverables/round41/hudless_ui_bg/bg_04_combat_field.png"
+		}
+	],
+	"expected_count": 4,
+	"saved_count": 4,
+	"target_scene": "res://scenes/round41/r41_windbell_city.tscn"
+}
