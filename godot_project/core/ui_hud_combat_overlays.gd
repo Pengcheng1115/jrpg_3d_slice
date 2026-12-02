@@ -53,7 +53,7 @@ class _R36CutinCanvas extends Control:
 			Vector2(w - sk - 4.0, h + 8.0),
 			Vector2(6.0, h + 8.0),
 		])
-		draw_colored_polygon(shadow_pts, Color(0.02, 0.07, 0.14, 0.56))
+		draw_colored_polygon(shadow_pts, Color(0.04, 0.03, 0.02, 0.56))
 
 		var body_pts: PackedVector2Array = PackedVector2Array([
 			Vector2(sk, 0.0),
@@ -61,7 +61,7 @@ class _R36CutinCanvas extends Control:
 			Vector2(w - sk, h),
 			Vector2(0.0, h),
 		])
-		draw_colored_polygon(body_pts, Color(0.082, 0.212, 0.345, 0.88))
+		draw_colored_polygon(body_pts, Color(0.090, 0.075, 0.060, 0.90))
 
 		var sheen_pts: PackedVector2Array = PackedVector2Array([
 			Vector2(w * 0.38, 4.0),
@@ -69,7 +69,7 @@ class _R36CutinCanvas extends Control:
 			Vector2(w - sk - 18.0, h - 4.0),
 			Vector2(w * 0.38 - sk, h - 4.0),
 		])
-		var sheen_col: Color = elem_color.lerp(Color(0.28, 0.68, 0.88, 1.0), 0.55)
+		var sheen_col: Color = elem_color.lerp(Color(0.847, 0.678, 0.353, 1.0), 0.42)
 		sheen_col.a = 0.22
 		draw_colored_polygon(sheen_pts, sheen_col)
 
@@ -77,7 +77,7 @@ class _R36CutinCanvas extends Control:
 			var y_off: float = h * (0.18 + 0.20 * float(i))
 			var x_start: float = w * (0.44 + 0.04 * float(i % 2))
 			var x_end: float = w - sk * (y_off / h) - (26.0 + 18.0 * float((i + 1) % 2))
-			var streak_col: Color = elem_color.lerp(Color(1.0, 0.90, 0.52, 1.0), 0.38)
+			var streak_col: Color = elem_color.lerp(Color(0.95, 0.82, 0.48, 1.0), 0.40)
 			streak_col.a = 0.28 - 0.04 * float(i)
 			draw_line(Vector2(x_start, y_off), Vector2(x_end, y_off), streak_col, 2.5 if i % 2 == 0 else 1.5, true)
 
@@ -87,14 +87,14 @@ class _R36CutinCanvas extends Control:
 			Vector2(14.0, h),
 			Vector2(0.0, h),
 		])
-		draw_colored_polygon(left_bar, Color(0.95, 0.78, 0.34, 0.96))
+		draw_colored_polygon(left_bar, Color(0.847, 0.678, 0.353, 0.96))
 
-		var gold_rail: Color = Color(0.96, 0.80, 0.38, 0.96)
-		var azure_rail: Color = Color(0.42, 0.84, 0.96, 0.92)
+		var gold_rail: Color = Color(0.847, 0.678, 0.353, 0.96)
+		var celadon_rail: Color = Color(0.420, 0.722, 0.769, 0.92)
 		draw_line(Vector2(sk, 1.5), Vector2(w, 1.5), gold_rail, 3.0, true)
 		draw_line(Vector2(0.0, h - 1.5), Vector2(w - sk, h - 1.5), gold_rail, 3.0, true)
-		draw_line(Vector2(sk + 8.0, 6.0), Vector2(w - 8.0, 6.0), azure_rail, 1.4, true)
-		draw_line(Vector2(8.0, h - 6.0), Vector2(w - sk - 8.0, h - 6.0), azure_rail, 1.4, true)
+		draw_line(Vector2(sk + 8.0, 6.0), Vector2(w - 8.0, 6.0), celadon_rail, 1.4, true)
+		draw_line(Vector2(8.0, h - 6.0), Vector2(w - sk - 8.0, h - 6.0), celadon_rail, 1.4, true)
 
 
 var hud: UIHud = null
@@ -168,15 +168,30 @@ func build_ally_skill_bubbles() -> void:
 		bp.add_theme_stylebox_override("panel", hud._sb_r38_bubble_map["default"] as StyleBoxFlat)
 		hud._r35_callout_layer.add_child(bp)
 
+		var hb: HBoxContainer = HBoxContainer.new()
+		hb.name = "BubbleHBox_%d" % i
+		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hb.add_theme_constant_override("separation", 6)
+		bp.add_child(hb)
+
+		var bar: ColorRect = ColorRect.new()
+		bar.name = "BubbleAccentBar_%d" % i
+		bar.custom_minimum_size = Vector2(4.0, 16.0)
+		bar.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		bar.color = UIHud.COL_BORDER_GOLD
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hb.add_child(bar)
+
 		var bl: Label = Label.new()
 		bl.text = ""
 		bl.autowrap_mode = TextServer.AUTOWRAP_OFF
-		bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		bl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		bl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		bp.add_child(bl)
+		hb.add_child(bl)
 
 		slot["bubble_panel"] = bp
+		slot["bubble_bar"] = bar
 		slot["bubble_lbl"] = bl
 		slot["_bubble_elem"] = "default"
 
@@ -204,45 +219,46 @@ func configure_callout_buckets(s: float) -> void:
 			slot["_bucket"] = "ally_skill"
 			var bp: PanelContainer = slot.get("bubble_panel", null) as PanelContainer
 			var bl: Label = slot.get("bubble_lbl", null) as Label
+			var bbar: ColorRect = slot.get("bubble_bar", null) as ColorRect
+			if bbar != null:
+				bbar.custom_minimum_size = Vector2(maxf(4.0, roundf(4.0 * s)), roundf(16.0 * s))
 			if bl != null:
-				hud._apply_lbl(bl, hud._font_ui, roundi(17.5 * s), Color("#FFFFFF"), true)
-				bl.add_theme_color_override("font_outline_color", Color("#040E1A"))
-				bl.add_theme_constant_override("outline_size", 3)
+				hud._apply_lbl(bl, hud._font_ui, roundi(15.5 * s), UIHud.COL_INK_WALNUT, false)
 			if bp != null and not bool(slot.get("active", false)):
 				bp.visible = false
 				bp.modulate.a = 0.0
-			slot["_style_col"] = Color("#FFFFFF")
-			slot["_style_ocol"] = Color("#040E1A")
+			slot["_style_col"] = UIHud.COL_INK_WALNUT
+			slot["_style_ocol"] = Color(0.16, 0.11, 0.07, 0.96)
 			slot["_est_sz"] = Vector2(192.0 * s, 38.0 * s)
 			continue
 
 		var b_name: String = "skill"
 		var b_font: Font = hud._font_ui
-		var b_size: int = roundi(23.5 * s)
-		var b_osz: int = 6
-		var b_col: Color = Color("#9AE9F5")
-		var b_ocol: Color = Color(0.04, 0.12, 0.22, 0.96)
+		var b_size: int = roundi(25.5 * s)
+		var b_osz: int = maxi(6, roundi(6.0 * s))
+		var b_col: Color = Color("#FF9E3D")
+		var b_ocol: Color = Color(0.14, 0.09, 0.05, 0.98)
 		if i < 5:
 			b_name = "crit"
 			b_font = crit_font
-			b_size = roundi(42.0 * s)
-			b_osz = 9
-			b_col = Color("#FFE878")
-			b_ocol = Color("#520B06")
+			b_size = roundi(44.0 * s)
+			b_osz = maxi(6, roundi(6.5 * s))
+			b_col = Color("#FFD65A")
+			b_ocol = Color(0.14, 0.09, 0.05, 0.98)
 		elif i < 10:
 			b_name = "bonus"
 			b_font = crit_font
-			b_size = roundi(33.0 * s)
-			b_osz = 7
-			b_col = Color("#7EF5FF")
-			b_ocol = Color("#082238")
+			b_size = roundi(34.0 * s)
+			b_osz = maxi(6, roundi(6.0 * s))
+			b_col = Color("#7CE8FF")
+			b_ocol = Color(0.14, 0.09, 0.05, 0.98)
 		elif i < 16:
 			b_name = "norm"
 			b_font = norm_font
-			b_size = roundi(28.0 * s)
-			b_osz = 8
-			b_col = Color("#FFF2C7")
-			b_ocol = Color(0.05, 0.04, 0.08, 0.98)
+			b_size = roundi(30.0 * s)
+			b_osz = maxi(6, roundi(6.0 * s))
+			b_col = Color("#FFE484")
+			b_ocol = Color(0.14, 0.09, 0.05, 0.98)
 
 		lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -252,6 +268,10 @@ func configure_callout_buckets(s: float) -> void:
 		hud._apply_lbl(lbl, b_font, b_size, b_col, true)
 		lbl.add_theme_color_override("font_outline_color", b_ocol)
 		lbl.add_theme_constant_override("outline_size", b_osz)
+		lbl.add_theme_color_override("font_shadow_color", Color(0.05, 0.03, 0.01, 0.96))
+		lbl.add_theme_constant_override("shadow_offset_x", maxi(2, roundi(2.5 * s)))
+		lbl.add_theme_constant_override("shadow_offset_y", maxi(2, roundi(2.5 * s)))
+		lbl.add_theme_constant_override("shadow_outline_size", maxi(4, roundi(4.0 * s)))
 		lbl.visible = true
 		if not bool(slot.get("active", false)):
 			lbl.modulate.a = 0.0
@@ -331,87 +351,113 @@ func push_combat_callout(event: Dictionary, cam_3d: Camera3D = null) -> void:
 	var hold_ratio: float = 0.72
 
 	if want_bucket == "ally_skill":
-		fsize = roundi(17.5 * s)
-		dur = R38_ALLY_SKILL_DURATION_SEC
-		rise = 38.0 * s
-		pop_peak = 1.22
-		settle_scale = 1.02
-		hold_ratio = 0.80
+		fsize = roundi(15.5 * s)
+		dur = 1.65
+		rise = 0.0
+		pop_peak = 1.0
+		settle_scale = 1.0
+		hold_ratio = maxf(0.84, (dur - 0.22) / dur)
 		var elem_key: String = UIHud._resolve_skill_tone(str(event.get("element", "")), str(event.get("skill_kind", "")), txt)
-		col = custom_col.lerp(Color.WHITE, 0.45) if has_custom_hex else UIHud._tone_text_color(elem_key)
+		col = UIHud.COL_INK_WALNUT
+		var bar_col: Color = UIHud.COL_BORDER_GOLD
+		match elem_key:
+			"wind", "ice":
+				bar_col = UIHud.COL_RESONANCE_TEAL_LIGHT
+			"fire":
+				bar_col = UIHud.COL_BREAK_CORAL_LIGHT
+			"heal":
+				bar_col = UIHud.COL_HP_EMERALD_LIGHT
+			"gold":
+				bar_col = UIHud.COL_BORDER_GOLD
+			_:
+				bar_col = UIHud.COL_BORDER_CHAMPAGNE
 		var bp: PanelContainer = slot.get("bubble_panel", null) as PanelContainer
 		var bl: Label = slot.get("bubble_lbl", null) as Label
+		var bbar: ColorRect = slot.get("bubble_bar", null) as ColorRect
+		if bbar != null:
+			bbar.color = bar_col
 		if bp != null and bl != null:
 			if str(slot.get("_bubble_elem", "")) != elem_key:
 				slot["_bubble_elem"] = elem_key
 				bp.add_theme_stylebox_override("panel", hud._sb_r38_bubble_map.get(elem_key, hud._sb_r38_bubble_map["default"]) as StyleBoxFlat)
 			bl.text = txt
-			if slot.get("_style_col", Color.TRANSPARENT) != col:
-				slot["_style_col"] = col
-				bl.add_theme_color_override("font_color", col)
+			bl.add_theme_color_override("font_color", UIHud.COL_INK_WALNUT)
+			bl.add_theme_constant_override("outline_size", 0)
+			slot["_style_col"] = UIHud.COL_INK_WALNUT
 			bp.reset_size()
 			var bmin: Vector2 = bp.get_combined_minimum_size()
 			bp.size = bmin
 			bp.pivot_offset = bmin * 0.5
 			slot["_est_sz"] = bmin
 	else:
+		var is_break_callout: bool = txt.contains("破衡")
+		var is_crit_callout: bool = txt.contains("暴击")
+		var is_topple_callout: bool = txt.contains("倾覆")
+		outline_col = Color(0.14, 0.09, 0.05, 0.98)
 		match want_bucket:
 			"crit":
-				fsize = roundi(42.0 * s)
+				fsize = roundi(44.0 * s)
 				dur = 1.38
-				rise = 60.0 * s
-				pop_peak = 1.56
+				rise = 56.0 * s
+				pop_peak = 1.48
 				settle_scale = 1.04
 				bounce_mode = 1
 				hold_ratio = 0.76
-				if kind == "resonance":
-					col = Color("#74F5FF")
-					outline_col = Color("#0D1E42")
+				if is_break_callout:
+					col = Color("#FF9E3D")
+				elif kind == "resonance":
+					col = Color("#6BEFFF")
 				elif kind == "combo":
-					col = Color("#FFB84D")
-					outline_col = Color("#4B0C05")
+					col = Color("#FFAE42")
 				else:
-					col = Color("#FFE878") if not has_custom_hex else custom_col.lerp(Color("#FFF09E"), 0.35)
-					outline_col = Color("#520B06")
+					col = Color("#FFD65A") if (is_crit_callout or not has_custom_hex or (custom_col.get_luminance() > 0.80 and custom_col.s < 0.30)) else custom_col.lerp(Color("#FFD65A"), 0.40)
 			"bonus":
-				fsize = roundi(33.0 * s)
+				fsize = roundi(34.0 * s)
 				dur = 1.24
-				rise = 52.0 * s
-				pop_peak = 1.38
+				rise = 48.0 * s
+				pop_peak = 1.32
 				settle_scale = 1.02
-				hold_ratio = 0.76
-				if kind == "cancel" or kind == "back" or kind == "rear" or txt.contains("背击"):
-					col = Color("#FFE270")
-					outline_col = Color("#361903")
+				hold_ratio = 0.74
+				if is_break_callout:
+					col = Color("#FF9E3D")
+				elif is_crit_callout:
+					col = Color("#FFD65A")
+				elif kind == "cancel" or kind == "back" or kind == "rear" or txt.contains("背击"):
+					col = Color("#FFD65A")
 				elif kind == "dodge":
-					col = Color("#7EF5FF")
-					outline_col = Color("#062034")
+					col = Color("#6EEBFF")
 				else:
-					col = Color("#7EF5FF") if not has_custom_hex else custom_col.lerp(Color("#D8FCFF"), 0.18)
-					outline_col = Color("#082238")
+					col = Color("#6EEBFF") if (not has_custom_hex or (custom_col.get_luminance() > 0.80 and custom_col.s < 0.30)) else custom_col.lerp(Color("#B8F6FF"), 0.18)
 			"skill":
-				fsize = roundi(23.5 * s)
-				dur = 2.08 if txt.begins_with("⚠") else 1.22
-				rise = 50.0 * s
-				pop_peak = 1.24
-				hold_ratio = 0.85 if txt.begins_with("⚠") else 0.76
-				if txt.begins_with("⚠"):
-					col = Color("#FFE47A")
-					outline_col = Color("#260603")
-				else:
-					col = custom_col.lerp(Color.WHITE, 0.24) if has_custom_hex else Color("#9AE9F5")
-					outline_col = Color("#081A2C")
-			_:
-				fsize = roundi(28.0 * s)
-				dur = 1.06
+				fsize = roundi(25.5 * s)
+				dur = 2.08 if txt.begins_with("⚠") else 1.28
 				rise = 46.0 * s
-				pop_peak = 1.30
-				if kind == "heal":
-					col = Color("#56E6A8")
-					outline_col = Color("#07261A")
+				pop_peak = 1.22
+				hold_ratio = 0.85 if txt.begins_with("⚠") else 0.74
+				if txt.begins_with("⚠"):
+					col = Color("#FF9E3D")
+				elif is_break_callout:
+					col = Color("#FF9E3D")
+				elif is_crit_callout:
+					col = Color("#FFD65A")
+				elif is_topple_callout:
+					col = Color("#FFB84C")
 				else:
-					col = custom_col if has_custom_hex else Color("#FFF2C7")
-					outline_col = Color(0.05, 0.04, 0.08, 0.98)
+					col = Color("#FFAE42") if (not has_custom_hex or (custom_col.get_luminance() > 0.78 and custom_col.s < 0.32)) else custom_col.lerp(Color("#FFD65A"), 0.25)
+			_:
+				fsize = roundi(30.0 * s)
+				dur = 1.12
+				rise = 44.0 * s
+				pop_peak = 1.26
+				hold_ratio = 0.72
+				if kind == "heal":
+					col = Color("#5CE09B")
+				elif is_break_callout:
+					col = Color("#FF9E3D")
+				elif is_crit_callout:
+					col = Color("#FFD65A")
+				else:
+					col = Color("#FFE484") if (not has_custom_hex or (custom_col.get_luminance() > 0.78 and custom_col.s < 0.32)) else custom_col
 
 		var lbl: Label = slot["lbl"] as Label
 		lbl.text = txt
@@ -421,8 +467,19 @@ func push_combat_callout(event: Dictionary, cam_3d: Camera3D = null) -> void:
 		if slot.get("_style_ocol", Color.TRANSPARENT) != outline_col:
 			slot["_style_ocol"] = outline_col
 			lbl.add_theme_color_override("font_outline_color", outline_col)
-		var char_w: float = float(fsize) * (0.94 if txt.length() > 3 else 0.72)
-		slot["_est_sz"] = Vector2(clampf(float(txt.length()) * char_w, 66.0 * s, 390.0 * s), float(fsize) * 1.40)
+		var char_w: float = float(fsize) * (1.02 if txt.length() > 3 else 0.80)
+		slot["_est_sz"] = Vector2(clampf(float(txt.length()) * char_w, 68.0 * s, 430.0 * s), float(fsize) * 1.44)
+
+	var is_ally_banner: bool = (want_bucket == "ally_skill")
+	var pin_role: String = ""
+	if not is_ally_banner:
+		if txt.begins_with("⚠"):
+			pin_role = "telegraph"
+			rise = 14.0 * s
+		elif txt.contains("风鸣接技") or kind == "cancel":
+			pin_role = "wind_cancel"
+			rise = 18.0 * s
+	slot["_pin_role"] = pin_role
 
 	var est_sz: Vector2 = slot.get("_est_sz", Vector2(120.0 * s, 36.0 * s)) as Vector2
 	var wp_v: Variant = event.get("world_pos", null)
@@ -433,90 +490,85 @@ func push_combat_callout(event: Dictionary, cam_3d: Camera3D = null) -> void:
 		if not hud._cam_3d_ref.is_position_behind(wp):
 			base_pt = hud._cam_3d_ref.unproject_position(wp)
 
-	var top_plate_bottom: float = 168.0 * s
+	var top_plate_bottom: float = 152.0 * s
 	if not hud._cinema_mode_active and hud._cmb_enemy_wrap != null and hud._cmb_enemy_wrap.visible and hud._cmb_enemy_wrap.size.y > 10.0:
-		top_plate_bottom = maxf(168.0 * s, hud._cmb_enemy_wrap.position.y + hud._cmb_enemy_wrap.size.y + 12.0 * s)
+		top_plate_bottom = maxf(138.0 * s, hud._cmb_enemy_wrap.position.y + hud._cmb_enemy_wrap.size.y + 14.0 * s)
 
-	var is_ally_banner: bool = (want_bucket == "ally_skill")
-	var min_cx: float = ((180.0 * s) if hud._cinema_mode_active else ((334.0 * s) if is_ally_banner else (360.0 * s))) + est_sz.x * 0.5
-	var max_cx: float = maxf(min_cx, vp.x - ((180.0 * s) if hud._cinema_mode_active else ((240.0 * s) if is_ally_banner else (350.0 * s))) - est_sz.x * 0.5)
-	var min_cy: float = (roundf(vp.y * 0.258) if (hud._cinema_mode_active and hud._cutin_active) else top_plate_bottom) + est_sz.y * 0.5
-	var max_cy: float = maxf(min_cy, vp.y - 236.0 * s - est_sz.y * 0.5)
+	if pin_role == "telegraph":
+		base_pt.y = maxf(top_plate_bottom + est_sz.y * 0.5 + 8.0 * s, roundf(vp.y * 0.255))
+	elif pin_role == "wind_cancel":
+		base_pt.y = clampf(base_pt.y + 78.0 * s, vp.y * 0.59, maxf(vp.y * 0.59, vp.y - 236.0 * s - est_sz.y * 0.5))
 
-	var lane_sign: float = -1.0 if ((hud._callout_next_idx % 2) == 0) else 1.0
-	var lane_xs: Array[float] = []
-	var row_ys: Array[float] = []
-	if want_bucket == "ally_skill":
-		lane_xs = [-260.0 * s, 260.0 * s, -360.0 * s, 360.0 * s, 0.0]
-		row_ys = [-168.0 * s, -120.0 * s, -214.0 * s, -70.0 * s, 28.0 * s]
-	elif want_bucket == "skill":
-		lane_xs = [0.0, -96.0 * s, 96.0 * s, -184.0 * s, 184.0 * s]
-		row_ys = [-72.0 * s, -118.0 * s, -22.0 * s, -162.0 * s]
-	elif want_bucket == "bonus":
-		lane_xs = [118.0 * s * lane_sign, -118.0 * s * lane_sign, 196.0 * s * lane_sign, -196.0 * s * lane_sign, 0.0]
-		row_ys = [-24.0 * s, -68.0 * s, 26.0 * s, -108.0 * s, 68.0 * s]
-	elif want_bucket == "crit":
-		if hud._cinema_mode_active:
-			lane_xs = [110.0 * s, -110.0 * s, 175.0 * s, 0.0, -175.0 * s]
-			row_ys = [-24.0 * s, 28.0 * s, -72.0 * s, 78.0 * s]
-		else:
-			lane_xs = [48.0 * s, -68.0 * s, 122.0 * s, -140.0 * s, 0.0]
-			row_ys = [-36.0 * s, -82.0 * s, 28.0 * s, 76.0 * s]
-	else:
-		lane_xs = [56.0 * s, -66.0 * s, 120.0 * s, -128.0 * s, 0.0]
-		row_ys = [-26.0 * s, 44.0 * s, -68.0 * s, 88.0 * s, 124.0 * s]
+	var best_offset: Vector2 = Vector2.ZERO
+	if not is_ally_banner:
+		var min_cx: float = ((180.0 * s) if hud._cinema_mode_active else (340.0 * s)) + est_sz.x * 0.5
+		var max_cx: float = maxf(min_cx, vp.x - ((180.0 * s) if hud._cinema_mode_active else (330.0 * s)) - est_sz.x * 0.5)
+		var min_cy: float = (roundf(vp.y * 0.258) if (hud._cinema_mode_active and hud._cutin_active) else top_plate_bottom) + est_sz.y * 0.5
+		var max_cy: float = maxf(min_cy, vp.y - 236.0 * s - est_sz.y * 0.5)
 
-	var lock_rect: Rect2 = Rect2()
-	var has_lock_rect: bool = (hud._cmb_lock_marker != null and hud._cmb_lock_marker.visible and hud._cmb_lock_marker.size.x > 4.0)
-	if has_lock_rect:
-		lock_rect = Rect2(hud._cmb_lock_marker.position - Vector2(12.0 * s, 8.0 * s), hud._cmb_lock_marker.size + Vector2(24.0 * s, 16.0 * s))
-	var boss_arm_rect: Rect2 = Rect2(vp.x * 0.286, 196.0 * s, vp.x * 0.434, 489.0 * s)
+		var lane_sign: float = -1.0 if ((hud._callout_next_idx % 2) == 0) else 1.0
+		var lane_xs: Array[float] = [0.0, 84.0 * s * lane_sign, -84.0 * s * lane_sign, 168.0 * s * lane_sign, -168.0 * s * lane_sign, 248.0 * s * lane_sign, -248.0 * s * lane_sign]
+		var row_ys: Array[float] = [-20.0 * s, -72.0 * s, 30.0 * s, -124.0 * s, 82.0 * s, -172.0 * s, 130.0 * s]
+		if pin_role == "telegraph":
+			lane_xs = [0.0, -90.0 * s, 90.0 * s]
+			row_ys = [0.0, -28.0 * s, 34.0 * s]
+		elif pin_role == "wind_cancel":
+			lane_xs = [0.0, 96.0 * s * lane_sign, -96.0 * s * lane_sign]
+			row_ys = [0.0, 32.0 * s, -34.0 * s]
+		elif want_bucket == "crit":
+			lane_xs = [48.0 * s * lane_sign, -68.0 * s * lane_sign, 136.0 * s * lane_sign, -148.0 * s * lane_sign, 0.0, 224.0 * s * lane_sign, -224.0 * s * lane_sign]
+			row_ys = [-34.0 * s, -86.0 * s, 26.0 * s, -138.0 * s, 80.0 * s]
+		elif want_bucket == "bonus":
+			lane_xs = [110.0 * s * lane_sign, -110.0 * s * lane_sign, 196.0 * s * lane_sign, -196.0 * s * lane_sign, 0.0, 268.0 * s * lane_sign]
+			row_ys = [-24.0 * s, -76.0 * s, 28.0 * s, -126.0 * s, 80.0 * s]
 
-	var best_offset: Vector2 = Vector2(lane_xs[0], row_ys[0])
-	var best_score: float = -1e9
-	var found_clear: bool = false
-	for dy: float in row_ys:
-		if found_clear:
-			break
-		for dx: float in lane_xs:
-			var cx_mid: float = clampf(base_pt.x + dx, min_cx, max_cx)
-			var cy_mid: float = clampf(base_pt.y + dy, min_cy, max_cy)
-			var has_hit: bool = false
-			var min_clear_dist: float = 1e6
-			var cand_rect: Rect2 = Rect2(Vector2(cx_mid - est_sz.x * 0.5, cy_mid - est_sz.y * 0.5), est_sz)
-			if has_lock_rect and cand_rect.intersects(lock_rect):
-				has_hit = true
-				min_clear_dist = minf(min_clear_dist, -28.0 * s)
-			if is_ally_banner and not hud._cinema_mode_active and cand_rect.intersects(boss_arm_rect):
-				has_hit = true
-				min_clear_dist = minf(min_clear_dist, -18.0 * s)
-			for other: Dictionary in hud._callout_pool:
-				if other == slot or not bool(other["active"]):
-					continue
-				var other_is_bubble: bool = (str(other.get("_bucket", "")) == "ally_skill")
-				var octrl: Control = (other.get("bubble_panel", null) as Control) if other_is_bubble else (other.get("lbl", null) as Control)
-				if octrl == null:
-					continue
-				var osz: Vector2 = other.get("_est_sz", octrl.size) as Vector2
-				var ox_mid: float = octrl.position.x + octrl.size.x * 0.5
-				var oy_mid: float = octrl.position.y + octrl.size.y * 0.5
-				var req_x: float = (est_sz.x + osz.x) * 0.5 + 16.0 * s
-				var base_req_y: float = 52.0 * s if want_bucket == "crit" else (46.0 * s if (is_ally_banner or other_is_bubble) else 40.0 * s)
-				var req_y: float = maxf(base_req_y, (est_sz.y + osz.y) * 0.5 + 12.0 * s)
-				var ddx: float = absf(cx_mid - ox_mid)
-				var ddy: float = absf(cy_mid - oy_mid)
-				if ddx < req_x and ddy < req_y:
-					has_hit = true
-					min_clear_dist = minf(min_clear_dist, ddy - req_y)
-				else:
-					min_clear_dist = minf(min_clear_dist, maxf(ddx - req_x, ddy - req_y))
-			if not has_hit:
-				best_offset = Vector2(dx, dy)
-				found_clear = true
+		var lock_rect: Rect2 = Rect2()
+		var has_lock_rect: bool = (hud._cmb_lock_marker != null and hud._cmb_lock_marker.visible and hud._cmb_lock_marker.size.x > 4.0)
+		if has_lock_rect:
+			lock_rect = Rect2(hud._cmb_lock_marker.position - Vector2(14.0 * s, 10.0 * s), hud._cmb_lock_marker.size + Vector2(28.0 * s, 20.0 * s))
+
+		best_offset = Vector2(lane_xs[0], row_ys[0])
+		var best_score: float = -1e9
+		var found_clear: bool = false
+		for dy: float in row_ys:
+			if found_clear:
 				break
-			if min_clear_dist > best_score:
-				best_score = min_clear_dist
-				best_offset = Vector2(dx, dy)
+			for dx: float in lane_xs:
+				var cx_mid: float = clampf(base_pt.x + dx, min_cx, max_cx)
+				var cy_mid: float = clampf(base_pt.y + dy, min_cy, max_cy)
+				var has_hit: bool = false
+				var min_clear_dist: float = 1e6
+				var cand_rect: Rect2 = Rect2(Vector2(cx_mid - est_sz.x * 0.5, cy_mid - est_sz.y * 0.5), est_sz)
+				if has_lock_rect and cand_rect.intersects(lock_rect):
+					has_hit = true
+					min_clear_dist = minf(min_clear_dist, -28.0 * s)
+				for other: Dictionary in hud._callout_pool:
+					if other == slot or not bool(other["active"]) or str(other.get("_bucket", "")) == "ally_skill":
+						continue
+					var octrl: Control = other.get("lbl", null) as Control
+					if octrl == null:
+						continue
+					var osz: Vector2 = other.get("_est_sz", octrl.size) as Vector2
+					var ox_mid: float = octrl.position.x + octrl.size.x * 0.5
+					var oy_mid: float = octrl.position.y + octrl.size.y * 0.5
+					var req_x: float = maxf(56.0 * s, (est_sz.x + osz.x) * 0.5 + 16.0 * s)
+					var req_y: float = maxf(42.0 * s, (est_sz.y + osz.y) * 0.5 + 10.0 * s)
+					var ddx: float = absf(cx_mid - ox_mid)
+					var ddy_cur: float = absf(cy_mid - oy_mid)
+					var ddy_fut: float = absf((cy_mid - 20.0 * s) - (oy_mid - 20.0 * s))
+					var ddy: float = minf(ddy_cur, ddy_fut)
+					if ddx < req_x and ddy < req_y:
+						has_hit = true
+						min_clear_dist = minf(min_clear_dist, ddy - req_y)
+					else:
+						min_clear_dist = minf(min_clear_dist, maxf(ddx - req_x, ddy - req_y))
+				if not has_hit:
+					best_offset = Vector2(dx, dy)
+					found_clear = true
+					break
+				if min_clear_dist > best_score:
+					best_score = min_clear_dist
+					best_offset = Vector2(dx, dy)
 
 	hud._callout_next_idx = (hud._callout_next_idx + 1) % hud._callout_pool.size()
 
@@ -534,7 +586,7 @@ func push_combat_callout(event: Dictionary, cam_3d: Camera3D = null) -> void:
 	slot["bounce_mode"] = bounce_mode
 
 	var show_vis: bool = hud._hud_visible and hud._in_combat_hud and (not hud._victory_open) and (not hud._r41_seal_cutscene_active)
-	if want_bucket == "ally_skill":
+	if is_ally_banner:
 		var bp_show: PanelContainer = slot.get("bubble_panel", null) as PanelContainer
 		if bp_show != null:
 			bp_show.visible = show_vis
@@ -543,16 +595,19 @@ func push_combat_callout(event: Dictionary, cam_3d: Camera3D = null) -> void:
 		if lbl_hide != null:
 			lbl_hide.visible = false
 			lbl_hide.modulate.a = 0.0
+		_layout_active_ally_bubbles()
 	else:
 		var lbl_show: Label = slot["lbl"] as Label
 		lbl_show.visible = true
 		lbl_show.modulate.a = 1.0 if show_vis else 0.0
-	position_callout_slot(slot, 0.0)
+		position_callout_slot(slot, 0.0)
 
 
 func position_callout_slot(slot: Dictionary, age: float) -> void:
 	var is_bubble: bool = (str(slot.get("_bucket", "")) == "ally_skill")
-	var ctrl: Control = (slot.get("bubble_panel", null) as Control) if is_bubble else (slot.get("lbl", null) as Control)
+	if is_bubble:
+		return
+	var ctrl: Control = slot.get("lbl", null) as Control
 	if ctrl == null:
 		return
 
@@ -571,47 +626,38 @@ func position_callout_slot(slot: Dictionary, age: float) -> void:
 
 	var sz: Vector2 = ctrl.size
 	var est_sz: Vector2 = slot.get("_est_sz", sz) as Vector2
-	var top_plate_bottom: float = 172.0 * s
+	var top_plate_bottom: float = 152.0 * s
 	if not hud._cinema_mode_active and hud._cmb_enemy_wrap != null and hud._cmb_enemy_wrap.visible and hud._cmb_enemy_wrap.size.y > 10.0:
-		top_plate_bottom = maxf(172.0 * s, hud._cmb_enemy_wrap.position.y + hud._cmb_enemy_wrap.size.y + 12.0 * s)
+		top_plate_bottom = maxf(138.0 * s, hud._cmb_enemy_wrap.position.y + hud._cmb_enemy_wrap.size.y + 14.0 * s)
 
-	var min_cx: float = ((180.0 * s) if hud._cinema_mode_active else ((334.0 * s) if is_bubble else (360.0 * s))) + est_sz.x * 0.5
-	var max_cx: float = maxf(min_cx, vp.x - ((180.0 * s) if hud._cinema_mode_active else ((240.0 * s) if is_bubble else (350.0 * s))) - est_sz.x * 0.5)
+	var pin_role: String = str(slot.get("_pin_role", ""))
+	var off_xy: Vector2 = slot["offset_xy"] as Vector2
+	var rise_off: float = float(slot["rise_px"]) * (1.0 - pow(1.0 - t, 2.0))
+	if pin_role == "telegraph":
+		base_pt.y = maxf(top_plate_bottom + est_sz.y * 0.5 + 8.0 * s, roundf(vp.y * 0.255)) + off_xy.y - rise_off
+	elif pin_role == "wind_cancel":
+		base_pt.y = clampf(base_pt.y + 78.0 * s, vp.y * 0.59, maxf(vp.y * 0.59, vp.y - 236.0 * s - est_sz.y * 0.5))
+
+	var min_cx: float = ((180.0 * s) if hud._cinema_mode_active else (340.0 * s)) + est_sz.x * 0.5
+	var max_cx: float = maxf(min_cx, vp.x - ((180.0 * s) if hud._cinema_mode_active else (330.0 * s)) - est_sz.x * 0.5)
 	var min_cy: float = (roundf(vp.y * 0.258) if (hud._cinema_mode_active and hud._cutin_active) else top_plate_bottom) + est_sz.y * 0.5
 	var bottom_guard_px: float = (330.0 * s) if hud._cinema_mode_active else (246.0 * s)
 	var max_cy: float = maxf(min_cy, vp.y - bottom_guard_px - est_sz.y * 0.5)
 	var px: float = clampf(base_pt.x, min_cx, max_cx) - sz.x * 0.5
 	var py: float = clampf(base_pt.y, min_cy, max_cy) - sz.y * 0.5
 
-	if is_bubble and not hud._cinema_mode_active:
-		var arena_x0: float = vp.x * 0.286
-		var arena_x1: float = vp.x * 0.720
-		var arena_y0: float = 196.0 * s
-		var arena_y1: float = 685.0 * s
-		if (px + sz.x) > arena_x0 and px < arena_x1 and (py + sz.y) > arena_y0 and py < arena_y1:
-			var left_x: float = arena_x0 - sz.x - 10.0 * s
-			if (base_pt.x < vp.x * 0.54) and left_x >= 326.0 * s:
-				px = minf(334.0 * s, left_x)
-			else:
-				px = clampf(arena_x1 + 12.0 * s, arena_x1, maxf(arena_x1, vp.x - sz.x - 24.0 * s))
-		py = clampf(py, top_plate_bottom, maxf(top_plate_bottom, vp.y - bottom_guard_px - sz.y))
-
 	if not hud._cinema_mode_active and hud._cmb_lock_marker != null and hud._cmb_lock_marker.visible and hud._cmb_lock_marker.size.x > 4.0:
 		var l_pad: Rect2 = Rect2(hud._cmb_lock_marker.position - Vector2(10.0 * s, 6.0 * s), hud._cmb_lock_marker.size + Vector2(20.0 * s, 12.0 * s))
-		var c_rect: Rect2 = Rect2(Vector2(px, py), sz)
+		var c_rect: Rect2 = Rect2(Vector2(px + (sz.x - est_sz.x) * 0.5, py + (sz.y - est_sz.y) * 0.5), est_sz)
 		if c_rect.intersects(l_pad):
-			py = clampf(l_pad.end.y + 8.0 * s, top_plate_bottom, maxf(top_plate_bottom, vp.y - bottom_guard_px - sz.y))
+			py = clampf(l_pad.end.y + 8.0 * s - (sz.y - est_sz.y) * 0.5, top_plate_bottom, maxf(top_plate_bottom, vp.y - bottom_guard_px - sz.y))
 	ctrl.position = Vector2(px, py)
 
-	var hold_ratio: float = float(slot.get("hold_ratio", 0.84 if is_bubble else 0.74))
+	var hold_ratio: float = maxf(0.72, float(slot.get("hold_ratio", 0.72)))
 	var alpha: float = 1.0
 	if t > hold_ratio:
 		alpha = clampf((1.0 - t) / maxf(0.05, 1.0 - hold_ratio), 0.0, 1.0)
-	if is_bubble and alpha < 0.10:
-		ctrl.visible = false
-		ctrl.modulate.a = 0.0
-	else:
-		ctrl.modulate.a = alpha
+	ctrl.modulate.a = alpha
 
 	var peak: float = float(slot.get("pop_peak", 1.26))
 	var settle: float = float(slot.get("settle_scale", 1.0))
@@ -632,8 +678,55 @@ func position_callout_slot(slot: Dictionary, age: float) -> void:
 	ctrl.scale = Vector2(pop_s, pop_s)
 
 
-func step_callout_pool(dt: float) -> void:
+func _layout_active_ally_bubbles() -> void:
 	var active_bubbles: Array[Dictionary] = []
+	for slot: Dictionary in hud._callout_pool:
+		if not bool(slot["active"]) or str(slot.get("_bucket", "")) != "ally_skill":
+			continue
+		if slot.get("bubble_panel", null) == null:
+			continue
+		active_bubbles.append(slot)
+	if active_bubbles.is_empty():
+		return
+
+	active_bubbles.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return float(a["age"]) < float(b["age"])
+	)
+
+	var vp: Vector2 = hud._get_viewport_size_safe()
+	var s: float = hud._scale_factor(vp)
+	var show_vis: bool = hud._hud_visible and hud._in_combat_hud and (not hud._victory_open) and (not hud._r41_seal_cutscene_active) and (not hud._cinema_mode_active)
+	var lane_x0: float = vp.x - 246.0 * s
+	var lane_x1: float = vp.x - 14.0 * s
+	var start_y: float = 108.0 * s
+
+	for idx: int in range(active_bubbles.size()):
+		var sl: Dictionary = active_bubbles[idx]
+		var bp: PanelContainer = sl["bubble_panel"] as PanelContainer
+		if idx >= 3:
+			sl["active"] = false
+			bp.visible = false
+			bp.modulate.a = 0.0
+			continue
+		var dur: float = maxf(0.3, float(sl["duration"]))
+		var rem: float = maxf(0.0, dur - float(sl["age"]))
+		var fade_a: float = clampf(rem / 0.22, 0.0, 1.0) if rem < 0.22 else 1.0
+		var bsz: Vector2 = bp.size
+		if bsz.x < 10.0:
+			bp.reset_size()
+			bsz = bp.get_combined_minimum_size()
+			bp.size = bsz
+		var bx: float = clampf(lane_x1 - bsz.x, lane_x0, maxf(lane_x0, lane_x1 - bsz.x))
+		var by: float = roundf(start_y + float(idx) * 38.0 * s)
+		bp.position = Vector2(roundf(bx), by)
+		bp.scale = Vector2.ONE
+		bp.visible = show_vis and fade_a > 0.02
+		bp.modulate.a = fade_a if show_vis else 0.0
+
+
+func step_callout_pool(dt: float) -> void:
+	var active_nums: Array[Dictionary] = []
+	var has_bubbles: bool = false
 	for slot: Dictionary in hud._callout_pool:
 		if not bool(slot["active"]):
 			continue
@@ -653,35 +746,48 @@ func step_callout_pool(dt: float) -> void:
 					lbl.modulate.a = 0.0
 		else:
 			slot["age"] = age
-			position_callout_slot(slot, age)
 			if is_bubble:
-				var bp_act: PanelContainer = slot.get("bubble_panel", null) as PanelContainer
-				if bp_act != null and bp_act.visible:
-					active_bubbles.append(slot)
+				has_bubbles = true
+			else:
+				position_callout_slot(slot, age)
+				active_nums.append(slot)
 
-	if active_bubbles.size() > 1:
+	if has_bubbles:
+		_layout_active_ally_bubbles()
+
+	if active_nums.size() > 1:
 		var vp: Vector2 = hud._get_viewport_size_safe()
 		var s: float = hud._scale_factor(vp)
-		var min_sep: float = 46.0 * s
-		var max_bot: float = vp.y - ((330.0 * s) if hud._cinema_mode_active else (246.0 * s))
-		active_bubbles.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-			var pa: Control = a.get("bubble_panel", null) as Control
-			var pb: Control = b.get("bubble_panel", null) as Control
-			return (pa.position.y if pa != null else 0.0) < (pb.position.y if pb != null else 0.0)
+		var min_y: float = 136.0 * s
+		var max_y: float = vp.y - ((330.0 * s) if hud._cinema_mode_active else (246.0 * s))
+		active_nums.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return float(a["age"]) > float(b["age"])
 		)
-		for i: int in range(1, active_bubbles.size()):
-			var cur_bp: Control = active_bubbles[i].get("bubble_panel", null) as Control
-			if cur_bp == null:
+		for i: int in range(1, active_nums.size()):
+			var sl_i: Dictionary = active_nums[i]
+			var li: Control = sl_i.get("lbl", null) as Control
+			if li == null:
 				continue
+			var est_i: Vector2 = sl_i.get("_est_sz", Vector2(100.0 * s, 32.0 * s)) as Vector2
+			var c_i: Vector2 = li.position + li.size * 0.5
 			for j: int in range(i):
-				var prev_bp: Control = active_bubbles[j].get("bubble_panel", null) as Control
-				if prev_bp == null:
+				var sl_j: Dictionary = active_nums[j]
+				var lj: Control = sl_j.get("lbl", null) as Control
+				if lj == null:
 					continue
-				var overlap_x: bool = (cur_bp.position.x < prev_bp.position.x + prev_bp.size.x + 12.0 * s) and (cur_bp.position.x + cur_bp.size.x + 12.0 * s > prev_bp.position.x)
-				if overlap_x:
-					var req_y: float = maxf(prev_bp.position.y + prev_bp.size.y + 8.0 * s, prev_bp.position.y + min_sep)
-					if cur_bp.position.y < req_y:
-						cur_bp.position.y = minf(req_y, maxf(req_y * 0.5, max_bot - cur_bp.size.y))
+				var est_j: Vector2 = sl_j.get("_est_sz", Vector2(100.0 * s, 32.0 * s)) as Vector2
+				var c_j: Vector2 = lj.position + lj.size * 0.5
+				var req_x: float = maxf(56.0 * s, (est_i.x + est_j.x) * 0.5 + 16.0 * s)
+				var req_y: float = maxf(46.0 * s, (est_i.y + est_j.y) * 0.5 + 12.0 * s)
+				var dx_ij: float = absf(c_i.x - c_j.x)
+				var dy_ij: float = absf(c_i.y - c_j.y)
+				if dx_ij < req_x and dy_ij < req_y:
+					var push_dir: float = 1.0 if (c_i.y >= c_j.y) else -1.0
+					var target_cy: float = c_j.y + push_dir * req_y
+					if target_cy > max_y - est_i.y * 0.5 or target_cy < min_y + est_i.y * 0.5:
+						target_cy = c_j.y - push_dir * req_y
+					c_i.y = clampf(target_cy, min_y, max_y)
+					li.position.y = c_i.y - li.size.y * 0.5
 
 
 func clear_combat_callouts() -> void:
@@ -794,7 +900,7 @@ func update_ally_feed(snapshot: Dictionary) -> void:
 			lbl.visible = true
 			var is_latest: bool = (li == 0)
 			var base_col: Color = UIHud._tone_text_color(tones[li])
-			lbl.add_theme_color_override("font_color", base_col if is_latest else base_col.lerp(UITheme.COL_INK_ON_DARK_MUTED, 0.35))
+			lbl.add_theme_color_override("font_color", base_col if is_latest else base_col.lerp(UIHud.COL_INK_WALNUT_MUTED, 0.35))
 			lbl.modulate.a = 1.0 if is_latest else (0.86 if li == 1 else 0.72)
 		else:
 			lbl.visible = false
@@ -811,16 +917,16 @@ func update_ally_feed(snapshot: Dictionary) -> void:
 func layout_ally_feed(vp: Vector2, s: float, margin: float) -> void:
 	if hud._cmb_ally_feed_panel == null:
 		return
-	var fw: float = roundf(356.0 * s)
+	var fw: float = roundf(340.0 * s)
 	var vb: VBoxContainer = hud._cmb_ally_feed_panel.get_node_or_null("AllyFeedVBox") as VBoxContainer
 	if vb != null:
 		vb.add_theme_constant_override("separation", roundi(3.0 * s))
 	if hud._cmb_ally_feed_hdr_dot != null:
 		hud._cmb_ally_feed_hdr_dot.custom_minimum_size = Vector2(roundf(4.0 * s), roundf(12.0 * s))
 	if hud._cmb_ally_feed_hdr_lbl != null:
-		hud._apply_lbl(hud._cmb_ally_feed_hdr_lbl, hud._font_ui, roundi(11.5 * s), Color("#9AE9F5"))
+		hud._apply_lbl(hud._cmb_ally_feed_hdr_lbl, hud._font_ui, roundi(11.5 * s), UIHud.COL_CELADON_INK)
 	for line_lbl: Label in hud._cmb_ally_feed_lines:
-		hud._apply_lbl(line_lbl, hud._font_ui, roundi(12.5 * s), UITheme.COL_INK_ON_DARK)
+		hud._apply_lbl(line_lbl, hud._font_ui, roundi(12.0 * s), UIHud.COL_INK_WALNUT)
 		line_lbl.custom_minimum_size = Vector2(fw - roundf(22.0 * s), 0.0)
 	hud._cmb_ally_feed_panel.custom_minimum_size = Vector2(fw, 0.0)
 	hud._cmb_ally_feed_panel.reset_size()
@@ -877,7 +983,7 @@ func build_chain_overlay() -> void:
 			var sep_l: Label = Label.new()
 			sep_l.text = "→"
 			sep_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			hud._apply_lbl(sep_l, hud._font_ui, 15, UITheme.COL_ACCENT_GOLD_BRIGHT)
+			hud._apply_lbl(sep_l, hud._font_ui, 15, UIHud.COL_GOLD_INK_LIGHT)
 			mult_hb.add_child(sep_l)
 		var mp: PanelContainer = PanelContainer.new()
 		mp.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1005,13 +1111,13 @@ func update_chain_attack_overlay(chain: Dictionary) -> void:
 			mp["_state"] = mstate
 			if mstate == 2:
 				pill.add_theme_stylebox_override("panel", hud._sb_chain_cur)
-				lbl.add_theme_color_override("font_color", Color("#142E46"))
+				lbl.add_theme_color_override("font_color", UIHud.COL_INK_WALNUT)
 			elif mstate == 1:
 				pill.add_theme_stylebox_override("panel", hud._sb_chain_done)
-				lbl.add_theme_color_override("font_color", Color("#FFFFFF"))
+				lbl.add_theme_color_override("font_color", UIHud.COL_CELADON_INK)
 			else:
 				pill.add_theme_stylebox_override("panel", hud._sb_glass_sub)
-				lbl.add_theme_color_override("font_color", UITheme.COL_INK_ON_DARK_MUTED)
+				lbl.add_theme_color_override("font_color", UIHud.COL_INK_WALNUT_MUTED)
 
 	if hud._rpg_state != null:
 		var arts_st: Dictionary = hud._rpg_state.get_hero_arts_state(cur_hid)
@@ -1079,7 +1185,7 @@ func build_cutin_banner() -> void:
 
 	hud._cutin_step_pill = PanelContainer.new()
 	hud._cutin_step_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sb_badge: StyleBoxFlat = UIHud._make_flat_box(Color(0.11, 0.27, 0.42, 0.94), Color(0.96, 0.80, 0.36, 0.98), 2, 8, 14.0, 4.0)
+	var sb_badge: StyleBoxFlat = UIHud._make_flat_box(Color(0.14, 0.11, 0.085, 0.94), UIHud.COL_BORDER_GOLD, 2, 8, 14.0, 4.0)
 	sb_badge.shadow_size = 0
 	hud._cutin_step_pill.add_theme_stylebox_override("panel", sb_badge)
 	hud._cutin_panel.add_child(hud._cutin_step_pill)
@@ -1338,9 +1444,9 @@ func layout_cutin(vp: Vector2, s: float) -> void:
 			hud._cutin_hero_lbl.position = Vector2(text_x, roundf(18.0 * s))
 			hud._cutin_hero_lbl.size = Vector2(roundf(pw * 0.36), roundf(24.0 * s))
 		if hud._cutin_art_lbl != null:
-			hud._apply_lbl(hud._cutin_art_lbl, hud._font_ui, roundi(34.0 * s), Color("#FFFFFF"), true)
+			hud._apply_lbl(hud._cutin_art_lbl, hud._font_ui, roundi(34.0 * s), UIHud.COL_INK_ON_DEEP, true)
 			hud._cutin_art_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
-			hud._cutin_art_lbl.add_theme_color_override("font_outline_color", Color("#0D2136"))
+			hud._cutin_art_lbl.add_theme_color_override("font_outline_color", Color(0.08, 0.05, 0.03, 0.96))
 			hud._cutin_art_lbl.add_theme_constant_override("outline_size", 7)
 			hud._cutin_art_lbl.position = Vector2(text_x, roundf(44.0 * s))
 			hud._cutin_art_lbl.size = Vector2(roundf(pw * 0.44), roundf(48.0 * s))
@@ -1503,13 +1609,13 @@ func show_battle_result_banner(result: Dictionary) -> void:
 	if hud._vic_title_lbl != null:
 		if is_vic:
 			hud._vic_title_lbl.text = "战斗胜利 · 晨风凯旋"
-			hud._apply_lbl(hud._vic_title_lbl, hud._font_ui, roundi(18.0 * s), UITheme.COL_ACCENT_SKY)
+			hud._apply_lbl(hud._vic_title_lbl, hud._font_ui, roundi(18.0 * s), UIHud.COL_CELADON_INK)
 		elif is_escape:
 			hud._vic_title_lbl.text = "脱离战斗"
-			hud._apply_lbl(hud._vic_title_lbl, hud._font_ui, roundi(18.0 * s), UITheme.COL_INK_SECONDARY)
+			hud._apply_lbl(hud._vic_title_lbl, hud._font_ui, roundi(18.0 * s), UIHud.COL_INK_WALNUT_MUTED)
 		else:
 			hud._vic_title_lbl.text = "战线撤退 · 重整旗鼓"
-			hud._apply_lbl(hud._vic_title_lbl, hud._font_ui, roundi(18.0 * s), UITheme.COL_DANGER_CRIMSON)
+			hud._apply_lbl(hud._vic_title_lbl, hud._font_ui, roundi(18.0 * s), UIHud.COL_DANGER_CRIMSON_LIGHT)
 	if hud._vic_sub_lbl != null:
 		hud._vic_sub_lbl.text = "奖励已自动入账" if is_vic else ("已脱离当前遭遇" if is_escape else "全员已安全整备")
 
@@ -1640,23 +1746,23 @@ func layout_victory_banner(vp: Vector2, s: float, margin: float) -> void:
 			hud._vic_title_lbl.add_theme_font_override("font", hud._font_ui)
 		hud._vic_title_lbl.add_theme_font_size_override("font_size", roundi(18.0 * s))
 		if not hud._vic_title_lbl.has_theme_color_override("font_color"):
-			hud._vic_title_lbl.add_theme_color_override("font_color", UITheme.COL_ACCENT_SKY)
-	hud._apply_lbl(hud._vic_sub_lbl, hud._font_ui, roundi(12.5 * s), UITheme.COL_INK_MUTED)
+			hud._vic_title_lbl.add_theme_color_override("font_color", UIHud.COL_CELADON_INK)
+	hud._apply_lbl(hud._vic_sub_lbl, hud._font_ui, roundi(12.5 * s), UIHud.COL_INK_WALNUT_MUTED)
 	for bi: int in range(hud._vic_stat_vals.size()):
 		if bi < hud._vic_stat_prefixes.size():
-			hud._apply_lbl(hud._vic_stat_prefixes[bi], hud._font_ui, roundi(12.0 * s), UITheme.COL_INK_MUTED)
-		var val_col: Color = Color("#B87314") if bi == 4 else UITheme.COL_ACCENT_SKY
+			hud._apply_lbl(hud._vic_stat_prefixes[bi], hud._font_ui, roundi(12.0 * s), UIHud.COL_INK_WALNUT_MUTED)
+		var val_col: Color = UIHud.COL_GOLD_INK_LIGHT if bi == 4 else UIHud.COL_CELADON_INK
 		hud._apply_lbl(hud._vic_stat_vals[bi], hud._font_num_extra_r35, roundi(15.0 * s), val_col)
 		var chb: HBoxContainer = hud._vic_stat_vals[bi].get_parent() as HBoxContainer
 		if chb != null:
 			chb.add_theme_constant_override("separation", roundi(4.0 * s))
-	hud._apply_lbl(hud._vic_levelup_lbl, hud._font_ui, roundi(13.0 * s), Color("#1A8E5F"))
+	hud._apply_lbl(hud._vic_levelup_lbl, hud._font_ui, roundi(13.0 * s), Color("#176B46"))
 	if hud._vic_loot_hbox != null:
 		hud._vic_loot_hbox.add_theme_constant_override("separation", roundi(8.0 * s))
 	for slot: Dictionary in hud._vic_loot_slots:
 		(slot["icon"] as TextureRect).custom_minimum_size = Vector2(roundf(32.0 * s), roundf(32.0 * s))
 		(slot["hbox"] as HBoxContainer).add_theme_constant_override("separation", roundi(5.0 * s))
-		hud._apply_lbl(slot["lbl"] as Label, hud._font_ui, roundi(12.5 * s), UITheme.COL_INK_PRIMARY)
+		hud._apply_lbl(slot["lbl"] as Label, hud._font_ui, roundi(12.5 * s), UIHud.COL_INK_WALNUT)
 	if hud._vic_timer_bar != null:
 		hud._vic_timer_bar.custom_minimum_size = Vector2(0.0, maxf(3.0, roundf(3.0 * s)))
 	hud._r35_victory_panel.custom_minimum_size = Vector2(vw, roundf(122.0 * s))

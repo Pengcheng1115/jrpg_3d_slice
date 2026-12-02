@@ -293,6 +293,7 @@ func _build_city() -> void:
 			_sc.monster_mgr.call("setup", _sc._actors_root, _sc.mats, _sc.player_ctrl, _sc.outskirts_builder, _sc.ui_hud)
 		if _sc.monster_mgr.has_signal("encounter_triggered") and not _sc.monster_mgr.is_connected("encounter_triggered", Callable(_sc, "_on_monster_encounter_triggered")):
 			_sc.monster_mgr.connect("encounter_triggered", Callable(_sc, "_on_monster_encounter_triggered"))
+	_apply_r42_actor_and_boss_polish()
 
 	var audio_scr: GDScript = ResourceLoader.load(_sc.AUDIO_SCRIPT_PATH) as GDScript if ResourceLoader.exists(_sc.AUDIO_SCRIPT_PATH) else null
 	if audio_scr != null:
@@ -315,6 +316,7 @@ func _build_city() -> void:
 		if _sc.combat_vfx != null:
 			_sc.combat_vfx.name = "CombatVfx"
 			_sc.combat_vfx.setup(_sc._world_root)
+			_polish_combat_target_diamond(_sc.combat_vfx)
 			_sc.combat_vfx.visible = false
 
 	var eng_scr: GDScript = ResourceLoader.load(_sc.COMBAT_ENGINE_SCRIPT_PATH) as GDScript if ResourceLoader.exists(_sc.COMBAT_ENGINE_SCRIPT_PATH) else null
@@ -1076,10 +1078,10 @@ func _prebind_frame0_r41(pb: Node3D) -> void:
 			sm_sp.shader = sh_sp
 			var sp_tex: Texture2D = _sc.mats.get_char_sheet_texture("aren") if (_sc.mats != null and _sc.mats.has_method("get_char_sheet_texture")) else null
 			if sp_tex != null:
-				sm_sp.set_shader_parameter("albedo_tex", sp_tex)
-			sm_sp.set_shader_parameter("use_sheet_grid", true)
-			sm_sp.set_shader_parameter("h_frames", 8)
-			sm_sp.set_shader_parameter("v_frames", 4)
+				sm_sp.set_shader_parameter("sprite_tex", sp_tex)
+			sm_sp.set_shader_parameter("hframes", 8)
+			sm_sp.set_shader_parameter("vframes", 4)
+			sm_sp.set_shader_parameter("outline_unify_mode", 2)
 			r41_mats.append(sm_sp)
 	if ResourceLoader.exists("res://shaders/round41/r41_sunbeam_shaft.gdshader"):
 		var sh_ray: Shader = ResourceLoader.load("res://shaders/round41/r41_sunbeam_shaft.gdshader") as Shader
@@ -1487,3 +1489,125 @@ func _connect_r40_signals() -> void:
 	if _sc.rpg_state != null and _sc.rpg_state.has_signal("wind_seal_awakened"):
 		if not _sc.rpg_state.is_connected("wind_seal_awakened", Callable(_sc, "_on_r40_wind_seal_awakened")):
 			_sc.rpg_state.connect("wind_seal_awakened", Callable(_sc, "_on_r40_wind_seal_awakened"))
+
+
+func _apply_r42_actor_and_boss_polish() -> void:
+	if _sc._actors_root == null or not is_instance_valid(_sc._actors_root):
+		return
+	var r41_sh: Shader = null
+	if ResourceLoader.exists("res://shaders/round41/r41_hd2d_sprite.gdshader"):
+		r41_sh = ResourceLoader.load("res://shaders/round41/r41_hd2d_sprite.gdshader") as Shader
+
+	# Crisp dark-walnut + bronze-framed pill backing for Boss/Elite [CrownBadge]
+	var bw: int = 96
+	var bh: int = 28
+	var bimg: Image = Image.create(bw, bh, false, Image.FORMAT_RGBA8)
+	for py: int in range(bh):
+		for px: int in range(bw):
+			var edge_x: int = mini(px, bw - 1 - px)
+			var edge_y: int = mini(py, bh - 1 - py)
+			if (edge_x == 0 and edge_y == 0):
+				bimg.set_pixel(px, py, Color(0.0, 0.0, 0.0, 0.0))
+			elif edge_x <= 1 or edge_y <= 1:
+				bimg.set_pixel(px, py, Color(0.76, 0.60, 0.34, 0.94))
+			else:
+				var grad: float = float(py) / float(bh - 1)
+				var base_c := Color(0.11, 0.08, 0.06, 0.86).lerp(Color(0.06, 0.04, 0.03, 0.88), grad)
+				bimg.set_pixel(px, py, base_c)
+	var badge_tex: ImageTexture = ImageTexture.create_from_image(bimg)
+	var badge_mat: StandardMaterial3D = StandardMaterial3D.new()
+	badge_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	badge_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	badge_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	badge_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	badge_mat.albedo_texture = badge_tex
+	badge_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	badge_mat.render_priority = 2
+	badge_mat.no_depth_test = false
+
+	var stack: Array[Node] = [_sc._actors_root]
+	while not stack.is_empty():
+		var cur: Node = stack.pop_back() as Node
+		for ch: Node in cur.get_children():
+			stack.append(ch)
+		if cur is BattleSpriteActor:
+			var actor: BattleSpriteActor = cur as BattleSpriteActor
+			if r41_sh != null:
+				var sm_v: Variant = actor.get("_mat")
+				if sm_v is ShaderMaterial and (sm_v as ShaderMaterial).shader != r41_sh:
+					(sm_v as ShaderMaterial).shader = r41_sh
+			actor.set_outline_unify_mode(2)
+		elif cur is Label3D and cur.name == "CrownBadge":
+			var cb: Label3D = cur as Label3D
+			if "[第一章首领]" in cb.text:
+				cb.text = cb.text.replace("[第一章首领]", "[古代风脉守卫]")
+			cb.modulate = Color("#FFF2C2")
+			cb.outline_modulate = Color(0.07, 0.04, 0.02, 0.98)
+			cb.outline_size = 11
+			cb.render_priority = 4
+			cb.outline_render_priority = 3
+			if cb.get_node_or_null("CrownBadgeBacking") == null:
+				var qm := QuadMesh.new()
+				var est_w: float = clampf(float(cb.text.length()) * 0.175 + 0.38, 1.45, 2.55)
+				qm.size = Vector2(est_w, 0.40)
+				var bg := MeshInstance3D.new()
+				bg.name = "CrownBadgeBacking"
+				bg.mesh = qm
+				bg.material_override = badge_mat
+				bg.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				bg.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+				cb.add_child(bg)
+		elif cur is Label3D and cur.name == "StatusBadge":
+			var sb: Label3D = cur as Label3D
+			if sb.position.y > 3.6:
+				sb.position.y = clampf(sb.position.y - 0.24, 3.8, 4.72)
+
+
+func _polish_combat_target_diamond(vfx_node: Node3D) -> void:
+	if vfx_node == null:
+		return
+	var arrow: MeshInstance3D = vfx_node.get_node_or_null("TargetOverheadArrow") as MeshInstance3D
+	if arrow == null:
+		return
+	# Shrink oversized plain beige diamond into a sleek compact beveled golden compass diamond
+	var hw: float = 0.11
+	var h_m: float = 0.28
+	var mid_y: float = h_m * 0.54
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for rot_y: float in [0.0, PI * 0.5]:
+		var right := Vector3(cos(rot_y), 0.0, sin(rot_y))
+		var p_bot := Vector3(0.0, 0.0, 0.0)
+		var p_l := -right * hw + Vector3(0.0, mid_y, 0.0)
+		var p_top := Vector3(0.0, h_m, 0.0)
+		var p_r := right * hw + Vector3(0.0, mid_y, 0.0)
+		var nrm := Vector3(-sin(rot_y), 0.0, cos(rot_y)).normalized()
+		st.set_normal(nrm); st.set_uv(Vector2(0.5, 0.0)); st.add_vertex(p_bot)
+		st.set_normal(nrm); st.set_uv(Vector2(0.0, 0.54)); st.add_vertex(p_l)
+		st.set_normal(nrm); st.set_uv(Vector2(0.5, 1.0)); st.add_vertex(p_top)
+		st.set_normal(nrm); st.set_uv(Vector2(0.5, 0.0)); st.add_vertex(p_bot)
+		st.set_normal(nrm); st.set_uv(Vector2(0.5, 1.0)); st.add_vertex(p_top)
+		st.set_normal(nrm); st.set_uv(Vector2(1.0, 0.54)); st.add_vertex(p_r)
+	var clean_mesh: ArrayMesh = st.commit()
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode unshaded, cull_disabled, blend_mix, depth_draw_never;
+void fragment() {
+	vec2 q = abs(UV - vec2(0.5, 0.52)) * vec2(2.0, 2.08);
+	float d = q.x + q.y;
+	float edge = smoothstep(0.68, 0.94, d);
+	float inner = 1.0 - smoothstep(0.28, 0.52, d);
+	vec3 bronze_rim = vec3(0.42, 0.24, 0.07);
+	vec3 gold_body = vec3(0.95, 0.74, 0.24);
+	vec3 jewel_core = vec3(1.0, 0.93, 0.58);
+	vec3 col = mix(gold_body, jewel_core, inner);
+	col = mix(col, bronze_rim, edge);
+	ALBEDO = col;
+	ALPHA = 0.94 * (1.0 - smoothstep(0.95, 1.02, d));
+}
+"""
+	var sm := ShaderMaterial.new()
+	sm.shader = sh
+	sm.render_priority = 7
+	arrow.mesh = clean_mesh
+	arrow.material_override = sm

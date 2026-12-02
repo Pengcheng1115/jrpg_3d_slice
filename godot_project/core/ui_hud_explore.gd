@@ -119,7 +119,7 @@ func build_explore_hud() -> void:
 
 	hud._zone_tag_pill = PanelContainer.new()
 	hud._zone_tag_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._zone_tag_pill.add_theme_stylebox_override("panel", hud._sb_glass_sub)
+	hud._zone_tag_pill.add_theme_stylebox_override("panel", hud._sb_tag_pos)
 	zr_hb.add_child(hud._zone_tag_pill)
 
 	hud._zone_tag_lbl = Label.new()
@@ -145,7 +145,7 @@ func build_explore_hud() -> void:
 	oc_hb.add_child(hud._obj_lbl)
 
 	hud._obj_sep = ColorRect.new()
-	hud._obj_sep.color = Color(0.400, 0.769, 0.863, 0.45)
+	hud._obj_sep.color = Color(0.761, 0.651, 0.451, 0.55)
 	hud._obj_sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	oc_hb.add_child(hud._obj_sep)
 
@@ -174,8 +174,8 @@ func build_explore_hud() -> void:
 	sb_obj_empty.bg_color = Color(0.0, 0.0, 0.0, 0.0)
 	sb_obj_empty.set_corner_radius_all(8)
 	var sb_obj_hov: StyleBoxFlat = StyleBoxFlat.new()
-	sb_obj_hov.bg_color = Color(0.40, 0.77, 0.86, 0.14)
-	sb_obj_hov.border_color = UITheme.COL_HUD_RIM_GOLD
+	sb_obj_hov.bg_color = Color(0.847, 0.678, 0.353, 0.14)
+	sb_obj_hov.border_color = UIHud.COL_BORDER_GOLD
 	sb_obj_hov.set_border_width_all(1)
 	sb_obj_hov.set_corner_radius_all(8)
 	hud._obj_click_btn.add_theme_stylebox_override("normal", sb_obj_empty)
@@ -246,17 +246,12 @@ func build_explore_hud() -> void:
 	hud._set_help_btn.pressed.connect(on_settings_help_pressed)
 	sp_vb.add_child(hud._set_help_btn)
 
-	# 3. Bottom-Left 3-Hero Active Squad Strip + R40 Out-of-Combat Regen Badge
-	hud._squad_wrap = VBoxContainer.new()
-	hud._squad_wrap.name = "BottomLeftSquadStrip"
-	hud._squad_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._r35_explore_root.add_child(hud._squad_wrap)
-
+	# 3. Top-Left Compact Gold/Pouch + Regen Strip, and Low-Profile Bottom-Left 3-Hero Squad Strip
 	hud._r40_meta_row = HBoxContainer.new()
 	hud._r40_meta_row.name = "R40SquadMetaAndRegenRow"
 	hud._r40_meta_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._r40_meta_row.add_theme_constant_override("separation", 10)
-	hud._squad_wrap.add_child(hud._r40_meta_row)
+	hud._r40_meta_row.add_theme_constant_override("separation", 8)
+	hud._exp_top_left_vbox.add_child(hud._r40_meta_row)
 
 	hud._squad_meta_panel = PanelContainer.new()
 	hud._squad_meta_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -283,7 +278,7 @@ func build_explore_hud() -> void:
 	sm_hb.add_child(hud._squad_gold_lbl)
 
 	hud._squad_meta_sep = ColorRect.new()
-	hud._squad_meta_sep.color = Color(0.400, 0.769, 0.863, 0.45)
+	hud._squad_meta_sep.color = Color(0.761, 0.651, 0.451, 0.55)
 	hud._squad_meta_sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sm_hb.add_child(hud._squad_meta_sep)
 
@@ -311,13 +306,13 @@ func build_explore_hud() -> void:
 
 	var rhb: HBoxContainer = HBoxContainer.new()
 	rhb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rhb.add_theme_constant_override("separation", 7)
+	rhb.add_theme_constant_override("separation", 6)
 	hud._exp_regen_badge.add_child(rhb)
 
 	hud._exp_regen_dot = ColorRect.new()
 	hud._exp_regen_dot.custom_minimum_size = Vector2(9.0, 9.0)
 	hud._exp_regen_dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	hud._exp_regen_dot.color = Color("#56D9A3")
+	hud._exp_regen_dot.color = UIHud.COL_HP_EMERALD_LIGHT
 	hud._exp_regen_dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rhb.add_child(hud._exp_regen_dot)
 
@@ -325,6 +320,11 @@ func build_explore_hud() -> void:
 	hud._exp_regen_lbl.text = "脱战休整 · 生命自动回复中"
 	hud._exp_regen_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rhb.add_child(hud._exp_regen_lbl)
+
+	hud._squad_wrap = VBoxContainer.new()
+	hud._squad_wrap.name = "BottomLeftSquadStrip"
+	hud._squad_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud._r35_explore_root.add_child(hud._squad_wrap)
 
 	hud._squad_cards_hbox = HBoxContainer.new()
 	hud._squad_cards_hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -361,7 +361,7 @@ func build_explore_hud() -> void:
 
 		var lead_pill: PanelContainer = PanelContainer.new()
 		lead_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		lead_pill.add_theme_stylebox_override("panel", UIHud._make_flat_box(Color("#EBC36B"), Color("#FFFFFF"), 1, 4, 4.0, 1.0))
+		lead_pill.add_theme_stylebox_override("panel", hud._sb_badge_leader)
 		lead_pill.visible = (i == 0)
 		pwrap.add_child(lead_pill)
 
@@ -402,7 +402,7 @@ func build_explore_hud() -> void:
 
 		var hp_bar: ProgressBar = ProgressBar.new()
 		hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		hud._style_bar(hp_bar, UITheme.COL_HP_TRACK, UITheme.COL_HP_EMERALD, 4)
+		hud._style_bar(hp_bar, UIHud.COL_HP_TRACK_LIGHT, UIHud.COL_HP_EMERALD_LIGHT, 4)
 		hp_bar.max_value = 180.0
 		hp_bar.value = 180.0
 		rvb.add_child(hp_bar)
@@ -470,7 +470,7 @@ func build_explore_hud() -> void:
 
 	hud._exp_engage_btn = Button.new()
 	hud._exp_engage_btn.text = "[R] 锁敌开战"
-	hud._style_btn_glass(hud._exp_engage_btn, true)
+	hud._style_btn_bright(hud._exp_engage_btn, true)
 	hud._exp_engage_btn.pressed.connect(on_engage_button_pressed)
 	hud._exp_actions_hbox.add_child(hud._exp_engage_btn)
 
@@ -595,7 +595,7 @@ func build_overlays_help_and_elevator() -> void:
 
 	hud._r41_seal_cutscene_bg = ColorRect.new()
 	hud._r41_seal_cutscene_bg.name = "SealCutsceneBackdrop"
-	hud._r41_seal_cutscene_bg.color = Color(0.015, 0.042, 0.092, 0.78)
+	hud._r41_seal_cutscene_bg.color = Color(0.06, 0.05, 0.04, 0.86)
 	hud._r41_seal_cutscene_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud._r41_seal_cutscene_layer.add_child(hud._r41_seal_cutscene_bg)
 
@@ -605,8 +605,8 @@ func build_overlays_help_and_elevator() -> void:
 	hud._r41_seal_cutscene_fx.draw.connect(_draw_r41_seal_cutscene_fx)
 	hud._r41_seal_cutscene_layer.add_child(hud._r41_seal_cutscene_fx)
 
-	var sb_cut_port: StyleBoxFlat = UIHud._make_flat_box(Color(0.05, 0.19, 0.30, 0.56), Color("#FFE48E"), 3, 18, 4.0, 4.0)
-	sb_cut_port.shadow_color = Color(0.05, 0.42, 0.58, 0.55)
+	var sb_cut_port: StyleBoxFlat = UIHud._make_flat_box(Color(0.08, 0.065, 0.055, 0.94), UIHud.COL_BORDER_GOLD, 3, 18, 4.0, 4.0)
+	sb_cut_port.shadow_color = Color(0.24, 0.52, 0.56, 0.45)
 	sb_cut_port.shadow_size = 20
 	hud._r41_seal_cutscene_portrait_panel = PanelContainer.new()
 	hud._r41_seal_cutscene_portrait_panel.name = "SealCutscenePortraitFrame"
@@ -635,7 +635,7 @@ func build_overlays_help_and_elevator() -> void:
 	hud._r41_seal_cutscene_kicker_lbl.text = "晨风血脉觉醒 · 初阶共鸣"
 	hud._r41_seal_cutscene_kicker_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	hud._r41_seal_cutscene_kicker_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._r41_seal_cutscene_kicker_lbl.add_theme_stylebox_override("normal", UIHud._make_flat_box(Color(0.06, 0.28, 0.42, 0.90), Color("#6CF0FF"), 1, 10, 14.0, 5.0))
+	hud._r41_seal_cutscene_kicker_lbl.add_theme_stylebox_override("normal", UIHud._make_flat_box(Color(0.08, 0.22, 0.25, 0.94), Color("#7CEAEF"), 1, 10, 14.0, 5.0))
 	hud._r41_seal_cutscene_kicker_lbl.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	hud._r41_seal_cutscene_info_vbox.add_child(hud._r41_seal_cutscene_kicker_lbl)
 
@@ -655,7 +655,7 @@ func build_overlays_help_and_elevator() -> void:
 
 	hud._r41_seal_cutscene_divider = ColorRect.new()
 	hud._r41_seal_cutscene_divider.name = "SealCutsceneDivider"
-	hud._r41_seal_cutscene_divider.color = Color("#F5CC6C")
+	hud._r41_seal_cutscene_divider.color = Color("#E8C168")
 	hud._r41_seal_cutscene_divider.custom_minimum_size = Vector2(560.0, 2.5)
 	hud._r41_seal_cutscene_divider.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	hud._r41_seal_cutscene_divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -675,16 +675,16 @@ func build_overlays_help_and_elevator() -> void:
 	hud._r41_seal_cutscene_badge_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	hud._r41_seal_cutscene_badge_lbl.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	hud._r41_seal_cutscene_badge_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._r41_seal_cutscene_badge_lbl.add_theme_stylebox_override("normal", UIHud._make_flat_box(Color(0.06, 0.24, 0.36, 0.92), Color("#FFE082"), 2, 14, 20.0, 9.0))
+	hud._r41_seal_cutscene_badge_lbl.add_theme_stylebox_override("normal", UIHud._make_flat_box(Color(0.11, 0.085, 0.06, 0.94), UIHud.COL_BORDER_GOLD, 2, 14, 20.0, 9.0))
 	hud._r41_seal_cutscene_info_vbox.add_child(hud._r41_seal_cutscene_badge_lbl)
 
 	hud._r41_seal_cutscene_skip_btn = Button.new()
 	hud._r41_seal_cutscene_skip_btn.name = "SealCutsceneSkipBtn"
 	hud._r41_seal_cutscene_skip_btn.text = "跳过 ▶"
 	hud._r41_seal_cutscene_skip_btn.focus_mode = Control.FOCUS_NONE
-	var sb_skip: StyleBoxFlat = UIHud._make_flat_box(Color(0.05, 0.14, 0.23, 0.88), Color("#9CD4EC"), 1, 14, 16.0, 7.0)
+	var sb_skip: StyleBoxFlat = UIHud._make_flat_box(Color(0.10, 0.08, 0.065, 0.92), UIHud.COL_BORDER_CHAMPAGNE, 1, 14, 16.0, 7.0)
 	hud._r41_seal_cutscene_skip_btn.add_theme_stylebox_override("normal", sb_skip)
-	hud._r41_seal_cutscene_skip_btn.add_theme_stylebox_override("hover", UIHud._make_flat_box(Color(0.14, 0.36, 0.50, 0.95), Color("#FFE28A"), 2, 14, 16.0, 7.0))
+	hud._r41_seal_cutscene_skip_btn.add_theme_stylebox_override("hover", UIHud._make_flat_box(Color(0.18, 0.14, 0.10, 0.96), UIHud.COL_BORDER_GOLD, 2, 14, 16.0, 7.0))
 	hud._r41_seal_cutscene_skip_btn.add_theme_stylebox_override("pressed", sb_skip)
 	hud._r41_seal_cutscene_skip_btn.pressed.connect(dismiss_wind_seal_cutscene)
 	hud._r41_seal_cutscene_layer.add_child(hud._r41_seal_cutscene_skip_btn)
@@ -834,13 +834,13 @@ func populate_quick_slots(slots_ui: Array[Dictionary], q_ids: Array[String]) -> 
 		var cnt_lbl: Label = sl["cnt_lbl"] as Label
 		if is_empty_slot:
 			ic.texture = hud._theme.get_icon("ui_bag")
-			ic.modulate = Color(0.75, 0.88, 0.96, 0.38)
+			ic.modulate = Color(0.44, 0.35, 0.26, 0.42)
 			cnt_lbl.text = "--"
 			btn.tooltip_text = "空快捷栏"
 		else:
 			var idef: Dictionary = hud._rpg_state.get_item_def(qid)
 			ic.texture = hud._theme.resolve_item_icon(idef)
-			ic.modulate = Color.WHITE if cnt > 0 else Color(0.70, 0.82, 0.90, 0.45)
+			ic.modulate = Color.WHITE if cnt > 0 else Color(0.45, 0.38, 0.30, 0.48)
 			cnt_lbl.text = "x%d" % cnt
 			btn.tooltip_text = "%s (剩余 %d)" % [str(idef.get("name_zh", qid)), cnt]
 
@@ -856,9 +856,9 @@ func layout_quick_slot_list(slots_ui: Array[Dictionary], w: float, h: float, s: 
 		ic.size = Vector2(ic_sz, ic_sz)
 		var kp: PanelContainer = sl["key_pill"] as PanelContainer
 		kp.position = Vector2(3.0 * s, 3.0 * s)
-		hud._apply_lbl(sl["key_lbl"] as Label, hud._font_num, roundi(11.0 * s), UITheme.COL_INK_ON_DARK)
+		hud._apply_lbl(sl["key_lbl"] as Label, hud._font_num, roundi(12.5 * s), UIHud.COL_INK_WALNUT, false)
 		var cp: PanelContainer = sl["cnt_pill"] as PanelContainer
-		hud._apply_lbl(sl["cnt_lbl"] as Label, hud._font_num, roundi(11.5 * s), Color("#FFE294"))
+		hud._apply_lbl(sl["cnt_lbl"] as Label, hud._font_num, roundi(11.5 * s), UIHud.COL_GOLD_INK_LIGHT, false)
 		cp.reset_size()
 		var cmin: Vector2 = cp.get_combined_minimum_size()
 		cp.position = Vector2(w - cmin.x - 3.0 * s, h - cmin.y - 3.0 * s)
@@ -962,31 +962,45 @@ func refresh_explore_hud() -> void:
 	populate_quick_slots(hud._exp_quick_slots, hud._rpg_state.get_quick_items())
 
 
+static func _strip_elev_prefix(txt: String) -> String:
+	var out: String = txt.strip_edges()
+	for pref: String in ["+26m ", "+24m ", "+21m ", "+18m ", "+14m ", "+12m ", "+9m ", "+2.4m ", "0m ", "+26m", "+24m", "+21m", "+18m", "+14m", "+12m", "+9m", "+2.4m", "0m"]:
+		if out.begins_with(pref):
+			out = out.substr(pref.length()).strip_edges()
+			break
+	return out
+
+
 func sync_zone_ribbon_from_banner(banner_txt: String) -> void:
 	var clean: String = banner_txt.strip_edges()
 	if clean.is_empty() or clean == hud._prev_banner_clean:
 		return
 	hud._prev_banner_clean = clean
 	var parts: PackedStringArray = clean.split(" · ", false)
-	var zone_name: String = clean
+	var zone_name: String = _strip_elev_prefix(clean)
 	var tag_parts: Array[String] = []
 	if parts.size() >= 2:
-		var region: String = parts[0].strip_edges()
-		var rest: String = parts[1].strip_edges()
-		var elev: String = ""
-		for pref: String in ["+24m ", "+18m ", "+12m ", "+9m ", "0m "]:
-			if rest.begins_with(pref):
-				elev = pref.strip_edges()
-				rest = rest.substr(pref.length()).strip_edges()
-				break
+		var region: String = _strip_elev_prefix(parts[0])
+		var rest: String = _strip_elev_prefix(parts[1])
+		var district: String = ""
 		if parts.size() >= 3:
-			var extra: String = parts[2].strip_edges()
-			if not extra.is_empty():
-				elev = extra if elev.is_empty() else ("%s %s" % [elev, extra])
+			district = _strip_elev_prefix(parts[2])
+			if rest.contains("广场") and district.contains("广场"):
+				district = district.replace("广场", "区")
+		elif rest.contains("广场"):
+			district = "上城" if not rest.contains("上城") else ""
+		elif rest.contains("圣堂") or rest.contains("风车"):
+			district = "顶冠高台"
+		elif rest.contains("拱廊") or rest.contains("商业"):
+			district = "中城商廊"
+		elif rest.contains("商港") or rest.contains("码头") or rest.contains("市集"):
+			district = "海港码头"
+		elif rest.contains("城门"):
+			district = "城门要道"
 		if not region.is_empty():
 			tag_parts.append(region)
-		if not elev.is_empty():
-			tag_parts.append(elev)
+		if not district.is_empty() and district != rest and district != region and not rest.contains(district):
+			tag_parts.append(district)
 		zone_name = rest if not rest.is_empty() else region
 	hud._current_zone_name = zone_name
 	hud._current_zone_tag = " · ".join(tag_parts) if not tag_parts.is_empty() else "晨风镇"
@@ -1102,16 +1116,18 @@ func update_out_of_combat_regen_hud(regen_snap: Dictionary) -> void:
 		hud._r40_regen_flash_timer = 0.0
 		hud._exp_regen_badge.add_theme_stylebox_override("panel", hud._sb_r40_regen_badge)
 		hud._exp_regen_lbl.text = "脱战休整 · 生命自动回复中"
+		hud._exp_regen_lbl.add_theme_color_override("font_color", Color("#175237"))
 		if hud._exp_regen_dot != null:
-			hud._exp_regen_dot.color = Color("#56D9A3")
+			hud._exp_regen_dot.color = UIHud.COL_HP_EMERALD_LIGHT
 		refresh_explore_hud()
 	elif completed or hud._r40_was_recovering:
 		hud._r40_was_recovering = false
 		hud._r40_regen_flash_timer = 1.8
 		hud._exp_regen_badge.add_theme_stylebox_override("panel", hud._sb_r40_regen_done_badge)
 		hud._exp_regen_lbl.text = "全队生命已恢复至 100%"
+		hud._exp_regen_lbl.add_theme_color_override("font_color", UIHud.COL_GOLD_INK_LIGHT)
 		if hud._exp_regen_dot != null:
-			hud._exp_regen_dot.color = Color("#FFE28A")
+			hud._exp_regen_dot.color = UIHud.COL_BORDER_GOLD
 		refresh_explore_hud()
 
 	hud._sync_component_visibility()
@@ -1152,12 +1168,29 @@ func show_wind_seal_awakening_banner(title_zh: String, subtitle_zh: String) -> v
 			hud._r41_seal_cutscene_badge_lbl.text = "暴击 +8%   ·   敏捷 +6   ·   解锁专属风印奥义"
 		if hud._r41_seal_cutscene_portrait != null:
 			var ptex: Texture2D = null
-			if ResourceLoader.exists("res://assets/round38_heroes/portraits/aren_0.png"):
-				ptex = ResourceLoader.load("res://assets/round38_heroes/portraits/aren_0.png", "Texture2D") as Texture2D
+			var awake_path: String = "res://assets/round42/portraits/aren_awakening.png"
+			if FileAccess.file_exists(awake_path + ".import") and ResourceLoader.exists(awake_path):
+				ptex = ResourceLoader.load(awake_path, "Texture2D") as Texture2D
+			if ptex == null:
+				var abs_awake: String = ProjectSettings.globalize_path(awake_path)
+				if FileAccess.file_exists(abs_awake):
+					var img_aw: Image = Image.load_from_file(abs_awake)
+					if img_aw != null and not img_aw.is_empty():
+						ptex = ImageTexture.create_from_image(img_aw)
+			if ptex == null:
+				for fb_path: String in ["res://assets/portraits/aren_3.png", "res://assets/portraits/aren_5.png"]:
+					if ResourceLoader.exists(fb_path):
+						ptex = ResourceLoader.load(fb_path, "Texture2D") as Texture2D
+						if ptex != null:
+							break
+					var abs_fb: String = ProjectSettings.globalize_path(fb_path)
+					if FileAccess.file_exists(abs_fb):
+						var img_fb: Image = Image.load_from_file(abs_fb)
+						if img_fb != null and not img_fb.is_empty():
+							ptex = ImageTexture.create_from_image(img_fb)
+							break
 			if ptex == null and hud._theme != null:
-				ptex = hud._theme.get_portrait("aren", "excited")
-				if ptex == null:
-					ptex = hud._theme.get_portrait("aren", "normal")
+				ptex = hud._theme.resolve_portrait_variant("aren", 3)
 			if ptex == null and hud._mod_overlays != null:
 				var cut_res: Dictionary = hud._mod_overlays.resolve_cutin_texture("aren")
 				ptex = cut_res.get("tex", null) as Texture2D
@@ -1232,23 +1265,23 @@ func _draw_r41_seal_cutscene_fx() -> void:
 
 	# Outer atmospheric drop shadow behind full-width band
 	fx.draw_colored_polygon(PackedVector2Array([
-		Vector2(0.0, yt_l - 16.0 * s),
-		Vector2(vp.x, yt_r - 16.0 * s),
-		Vector2(vp.x, yb_r + 18.0 * s),
-		Vector2(0.0, yb_l + 18.0 * s),
-	]), Color(0.006, 0.018, 0.048, 0.70))
+		Vector2(0.0, yt_l - 18.0 * s),
+		Vector2(vp.x, yt_r - 18.0 * s),
+		Vector2(vp.x, yb_r + 20.0 * s),
+		Vector2(0.0, yb_l + 20.0 * s),
+	]), Color(0.035, 0.022, 0.012, 0.86))
 
-	# Smooth horizontal gradient ribbon across 3 segments (left -> mandala glow -> right)
+	# Smooth warm espresso-gold cinema ribbon (harmonizes with sunlit gold-foil journal UI)
 	var x1: float = vp.x * 0.285
 	var x2: float = vp.x * 0.66
 	var yt_1: float = lerpf(yt_l, yt_r, 0.285)
 	var yt_2: float = lerpf(yt_l, yt_r, 0.66)
 	var yb_1: float = lerpf(yb_l, yb_r, 0.285)
 	var yb_2: float = lerpf(yb_l, yb_r, 0.66)
-	var c_edge_l: Color = Color(0.032, 0.115, 0.225, 0.88)
-	var c_glow: Color = Color(0.068, 0.285, 0.435, 0.92)
-	var c_mid_r: Color = Color(0.045, 0.195, 0.340, 0.90)
-	var c_edge_r: Color = Color(0.025, 0.105, 0.210, 0.86)
+	var c_edge_l: Color = Color(0.105, 0.072, 0.042, 0.95)
+	var c_glow: Color = Color(0.175, 0.125, 0.068, 0.96)
+	var c_mid_r: Color = Color(0.125, 0.088, 0.050, 0.95)
+	var c_edge_r: Color = Color(0.085, 0.058, 0.034, 0.95)
 	fx.draw_polygon(
 		PackedVector2Array([Vector2(0.0, yt_l), Vector2(x1, yt_1), Vector2(x1, yb_1), Vector2(0.0, yb_l)]),
 		PackedColorArray([c_edge_l, c_glow, c_glow, c_edge_l])
@@ -1262,78 +1295,88 @@ func _draw_r41_seal_cutscene_fx() -> void:
 		PackedColorArray([c_mid_r, c_edge_r, c_edge_r, c_mid_r])
 	)
 
-	# Translucent diagonal light-sweep slashes inside widescreen band
+	# Warm golden-teal spotlight behind Aren portrait
+	var spot_c: Vector2 = Vector2(vp.x * 0.285, vp.y * 0.455)
+	fx.draw_circle(spot_c, 320.0 * s, Color(0.32, 0.68, 0.64, 0.11))
+	fx.draw_circle(spot_c, 215.0 * s, Color(0.92, 0.72, 0.34, 0.17))
+
+	# Warm champagne-gold & subtle celadon sunlit sweeps inside band
 	fx.draw_colored_polygon(PackedVector2Array([
 		Vector2(vp.x * 0.22, yt_1),
 		Vector2(vp.x * 0.56, lerpf(yt_l, yt_r, 0.56)),
 		Vector2(vp.x * 0.44, lerpf(yb_l, yb_r, 0.44)),
 		Vector2(vp.x * 0.10, lerpf(yb_l, yb_r, 0.10)),
-	]), Color(0.32, 0.88, 1.0, 0.10))
+	]), Color(0.36, 0.76, 0.70, 0.07))
 	fx.draw_colored_polygon(PackedVector2Array([
 		Vector2(vp.x * 0.62, lerpf(yt_l, yt_r, 0.62)),
 		Vector2(vp.x * 0.88, lerpf(yt_l, yt_r, 0.88)),
 		Vector2(vp.x * 0.78, lerpf(yb_l, yb_r, 0.78)),
 		Vector2(vp.x * 0.52, lerpf(yb_l, yb_r, 0.52)),
-	]), Color(1.0, 0.84, 0.42, 0.08))
+	]), Color(0.95, 0.78, 0.38, 0.10))
 
-	# 14 sweeping widescreen speed-lines across full 0..vp.x
-	for sl: int in range(14):
-		var frac_y: float = 0.12 + 0.76 * (float(sl) / 13.0)
-		var sl_y0: float = lerpf(yt_l, yb_l, frac_y)
-		var sl_y1: float = lerpf(yt_r, yb_r, frac_y)
-		var scroll_x: float = fmod(float(sl) * 0.19 + elapsed * 0.22, 1.0)
-		var seg_a: float = clampf(scroll_x - 0.12, 0.0, 0.92)
-		var seg_b: float = clampf(scroll_x + 0.34, 0.08, 1.0)
-		var p_a: Vector2 = Vector2(vp.x * seg_a, lerpf(sl_y0, sl_y1, seg_a))
-		var p_b: Vector2 = Vector2(vp.x * seg_b, lerpf(sl_y0, sl_y1, seg_b))
-		var s_col: Color = Color(0.45, 0.96, 1.0, 0.22) if (sl % 3 != 0) else Color(1.0, 0.88, 0.46, 0.24)
-		fx.draw_line(p_a, p_b, s_col, maxf(1.2, (2.4 if sl % 2 == 0 else 1.4) * s), true)
+	# 5 graceful sweeping golden-teal calligraphic wind-ribbon arcs (NO radar scanlines)
+	for rib_i: int in range(5):
+		var arc_pts: PackedVector2Array = PackedVector2Array()
+		var base_frac_y: float = 0.20 + float(rib_i) * 0.155
+		var amp_y: float = (18.0 + 5.0 * float(rib_i % 2)) * s
+		var phase: float = elapsed * (0.9 + 0.25 * float(rib_i)) + float(rib_i) * 1.15
+		for seg_k: int in range(29):
+			var u: float = float(seg_k) / 28.0
+			var y_top_u: float = lerpf(yt_l, yt_r, u)
+			var y_bot_u: float = lerpf(yb_l, yb_r, u)
+			var y_mid_u: float = lerpf(y_top_u, y_bot_u, base_frac_y)
+			var wave_y: float = sin(u * PI * 2.4 - phase) * amp_y * sin(u * PI)
+			arc_pts.append(Vector2(vp.x * u, y_mid_u + wave_y))
+		var r_col: Color = Color(0.96, 0.80, 0.38, 0.30) if (rib_i % 2 == 0) else Color(0.38, 0.82, 0.78, 0.25)
+		fx.draw_polyline(arc_pts, r_col, maxf(1.5, (2.6 if rib_i % 2 == 0 else 1.8) * s), true)
 
-	# 2. Intricate Multi-Ring Geometric Wind-Seal Mandala Halo behind Aren (left-center third)
-	var center: Vector2 = Vector2(vp.x * 0.285, vp.y * 0.472)
-	var r_outer: float = 216.0 * s * lerpf(0.80, 1.0, ease_open)
-	var r_mid: float = 174.0 * s * lerpf(0.82, 1.0, ease_open)
-	var r_inner: float = 132.0 * s * lerpf(0.84, 1.0, ease_open)
+	# 2. Warm Golden-Teal Calligraphic Wind-Seal Halo framing Aren (left third, clear of title text!)
+	var center: Vector2 = Vector2(vp.x * 0.285, vp.y * 0.460)
+	var r_outer: float = 192.0 * s * lerpf(0.80, 1.0, ease_open)
+	var r_mid: float = 154.0 * s * lerpf(0.82, 1.0, ease_open)
+	var r_inner: float = 118.0 * s * lerpf(0.84, 1.0, ease_open)
 
-	# Backlit celestial radial blooms (contained strictly inside y=6%..88%)
-	fx.draw_circle(center, r_outer * 1.32, Color(0.08, 0.40, 0.64, 0.18))
-	fx.draw_circle(center, r_outer * 1.04, Color(0.20, 0.72, 0.90, 0.16))
-	fx.draw_circle(center, r_inner * 1.02, Color(1.0, 0.82, 0.36, 0.18))
+	fx.draw_circle(center, r_outer * 1.24, Color(0.24, 0.56, 0.54, 0.12))
+	fx.draw_circle(center, r_outer * 1.00, Color(0.88, 0.68, 0.32, 0.15))
+	fx.draw_circle(center, r_inner * 0.96, Color(0.95, 0.78, 0.36, 0.16))
 
-	var rot_a: float = elapsed * 0.90
-	var rot_b: float = -elapsed * 1.35
+	var rot_a: float = elapsed * 0.82
+	var rot_b: float = -elapsed * 1.15
 	for i: int in range(6):
 		var a0: float = rot_a + float(i) * (TAU / 6.0)
-		fx.draw_arc(center, r_outer, a0, a0 + 0.74, 24, Color(0.45, 0.96, 1.0, 0.88), maxf(2.0, 3.0 * s), true)
+		fx.draw_arc(center, r_outer, a0, a0 + 0.76, 24, Color(0.38, 0.84, 0.80, 0.76), maxf(2.0, 2.8 * s), true)
 	for j: int in range(8):
 		var b0: float = rot_b + float(j) * (TAU / 8.0)
-		fx.draw_arc(center, r_mid, b0, b0 + 0.52, 18, Color(1.0, 0.86, 0.38, 0.92), maxf(1.8, 2.4 * s), true)
-	fx.draw_arc(center, r_inner, 0.0, TAU, 48, Color(0.68, 0.98, 1.0, 0.55), maxf(1.4, 1.8 * s), true)
+		fx.draw_arc(center, r_mid, b0, b0 + 0.54, 18, Color(0.96, 0.80, 0.38, 0.90), maxf(1.8, 2.4 * s), true)
+	fx.draw_arc(center, r_inner, 0.0, TAU, 48, Color(0.96, 0.84, 0.48, 0.45), maxf(1.4, 1.8 * s), true)
 
-	# Octagonal Mandala star ring + 16 fine rune ticks
+	# Warm gold Wind-Seal star wreath
 	var star_pts: PackedVector2Array = PackedVector2Array()
 	for sp_i: int in range(17):
 		var ang: float = rot_a * 0.45 + float(sp_i % 16) * (TAU / 16.0)
-		var rad: float = (r_mid * 1.06) if (sp_i % 2 == 0) else (r_inner * 0.88)
+		var rad: float = (r_mid * 1.04) if (sp_i % 2 == 0) else (r_inner * 0.88)
 		star_pts.append(center + Vector2(cos(ang), sin(ang)) * rad)
-	fx.draw_polyline(star_pts, Color(1.0, 0.88, 0.46, 0.68), maxf(1.5, 2.0 * s), true)
+	fx.draw_polyline(star_pts, Color(0.98, 0.85, 0.44, 0.60), maxf(1.5, 2.0 * s), true)
 
-	for k: int in range(16):
-		var ang_r: float = rot_b * 0.4 + float(k) * (TAU / 16.0)
-		var dir_r: Vector2 = Vector2(cos(ang_r), sin(ang_r))
-		var r_in: float = r_inner * 0.84
-		var r_out: float = r_outer * (1.16 if (k % 2 == 0) else 1.06)
-		fx.draw_line(center + dir_r * r_in, center + dir_r * r_out, Color(0.84, 0.98, 1.0, 0.44), maxf(1.2, 1.7 * s), true)
+	# 2b. Warm Espresso-Bronze Parchment Ribbon Backing behind Title Calligraphy
+	var rib_x0: float = roundf(vp.x * 0.415)
+	var rib_x1: float = roundf(vp.x - 48.0 * s)
+	var rib_y0: float = roundf(vp.y * 0.305)
+	var rib_y1: float = roundf(vp.y * 0.645)
+	var rib_rect: Rect2 = Rect2(Vector2(rib_x0, rib_y0), Vector2(rib_x1 - rib_x0, rib_y1 - rib_y0))
+	fx.draw_rect(rib_rect, Color(0.105, 0.074, 0.044, 0.90), true)
+	fx.draw_line(Vector2(rib_x0, rib_y0), Vector2(rib_x1, rib_y0), Color(0.847, 0.678, 0.353, 0.82), maxf(1.5, 2.0 * s), true)
+	fx.draw_line(Vector2(rib_x0, rib_y1), Vector2(rib_x1, rib_y1), Color(0.847, 0.678, 0.353, 0.82), maxf(1.5, 2.0 * s), true)
 
-	# 3. Double burnished-gold & cyan wind-flame rails top and bottom (drawn over full ribbon edges)
-	var gold_rail: Color = Color(0.98, 0.82, 0.38, 0.98)
-	var cyan_rail: Color = Color(0.46, 0.96, 1.0, 0.92)
+	# 3. Double burnished-gold & sunlit sea-celadon rails top and bottom
+	var gold_rail: Color = Color(0.94, 0.76, 0.36, 0.98)
+	var cyan_rail: Color = Color(0.42, 0.82, 0.78, 0.85)
 	fx.draw_line(Vector2(0.0, yt_l), Vector2(vp.x, yt_r), gold_rail, maxf(2.5, 3.6 * s), true)
 	fx.draw_line(Vector2(0.0, yt_l + 6.0 * s), Vector2(vp.x, yt_r + 6.0 * s), cyan_rail, maxf(1.4, 2.0 * s), true)
 	fx.draw_line(Vector2(0.0, yb_l), Vector2(vp.x, yb_r), gold_rail, maxf(2.5, 3.6 * s), true)
 	fx.draw_line(Vector2(0.0, yb_l - 6.0 * s), Vector2(vp.x, yb_r - 6.0 * s), cyan_rail, maxf(1.4, 2.0 * s), true)
 
-	# 4. 38 glowing cyan & gold wind particles streaming across full 0..vp.x widescreen ribbon
+	# 4. 38 sunlit gold & sea-celadon wind motes streaming across ribbon
 	for m: int in range(38):
 		var mf: float = float(m)
 		var px_t: float = fmod(mf * 0.273 + elapsed * (0.14 + 0.03 * float(m % 4)), 1.0)
@@ -1341,8 +1384,8 @@ func _draw_r41_seal_cutscene_fx() -> void:
 		var py_top: float = lerpf(yt_l, yt_r, px_t)
 		var py_bot: float = lerpf(yb_l, yb_r, px_t)
 		var mp: Vector2 = Vector2(vp.x * px_t, lerpf(py_top, py_bot, py_t) + sin(elapsed * 3.0 + mf) * 6.0 * s)
-		var m_col: Color = Color(0.55, 0.96, 1.0, 0.84) if (m % 2 == 0) else Color(1.0, 0.90, 0.46, 0.88)
-		fx.draw_circle(mp, maxf(1.8, (2.4 + float(m % 4)) * s), m_col)
+		var m_col: Color = Color(0.45, 0.88, 0.84, 0.78) if (m % 3 == 0) else Color(1.0, 0.88, 0.44, 0.88)
+		fx.draw_circle(mp, maxf(1.8, (2.2 + float(m % 3)) * s), m_col)
 
 
 func step_explore_process(delta: float) -> void:
@@ -1556,7 +1599,7 @@ func refresh_elevator_rows() -> void:
 		rlbl.text = ("%s（当前）" % base_txt) if is_cur else base_txt
 		rbell.modulate.a = 1.0 if is_sel else 0.0
 		rbtn.add_theme_stylebox_override("normal", hud._sb_elev_active if is_sel else hud._sb_elev_idle)
-		rlbl.add_theme_color_override("font_color", UIHud.COL_INK_DARK if is_sel else Color("#4C321F"))
+		rlbl.add_theme_color_override("font_color", UIHud.COL_INK_WALNUT if is_sel else UIHud.COL_INK_WALNUT_MUTED)
 
 
 # ---------------------------------------------------------------------------
@@ -1567,34 +1610,50 @@ func layout_explore(vp: Vector2, s: float, margin: float, map_d: float) -> void:
 		return
 
 	if hud._exp_top_left_vbox != null:
-		hud._exp_top_left_vbox.add_theme_constant_override("separation", roundi(6.0 * s))
+		hud._exp_top_left_vbox.add_theme_constant_override("separation", roundi(5.0 * s))
 		if hud._zone_bell_icon != null:
-			hud._zone_bell_icon.custom_minimum_size = Vector2(24.0 * s, 24.0 * s)
+			hud._zone_bell_icon.custom_minimum_size = Vector2(22.0 * s, 22.0 * s)
 		if hud._zone_name_lbl != null:
-			hud._apply_lbl(hud._zone_name_lbl, hud._font_ui, roundi(20.0 * s), UITheme.COL_INK_ON_DARK, true)
+			hud._apply_lbl(hud._zone_name_lbl, hud._font_ui, roundi(19.0 * s), UIHud.COL_INK_WALNUT, false)
 		if hud._zone_tag_lbl != null:
-			hud._apply_lbl(hud._zone_tag_lbl, hud._font_ui, roundi(13.0 * s), Color("#FFE89E"))
+			hud._apply_lbl(hud._zone_tag_lbl, hud._font_ui, roundi(12.5 * s), UIHud.COL_CELADON_INK, false)
 		if hud._obj_lbl != null:
-			hud._apply_lbl(hud._obj_lbl, hud._font_ui, roundi(14.0 * s), UITheme.COL_INK_ON_DARK_MUTED)
+			hud._apply_lbl(hud._obj_lbl, hud._font_ui, roundi(13.5 * s), UIHud.COL_INK_WALNUT_MUTED, false)
 		if hud._obj_sep != null:
-			hud._obj_sep.custom_minimum_size = Vector2(maxf(1.0, 1.5 * s), roundf(16.0 * s))
+			hud._obj_sep.custom_minimum_size = Vector2(maxf(1.0, 1.5 * s), roundf(15.0 * s))
 		if hud._exp_chest_icon != null:
-			hud._exp_chest_icon.custom_minimum_size = Vector2(20.0 * s, 20.0 * s)
+			hud._exp_chest_icon.custom_minimum_size = Vector2(18.0 * s, 18.0 * s)
 		if hud._exp_chest_lbl != null:
-			hud._apply_lbl(hud._exp_chest_lbl, hud._font_num, roundi(14.0 * s), Color("#FFE294"))
-		hud._exp_top_left_vbox.position = Vector2(margin, roundf(20.0 * s))
+			hud._apply_lbl(hud._exp_chest_lbl, hud._font_num, roundi(13.5 * s), UIHud.COL_GOLD_INK_LIGHT, false)
+		if hud._r40_meta_row != null:
+			hud._r40_meta_row.add_theme_constant_override("separation", roundi(8.0 * s))
+		if hud._squad_gold_icon != null:
+			hud._squad_gold_icon.custom_minimum_size = Vector2(18.0 * s, 18.0 * s)
+		if hud._squad_gold_lbl != null:
+			hud._apply_lbl(hud._squad_gold_lbl, hud._font_num, roundi(14.0 * s), UIHud.COL_GOLD_INK_LIGHT, false)
+		if hud._squad_meta_sep != null:
+			hud._squad_meta_sep.custom_minimum_size = Vector2(maxf(1.0, 1.5 * s), roundf(14.0 * s))
+		if hud._squad_pouch_icon != null:
+			hud._squad_pouch_icon.custom_minimum_size = Vector2(18.0 * s, 18.0 * s)
+		if hud._squad_pouch_lbl != null:
+			hud._apply_lbl(hud._squad_pouch_lbl, hud._font_ui, roundi(13.0 * s), UIHud.COL_INK_WALNUT, false)
+		if hud._exp_regen_dot != null:
+			hud._exp_regen_dot.custom_minimum_size = Vector2(roundf(8.0 * s), roundf(8.0 * s))
+		if hud._exp_regen_lbl != null:
+			hud._apply_lbl(hud._exp_regen_lbl, hud._font_ui, roundi(13.0 * s), Color("#175237"), false)
+		hud._exp_top_left_vbox.position = Vector2(margin, roundf(14.0 * s))
 		hud._exp_top_left_vbox.reset_size()
 
 	if hud._settings_btn != null:
-		var sbtn_w: float = roundf(112.0 * s)
-		var sbtn_h: float = roundf(36.0 * s)
+		var sbtn_w: float = roundf(108.0 * s)
+		var sbtn_h: float = roundf(34.0 * s)
 		if hud._settings_btn_icon != null:
-			hud._settings_btn_icon.custom_minimum_size = Vector2(18.0 * s, 18.0 * s)
+			hud._settings_btn_icon.custom_minimum_size = Vector2(17.0 * s, 17.0 * s)
 		if hud._settings_btn_lbl != null:
-			hud._apply_lbl(hud._settings_btn_lbl, hud._font_ui, roundi(15.0 * s), UITheme.COL_INK_ON_DARK)
+			hud._apply_lbl(hud._settings_btn_lbl, hud._font_ui, roundi(14.5 * s), UIHud.COL_INK_WALNUT, false)
 		hud._settings_btn.size = Vector2(sbtn_w, sbtn_h)
 		var sbtn_x: float = vp.x - sbtn_w - margin
-		var sbtn_y: float = roundf(18.0 * s) + map_d + roundf(8.0 * s)
+		var sbtn_y: float = roundf(14.0 * s) + map_d + roundf(8.0 * s)
 		hud._settings_btn.position = Vector2(sbtn_x, sbtn_y)
 
 		if hud._settings_popover != null:
@@ -1612,48 +1671,31 @@ func layout_explore(vp: Vector2, s: float, margin: float, map_d: float) -> void:
 	layout_audio_mute(vp, s, margin, map_d)
 
 	if hud._squad_wrap != null:
-		hud._squad_wrap.add_theme_constant_override("separation", roundi(6.0 * s))
-		if hud._r40_meta_row != null:
-			hud._r40_meta_row.add_theme_constant_override("separation", roundi(10.0 * s))
-		if hud._squad_gold_icon != null:
-			hud._squad_gold_icon.custom_minimum_size = Vector2(20.0 * s, 20.0 * s)
-		if hud._squad_gold_lbl != null:
-			hud._apply_lbl(hud._squad_gold_lbl, hud._font_num, roundi(16.0 * s), Color("#FFE294"))
-		if hud._squad_meta_sep != null:
-			hud._squad_meta_sep.custom_minimum_size = Vector2(maxf(1.0, 1.5 * s), roundf(16.0 * s))
-		if hud._squad_pouch_icon != null:
-			hud._squad_pouch_icon.custom_minimum_size = Vector2(20.0 * s, 20.0 * s)
-		if hud._squad_pouch_lbl != null:
-			hud._apply_lbl(hud._squad_pouch_lbl, hud._font_ui, roundi(13.5 * s), UITheme.COL_INK_ON_DARK)
-		if hud._exp_regen_dot != null:
-			hud._exp_regen_dot.custom_minimum_size = Vector2(roundf(9.0 * s), roundf(9.0 * s))
-		if hud._exp_regen_lbl != null:
-			hud._apply_lbl(hud._exp_regen_lbl, hud._font_ui, roundi(14.0 * s), Color("#F4FFF9"), true)
-
+		hud._squad_wrap.add_theme_constant_override("separation", roundi(4.0 * s))
 		if hud._squad_cards_hbox != null:
 			hud._squad_cards_hbox.add_theme_constant_override("separation", roundi(8.0 * s))
-		var card_w: float = roundf(184.0 * s)
-		var card_h: float = roundf(86.0 * s)
+		var card_w: float = roundf(174.0 * s)
+		var card_h: float = roundf(74.0 * s)
 		for card: Dictionary in hud._squad_cards:
 			var btn: Button = card["btn"] as Button
 			btn.custom_minimum_size = Vector2(card_w, card_h)
 			btn.size = Vector2(card_w, card_h)
 			var chb: HBoxContainer = card["hbox"] as HBoxContainer
-			chb.add_theme_constant_override("separation", roundi(8.0 * s))
-			chb.offset_left = 8.0 * s
-			chb.offset_right = -8.0 * s
-			chb.offset_top = 6.0 * s
-			chb.offset_bottom = -6.0 * s
+			chb.add_theme_constant_override("separation", roundi(7.0 * s))
+			chb.offset_left = 7.0 * s
+			chb.offset_right = -7.0 * s
+			chb.offset_top = 5.0 * s
+			chb.offset_bottom = -5.0 * s
 			var pw: Control = card["pwrap"] as Control
-			pw.custom_minimum_size = Vector2(54.0 * s, 54.0 * s)
+			pw.custom_minimum_size = Vector2(48.0 * s, 48.0 * s)
 			var lpill: PanelContainer = card["leader_pill"] as PanelContainer
 			lpill.position = Vector2(-2.0 * s, -2.0 * s)
-			hud._apply_lbl(card["leader_lbl"] as Label, hud._font_ui, roundi(10.0 * s), UITheme.COL_INK_PRIMARY)
-			(card["role_icon"] as TextureRect).custom_minimum_size = Vector2(18.0 * s, 18.0 * s)
-			hud._apply_lbl(card["name_lbl"] as Label, hud._font_ui, roundi(15.0 * s), UITheme.COL_INK_ON_DARK)
-			hud._apply_lbl(card["lv_lbl"] as Label, hud._font_num, roundi(13.0 * s), Color("#FFE294"))
-			(card["hp_bar"] as ProgressBar).custom_minimum_size = Vector2(0.0, roundf(9.0 * s))
-			hud._apply_lbl(card["hp_lbl"] as Label, hud._font_num, roundi(13.0 * s), UITheme.COL_INK_ON_DARK)
+			hud._apply_lbl(card["leader_lbl"] as Label, hud._font_ui, roundi(10.0 * s), UIHud.COL_INK_WALNUT, false)
+			(card["role_icon"] as TextureRect).custom_minimum_size = Vector2(16.0 * s, 16.0 * s)
+			hud._apply_lbl(card["name_lbl"] as Label, hud._font_ui, roundi(14.5 * s), UIHud.COL_INK_WALNUT, false)
+			hud._apply_lbl(card["lv_lbl"] as Label, hud._font_num, roundi(12.5 * s), UIHud.COL_GOLD_INK_LIGHT, false)
+			(card["hp_bar"] as ProgressBar).custom_minimum_size = Vector2(0.0, roundf(8.0 * s))
+			hud._apply_lbl(card["hp_lbl"] as Label, hud._font_num, roundi(12.5 * s), UIHud.COL_INK_WALNUT, false)
 
 		hud._squad_wrap.reset_size()
 		var sw_min: Vector2 = hud._squad_wrap.get_combined_minimum_size()
@@ -1663,12 +1705,12 @@ func layout_explore(vp: Vector2, s: float, margin: float, map_d: float) -> void:
 	if hud._exp_quick_wrap != null:
 		hud._exp_quick_wrap.add_theme_constant_override("separation", roundi(6.0 * s))
 		hud._exp_quick_hbox.add_theme_constant_override("separation", roundi(8.0 * s))
-		layout_quick_slot_list(hud._exp_quick_slots, 76.0 * s, 68.0 * s, s)
+		layout_quick_slot_list(hud._exp_quick_slots, 74.0 * s, 66.0 * s, s)
 		hud._exp_actions_hbox.add_theme_constant_override("separation", roundi(8.0 * s))
 		for abtn: Button in [hud._exp_growth_btn, hud._exp_bag_btn, hud._exp_quest_btn, hud._exp_fast_travel_btn, hud._exp_engage_btn]:
 			if abtn != null:
-				abtn.add_theme_font_size_override("font_size", roundi(14.0 * s))
-				abtn.custom_minimum_size = Vector2(roundf(94.0 * s if abtn in [hud._exp_quest_btn, hud._exp_fast_travel_btn] else 100.0 * s), roundf(34.0 * s))
+				abtn.add_theme_font_size_override("font_size", roundi(13.5 * s))
+				abtn.custom_minimum_size = Vector2(roundf(92.0 * s if abtn in [hud._exp_quest_btn, hud._exp_fast_travel_btn] else 98.0 * s), roundf(34.0 * s))
 		hud._exp_quick_wrap.reset_size()
 		var qw_min: Vector2 = hud._exp_quick_wrap.get_combined_minimum_size()
 		hud._exp_quick_wrap.size = qw_min
@@ -1680,17 +1722,17 @@ func layout_explore(vp: Vector2, s: float, margin: float, map_d: float) -> void:
 func layout_audio_mute(vp: Vector2, s: float, margin: float, map_d: float) -> void:
 	if hud._audio_mute_btn == null:
 		return
-	var mw: float = roundf(122.0 * s)
-	var mh: float = roundf(36.0 * s)
-	hud._audio_mute_btn.add_theme_font_size_override("font_size", roundi(14.0 * s))
+	var mw: float = roundf(118.0 * s)
+	var mh: float = roundf(34.0 * s)
+	hud._audio_mute_btn.add_theme_font_size_override("font_size", roundi(13.5 * s))
 	hud._audio_mute_btn.custom_minimum_size = Vector2(mw, mh)
 	hud._audio_mute_btn.size = Vector2(mw, mh)
 	if hud._in_combat_hud:
-		hud._audio_mute_btn.position = Vector2(vp.x - mw - margin, roundf(18.0 * s))
+		hud._audio_mute_btn.position = Vector2(vp.x - mw - margin, roundf(8.0 * s))
 	else:
-		var sbtn_w: float = roundf(112.0 * s)
+		var sbtn_w: float = roundf(108.0 * s)
 		var sbtn_x: float = vp.x - sbtn_w - margin
-		var sbtn_y: float = roundf(18.0 * s) + map_d + roundf(8.0 * s)
+		var sbtn_y: float = roundf(14.0 * s) + map_d + roundf(8.0 * s)
 		hud._audio_mute_btn.position = Vector2(sbtn_x - mw - roundf(8.0 * s), sbtn_y)
 
 
@@ -1708,7 +1750,7 @@ func layout_r40_overlays() -> void:
 		if hud._r40_seal_title_lbl != null:
 			hud._apply_lbl(hud._r40_seal_title_lbl, hud._font_ui, roundi(20.0 * s), Color("#FFE699"), true)
 		if hud._r40_seal_sub_lbl != null:
-			hud._apply_lbl(hud._r40_seal_sub_lbl, hud._font_ui, roundi(14.5 * s), Color("#F4FBFF"), false)
+			hud._apply_lbl(hud._r40_seal_sub_lbl, hud._font_ui, roundi(14.5 * s), UIHud.COL_INK_ON_DEEP, false)
 		hud._r40_seal_banner.reset_size()
 		var b_min: Vector2 = hud._r40_seal_banner.get_combined_minimum_size()
 		hud._r40_seal_banner.size = b_min
@@ -1748,26 +1790,30 @@ func layout_r40_overlays() -> void:
 		var info_x: float = roundf(vp.x * 0.435)
 		var info_w: float = roundf(vp.x * 0.495)
 		if hud._r41_seal_cutscene_kicker_lbl != null:
-			hud._apply_lbl(hud._r41_seal_cutscene_kicker_lbl, hud._font_ui, roundi(16.0 * s), Color("#9CF6FF"), true)
+			hud._apply_lbl(hud._r41_seal_cutscene_kicker_lbl, hud._font_ui, roundi(16.0 * s), Color("#9EEFF7"), true)
+			hud._r41_seal_cutscene_kicker_lbl.add_theme_color_override("font_outline_color", Color(0.06, 0.05, 0.04, 0.94))
 		if hud._r41_seal_cutscene_title_lbl != null:
 			hud._apply_lbl(hud._r41_seal_cutscene_title_lbl, title_font, roundi(56.0 * s), Color("#FFE894"), true)
-			hud._r41_seal_cutscene_title_lbl.add_theme_color_override("font_outline_color", Color(0.11, 0.08, 0.04, 0.90))
-			hud._r41_seal_cutscene_title_lbl.add_theme_constant_override("outline_size", roundi(3.0 * s))
-			hud._r41_seal_cutscene_title_lbl.add_theme_color_override("font_shadow_color", Color(0.02, 0.04, 0.08, 0.72))
+			hud._r41_seal_cutscene_title_lbl.add_theme_color_override("font_outline_color", Color(0.08, 0.05, 0.03, 0.96))
+			hud._r41_seal_cutscene_title_lbl.add_theme_constant_override("outline_size", roundi(4.0 * s))
+			hud._r41_seal_cutscene_title_lbl.add_theme_color_override("font_shadow_color", Color(0.02, 0.02, 0.02, 0.80))
 			hud._r41_seal_cutscene_title_lbl.add_theme_constant_override("shadow_offset_x", roundi(2.0 * s))
 			hud._r41_seal_cutscene_title_lbl.add_theme_constant_override("shadow_offset_y", roundi(3.0 * s))
 			hud._r41_seal_cutscene_title_lbl.add_theme_constant_override("shadow_outline_size", roundi(4.0 * s))
 		if hud._r41_seal_cutscene_emblem_lbl != null:
 			hud._apply_lbl(hud._r41_seal_cutscene_emblem_lbl, hud._font_ui, roundi(30.0 * s), Color("#A8FAFF"), true)
+			hud._r41_seal_cutscene_emblem_lbl.add_theme_color_override("font_outline_color", Color(0.05, 0.07, 0.08, 0.96))
 			hud._r41_seal_cutscene_emblem_lbl.add_theme_constant_override("outline_size", roundi(5.0 * s))
 		if hud._r41_seal_cutscene_divider != null:
 			hud._r41_seal_cutscene_divider.custom_minimum_size = Vector2(minf(info_w, roundf(580.0 * s)), maxf(2.0, roundf(2.5 * s)))
 		if hud._r41_seal_cutscene_sub_lbl != null:
-			hud._apply_lbl(hud._r41_seal_cutscene_sub_lbl, hud._font_ui, roundi(20.0 * s), Color("#F2FBFF"), true)
+			hud._apply_lbl(hud._r41_seal_cutscene_sub_lbl, hud._font_ui, roundi(20.0 * s), UIHud.COL_INK_ON_DEEP, true)
+			hud._r41_seal_cutscene_sub_lbl.add_theme_color_override("font_outline_color", Color(0.07, 0.05, 0.04, 0.94))
 			hud._r41_seal_cutscene_sub_lbl.add_theme_constant_override("outline_size", roundi(3.0 * s))
 			hud._r41_seal_cutscene_sub_lbl.custom_minimum_size = Vector2(info_w, 0.0)
 		if hud._r41_seal_cutscene_badge_lbl != null:
 			hud._apply_lbl(hud._r41_seal_cutscene_badge_lbl, hud._font_ui, roundi(19.5 * s), Color("#FFE894"), true)
+			hud._r41_seal_cutscene_badge_lbl.add_theme_color_override("font_outline_color", Color(0.08, 0.05, 0.03, 0.94))
 			hud._r41_seal_cutscene_badge_lbl.add_theme_constant_override("outline_size", roundi(3.0 * s))
 
 		if hud._r41_seal_cutscene_info_vbox != null:
@@ -1782,7 +1828,7 @@ func layout_r40_overlays() -> void:
 			if hud._font_ui != null:
 				hud._r41_seal_cutscene_skip_btn.add_theme_font_override("font", hud._font_ui)
 			hud._r41_seal_cutscene_skip_btn.add_theme_font_size_override("font_size", roundi(15.0 * s))
-			hud._r41_seal_cutscene_skip_btn.add_theme_color_override("font_color", Color("#E6F4FC"))
+			hud._r41_seal_cutscene_skip_btn.add_theme_color_override("font_color", UIHud.COL_INK_ON_DEEP)
 			hud._r41_seal_cutscene_skip_btn.add_theme_color_override("font_hover_color", Color("#FFE894"))
 			hud._r41_seal_cutscene_skip_btn.reset_size()
 			var sk_min: Vector2 = hud._r41_seal_cutscene_skip_btn.get_combined_minimum_size()
@@ -1796,7 +1842,7 @@ func layout_help_and_elevator(vp: Vector2, s: float, margin: float) -> void:
 		if hud._elev_vbox != null:
 			hud._elev_vbox.add_theme_constant_override("separation", roundi(10.0 * s))
 		if hud._elev_title_lbl != null:
-			hud._style_label(hud._elev_title_lbl, hud._font_ui, roundi(22.0 * s), UIHud.COL_INK_DARK)
+			hud._style_label(hud._elev_title_lbl, hud._font_ui, roundi(22.0 * s), UIHud.COL_INK_WALNUT)
 		if hud._elev_sep != null:
 			hud._elev_sep.custom_minimum_size = Vector2(0.0, maxf(1.5, 2.0 * s))
 		for row: Dictionary in hud._elev_rows:
@@ -1811,7 +1857,7 @@ func layout_help_and_elevator(vp: Vector2, s: float, margin: float) -> void:
 			rhb.offset_top = 0.0
 			rhb.offset_bottom = 0.0
 			rbell.custom_minimum_size = Vector2(24.0 * s, 24.0 * s)
-			hud._style_label(rlbl, hud._font_ui, roundi(19.0 * s), UIHud.COL_INK_DARK)
+			hud._style_label(rlbl, hud._font_ui, roundi(19.0 * s), UIHud.COL_INK_WALNUT)
 		hud._elev_panel.custom_minimum_size = Vector2(elev_w, 0.0)
 		hud._elev_panel.reset_size()
 		var elev_min: Vector2 = hud._elev_panel.get_combined_minimum_size()
@@ -1835,14 +1881,14 @@ func layout_help_and_elevator(vp: Vector2, s: float, margin: float) -> void:
 			var kl: Label = pair.get("key_lbl", null) as Label
 			var dl: Label = pair.get("desc_lbl", null) as Label
 			if kl != null:
-				hud._apply_lbl(kl, hud._font_num, roundi(14.5 * s), UITheme.COL_ACCENT_SKY)
+				hud._apply_lbl(kl, hud._font_num, roundi(14.5 * s), UIHud.COL_CELADON_INK, false)
 			if dl != null:
-				hud._apply_lbl(dl, hud._font_ui, roundi(14.5 * s), UITheme.COL_INK_PRIMARY)
+				hud._apply_lbl(dl, hud._font_ui, roundi(14.5 * s), UIHud.COL_INK_WALNUT, false)
 		hud._help_expanded_panel.custom_minimum_size = Vector2(hw, 0.0)
 		hud._help_expanded_panel.reset_size()
 		var hmin: Vector2 = hud._help_expanded_panel.get_combined_minimum_size()
 		hud._help_expanded_panel.size = Vector2(maxf(hw, hmin.x), hmin.y)
-		var bot_clear: float = roundf(148.0 * s)
+		var bot_clear: float = roundf(142.0 * s)
 		hud._help_expanded_panel.position = Vector2(vp.x - hud._help_expanded_panel.size.x - margin, vp.y - hud._help_expanded_panel.size.y - bot_clear)
 
 	layout_toast_only()
@@ -1854,7 +1900,7 @@ func layout_toast_only() -> void:
 	var vp: Vector2 = hud._get_viewport_size_safe()
 	var s: float = hud._scale_factor(vp)
 	hud._r32_toast_panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	hud._apply_lbl(hud._r32_toast_lbl, hud._font_ui, roundi(16.0 * s), UITheme.COL_INK_PRIMARY)
+	hud._apply_lbl(hud._r32_toast_lbl, hud._font_ui, roundi(15.5 * s), UIHud.COL_INK_WALNUT, false)
 	hud._r32_toast_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	hud._r32_toast_lbl.custom_minimum_size = Vector2.ZERO
 	hud._r32_toast_panel.custom_minimum_size = Vector2(roundf(180.0 * s), roundf(38.0 * s))

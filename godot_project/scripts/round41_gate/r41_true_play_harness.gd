@@ -21,6 +21,7 @@ var _out_dir: String = ""
 var _bot_idx: int = -1
 var _sim_minutes_per_bot: float = 10.5
 var _time_scale: float = 8.0
+var _capture_extra_ui: bool = false
 
 var _city: Node3D = null
 var _player_ctrl: Node = null
@@ -75,6 +76,8 @@ func _ready() -> void:
 			exit_code = await _run_hudless_ui_bg()
 		"e2e":
 			exit_code = await _run_e2e_ch1()
+		"ui_live":
+			exit_code = await _run_ui_live_suite()
 		"wander":
 			exit_code = await _run_wander_suite()
 		"perf":
@@ -105,6 +108,8 @@ func _parse_args() -> void:
 			_sim_minutes_per_bot = maxf(0.1, float(a.split("=", true, 1)[1].strip_edges()))
 		elif a.begins_with("--time-scale="):
 			_time_scale = clampf(float(a.split("=", true, 1)[1].strip_edges()), 1.0, 16.0)
+		elif a == "--r42-capture-extra-ui":
+			_capture_extra_ui = true
 
 
 func _mount_target_scene() -> bool:
@@ -724,6 +729,137 @@ func _find_slot1_save_load_button(root: Node, substrings: Array[String]) -> Butt
 	return _find_button_by_text(root, substrings, true)
 
 
+func _load_e2e_fixture_into_slot0() -> bool:
+	var fix_abs: String = ProjectSettings.globalize_path(SAVE_FIXTURE_RES)
+	var fix_raw: String = FileAccess.get_file_as_string(fix_abs)
+	if fix_raw.is_empty():
+		push_error("[R41 E2E] Missing fixture: %s" % fix_abs)
+		return false
+	var save0_abs: String = ProjectSettings.globalize_path(SAVE_SLOT_0_USER)
+	var fw: FileAccess = FileAccess.open(save0_abs, FileAccess.WRITE)
+	if fw == null:
+		return false
+	fw.store_string(fix_raw)
+	fw.close()
+
+	var lres: Dictionary = _rpg.call("load_save", SAVE_SLOT_0_USER) as Dictionary
+	if not bool(lres.get("ok", false)):
+		return false
+	if _city.has_method("_sync_party_visuals_from_state"):
+		_city.call("_sync_party_visuals_from_state")
+	if _hud != null and _hud.has_method("refresh_party_stats"):
+		_hud.call("refresh_party_stats")
+	if _monsters != null and _monsters.has_method("restore_all_monsters"):
+		_monsters.call("restore_all_monsters")
+	return true
+
+
+func _is_dialogue_open() -> bool:
+	var hud_open: bool = bool(_hud.call("is_dialogue_visible")) if (_hud != null and _hud.has_method("is_dialogue_visible")) else false
+	var seq_open: bool = bool(_inter.get("_seq_active")) if _inter != null else false
+	return hud_open or seq_open
+
+
+func _capture_r42_extra_ui_shots(e2e_dir: String) -> Dictionary:
+	_ensure_dir(e2e_dir)
+	var prev_suppress: Variant = _city.get("_suppress_live_combat_triggers")
+	_city.set("_suppress_live_combat_triggers", true)
+	_player_ctrl.call("set_active", true)
+	if _hud != null and _hud.has_method("set_hud_visible"):
+		_hud.call("set_hud_visible", true)
+
+	# 1. Town Dialogue UI (walk up to Mayor Morris on Fountain Plaza via real WASD + [E])
+	if _hud != null and _hud.has_method("clear_toast_instant"):
+		_hud.call("clear_toast_instant")
+	var morris_xz: Vector2 = Vector2(0.0, 43.2)
+	if _inter != null:
+		var npcs_v: Variant = _inter.get("spawned_npcs")
+		if npcs_v is Array:
+			for nv: Variant in (npcs_v as Array):
+				if nv is Dictionary and str((nv as Dictionary).get("id", "")) == "morris":
+					var mb: Node3D = (nv as Dictionary).get("body", null) as Node3D
+					if mb != null and is_instance_valid(mb):
+						morris_xz = Vector2(mb.global_position.x, mb.global_position.z)
+					break
+	var plaza_p: Vector3 = _snap_y(Vector3(morris_xz.x, 18.02, minf(morris_xz.y - 1.4, 42.5)))
+	_player_ctrl.call("set_camera_mode", "overhead", true)
+	_player_ctrl.call("teleport_clean_with_party", plaza_p, 0.0, 0.0, true)
+	_update_all_culling(plaza_p)
+	await _wait_frames(6, 2)
+	var ui_dummy_log: Array[Dictionary] = []
+	await _steer_toward_xz(Vector2(morris_xz.x, minf(morris_xz.y + 1.05, 44.2)), 1.3, 4.0, false, ui_dummy_log)
+	await _wait_frames(8, 3)
+	await _tap_key(KEY_E, 2, 12)
+	var dlg_ui_ok: bool = _is_dialogue_open()
+	await _wait_frames(4, 1)
+	var dlg_png: String = e2e_dir.path_join("e2e_11_dialogue_ui.png")
+	var dlg_saved: bool = await _save_png(dlg_png)
+	for _d: int in range(8):
+		if not _is_dialogue_open():
+			break
+		await _tap_key(KEY_E, 2, 12)
+	if _is_dialogue_open():
+		await _tap_key(KEY_ESCAPE, 2, 6)
+
+	# 2. Harbor Market Shop UI (harbor_market anchor: (46.2, 0.0, 88.8))
+	var harbor_p: Vector3 = _snap_y(Vector3(45.5, 0.0, 88.8))
+	_player_ctrl.call("set_camera_mode", "free_3d", true)
+	_player_ctrl.call("teleport_clean_with_party", harbor_p, -60.0, 60.0, true)
+	_update_all_culling(harbor_p)
+	await _wait_frames(10, 4)
+	await _tap_key(KEY_E, 2, 12)
+	await _wait_frames(6, 2)
+	var shop_node: Node = _city.get("town_services_ui") as Node
+	var shop_ui_ok: bool = (shop_node != null and shop_node.has_method("is_service_open") and bool(shop_node.call("is_service_open")))
+	var shop_png: String = e2e_dir.path_join("e2e_12_shop_ui.png")
+	var shop_saved: bool = await _save_png(shop_png)
+	await _tap_key(KEY_ESCAPE, 2, 8)
+
+	# 3. Growth Menu Items / Bag Tab UI ([B] hotkey -> "items" tab)
+	await _tap_key(KEY_B, 2, 10)
+	await _wait_frames(4, 1)
+	var items_tab_ok: bool = (
+		_growth != null
+		and bool(_growth.get("visible"))
+		and _growth.has_method("get_active_tab")
+		and str(_growth.call("get_active_tab")) == "items"
+	)
+	var items_png: String = e2e_dir.path_join("e2e_13_items_tab_ui.png")
+	var items_saved: bool = await _save_png(items_png)
+	await _tap_key(KEY_TAB, 2, 6)
+
+	_city.set("_suppress_live_combat_triggers", prev_suppress)
+	var extra_ok: bool = dlg_ui_ok and dlg_saved and shop_ui_ok and shop_saved and items_tab_ok and items_saved
+	print("[R42 EXTRA_UI] pass=%s dlg=%s shop=%s items=%s" % [
+		str(extra_ok), str(dlg_ui_ok and dlg_saved), str(shop_ui_ok and shop_saved), str(items_tab_ok and items_saved)
+	])
+	return {
+		"all_pass": extra_ok,
+		"dialogue_ui": {"ok": dlg_ui_ok and dlg_saved, "opened": dlg_ui_ok, "saved": dlg_saved, "path": dlg_png},
+		"shop_ui": {"ok": shop_ui_ok and shop_saved, "opened": shop_ui_ok, "saved": shop_saved, "path": shop_png},
+		"items_tab_ui": {"ok": items_tab_ok and items_saved, "opened": items_tab_ok, "saved": items_saved, "path": items_png},
+	}
+
+
+func _run_ui_live_suite() -> int:
+	Engine.physics_ticks_per_second = 60
+	Engine.max_physics_steps_per_frame = 8
+	Engine.time_scale = 1.0
+	if not _load_e2e_fixture_into_slot0():
+		return 1
+	var e2e_dir: String = _out_dir.path_join("e2e")
+	var extra_res: Dictionary = await _capture_r42_extra_ui_shots(e2e_dir)
+	var ui_dir: String = _out_dir.path_join("ui_live")
+	_ensure_dir(ui_dir)
+	var report: Dictionary = {
+		"target_scene": _target_scene,
+		"all_pass": bool(extra_res.get("all_pass", false)),
+		"captures": extra_res,
+	}
+	_write_json(ui_dir.path_join("ui_live_report.json"), report)
+	return 0 if bool(report["all_pass"]) else 1
+
+
 func _run_e2e_ch1() -> int:
 	var e2e_dir: String = _out_dir.path_join("e2e")
 	_ensure_dir(e2e_dir)
@@ -733,27 +869,8 @@ func _run_e2e_ch1() -> int:
 	_city.set("_suppress_live_combat_triggers", false)
 
 	# 1. Load authentic Lv.12 pre-Boss Ch1 checkpoint
-	var fix_abs: String = ProjectSettings.globalize_path(SAVE_FIXTURE_RES)
-	var fix_raw: String = FileAccess.get_file_as_string(fix_abs)
-	if fix_raw.is_empty():
-		push_error("[R41 E2E] Missing fixture: %s" % fix_abs)
+	if not _load_e2e_fixture_into_slot0():
 		return 1
-	var save0_abs: String = ProjectSettings.globalize_path(SAVE_SLOT_0_USER)
-	var fw: FileAccess = FileAccess.open(save0_abs, FileAccess.WRITE)
-	if fw == null:
-		return 1
-	fw.store_string(fix_raw)
-	fw.close()
-
-	var lres: Dictionary = _rpg.call("load_save", SAVE_SLOT_0_USER) as Dictionary
-	if not bool(lres.get("ok", false)):
-		return 1
-	if _city.has_method("_sync_party_visuals_from_state"):
-		_city.call("_sync_party_visuals_from_state")
-	if _hud != null and _hud.has_method("refresh_party_stats"):
-		_hud.call("refresh_party_stats")
-	if _monsters != null and _monsters.has_method("restore_all_monsters"):
-		_monsters.call("restore_all_monsters")
 
 	var pre_seal: int = int(_rpg.call("get_wind_seal_stage"))
 	var pre_lv: int = int((_rpg.call("get_hero_stats", "aren") as Dictionary).get("level", 1))
@@ -921,6 +1038,10 @@ func _run_e2e_ch1() -> int:
 	await _save_png(e2e_dir.path_join("e2e_10_reloaded_persisted.png"))
 	await _tap_key(KEY_TAB, 2, 4)
 
+	var extra_ui_res: Dictionary = {}
+	if _capture_extra_ui:
+		extra_ui_res = await _capture_r42_extra_ui_shots(e2e_dir)
+
 	var all_pass: bool = (
 		pre_seal == 0
 		and pre_lv == 12
@@ -963,11 +1084,14 @@ func _run_e2e_ch1() -> int:
 		"reload_persisted": reload_persisted,
 		"reload_state": {"wind_seal": reload_seal, "aren_level": reload_lv, "active_slots": reload_slots},
 	}
+	if not extra_ui_res.is_empty():
+		report["extra_ui_captures"] = extra_ui_res
 	_write_json(e2e_dir.path_join("e2e_report.json"), report)
 	print("[R41 E2E] all_pass=%s boss_dur=%.1fs equip_ok=%s reload_ok=%s" % [
 		str(all_pass), float(boss_fight_res.get("duration_sec", -1.0)), str(all_heroes_equip_ok), str(reload_persisted)
 	])
-	return 0 if all_pass else 1
+	var exit_ok: bool = all_pass and ((not _capture_extra_ui) or bool(extra_ui_res.get("all_pass", false)))
+	return 0 if exit_ok else 1
 
 
 # ============================================================================

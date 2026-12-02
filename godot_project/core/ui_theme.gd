@@ -1,14 +1,15 @@
 extends RefCounted
 class_name UITheme
 
-## Flattened Unified UI Theme & Graphical Icon Library ("Bright Sunlit B+" / 晴空海风琉璃 · 明亮版).
-## Consolidates sunlit glass theme styling with zero legacy inheritance.
-## - Loads `res://data/round35/r35_ui_theme_tokens.json` (`design_B_bright`), open-source fonts,
+## Flattened Unified UI Theme & Graphical Icon Library ("Proposal A Lightened" / 风铃金箔手札 · 晴日浅光版).
+## Consolidates sunlit Mediterranean vellum + sea-celadon glass theme styling with zero legacy inheritance.
+## - Loads `res://data/round42/r42_ui_theme_tokens.json` (`design_A_light`, fallback `res://data/round35/r35_ui_theme_tokens.json`), open-source fonts,
 ##   hero portraits (`res://assets/round38_heroes/portraits/<hero>_<expr>.png` with legacy fallback),
 ##   and all 64x64 RGBA PNG icons under `res://assets/round35_xc_systems/icons/`.
 
-const THEME_ID: String = "design_B_bright"
-const TOKENS_PATH: String = "res://data/round35/r35_ui_theme_tokens.json"
+const THEME_ID: String = "design_A_light"
+const TOKENS_PATH: String = "res://data/round42/r42_ui_theme_tokens.json"
+const LEGACY_TOKENS_PATH: String = "res://data/round35/r35_ui_theme_tokens.json"
 const ICONS_DIR: String = "res://assets/round35_xc_systems/icons"
 const PORTRAITS_DIR: String = "res://assets/portraits"
 const PORTRAITS_FALLBACK_DIR: String = "res://assets/ui_round5/portraits_turn"
@@ -21,40 +22,45 @@ const FONT_PATH_NUM_BOLD: String = "res://assets/fonts/round5_ui/Bitter-Bold.ttf
 const FONT_PATH_NUM_EXTRABOLD: String = "res://assets/fonts/round5_ui/Bitter-ExtraBold.ttf"
 const FONT_PATH_TITLE: String = "res://assets/fonts/round5_ui/MaShanZheng-Regular.ttf"
 
-# Bright Sunlit B+ Menu Surfaces & Ink
-const COL_MENU_BG: Color = Color(0.945, 0.969, 0.988, 0.94)        # #F1F7FC @ 0.94
-const COL_MENU_ELEVATED: Color = Color(1.0, 1.0, 1.0, 0.96)          # #FFFFFF @ 0.96
-const COL_MENU_SECONDARY: Color = Color(0.894, 0.941, 0.973, 0.94)   # #E4F0F8 @ 0.94
-const COL_MENU_BORDER_AZURE: Color = Color(0.541, 0.714, 0.839, 1.0) # #8AB6D6
-const COL_MENU_BORDER_GOLD: Color = Color(0.875, 0.639, 0.227, 1.0)  # #DFA33A
-const COL_INK_PRIMARY: Color = Color(0.078, 0.180, 0.275, 1.0)       # #142E46
-const COL_INK_SECONDARY: Color = Color(0.157, 0.294, 0.420, 1.0)     # #284B6B
-const COL_INK_MUTED: Color = Color(0.286, 0.416, 0.522, 1.0)         # #496A85
+# Sunlit Mediterranean Vellum Menu Surfaces & Walnut Ink
+const COL_MENU_BG: Color = Color(0.988, 0.973, 0.933, 0.96)        # #FCF8EE @ 0.96
+const COL_MENU_ELEVATED: Color = Color(1.0, 0.992, 0.973, 0.98)    # #FFFDF8 @ 0.98
+const COL_MENU_SECONDARY: Color = Color(0.961, 0.933, 0.875, 0.95) # #F5EEDF @ 0.95
+const COL_MENU_BORDER_AZURE: Color = Color(0.761, 0.651, 0.451, 0.88) # #C2A673 light champagne-gold hairline
+const COL_MENU_BORDER_GOLD: Color = Color(0.847, 0.678, 0.353, 1.0)   # #D8AD5A luminous warm gold
+const COL_INK_PRIMARY: Color = Color(0.227, 0.169, 0.122, 1.0)     # #3A2B1F crisp warm walnut
+const COL_INK_SECONDARY: Color = Color(0.420, 0.325, 0.239, 1.0)   # #6B533D
+const COL_INK_MUTED: Color = Color(0.561, 0.459, 0.365, 1.0)       # #8F755D
 
-# Bright Sunlit B+ Floating HUD Surfaces & Ink
-const COL_HUD_BG: Color = Color(0.106, 0.255, 0.380, 0.78)           # #1B4161 @ 0.78
-const COL_HUD_BG_ELEVATED: Color = Color(0.141, 0.325, 0.482, 0.84)  # #24537B @ 0.84
-const COL_HUD_RIM_AZURE: Color = Color(0.400, 0.769, 0.863, 0.92)    # #66C4DC
-const COL_HUD_RIM_GOLD: Color = Color(0.922, 0.765, 0.420, 0.95)     # #EBC36B
-const COL_INK_ON_DARK: Color = Color(0.973, 0.988, 1.0, 1.0)         # #F8FCFF
-const COL_INK_ON_DARK_MUTED: Color = Color(0.804, 0.902, 0.961, 1.0) # #CDE6F5
+# Unified Light Vellum Glass Floating HUD Surfaces & Ink
+const COL_HUD_BG: Color = Color(0.984, 0.965, 0.918, 0.88)         # #FBF6EA @ 0.88
+const COL_HUD_BG_ELEVATED: Color = Color(0.996, 0.984, 0.953, 0.94)# #FEFBF3 @ 0.94
+const COL_HUD_RIM_AZURE: Color = Color(0.420, 0.722, 0.769, 0.92)  # #6BB8C4
+const COL_HUD_RIM_GOLD: Color = Color(0.835, 0.671, 0.369, 0.96)   # #D5AB5E
+const COL_INK_ON_DARK: Color = Color(0.227, 0.169, 0.122, 1.0)     # #3A2B1F walnut ink on light HUD
+const COL_INK_ON_DARK_MUTED: Color = Color(0.439, 0.345, 0.259, 1.0) # #705842
+const COL_INK_ON_DEEP: Color = Color(0.992, 0.976, 0.937, 1.0)     # #FDF9EF for genuinely dark overlays/cutscenes
+const COL_CELADON_FILL: Color = Color(0.867, 0.949, 0.957, 0.96)   # #DDF2F4
+const COL_CELADON_HOVER: Color = Color(0.796, 0.918, 0.937, 0.98)  # #CBEAEF
+const COL_CELADON_INK: Color = Color(0.106, 0.290, 0.329, 1.0)     # #1B4A54
+const COL_TAG_BG: Color = Color(0.969, 0.945, 0.890, 0.96)         # #F7F1E3
 
-# Shared Semantic Accents
-const COL_ACCENT_SKY: Color = Color(0.153, 0.522, 0.741, 1.0)        # #2785BD
-const COL_ACCENT_GOLD: Color = Color(0.847, 0.600, 0.180, 1.0)       # #D8992E
-const COL_ACCENT_GOLD_BRIGHT: Color = Color(0.922, 0.765, 0.420, 1.0)# #EBC36B
-const COL_HP_EMERALD: Color = Color(0.145, 0.659, 0.455, 1.0)        # #25A874
-const COL_HP_HI: Color = Color(0.337, 0.851, 0.639, 1.0)             # #56D9A3
-const COL_HP_TRACK: Color = Color(0.075, 0.192, 0.294, 0.90)         # #13314B
-const COL_RESONANCE_TEAL: Color = Color(0.122, 0.651, 0.788, 1.0)    # #1FA6C9
-const COL_RESONANCE_HI: Color = Color(0.400, 0.769, 0.863, 1.0)      # #66C4DC
-const COL_BREAK_CORAL: Color = Color(0.910, 0.388, 0.243, 1.0)       # #E8633E
-const COL_DANGER_CRIMSON: Color = Color(0.851, 0.294, 0.263, 1.0)    # #D94B43
-const COL_DELTA_POS: Color = Color(0.122, 0.596, 0.400, 1.0)         # #1F9866
-const COL_DELTA_NEG: Color = Color(0.851, 0.294, 0.263, 1.0)         # #D94B43
+# Shared Semantic Accents (Lightened Mediterranean Sea-Celadon & Warm Gold)
+const COL_ACCENT_SKY: Color = Color(0.247, 0.616, 0.671, 1.0)      # #3F9DAB
+const COL_ACCENT_GOLD: Color = Color(0.769, 0.565, 0.235, 1.0)     # #C4903C
+const COL_ACCENT_GOLD_BRIGHT: Color = Color(0.886, 0.733, 0.420, 1.0) # #E2BB6B
+const COL_HP_EMERALD: Color = Color(0.220, 0.635, 0.447, 1.0)      # #38A272
+const COL_HP_HI: Color = Color(0.420, 0.820, 0.620, 1.0)
+const COL_HP_TRACK: Color = Color(0.882, 0.843, 0.765, 0.94)       # #E1D7C3 soft warm parchment track
+const COL_RESONANCE_TEAL: Color = Color(0.224, 0.651, 0.722, 1.0)
+const COL_RESONANCE_HI: Color = Color(0.482, 0.824, 0.875, 1.0)
+const COL_BREAK_CORAL: Color = Color(0.847, 0.412, 0.251, 1.0)
+const COL_DANGER_CRIMSON: Color = Color(0.776, 0.286, 0.259, 1.0)
+const COL_DELTA_POS: Color = Color(0.165, 0.569, 0.380, 1.0)
+const COL_DELTA_NEG: Color = Color(0.769, 0.278, 0.251, 1.0)
 
 const EQUIPMENT_ICON_MAP: Dictionary = {
-	# Weapons (11)
+	# Weapons (16)
 	"eq_wpn_wind_blade": "sword_bronze",
 	"eq_wpn_oak_warhammer": "hammer_iron",
 	"eq_wpn_star_staff": "staff_oak",
@@ -66,7 +72,12 @@ const EQUIPMENT_ICON_MAP: Dictionary = {
 	"eq_wpn_ruin_galeblade": "sword_ruin",
 	"eq_wpn_ruin_hammer": "hammer_watch",
 	"eq_wpn_mythril_edge": "sword_mythril",
-	# Offhands (8)
+	"eq_wpn_cloudcliff_greatsword": "sword_ruin",
+	"eq_wpn_galehawk_bow": "bow_gale",
+	"eq_wpn_tidebreaker_trident": "sword_windsteel",
+	"eq_weapon_red_iron_blade": "sword_bronze",
+	"eq_weapon_gale_edge": "sword_mythril",
+	# Offhands (11)
 	"eq_off_parry_dagger": "offdagger_swift",
 	"eq_off_wood_kite": "shield_kite",
 	"eq_off_prayer_tome": "grimoire_light",
@@ -75,14 +86,20 @@ const EQUIPMENT_ICON_MAP: Dictionary = {
 	"eq_off_starmithril_grimoire": "grimoire_star",
 	"eq_off_harbor_compass": "dagger_wind",
 	"eq_off_ruin_aegis": "shield_buckler",
-	# Head (6)
+	"eq_off_emerald_bastion_shield": "shield_windbell",
+	"eq_off_coral_aegis_shield": "shield_kite",
+	"eq_off_siphon_buckler": "shield_buckler",
+	# Head (9)
 	"eq_head_traveler_band": "hood_ranger",
 	"eq_head_iron_helm": "helm_iron",
 	"eq_head_windwatch_circlet": "helm_knight",
 	"eq_head_starmithril_tiara": "circlet_star",
 	"eq_head_harbor_tricorn": "hat_harbor",
 	"eq_head_ruin_crest": "helm_ruin",
-	# Body (7)
+	"eq_head_caravan_hood": "hood_ranger",
+	"eq_head_fisher_sunhat": "hat_harbor",
+	"eq_head_bandit_hood": "hood_ranger",
+	# Body (11)
 	"eq_body_teal_tunic": "armor_tunic",
 	"eq_body_guard_plate": "armor_plate",
 	"eq_body_chapel_robe": "robe_cloth",
@@ -90,18 +107,26 @@ const EQUIPMENT_ICON_MAP: Dictionary = {
 	"eq_body_starmithril_vestment": "robe_archon",
 	"eq_body_harbor_coat": "coat_harbor",
 	"eq_body_ruin_cuirass": "armor_ruin",
-	# Hands (5)
+	"eq_body_windbell_robe": "robe_archon",
+	"eq_body_lighthouse_mantle": "robe_cloth",
+	"eq_body_caravan_cloak": "armor_leather",
+	"eq_body_moss_mantle": "armor_tunic",
+	# Hands (7)
 	"eq_hand_leather_bracer": "gloves_leather",
 	"eq_hand_starmithril_cuffs": "bracer_wind",
 	"eq_hand_ruin_gauntlets": "gauntlet_ruin",
 	"eq_hand_iron_vanguard": "gauntlet_steel",
 	"eq_hand_linen_wraps": "gloves_silk",
-	# Feet (4)
+	"eq_hand_coral_gloves": "gloves_silk",
+	"eq_hand_red_iron_gauntlets": "gauntlet_steel",
+	# Feet (6)
 	"eq_feet_travel_boots": "boots_traveler",
 	"eq_feet_windwatch_greaves": "boots_gale",
 	"eq_feet_harbor_deckboots": "boots_harbor",
 	"eq_feet_steel_sabatons": "greaves_iron",
-	# Accessories (9)
+	"eq_feet_caravan_boots": "boots_traveler",
+	"eq_feet_mill_windboots": "boots_gale",
+	# Accessories (13)
 	"eq_acc_copper_bell": "acc_windbell",
 	"eq_acc_lucky_charm": "acc_charm",
 	"eq_acc_gale_feather": "acc_charm",
@@ -111,6 +136,10 @@ const EQUIPMENT_ICON_MAP: Dictionary = {
 	"eq_acc_seabreeze_ring": "acc_ring",
 	"eq_acc_vital_anklet": "acc_ring",
 	"eq_acc_sentinel_seal": "acc_badge",
+	"eq_acc_abyssal_compass": "acc_compass",
+	"eq_acc_caravan_compass": "acc_compass",
+	"eq_acc_pearl_pendant": "acc_amulet",
+	"eq_acc_wind_seal_crest": "acc_windbell",
 }
 
 const GEM_ICON_MAP: Dictionary = {
@@ -229,9 +258,10 @@ static func _ensure_tokens_loaded() -> void:
 	if _tokens_loaded:
 		return
 	_tokens_loaded = true
-	if not FileAccess.file_exists(TOKENS_PATH):
+	var load_path: String = TOKENS_PATH if FileAccess.file_exists(TOKENS_PATH) else LEGACY_TOKENS_PATH
+	if not FileAccess.file_exists(load_path):
 		return
-	var raw: String = FileAccess.get_file_as_string(TOKENS_PATH)
+	var raw: String = FileAccess.get_file_as_string(load_path)
 	if raw.is_empty():
 		return
 	var json: JSON = JSON.new()
@@ -247,7 +277,7 @@ static func _ensure_fallback_tex() -> Texture2D:
 	if _fallback_tex != null:
 		return _fallback_tex
 	var img: Image = Image.create(16, 16, false, Image.FORMAT_RGBA8)
-	img.fill(Color(0.24, 0.72, 0.86, 1.0))
+	img.fill(COL_ACCENT_SKY)
 	_fallback_tex = ImageTexture.create_from_image(img)
 	return _fallback_tex
 
@@ -393,13 +423,13 @@ func get_icon(icon_key: String) -> Texture2D:
 
 
 func resolve_equipment_icon(eq_def: Dictionary) -> Texture2D:
+	var eq_id: String = String(eq_def.get("id", eq_def.get("eq_id", "")))
+	if eq_id != "" and EQUIPMENT_ICON_MAP.has(eq_id):
+		return get_icon(String(EQUIPMENT_ICON_MAP[eq_id]))
+
 	var explicit_key: String = String(eq_def.get("icon_key", ""))
 	if explicit_key != "":
 		return get_icon(explicit_key)
-
-	var eq_id: String = String(eq_def.get("id", eq_def.get("eq_id", "")))
-	if EQUIPMENT_ICON_MAP.has(eq_id):
-		return get_icon(String(EQUIPMENT_ICON_MAP[eq_id]))
 
 	var slot: String = String(eq_def.get("slot", ""))
 	var name_zh: String = String(eq_def.get("name_zh", ""))
@@ -675,7 +705,7 @@ func get_rarity_color(rarity: String) -> Color:
 		"legendary":
 			return COL_BREAK_CORAL
 		_:
-			return Color(0.431, 0.553, 0.659, 1.0)
+			return Color(0.655, 0.576, 0.455, 1.0)
 
 
 func get_rarity_label_zh(rarity: String) -> String:
@@ -708,8 +738,8 @@ func get_element_color(element: String) -> Color:
 
 func make_hud_glass_style(
 	radius: int = 10,
-	border_col: Color = Color(0.45, 0.78, 0.90, 0.65),
-	bg_alpha: float = 0.78
+	border_col: Color = COL_HUD_RIM_GOLD,
+	bg_alpha: float = 0.88
 ) -> StyleBoxFlat:
 	var sb: StyleBoxFlat = StyleBoxFlat.new()
 	var base: Color = get_token_color("hud_bg", COL_HUD_BG)
@@ -717,7 +747,7 @@ func make_hud_glass_style(
 	sb.border_color = border_col
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(maxi(0, radius))
-	sb.shadow_color = Color(0.05, 0.15, 0.25, 0.28)
+	sb.shadow_color = Color(0.22, 0.16, 0.10, 0.18)
 	sb.shadow_size = 6
 	sb.shadow_offset = Vector2(0, 2)
 	sb.content_margin_left = 10.0
@@ -731,16 +761,16 @@ func make_menu_card_style(radius: int = 12, elevated: bool = false) -> StyleBoxF
 	var sb: StyleBoxFlat = StyleBoxFlat.new()
 	if elevated:
 		var elev: Color = get_token_color("menu_bg_elevated", COL_MENU_ELEVATED)
-		sb.bg_color = Color(elev.r, elev.g, elev.b, 0.96)
+		sb.bg_color = Color(elev.r, elev.g, elev.b, 0.98)
 		sb.border_color = get_token_color("menu_border_gold", COL_MENU_BORDER_GOLD)
-		sb.shadow_color = Color(0.11, 0.25, 0.38, 0.14)
-		sb.shadow_size = 8
+		sb.shadow_color = Color(0.22, 0.16, 0.10, 0.14)
+		sb.shadow_size = 7
 		sb.shadow_offset = Vector2(0, 3)
 	else:
 		var card: Color = get_token_color("menu_bg_primary", COL_MENU_BG)
-		sb.bg_color = Color(card.r, card.g, card.b, 0.94)
+		sb.bg_color = Color(card.r, card.g, card.b, 0.96)
 		sb.border_color = get_token_color("menu_border_azure", COL_MENU_BORDER_AZURE)
-		sb.shadow_color = Color(0.11, 0.25, 0.38, 0.08)
+		sb.shadow_color = Color(0.22, 0.16, 0.10, 0.08)
 		sb.shadow_size = 4
 		sb.shadow_offset = Vector2(0, 2)
 	sb.set_border_width_all(1)
@@ -755,14 +785,15 @@ func make_menu_card_style(radius: int = 12, elevated: bool = false) -> StyleBoxF
 func make_menu_slot_style(rarity: String = "common", selected: bool = false) -> StyleBoxFlat:
 	var sb: StyleBoxFlat = StyleBoxFlat.new()
 	if selected:
-		sb.bg_color = Color(0.918, 0.965, 1.0, 0.98)
+		sb.bg_color = Color(1.0, 0.969, 0.875, 0.98)  # #FFF7DF warm honey-cream
 		sb.border_color = COL_MENU_BORDER_GOLD
 		sb.set_border_width_all(2)
-		sb.shadow_color = Color(0.875, 0.639, 0.227, 0.25)
+		sb.shadow_color = Color(0.847, 0.678, 0.353, 0.22)
 		sb.shadow_size = 5
 	else:
-		sb.bg_color = Color(1.0, 1.0, 1.0, 0.95)
-		sb.border_color = get_rarity_color(rarity)
+		sb.bg_color = COL_MENU_ELEVATED
+		var r_key: String = rarity.strip_edges().to_lower()
+		sb.border_color = COL_MENU_BORDER_AZURE if (r_key.is_empty() or r_key == "common") else get_rarity_color(rarity)
 		sb.set_border_width_all(1)
 	sb.set_corner_radius_all(8)
 	sb.content_margin_left = 8.0
@@ -775,26 +806,28 @@ func make_menu_slot_style(rarity: String = "common", selected: bool = false) -> 
 func make_button_style(primary: bool = false, hovered: bool = false, pressed: bool = false) -> StyleBoxFlat:
 	var sb: StyleBoxFlat = StyleBoxFlat.new()
 	if primary:
+		# Soft pale sea-celadon fill; callers must pair with COL_CELADON_INK (#1B4A54)
 		if pressed:
-			sb.bg_color = Color(0.118, 0.427, 0.620, 1.0)
-			sb.border_color = COL_HUD_RIM_GOLD
+			sb.bg_color = Color(0.714, 0.878, 0.906, 1.0)   # #B6E0E7
+			sb.border_color = COL_ACCENT_GOLD
 		elif hovered:
-			sb.bg_color = Color(0.204, 0.592, 0.820, 1.0)
-			sb.border_color = COL_HUD_RIM_GOLD
+			sb.bg_color = COL_CELADON_HOVER                 # #CBEAEF
+			sb.border_color = COL_HUD_RIM_GOLD              # #D5AB5E
 		else:
-			sb.bg_color = COL_ACCENT_SKY
-			sb.border_color = COL_MENU_BORDER_GOLD
+			sb.bg_color = COL_CELADON_FILL                  # #DDF2F4
+			sb.border_color = Color(0.369, 0.667, 0.714, 0.95) # #5EAAB6
 		sb.set_border_width_all(1)
 	else:
+		# Bright warm ivory; callers pair with COL_INK_PRIMARY (#3A2B1F)
 		if pressed:
-			sb.bg_color = Color(0.780, 0.878, 0.949, 0.96)
-			sb.border_color = COL_ACCENT_SKY
+			sb.bg_color = Color(0.949, 0.886, 0.745, 0.98)  # #F2E2BE
+			sb.border_color = COL_ACCENT_GOLD
 		elif hovered:
-			sb.bg_color = Color(0.878, 0.941, 0.984, 0.98)
-			sb.border_color = COL_MENU_BORDER_GOLD
+			sb.bg_color = Color(0.984, 0.941, 0.851, 0.98)  # #FBF0D9
+			sb.border_color = COL_MENU_BORDER_GOLD          # #D8AD5A
 		else:
-			sb.bg_color = Color(0.945, 0.973, 0.996, 0.95)
-			sb.border_color = COL_MENU_BORDER_AZURE
+			sb.bg_color = COL_MENU_ELEVATED                 # #FFFDF8
+			sb.border_color = COL_MENU_BORDER_AZURE         # #C2A673
 		sb.set_border_width_all(1)
 	sb.set_corner_radius_all(8)
 	sb.content_margin_left = 12.0
@@ -823,7 +856,8 @@ func build_theme() -> Theme:
 	th.set_stylebox("pressed", "Button", make_button_style(false, false, true))
 	th.set_stylebox("focus", "Button", make_button_style(false, true, false))
 	var btn_dis: StyleBoxFlat = make_button_style(false, false, false)
-	btn_dis.bg_color.a = 0.55
+	btn_dis.bg_color = Color(0.933, 0.902, 0.835, 0.65)
+	btn_dis.border_color = Color(0.761, 0.651, 0.451, 0.45)
 	th.set_stylebox("disabled", "Button", btn_dis)
 	th.set_color("font_color", "Button", COL_INK_PRIMARY)
 	th.set_color("font_hover_color", "Button", COL_INK_PRIMARY)
@@ -832,7 +866,7 @@ func build_theme() -> Theme:
 	th.set_color("font_disabled_color", "Button", COL_INK_MUTED)
 
 	var pb_bg: StyleBoxFlat = StyleBoxFlat.new()
-	pb_bg.bg_color = Color(0.831, 0.902, 0.953, 0.95)
+	pb_bg.bg_color = COL_HP_TRACK
 	pb_bg.border_color = COL_MENU_BORDER_AZURE
 	pb_bg.set_border_width_all(1)
 	pb_bg.set_corner_radius_all(4)

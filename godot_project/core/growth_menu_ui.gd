@@ -1,7 +1,7 @@
 extends CanvasLayer
 class_name GrowthMenuUI
 
-## Flattened Bright Sunlit B+ ("晴空海风琉璃 · 明亮版") 6-Module Growth, Inventory,
+## Flattened Proposal A Lightened ("风铃金箔手札 · 晴日浅光版") 6-Module Growth, Inventory,
 ## Quest Log & Waystone Fast-Travel Menu.
 ## Consolidates all 6 character growth, quest, save, and waystone modules with zero legacy inheritance.
 ## Delegates Tabs 4-6 (Items, Quests, Party/Save/Waystones) to `core/growth_menu_tabs.gd`.
@@ -66,39 +66,44 @@ const FONT_MED_PATH: String = "res://assets/fonts/round5_ui/LXGWWenKaiGB-Medium.
 const FONT_NUM_PATH: String = "res://assets/fonts/round5_ui/Bitter-Bold.ttf"
 const FONT_TITLE_PATH: String = "res://assets/fonts/round5_ui/MaShanZheng-Regular.ttf"
 
-# Bright Sunlit B+ Palette
-const COL_BACKDROP: Color = Color(0.05, 0.13, 0.22, 0.72)
-const COL_PANEL_BG: Color = Color(0.949, 0.973, 0.992, 0.97)
-const COL_CARD_BG: Color = Color(1.0, 1.0, 1.0, 0.97)
-const COL_SUBCARD_BG: Color = Color(0.894, 0.941, 0.973, 0.96)
-const COL_SKY_STRIP: Color = Color(0.847, 0.918, 0.965, 0.96)
-const COL_BORDER_SKY: Color = Color(0.541, 0.714, 0.839, 0.92)
-const COL_BORDER_GOLD: Color = Color(0.875, 0.639, 0.227, 0.95)
-const COL_INK: Color = Color(0.078, 0.180, 0.275, 1.0)
-const COL_INK_SEC: Color = Color(0.173, 0.306, 0.427, 1.0)
-const COL_MUTED: Color = Color(0.286, 0.416, 0.522, 1.0)
-const COL_ACCENT_SKY: Color = Color(0.153, 0.522, 0.741, 1.0)
-const COL_ACCENT_GOLD: Color = Color(0.847, 0.600, 0.180, 1.0)
-const COL_GOLD_TEXT: Color = Color(0.686, 0.439, 0.075, 1.0)
-const COL_HP_GREEN: Color = Color(0.145, 0.659, 0.455, 1.0)
-const COL_POS_GREEN: Color = Color(0.098, 0.529, 0.345, 1.0)
-const COL_NEG_CORAL: Color = Color(0.769, 0.235, 0.180, 1.0)
-const COL_TEAL: Color = Color(0.122, 0.651, 0.788, 1.0)
-const COL_TRACK_BG: Color = Color(0.820, 0.890, 0.941, 1.0)
+# Proposal A Lightened ("风铃金箔手札 · 晴日浅光版") Palette
+const COL_BACKDROP: Color = Color(0.14, 0.10, 0.06, 0.64)
+const COL_PANEL_BG: Color = Color(0.988, 0.973, 0.933, 0.97)     # #FCF8EE
+const COL_CARD_BG: Color = Color(1.0, 0.992, 0.973, 0.98)        # #FFFDF8
+const COL_SUBCARD_BG: Color = Color(0.961, 0.933, 0.875, 0.96)   # #F5EEDF
+const COL_SKY_STRIP: Color = Color(0.969, 0.945, 0.890, 0.96)    # #F7F1E3 warm vellum strip
+const COL_BORDER_SKY: Color = Color(0.761, 0.651, 0.451, 0.88)   # #C2A673 champagne gold hairline
+const COL_BORDER_GOLD: Color = Color(0.847, 0.678, 0.353, 1.0)   # #D8AD5A luminous warm gold
+const COL_INK: Color = Color(0.227, 0.169, 0.122, 1.0)           # #3A2B1F warm walnut
+const COL_INK_SEC: Color = Color(0.420, 0.325, 0.239, 1.0)       # #6B533D
+const COL_MUTED: Color = Color(0.561, 0.459, 0.365, 1.0)         # #8F755D
+const COL_ACCENT_SKY: Color = Color(0.247, 0.616, 0.671, 1.0)    # #3F9DAB sea-celadon
+const COL_ACCENT_GOLD: Color = Color(0.769, 0.565, 0.235, 1.0)   # #C4903C
+const COL_GOLD_TEXT: Color = Color(0.620, 0.412, 0.114, 1.0)     # #9E691D warm bronze-gold ink
+const COL_HP_GREEN: Color = Color(0.220, 0.635, 0.447, 1.0)      # #38A272
+const COL_POS_GREEN: Color = Color(0.145, 0.525, 0.345, 1.0)     # #258658
+const COL_NEG_CORAL: Color = Color(0.769, 0.278, 0.251, 1.0)     # #C44740
+const COL_TEAL: Color = Color(0.106, 0.290, 0.329, 1.0)          # #1B4A54 deep celadon ink
+const COL_TRACK_BG: Color = Color(0.882, 0.843, 0.765, 0.94)     # #E1D7C3
 
-const COL_R40_PEARL: Color = Color("#FCFEFF")
-const COL_R40_BORDER: Color = Color("#B5CFE4")
-const COL_R40_TITLE_INK: Color = Color("#0F263B")
-const COL_R40_DESC_INK: Color = Color("#203C54")
-const COL_R40_GOLD_INK: Color = Color("#B06A08")
-const COL_R40_SOURCE_INK: Color = Color("#2A6992")
+const COL_CELADON_BG: Color = Color(0.867, 0.949, 0.957, 0.96)     # #DDF2F4
+const COL_CELADON_BORDER: Color = Color(0.369, 0.667, 0.714, 0.95) # #5EAAB6
+const COL_CELADON_INK: Color = Color(0.106, 0.290, 0.329, 1.0)     # #1B4A54
+const COL_HONEY_SEL: Color = Color(1.0, 0.969, 0.875, 0.98)        # #FFF7DF
+
+const COL_R40_PEARL: Color = Color("#FFFDF8")
+const COL_R40_BORDER: Color = Color("#C2A673")
+const COL_R40_TITLE_INK: Color = Color("#3A2B1F")
+const COL_R40_DESC_INK: Color = Color("#5C4633")
+const COL_R40_GOLD_INK: Color = Color("#9E691D")
+const COL_R40_SOURCE_INK: Color = Color("#2C6E79")
 
 const R40_RARITY_ACCENT: Dictionary = {
-	"common": Color("#7C9BB3"),
-	"uncommon": Color("#239B6C"),
-	"rare": Color("#1E7CC2"),
-	"epic": Color("#884CC4"),
-	"legendary": Color("#D98A16"),
+	"common": Color("#A79374"),
+	"uncommon": Color("#38A272"),
+	"rare": Color("#3F9DAB"),
+	"epic": Color("#8C5AB8"),
+	"legendary": Color("#D88A22"),
 }
 
 var _rpg: RPGState = null
@@ -449,8 +454,8 @@ func _build_shell() -> void:
 
 	_main_panel = PanelContainer.new()
 	_main_panel.name = "GrowthMainPanel"
-	var panel_sb: StyleBoxFlat = _make_panel_box(COL_PANEL_BG, COL_BORDER_SKY, 2, 16, 20, 16)
-	panel_sb.shadow_color = Color(0.08, 0.20, 0.32, 0.22)
+	var panel_sb: StyleBoxFlat = _make_panel_box(COL_PANEL_BG, COL_BORDER_GOLD, 2, 16, 20, 16)
+	panel_sb.shadow_color = Color(0.22, 0.16, 0.10, 0.20)
 	panel_sb.shadow_size = 14
 	panel_sb.shadow_offset = Vector2(0, 6)
 	_main_panel.add_theme_stylebox_override("panel", panel_sb)
@@ -479,7 +484,7 @@ func _build_shell() -> void:
 	brand_vbox.add_theme_constant_override("separation", 1)
 	top_hbox.add_child(brand_vbox)
 	brand_vbox.add_child(_make_label("晨风冒险手札", 24, COL_R40_TITLE_INK, true, false))
-	brand_vbox.add_child(_make_label("晴空琉璃养成总览", 14, COL_R40_DESC_INK, false, false))
+	brand_vbox.add_child(_make_label("风铃金箔 · 旅途养成与行囊总览", 14, COL_R40_DESC_INK, false, false))
 
 	_nav_hbox_ref = HBoxContainer.new()
 	_nav_hbox_ref.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -516,7 +521,7 @@ func _build_shell() -> void:
 		_header_gold_lbl.add_theme_font_override("font", _font_num_cjk)
 	econ_vbox.add_child(_header_gold_lbl)
 
-	_header_bonus_lbl = _make_label("宿营经验池 160 EXP", 14, COL_ACCENT_SKY, true, false)
+	_header_bonus_lbl = _make_label("宿营经验池 160 EXP", 14, COL_CELADON_INK, true, false)
 	_header_bonus_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	econ_vbox.add_child(_header_bonus_lbl)
 
@@ -638,6 +643,7 @@ func _rebuild_current_tab() -> void:
 
 
 func _restyle_r40_nav_tabs() -> void:
+	# Level-1 Main Navigation Tabs: warm gold-bordered ribbon bookmark style
 	for tid_v: Variant in _tab_buttons.keys():
 		var tid: String = str(tid_v)
 		var btn: Button = _tab_buttons[tid_v] as Button
@@ -645,25 +651,51 @@ func _restyle_r40_nav_tabs() -> void:
 			continue
 		var is_act: bool = (tid == _active_tab)
 		if is_act:
-			var act_sb: StyleBoxFlat = _make_panel_box(Color("#1A70A8"), Color("#EBC36B"), 2, 10, 12, 8)
-			act_sb.shadow_color = Color(0.922, 0.765, 0.420, 0.35)
-			act_sb.shadow_size = 6
-			var act_hov: StyleBoxFlat = _make_panel_box(Color("#217FB8"), Color("#F5D37E"), 2, 10, 12, 8)
+			var act_sb: StyleBoxFlat = _make_panel_box(Color("#FFF9E8"), COL_BORDER_GOLD, 2, 10, 12, 8)
+			act_sb.border_width_bottom = 3
+			act_sb.shadow_color = Color(0.847, 0.678, 0.353, 0.25)
+			act_sb.shadow_size = 5
+			var act_hov: StyleBoxFlat = _make_panel_box(Color("#FFF5D6"), Color("#E2BB6B"), 2, 10, 12, 8)
+			act_hov.border_width_bottom = 3
 			btn.add_theme_stylebox_override("normal", act_sb)
 			btn.add_theme_stylebox_override("hover", act_hov)
 			btn.add_theme_stylebox_override("pressed", act_sb)
-			btn.add_theme_color_override("font_color", Color.WHITE)
-			btn.add_theme_color_override("font_hover_color", Color.WHITE)
-			btn.add_theme_color_override("font_pressed_color", Color.WHITE)
-		else:
-			var idle_sb: StyleBoxFlat = _make_panel_box(Color("#F6FAFE"), Color("#9EC1DC"), 1, 10, 12, 8)
-			var idle_hov: StyleBoxFlat = _make_panel_box(Color("#E6F2FA"), Color("#DFA33A"), 1, 10, 12, 8)
-			btn.add_theme_stylebox_override("normal", idle_sb)
-			btn.add_theme_stylebox_override("hover", idle_hov)
-			btn.add_theme_stylebox_override("pressed", idle_hov)
 			btn.add_theme_color_override("font_color", COL_INK)
 			btn.add_theme_color_override("font_hover_color", COL_INK)
 			btn.add_theme_color_override("font_pressed_color", COL_INK)
+		else:
+			var idle_sb: StyleBoxFlat = _make_panel_box(COL_CARD_BG, COL_BORDER_SKY, 1, 10, 12, 8)
+			var idle_hov: StyleBoxFlat = _make_panel_box(Color("#FBF0D9"), COL_BORDER_GOLD, 1, 10, 12, 8)
+			btn.add_theme_stylebox_override("normal", idle_sb)
+			btn.add_theme_stylebox_override("hover", idle_hov)
+			btn.add_theme_stylebox_override("pressed", idle_hov)
+			btn.add_theme_color_override("font_color", COL_INK_SEC)
+			btn.add_theme_color_override("font_hover_color", COL_INK)
+			btn.add_theme_color_override("font_pressed_color", COL_INK)
+
+
+func _style_subtab_pill_button(btn: Button, active: bool) -> void:
+	# Level-2 Sub-category Pill: soft sea-celadon active pill distinct from Level-1 gold tabs
+	if btn == null or not is_instance_valid(btn):
+		return
+	if active:
+		var act_sb: StyleBoxFlat = _make_panel_box(COL_CELADON_BG, COL_CELADON_BORDER, 2, 9, 12, 6)
+		var act_hov: StyleBoxFlat = _make_panel_box(Color("#CBEAEF"), COL_BORDER_GOLD, 2, 9, 12, 6)
+		btn.add_theme_stylebox_override("normal", act_sb)
+		btn.add_theme_stylebox_override("hover", act_hov)
+		btn.add_theme_stylebox_override("pressed", act_sb)
+		btn.add_theme_color_override("font_color", COL_CELADON_INK)
+		btn.add_theme_color_override("font_hover_color", COL_CELADON_INK)
+		btn.add_theme_color_override("font_pressed_color", COL_CELADON_INK)
+	else:
+		var idle_sb: StyleBoxFlat = _make_panel_box(COL_CARD_BG, COL_BORDER_SKY, 1, 9, 12, 6)
+		var idle_hov: StyleBoxFlat = _make_panel_box(Color("#FBF0D9"), COL_BORDER_GOLD, 1, 9, 12, 6)
+		btn.add_theme_stylebox_override("normal", idle_sb)
+		btn.add_theme_stylebox_override("hover", idle_hov)
+		btn.add_theme_stylebox_override("pressed", idle_hov)
+		btn.add_theme_color_override("font_color", COL_INK_SEC)
+		btn.add_theme_color_override("font_hover_color", COL_INK)
+		btn.add_theme_color_override("font_pressed_color", COL_INK)
 
 
 func _get_r40_wind_seal_stage() -> int:
@@ -695,9 +727,9 @@ func _make_r40_wind_seal_card() -> PanelContainer:
 	var card: PanelContainer = PanelContainer.new()
 	card.name = "R40WindSealAwakeningCard"
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var sb: StyleBoxFlat = _make_panel_box(Color("#F0FAF8"), Color("#239B84"), 2, 12, 16, 12)
-	sb.shadow_color = Color(0.14, 0.62, 0.56, 0.16)
-	sb.shadow_size = 6
+	var sb: StyleBoxFlat = _make_panel_box(Color("#EFF8F7"), COL_CELADON_BORDER, 2, 12, 16, 12)
+	sb.shadow_color = Color(0.247, 0.616, 0.671, 0.14)
+	sb.shadow_size = 5
 	card.add_theme_stylebox_override("panel", sb)
 
 	var hbox: HBoxContainer = HBoxContainer.new()
@@ -707,7 +739,7 @@ func _make_r40_wind_seal_card() -> PanelContainer:
 	var icon_box: PanelContainer = PanelContainer.new()
 	icon_box.custom_minimum_size = Vector2(56.0, 56.0)
 	icon_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	icon_box.add_theme_stylebox_override("panel", _make_panel_box(Color("#E3F7F4"), COL_BORDER_GOLD, 2, 10, 4, 4))
+	icon_box.add_theme_stylebox_override("panel", _make_panel_box(COL_CELADON_BG, COL_BORDER_GOLD, 2, 10, 4, 4))
 	hbox.add_child(icon_box)
 	var ic: TextureRect = _make_icon_rect(_resolve_icon("ui_windbell"), 46)
 	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -721,7 +753,7 @@ func _make_r40_wind_seal_card() -> PanelContainer:
 	var top_r: HBoxContainer = HBoxContainer.new()
 	top_r.add_theme_constant_override("separation", 8)
 	v.add_child(top_r)
-	top_r.add_child(_make_r40_pill("风印一阶 · 听风之纹", Color("#DFF5F0"), Color("#1F9D85"), Color("#0F6C5B"), 14))
+	top_r.add_child(_make_r40_pill("风印一阶 · 听风之纹", COL_CELADON_BG, COL_CELADON_BORDER, COL_CELADON_INK, 14))
 	top_r.add_child(_make_label("源初风印觉醒共振已激活", 18, COL_R40_TITLE_INK, true, false))
 
 	var desc_l: Label = _make_label("古磨坊五管风琴共鸣觉醒：艾伦暴击率永久 +8%、敏捷 +6，并解锁高阶疾风战技「朔风一闪」。", 15, COL_R40_DESC_INK, false, false)
@@ -761,7 +793,7 @@ func _build_hero_rail(parent: Control, width_px: float = 248.0) -> void:
 		var is_leader: bool = (hid == leader_id)
 		var in_squad: bool = squad.has(hid)
 
-		var bg: Color = Color(1.0, 0.992, 0.960, 0.98) if is_sel else COL_CARD_BG
+		var bg: Color = COL_HONEY_SEL if is_sel else COL_CARD_BG
 		var bd: Color = COL_BORDER_GOLD if is_sel else COL_BORDER_SKY
 		var card: PanelContainer = PanelContainer.new()
 		card.add_theme_stylebox_override("panel", _make_panel_box(bg, bd, 2 if is_sel else 1, 10, 10, 8))
@@ -800,18 +832,18 @@ func _build_hero_rail(parent: Control, width_px: float = 248.0) -> void:
 		top_line.add_child(nm)
 
 		var badge_txt: String = "队长" if is_leader else ("出战" if in_squad else "替补")
-		var badge_col: Color = COL_GOLD_TEXT if is_leader else (COL_HP_GREEN if in_squad else COL_MUTED)
-		top_line.add_child(_make_label(badge_txt, 12, badge_col, true, false))
+		var badge_col: Color = COL_GOLD_TEXT if is_leader else (COL_POS_GREEN if in_squad else COL_MUTED)
+		top_line.add_child(_make_label(badge_txt, 14, badge_col, true, false))
 
 		var lv_hp_line: HBoxContainer = HBoxContainer.new()
 		lv_hp_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		lv_hp_line.add_theme_constant_override("separation", 6)
 		info_v.add_child(lv_hp_line)
 
-		lv_hp_line.add_child(_make_label("Lv.%d" % int(st.get("level", 1)), 13, COL_ACCENT_SKY, true, true))
+		lv_hp_line.add_child(_make_label("Lv.%d" % int(st.get("level", 1)), 14, COL_CELADON_INK, true, true))
 		var hp_val: int = int(st.get("hp", 0))
 		var max_hp: int = maxi(1, int(st.get("max_hp", 1)))
-		var hp_lbl: Label = _make_label("%d/%d" % [hp_val, max_hp], 12, COL_INK_SEC, false, true)
+		var hp_lbl: Label = _make_label("%d/%d" % [hp_val, max_hp], 14, COL_INK_SEC, false, true)
 		hp_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hp_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		lv_hp_line.add_child(hp_lbl)
@@ -882,18 +914,18 @@ func _build_tab_overview() -> void:
 
 	name_row.add_child(_make_icon_rect(_resolve_role_icon(str(st.get("role", "attacker"))), 28))
 	name_row.add_child(_make_label(str(st.get("name_zh", hid)), 28, COL_INK, true, false))
-	name_row.add_child(_make_pill_badge(str(st.get("title_zh", "")), COL_SKY_STRIP, COL_ACCENT_SKY))
-	name_row.add_child(_make_pill_badge(str(st.get("role_zh", "")), Color(0.98, 0.94, 0.85, 1.0), COL_GOLD_TEXT))
+	name_row.add_child(_make_pill_badge(str(st.get("title_zh", "")), COL_CELADON_BG, COL_CELADON_INK))
+	name_row.add_child(_make_pill_badge(str(st.get("role_zh", "")), Color(0.996, 0.961, 0.867, 1.0), COL_GOLD_TEXT))
 
 	var lv_row: HBoxContainer = HBoxContainer.new()
 	lv_row.add_theme_constant_override("separation", 14)
 	bio_v.add_child(lv_row)
 
-	lv_row.add_child(_make_label("Lv.%d" % lv, 22, COL_ACCENT_SKY, true, true))
+	lv_row.add_child(_make_label("Lv.%d" % lv, 22, COL_CELADON_INK, true, true))
 	var exp_txt: String = "已满级" if exp_next <= 0 else "EXP %d / %d" % [exp_val, exp_next]
 	lv_row.add_child(_make_label(exp_txt, 14, COL_INK_SEC, true, false))
 	var bonus_pool: int = _rpg.get_bonus_exp_pool()
-	lv_row.add_child(_make_pill_badge("宿营奖励经验池: %d EXP (旅馆可结算)" % bonus_pool, Color(0.99, 0.95, 0.84, 1.0), COL_GOLD_TEXT))
+	lv_row.add_child(_make_pill_badge("宿营奖励经验池: %d EXP (旅馆可结算)" % bonus_pool, Color(0.996, 0.961, 0.867, 1.0), COL_GOLD_TEXT))
 
 	var exp_ratio_max: float = float(maxi(1, exp_next)) if exp_next > 0 else 1.0
 	var exp_ratio_cur: float = float(exp_val) if exp_next > 0 else 1.0
@@ -902,9 +934,9 @@ func _build_tab_overview() -> void:
 	var res_row: HBoxContainer = HBoxContainer.new()
 	res_row.add_theme_constant_override("separation", 12)
 	bio_v.add_child(res_row)
-	res_row.add_child(_make_pill_badge("武技点 WP: %d" % int(st.get("wp", 0)), COL_SUBCARD_BG, COL_TEAL))
-	res_row.add_child(_make_pill_badge("天赋点 SP: %d" % int(st.get("sp", 0)), COL_SUBCARD_BG, COL_ACCENT_SKY))
-	res_row.add_child(_make_pill_badge("未分配潜能点: %d" % int(st.get("free_potential_pts", 0)), Color(0.91, 0.98, 0.94, 1.0), COL_POS_GREEN))
+	res_row.add_child(_make_pill_badge("武技点 WP: %d" % int(st.get("wp", 0)), COL_CELADON_BG, COL_CELADON_INK))
+	res_row.add_child(_make_pill_badge("天赋点 SP: %d" % int(st.get("sp", 0)), COL_SKY_STRIP, COL_GOLD_TEXT))
+	res_row.add_child(_make_pill_badge("未分配潜能点: %d" % int(st.get("free_potential_pts", 0)), Color(0.902, 0.969, 0.925, 1.0), COL_POS_GREEN))
 
 	if _get_r40_wind_seal_stage() >= 1:
 		center_v.add_child(_make_r40_wind_seal_card())
@@ -983,7 +1015,7 @@ func _build_tab_overview() -> void:
 		ce_v.add_child(_make_label("当前未激活特殊战斗词条，镶嵌音律晶石或点亮被动树可解锁暴击/破衡/吸血等特效", 14, COL_MUTED, false, false))
 	else:
 		for line_s: String in ce_lines:
-			ce_v.add_child(_make_label(line_s, 14, COL_ACCENT_SKY, true, false))
+			ce_v.add_child(_make_label(line_s, 14, COL_CELADON_INK, true, false))
 
 	# Right Column: 6-Stat Bars & Live Potential (SP) Allocator
 	var stat_panel: PanelContainer = PanelContainer.new()
@@ -1067,7 +1099,7 @@ func _build_tab_overview() -> void:
 
 
 # ============================================================================
-# Tab 2: 8-Slot Graphical Equipment & 2 Chime Gems (`equipment`)
+# Tab 2: Graphical Equipment & 2 Chime Gems (`equipment`)
 # ============================================================================
 
 func _build_tab_equipment() -> void:
@@ -1076,7 +1108,7 @@ func _build_tab_equipment() -> void:
 	hbox.add_theme_constant_override("separation", 12)
 	_body_host.add_child(hbox)
 
-	_build_hero_rail(hbox, 238.0)
+	_build_hero_rail(hbox, 236.0)
 
 	var hid: String = _selected_hero_id
 	var hero_stats: Dictionary = _rpg.get_hero_stats(hid)
@@ -1088,62 +1120,41 @@ func _build_tab_equipment() -> void:
 	var slots_order: Array[String] = ["weapon", "offhand", "head", "body", "hands", "feet", "acc1", "acc2"]
 	var hero_gems: Array = hero_rec.get("gems", ["", ""]) as Array
 
-	var center_scroll: ScrollContainer = _make_scroll_container()
-	center_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	hbox.add_child(center_scroll)
+	var center_panel_wrap: VBoxContainer = VBoxContainer.new()
+	center_panel_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center_panel_wrap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	center_panel_wrap.size_flags_stretch_ratio = 1.08
+	center_panel_wrap.add_theme_constant_override("separation", 10)
+	hbox.add_child(center_panel_wrap)
 
-	var center_v: VBoxContainer = VBoxContainer.new()
-	center_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center_v.add_theme_constant_override("separation", 10)
-	center_scroll.add_child(center_v)
-
-	# Action Toolbar
+	# Clean RPG Header Bar (zero system jargon)
 	var bar_panel: PanelContainer = PanelContainer.new()
-	bar_panel.add_theme_stylebox_override("panel", _make_panel_box(COL_CARD_BG, COL_BORDER_SKY, 1, 10, 12, 8))
+	bar_panel.add_theme_stylebox_override("panel", _make_panel_box(COL_CARD_BG, COL_BORDER_SKY, 1, 10, 14, 9))
 	bar_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center_v.add_child(bar_panel)
+	center_panel_wrap.add_child(bar_panel)
 
 	var bar_h: HBoxContainer = HBoxContainer.new()
 	bar_h.add_theme_constant_override("separation", 10)
 	bar_panel.add_child(bar_h)
 
-	var eq_head_lbl: Label = _make_label("%s · 八槽位装备与晶石配置" % str(hero_stats.get("name_zh", hid)), 18, COL_INK, true, false)
+	var eq_head_lbl: Label = _make_label("%s · 装备与风铃晶石" % str(hero_stats.get("name_zh", hid)), 19, COL_INK, true, false)
 	eq_head_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar_h.add_child(eq_head_lbl)
 
-	var auto_btn: Button = _make_action_button("一键最优", true, Vector2(118.0, 36.0), 14)
-	auto_btn.pressed.connect(func() -> void:
-		var res: Dictionary = _rpg.auto_equip_best(hid)
-		if bool(res.get("ok", false)):
-			var chg: Dictionary = res.get("changed_slots", {}) as Dictionary
-			_set_feedback("已为 %s 自动匹配最优装备（更新 %d 处槽位）" % [str(hero_stats.get("name_zh", hid)), chg.size()], true)
-		_rebuild_current_tab()
-	)
-	bar_h.add_child(auto_btn)
-
-	var unequip_btn: Button = _make_action_button("卸下当前", false, Vector2(104.0, 36.0), 14)
-	unequip_btn.pressed.connect(func() -> void:
-		if _selected_equip_slot.begins_with("gem_"):
-			var g_idx: int = int(_selected_equip_slot.split("_")[1])
-			var r_gem: Dictionary = _rpg.unsocket_gem(hid, g_idx)
-			_set_feedback("已卸下晶石槽 %d" % (g_idx + 1), bool(r_gem.get("ok", false)))
-		else:
-			var r_eq: Dictionary = _rpg.unequip_item(hid, _selected_equip_slot)
-			_set_feedback("已卸下 %s 槽位装备" % str(slot_labels.get(_selected_equip_slot, _selected_equip_slot)), bool(r_eq.get("ok", false)))
-		_inspected_eq_id = ""
-		_inspected_gem_id = ""
-		_rebuild_current_tab()
-	)
-	bar_h.add_child(unequip_btn)
+	var eq_filled: int = 0
+	for s_chk: String in slots_order:
+		if str(equipped_map.get(s_chk, "")) != "":
+			eq_filled += 1
+	bar_h.add_child(_make_r40_pill("%s · Lv.%d" % [str(hero_stats.get("role_zh", "")), int(hero_stats.get("level", 1))], Color("#FFF6DF"), COL_BORDER_GOLD, COL_GOLD_TEXT, 14))
+	bar_h.add_child(_make_r40_pill("已穿戴 %d/8" % eq_filled, COL_CELADON_BG, COL_CELADON_BORDER, COL_CELADON_INK, 14))
 
 	# 8-Slot Graphical Equipment Grid (2 Columns x 4 Rows)
 	var eq_grid: GridContainer = GridContainer.new()
 	eq_grid.columns = 2
 	eq_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	eq_grid.add_theme_constant_override("h_separation", 10)
-	eq_grid.add_theme_constant_override("v_separation", 10)
-	center_v.add_child(eq_grid)
+	eq_grid.add_theme_constant_override("v_separation", 9)
+	center_panel_wrap.add_child(eq_grid)
 
 	for slot_id: String in slots_order:
 		var eq_id: String = str(equipped_map.get(slot_id, ""))
@@ -1154,7 +1165,7 @@ func _build_tab_equipment() -> void:
 
 		var slot_card: PanelContainer = PanelContainer.new()
 		slot_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		slot_card.custom_minimum_size = Vector2(0.0, 86.0)
+		slot_card.custom_minimum_size = Vector2(0.0, 90.0)
 		slot_card.add_theme_stylebox_override("panel", _ensure_ui_theme().make_menu_slot_style(rarity, is_sel))
 		eq_grid.add_child(slot_card)
 
@@ -1166,11 +1177,11 @@ func _build_tab_equipment() -> void:
 		var rar_col: Color = _resolve_rarity_color(rarity)
 		var icon_frame: PanelContainer = PanelContainer.new()
 		icon_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		icon_frame.custom_minimum_size = Vector2(60.0, 60.0)
+		icon_frame.custom_minimum_size = Vector2(62.0, 62.0)
 		icon_frame.add_theme_stylebox_override("panel", _make_panel_box(COL_SUBCARD_BG, rar_col, 2, 10, 4, 4))
 		slot_row.add_child(icon_frame)
 
-		var icon_tex: TextureRect = _make_icon_rect(_resolve_slot_equipment_icon(slot_id, eq_def), 50)
+		var icon_tex: TextureRect = _make_icon_rect(_resolve_slot_equipment_icon(slot_id, eq_def), 52)
 		if eq_id == "":
 			icon_tex.modulate = Color(1.0, 1.0, 1.0, 0.36)
 		icon_frame.add_child(icon_tex)
@@ -1179,7 +1190,7 @@ func _build_tab_equipment() -> void:
 		var info_v: VBoxContainer = VBoxContainer.new()
 		info_v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		info_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		info_v.add_theme_constant_override("separation", 2)
+		info_v.add_theme_constant_override("separation", 3)
 		slot_row.add_child(info_v)
 
 		var head_line: HBoxContainer = HBoxContainer.new()
@@ -1187,21 +1198,21 @@ func _build_tab_equipment() -> void:
 		head_line.add_theme_constant_override("separation", 6)
 		info_v.add_child(head_line)
 
-		var sl_lbl: Label = _make_label(str(slot_labels.get(slot_id, slot_id)), 12, COL_MUTED, true, false)
+		var sl_lbl: Label = _make_label(str(slot_labels.get(slot_id, slot_id)), 14, COL_MUTED, true, false)
 		sl_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		head_line.add_child(sl_lbl)
 
 		if enh_lv > 0:
-			head_line.add_child(_make_label("+%d" % enh_lv, 13, COL_GOLD_TEXT, true, true))
+			head_line.add_child(_make_label("+%d" % enh_lv, 14, COL_GOLD_TEXT, true, true))
 
 		var eq_name_str: String = str(eq_def.get("name_zh", "（未装备）")) if eq_id != "" else "（未装备）"
 		var nm_col: Color = COL_INK if eq_id != "" else COL_MUTED
-		var eq_nm: Label = _make_label(eq_name_str, 15, nm_col, true, false)
+		var eq_nm: Label = _make_label(eq_name_str, 16, nm_col, true, false)
 		eq_nm.clip_text = true
 		info_v.add_child(eq_nm)
 
 		var mod_txt: String = _format_eq_summary(eq_def, enh_lv) if eq_id != "" else "点击右侧列表穿戴装备"
-		var mod_lbl: Label = _make_label(mod_txt, 12, COL_ACCENT_SKY if eq_id != "" else COL_MUTED, false, false)
+		var mod_lbl: Label = _make_label(mod_txt, 14, COL_CELADON_INK if eq_id != "" else COL_MUTED, false, false)
 		mod_lbl.clip_text = true
 		info_v.add_child(mod_lbl)
 
@@ -1214,12 +1225,12 @@ func _build_tab_equipment() -> void:
 		))
 
 	# 2 Chime Gem Sockets
-	center_v.add_child(_make_label("音律晶石镶嵌（共 2 槽 · 点击切换左侧晶石列表）", 15, COL_INK_SEC, true, false))
+	center_panel_wrap.add_child(_make_label("音律晶石镶嵌（点选槽位在右侧更换）", 15, COL_INK_SEC, true, false))
 	var gem_grid: GridContainer = GridContainer.new()
 	gem_grid.columns = 2
 	gem_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gem_grid.add_theme_constant_override("h_separation", 10)
-	center_v.add_child(gem_grid)
+	center_panel_wrap.add_child(gem_grid)
 
 	for g_idx: int in range(2):
 		var g_slot_key: String = "gem_%d" % g_idx
@@ -1230,7 +1241,7 @@ func _build_tab_equipment() -> void:
 
 		var g_card: PanelContainer = PanelContainer.new()
 		g_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		g_card.custom_minimum_size = Vector2(0.0, 82.0)
+		g_card.custom_minimum_size = Vector2(0.0, 86.0)
 		g_card.add_theme_stylebox_override("panel", _ensure_ui_theme().make_menu_slot_style(g_rar, is_gsel))
 		gem_grid.add_child(g_card)
 
@@ -1241,11 +1252,11 @@ func _build_tab_equipment() -> void:
 
 		var g_frame: PanelContainer = PanelContainer.new()
 		g_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		g_frame.custom_minimum_size = Vector2(54.0, 54.0)
-		g_frame.add_theme_stylebox_override("panel", _make_panel_box(COL_SUBCARD_BG, _resolve_rarity_color(g_rar), 2, 27, 4, 4))
+		g_frame.custom_minimum_size = Vector2(56.0, 56.0)
+		g_frame.add_theme_stylebox_override("panel", _make_panel_box(COL_SUBCARD_BG, _resolve_rarity_color(g_rar), 2, 28, 4, 4))
 		g_row.add_child(g_frame)
 
-		var g_icon: TextureRect = _make_icon_rect(_resolve_slot_gem_icon(gdef), 44)
+		var g_icon: TextureRect = _make_icon_rect(_resolve_slot_gem_icon(gdef), 46)
 		if gid == "":
 			g_icon.modulate = Color(1.0, 1.0, 1.0, 0.36)
 		g_frame.add_child(g_icon)
@@ -1254,12 +1265,12 @@ func _build_tab_equipment() -> void:
 		var g_info: VBoxContainer = VBoxContainer.new()
 		g_info.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		g_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		g_info.add_theme_constant_override("separation", 2)
+		g_info.add_theme_constant_override("separation", 3)
 		g_row.add_child(g_info)
 
-		g_info.add_child(_make_label("晶石槽 %d" % (g_idx + 1), 12, COL_MUTED, true, false))
-		g_info.add_child(_make_label(str(gdef.get("name_zh", "（未镶嵌晶石）")) if gid != "" else "（未镶嵌晶石）", 15, COL_INK if gid != "" else COL_MUTED, true, false))
-		var g_desc: Label = _make_label(str(gdef.get("desc_zh", "点击右侧列表镶嵌晶石")) if gid != "" else "点击右侧列表镶嵌晶石", 12, COL_TEAL if gid != "" else COL_MUTED, false, false)
+		g_info.add_child(_make_label("晶石槽 %d" % (g_idx + 1), 14, COL_MUTED, true, false))
+		g_info.add_child(_make_label(str(gdef.get("name_zh", "（未镶嵌晶石）")) if gid != "" else "（未镶嵌晶石）", 16, COL_INK if gid != "" else COL_MUTED, true, false))
+		var g_desc: Label = _make_label(str(gdef.get("desc_zh", "点击右侧列表镶嵌晶石")) if gid != "" else "点击右侧列表镶嵌晶石", 14, COL_CELADON_INK if gid != "" else COL_MUTED, false, false)
 		g_desc.clip_text = true
 		g_info.add_child(g_desc)
 
@@ -1271,31 +1282,94 @@ func _build_tab_equipment() -> void:
 			_rebuild_current_tab()
 		))
 
-	# Set Resonance Card
+	# Lower Middle Card: Rich Set Resonance + Hero Combat Summary (eliminates bottom void)
+	var sets_list: Array = _rpg.get_active_sets(hid)
 	var res_card: PanelContainer = PanelContainer.new()
-	res_card.add_theme_stylebox_override("panel", _make_panel_box(COL_CARD_BG, COL_BORDER_SKY, 1, 12, 12, 10))
 	res_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center_v.add_child(res_card)
+	res_card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	res_card.add_theme_stylebox_override("panel", _make_panel_box(COL_CARD_BG, COL_BORDER_GOLD if not sets_list.is_empty() else COL_BORDER_SKY, 1, 12, 14, 12))
+	center_panel_wrap.add_child(res_card)
+
+	var res_scroll: ScrollContainer = _make_scroll_container()
+	res_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	res_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	res_card.add_child(res_scroll)
 
 	var res_v: VBoxContainer = VBoxContainer.new()
-	res_v.add_theme_constant_override("separation", 4)
-	res_card.add_child(res_v)
-	res_v.add_child(_make_label("套装共鸣总览", 15, COL_INK, true, false))
+	res_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	res_v.add_theme_constant_override("separation", 8)
+	res_scroll.add_child(res_v)
 
-	var sets_list: Array = _rpg.get_active_sets(hid)
+	var res_hdr: HBoxContainer = HBoxContainer.new()
+	res_hdr.add_theme_constant_override("separation", 8)
+	res_v.add_child(res_hdr)
+	var res_ttl: Label = _make_label("当前套装共鸣与战力词条", 17, COL_INK, true, false)
+	res_ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	res_hdr.add_child(res_ttl)
+	res_hdr.add_child(_make_r40_pill("已激活 %d 组套装" % sets_list.size(), Color("#FFF6DF") if not sets_list.is_empty() else COL_SKY_STRIP, COL_BORDER_GOLD if not sets_list.is_empty() else COL_BORDER_SKY, COL_GOLD_TEXT if not sets_list.is_empty() else COL_MUTED, 14))
+
 	if sets_list.is_empty():
-		res_v.add_child(_make_label("穿戴同系列 2 件 / 4 件装备可激活套装额外战力加成", 13, COL_MUTED, false, false))
+		res_v.add_child(_make_label("穿戴同系列 2 件 / 4 件装备可激发风脉套装共鸣增益", 14, COL_MUTED, false, false))
 	else:
 		for s_v: Variant in sets_list:
 			var sdict: Dictionary = s_v as Dictionary
-			var b_texts: Array[String] = []
-			for bv: Variant in (sdict.get("bonuses", []) as Array):
-				b_texts.append(str((bv as Dictionary).get("desc_zh", "")))
-			res_v.add_child(_make_label("%s %d/4  |  %s" % [str(sdict.get("name_zh", "")), int(sdict.get("pieces", 0)), " ; ".join(b_texts)], 13, COL_POS_GREEN, true, false))
+			var set_box: PanelContainer = PanelContainer.new()
+			set_box.add_theme_stylebox_override("panel", _make_panel_box(Color("#FFF9EB"), COL_BORDER_GOLD, 1, 8, 10, 7))
+			set_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			res_v.add_child(set_box)
 
-	# Right Column: Inspector + Live Green/Red Delta + Picker List
+			var sb_v: VBoxContainer = VBoxContainer.new()
+			sb_v.add_theme_constant_override("separation", 4)
+			set_box.add_child(sb_v)
+
+			var sb_top: HBoxContainer = HBoxContainer.new()
+			sb_top.add_theme_constant_override("separation", 8)
+			sb_v.add_child(sb_top)
+			sb_top.add_child(_make_label(str(sdict.get("name_zh", "")), 15, COL_INK, true, false))
+			sb_top.add_child(_make_r40_pill("%d / 4 件" % int(sdict.get("pieces", 0)), Color("#E9F6EE"), Color("#5FB68A"), COL_POS_GREEN, 14))
+
+			for bv: Variant in (sdict.get("bonuses", []) as Array):
+				var b_desc: String = str((bv as Dictionary).get("desc_zh", ""))
+				if not b_desc.is_empty():
+					var bl: Label = _make_label("· " + b_desc, 14, COL_POS_GREEN, true, false)
+					bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+					sb_v.add_child(bl)
+
+	# Divider + Hero Stats & Combat Effects Summary
+	var div_line: ColorRect = ColorRect.new()
+	div_line.custom_minimum_size = Vector2(0.0, 1.0)
+	div_line.color = Color(0.761, 0.651, 0.451, 0.40)
+	res_v.add_child(div_line)
+
+	var stat_summary_flow: HFlowContainer = HFlowContainer.new()
+	stat_summary_flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stat_summary_flow.add_theme_constant_override("h_separation", 8)
+	stat_summary_flow.add_theme_constant_override("v_separation", 6)
+	res_v.add_child(stat_summary_flow)
+	for sm_sum: Dictionary in STAT_META:
+		var sk_s: String = str(sm_sum["key"])
+		var short_s: String = "暴击" if sk_s == "crit" else str(sm_sum["label"]).right(2)
+		var val_s: String = _format_stat_value(sk_s, float(hero_stats.get(sk_s, 0.0)))
+		stat_summary_flow.add_child(_make_r40_pill("%s %s" % [short_s, val_s], COL_SKY_STRIP, COL_BORDER_SKY, COL_INK, 14))
+
+	var ce_map: Dictionary = hero_stats.get("combat_effects", {}) as Dictionary
+	var ce_lines: Array[String] = _format_combat_effects(ce_map)
+	if not ce_lines.is_empty():
+		var ce_flow: HFlowContainer = HFlowContainer.new()
+		ce_flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		ce_flow.add_theme_constant_override("h_separation", 8)
+		ce_flow.add_theme_constant_override("v_separation", 6)
+		res_v.add_child(ce_flow)
+		for ce_t: String in ce_lines:
+			ce_flow.add_child(_make_r40_pill(ce_t, COL_CELADON_BG, COL_CELADON_BORDER, COL_CELADON_INK, 14))
+	else:
+		res_v.add_child(_make_label("镶嵌音律晶石或解锁天赋，可在此汇聚破衡、暴击与连携特技词条。", 14, COL_MUTED, false, false))
+
+	# Right Column: Inspector + Live Delta + Picker List + Bottom Quick-Action Strip
 	var right_panel: PanelContainer = PanelContainer.new()
-	right_panel.custom_minimum_size = Vector2(540.0, 0.0)
+	right_panel.custom_minimum_size = Vector2(548.0, 0.0)
+	right_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right_panel.size_flags_stretch_ratio = 0.92
 	right_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	right_panel.add_theme_stylebox_override("panel", _make_panel_box(COL_CARD_BG, COL_BORDER_SKY, 1, 12, 14, 12))
 	hbox.add_child(right_panel)
@@ -1310,6 +1384,55 @@ func _build_tab_equipment() -> void:
 		_build_gem_picker_inspector(right_v, hid, hero_gems, owned_gems)
 	else:
 		_build_equipment_picker_inspector(right_v, hid, hero_stats, equipped_map, owned_eq, slot_labels)
+
+	# Bottom Quick-Action Strip anchored cleanly at bottom of Right Column
+	var act_strip: PanelContainer = PanelContainer.new()
+	act_strip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	act_strip.add_theme_stylebox_override("panel", _make_panel_box(COL_SUBCARD_BG, COL_BORDER_SKY, 1, 10, 12, 8))
+	right_v.add_child(act_strip)
+
+	var act_h: HBoxContainer = HBoxContainer.new()
+	act_h.add_theme_constant_override("separation", 10)
+	act_strip.add_child(act_h)
+
+	var focus_txt: String = "晶石槽 %d" % (int(_selected_equip_slot.split("_")[1]) + 1) if _selected_equip_slot.begins_with("gem_") else str(slot_labels.get(_selected_equip_slot, _selected_equip_slot))
+	var focus_lbl: Label = _make_label("当前槽位：%s" % focus_txt, 14, COL_INK_SEC, true, false)
+	focus_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	focus_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	act_h.add_child(focus_lbl)
+
+	var auto_btn: Button = _make_action_button("一键最优", true, Vector2(118.0, 38.0), 14)
+	auto_btn.pressed.connect(func() -> void:
+		var res: Dictionary = _rpg.auto_equip_best(hid)
+		if bool(res.get("ok", false)):
+			var chg: Dictionary = res.get("changed_slots", {}) as Dictionary
+			_set_feedback("已为 %s 自动匹配最优装备（更新 %d 处槽位）" % [str(hero_stats.get("name_zh", hid)), chg.size()], true)
+		_rebuild_current_tab()
+	)
+	act_h.add_child(auto_btn)
+
+	var slot_has_equipped: bool = false
+	if _selected_equip_slot.begins_with("gem_"):
+		var chk_gidx: int = int(_selected_equip_slot.split("_")[1])
+		slot_has_equipped = (chk_gidx >= 0 and chk_gidx < hero_gems.size() and str(hero_gems[chk_gidx]) != "")
+	else:
+		slot_has_equipped = (str(equipped_map.get(_selected_equip_slot, "")) != "")
+
+	var unequip_btn: Button = _make_action_button("卸下当前槽位", false, Vector2(132.0, 38.0), 14)
+	unequip_btn.disabled = not slot_has_equipped
+	unequip_btn.pressed.connect(func() -> void:
+		if _selected_equip_slot.begins_with("gem_"):
+			var g_idx: int = int(_selected_equip_slot.split("_")[1])
+			var r_gem: Dictionary = _rpg.unsocket_gem(hid, g_idx)
+			_set_feedback("已卸下晶石槽 %d" % (g_idx + 1), bool(r_gem.get("ok", false)))
+		else:
+			var r_eq: Dictionary = _rpg.unequip_item(hid, _selected_equip_slot)
+			_set_feedback("已卸下 %s 槽位装备" % str(slot_labels.get(_selected_equip_slot, _selected_equip_slot)), bool(r_eq.get("ok", false)))
+		_inspected_eq_id = ""
+		_inspected_gem_id = ""
+		_rebuild_current_tab()
+	)
+	act_h.add_child(unequip_btn)
 
 
 func _build_equipment_picker_inspector(
@@ -1357,77 +1480,100 @@ func _build_equipment_picker_inspector(
 		elif not candidates.is_empty():
 			_inspected_eq_id = str(candidates[0]["id"])
 
-	right_v.add_child(_make_label("可选装备 — %s (%d 件)" % [slot_zh, candidates.size()], 17, COL_INK, true, false))
+	var hdr_r: HBoxContainer = HBoxContainer.new()
+	hdr_r.add_theme_constant_override("separation", 8)
+	right_v.add_child(hdr_r)
+	var hdr_ttl: Label = _make_label("可选装备 — %s" % slot_zh, 18, COL_INK, true, false)
+	hdr_ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hdr_r.add_child(hdr_ttl)
+	hdr_r.add_child(_make_r40_pill("共 %d 件" % candidates.size(), COL_SKY_STRIP, COL_BORDER_SKY, COL_INK_SEC, 14))
 
 	var cmp_card: PanelContainer = PanelContainer.new()
-	cmp_card.add_theme_stylebox_override("panel", _make_panel_box(COL_SUBCARD_BG, COL_BORDER_GOLD, 1, 10, 12, 10))
+	cmp_card.add_theme_stylebox_override("panel", _make_panel_box(Color("#FFFDF8"), COL_BORDER_GOLD, 1, 10, 12, 12))
 	cmp_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right_v.add_child(cmp_card)
 
 	var cmp_v: VBoxContainer = VBoxContainer.new()
-	cmp_v.add_theme_constant_override("separation", 8)
+	cmp_v.add_theme_constant_override("separation", 10)
 	cmp_card.add_child(cmp_v)
 
 	if _inspected_eq_id != "" and db_eq_map.has(_inspected_eq_id):
 		var idef: Dictionary = db_eq_map[_inspected_eq_id] as Dictionary
 		var i_enh: int = int((owned_eq.get(_inspected_eq_id, {}) as Dictionary).get("enhance_lv", 0))
 		var i_rar: String = str(idef.get("rarity", "common"))
+		var req_lv: int = int(idef.get("level_req", 1))
+		var is_cur_equipped: bool = (_inspected_eq_id == cur_eq_id)
 
 		var top_r: HBoxContainer = HBoxContainer.new()
 		top_r.add_theme_constant_override("separation", 10)
 		cmp_v.add_child(top_r)
 
 		var i_frame: PanelContainer = PanelContainer.new()
-		i_frame.add_theme_stylebox_override("panel", _make_panel_box(COL_CARD_BG, _resolve_rarity_color(i_rar), 2, 10, 4, 4))
+		i_frame.add_theme_stylebox_override("panel", _make_panel_box(COL_SUBCARD_BG, _resolve_rarity_color(i_rar), 2, 10, 5, 5))
 		top_r.add_child(i_frame)
-		i_frame.add_child(_make_icon_rect(_resolve_slot_equipment_icon(slot_id, idef), 48))
+		i_frame.add_child(_make_icon_rect(_resolve_slot_equipment_icon(slot_id, idef), 52))
 
 		var i_meta: VBoxContainer = VBoxContainer.new()
 		i_meta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		i_meta.add_theme_constant_override("separation", 2)
+		i_meta.add_theme_constant_override("separation", 3)
 		top_r.add_child(i_meta)
 
 		var title_s: String = str(idef.get("name_zh", _inspected_eq_id))
 		if i_enh > 0:
 			title_s += " +%d" % i_enh
-		i_meta.add_child(_make_label(title_s, 16, COL_INK, true, false))
-		var i_desc: Label = _make_label(str(idef.get("desc_zh", "")), 12, COL_INK_SEC, false, false)
-		i_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		i_meta.add_child(i_desc)
+		i_meta.add_child(_make_label(title_s, 17, COL_INK, true, false))
 
-		var is_cur_equipped: bool = (_inspected_eq_id == cur_eq_id)
-		var req_lv: int = int(idef.get("level_req", 1))
-		var equip_act: Button = _make_action_button("卸下" if is_cur_equipped else "装备", not is_cur_equipped, Vector2(90.0, 38.0), 14)
-		equip_act.disabled = (not is_cur_equipped and hero_lv < req_lv)
-		var cap_eid: String = _inspected_eq_id
-		equip_act.pressed.connect(func() -> void:
-			if is_cur_equipped:
-				var ures: Dictionary = _rpg.unequip_item(hid, slot_id)
-				_set_feedback("已卸下 %s" % title_s, bool(ures.get("ok", false)))
-			else:
+		var rar_zh: String = _ensure_ui_theme().get_rarity_label_zh(i_rar)
+		var sub_parts: Array[String] = ["%s品质" % rar_zh, "需 Lv.%d" % req_lv]
+		var set_id: String = str(idef.get("set_id", ""))
+		if set_id != "":
+			var sets_db: Dictionary = _rpg.get_database().get("equipment_sets", {}) as Dictionary
+			var set_name: String = str((sets_db.get(set_id, {}) as Dictionary).get("name_zh", set_id))
+			if set_name != "":
+				sub_parts.append("套装·%s" % set_name)
+		i_meta.add_child(_make_label(" · ".join(sub_parts), 14, COL_GOLD_TEXT if hero_lv >= req_lv else COL_NEG_CORAL, true, false))
+
+		if is_cur_equipped:
+			top_r.add_child(_make_r40_pill("当前穿戴", COL_CELADON_BG, COL_CELADON_BORDER, COL_CELADON_INK, 14))
+		else:
+			var equip_act: Button = _make_action_button("装备", hero_lv >= req_lv, Vector2(92.0, 40.0), 15)
+			equip_act.disabled = (hero_lv < req_lv)
+			var cap_eid: String = _inspected_eq_id
+			equip_act.pressed.connect(func() -> void:
 				var eres: Dictionary = _rpg.equip_item(hid, slot_id, cap_eid)
 				if bool(eres.get("ok", false)):
 					_set_feedback("已为 %s 装备【%s】" % [str(hero_stats.get("name_zh", hid)), title_s], true)
 				else:
 					_set_feedback("无法装备：%s" % _translate_reason(str(eres.get("reason", ""))), false)
-			_rebuild_current_tab()
-		)
-		top_r.add_child(equip_act)
+				_rebuild_current_tab()
+			)
+			top_r.add_child(equip_act)
+
+		var i_desc_txt: String = str(idef.get("desc_zh", ""))
+		if i_desc_txt != "":
+			var i_desc: Label = _make_label(i_desc_txt, 15, COL_INK_SEC, false, false)
+			i_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			i_desc.add_theme_constant_override("line_spacing", 4)
+			cmp_v.add_child(i_desc)
+
+		var delta_box: PanelContainer = PanelContainer.new()
+		delta_box.add_theme_stylebox_override("panel", _make_panel_box(COL_SUBCARD_BG, COL_BORDER_SKY, 1, 8, 10, 8))
+		cmp_v.add_child(delta_box)
 
 		var delta: Dictionary = _rpg.preview_equip_delta(hid, slot_id, _inspected_eq_id)
 		var dgrid: GridContainer = GridContainer.new()
 		dgrid.columns = 3
 		dgrid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		dgrid.add_theme_constant_override("h_separation", 8)
-		dgrid.add_theme_constant_override("v_separation", 4)
-		cmp_v.add_child(dgrid)
+		dgrid.add_theme_constant_override("h_separation", 10)
+		dgrid.add_theme_constant_override("v_separation", 6)
+		delta_box.add_child(dgrid)
 
 		for sm: Dictionary in STAT_META:
 			var skey: String = str(sm["key"])
 			var cur_val: float = float(hero_stats.get(skey, 0.0))
 			var d_val: float = float(delta.get(skey, 0.0))
 			var next_val: float = cur_val + d_val
-			var d_col: Color = Color(0.36, 0.45, 0.54, 0.92)
+			var d_col: Color = COL_INK_SEC
 			var d_tag: String = ""
 			if skey == "crit":
 				if d_val > 0.0005:
@@ -1437,7 +1583,7 @@ func _build_equipment_picker_inspector(
 					d_col = COL_NEG_CORAL
 					d_tag = " (%.1f%%)" % (d_val * 100.0)
 				var crit_txt: String = ("暴击 %s" % _format_stat_value(skey, cur_val)) if d_tag.is_empty() else ("暴击 %s → %s%s" % [_format_stat_value(skey, cur_val), _format_stat_value(skey, next_val), d_tag])
-				dgrid.add_child(_make_label(crit_txt, 12, d_col, d_tag != "", false))
+				dgrid.add_child(_make_label(crit_txt, 14, d_col, d_tag != "", false))
 			else:
 				var d_i: int = roundi(d_val)
 				if d_i > 0:
@@ -1448,9 +1594,9 @@ func _build_equipment_picker_inspector(
 					d_tag = " (%d)" % d_i
 				var short_lbl: String = str(sm["label"]).right(2)
 				var stat_txt: String = ("%s %d" % [short_lbl, roundi(cur_val)]) if d_tag.is_empty() else ("%s %d → %d%s" % [short_lbl, roundi(cur_val), roundi(next_val), d_tag])
-				dgrid.add_child(_make_label(stat_txt, 12, d_col, d_tag != "", false))
+				dgrid.add_child(_make_label(stat_txt, 14, d_col, d_tag != "", false))
 	else:
-		cmp_v.add_child(_make_label("暂无符合该槽位的已拥有装备，可前往锻造铺或海港市集购入。", 14, COL_MUTED, false, false))
+		cmp_v.add_child(_make_label("暂无符合该槽位的已拥有装备，可前往锻造工坊或海港市集购入。", 15, COL_MUTED, false, false))
 
 	var list_scroll: ScrollContainer = _make_scroll_container()
 	list_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1459,7 +1605,7 @@ func _build_equipment_picker_inspector(
 
 	var list_v: VBoxContainer = VBoxContainer.new()
 	list_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list_v.add_theme_constant_override("separation", 6)
+	list_v.add_theme_constant_override("separation", 8)
 	list_scroll.add_child(list_v)
 
 	for c_entry: Dictionary in candidates:
@@ -1476,6 +1622,7 @@ func _build_equipment_picker_inspector(
 
 		var row_card: PanelContainer = PanelContainer.new()
 		row_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row_card.custom_minimum_size = Vector2(0.0, 70.0)
 		row_card.add_theme_stylebox_override("panel", _ensure_ui_theme().make_menu_slot_style(c_rar, is_sel_row))
 		list_v.add_child(row_card)
 
@@ -1486,48 +1633,49 @@ func _build_equipment_picker_inspector(
 
 		var r_icon_box: PanelContainer = PanelContainer.new()
 		r_icon_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		r_icon_box.add_theme_stylebox_override("panel", _make_panel_box(COL_SUBCARD_BG, _resolve_rarity_color(c_rar), 1, 8, 3, 3))
+		r_icon_box.add_theme_stylebox_override("panel", _make_panel_box(COL_SUBCARD_BG, _resolve_rarity_color(c_rar), 1, 8, 4, 4))
 		r_h.add_child(r_icon_box)
 
-		var r_icon: TextureRect = _make_icon_rect(_resolve_slot_equipment_icon(slot_id, cdef), 42)
+		var r_icon: TextureRect = _make_icon_rect(_resolve_slot_equipment_icon(slot_id, cdef), 46)
 		r_icon_box.add_child(r_icon)
 		_picker_icon_rects.append(r_icon)
 
 		var r_info: VBoxContainer = VBoxContainer.new()
 		r_info.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		r_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		r_info.add_theme_constant_override("separation", 2)
+		r_info.add_theme_constant_override("separation", 3)
 		r_h.add_child(r_info)
 
 		var title_t: String = str(cdef.get("name_zh", cid))
 		if c_enh > 0:
 			title_t += " +%d" % c_enh
-		if is_worn_here:
-			title_t += "  [已装备]"
-		elif free_copies <= 0 and worn_other != "":
+		if not is_worn_here and free_copies <= 0 and worn_other != "":
 			title_t += "  [%s穿戴中]" % worn_other
-		elif req_lv > hero_lv:
+		elif not is_worn_here and req_lv > hero_lv:
 			title_t += "  [需Lv.%d]" % req_lv
 
-		var title_lbl: Label = _make_label(title_t, 14, COL_INK, true, false)
+		var title_lbl: Label = _make_label(title_t, 15, COL_INK, true, false)
 		title_lbl.clip_text = true
 		r_info.add_child(title_lbl)
-		r_info.add_child(_make_label(_format_eq_summary(cdef, c_enh) + "  |  库存 %d" % maxi(0, free_copies), 12, COL_ACCENT_SKY, false, false))
+		r_info.add_child(_make_label(_format_eq_summary(cdef, c_enh) + "  ·  库存 %d" % maxi(0, free_copies), 14, COL_CELADON_INK, false, false))
 
-		var act_btn: Button = _make_action_button("已装备" if is_worn_here else "装备", not is_worn_here and free_copies > 0 and hero_lv >= req_lv, Vector2(78.0, 34.0), 13)
-		act_btn.disabled = is_worn_here or (free_copies <= 0) or (hero_lv < req_lv)
 		var cap_cid: String = cid
 		var cap_cname: String = str(cdef.get("name_zh", cid))
-		act_btn.pressed.connect(func() -> void:
-			_inspected_eq_id = cap_cid
-			var res: Dictionary = _rpg.equip_item(hid, slot_id, cap_cid)
-			if bool(res.get("ok", false)):
-				_set_feedback("已为 %s 装备【%s】" % [str(hero_stats.get("name_zh", hid)), cap_cname], true)
-			else:
-				_set_feedback("无法装备：%s" % _translate_reason(str(res.get("reason", ""))), false)
-			_rebuild_current_tab()
-		)
-		r_h.add_child(act_btn)
+		if is_worn_here:
+			r_h.add_child(_make_r40_pill("已装备", COL_CELADON_BG, COL_CELADON_BORDER, COL_CELADON_INK, 14))
+		else:
+			var act_btn: Button = _make_action_button("装备", free_copies > 0 and hero_lv >= req_lv, Vector2(84.0, 36.0), 14)
+			act_btn.disabled = (free_copies <= 0) or (hero_lv < req_lv)
+			act_btn.pressed.connect(func() -> void:
+				_inspected_eq_id = cap_cid
+				var res: Dictionary = _rpg.equip_item(hid, slot_id, cap_cid)
+				if bool(res.get("ok", false)):
+					_set_feedback("已为 %s 装备【%s】" % [str(hero_stats.get("name_zh", hid)), cap_cname], true)
+				else:
+					_set_feedback("无法装备：%s" % _translate_reason(str(res.get("reason", ""))), false)
+				_rebuild_current_tab()
+			)
+			r_h.add_child(act_btn)
 
 		var preview_btn: Button = _make_overlay_click_button(func() -> void:
 			_inspected_eq_id = cap_cid
@@ -1535,6 +1683,15 @@ func _build_equipment_picker_inspector(
 		)
 		row_card.add_child(preview_btn)
 		r_h.move_to_front()
+
+	if candidates.size() <= 4:
+		var tip_card: PanelContainer = PanelContainer.new()
+		tip_card.add_theme_stylebox_override("panel", _make_panel_box(COL_SKY_STRIP, COL_BORDER_SKY, 1, 8, 12, 10))
+		list_v.add_child(tip_card)
+		var tip_l: Label = _make_label("获取提示：可在「霍克锻造工坊」或「海港拱廊大市集」选购并强化更多%s装备，或开启野外秘藏宝箱获得稀有武装。" % slot_zh, 14, COL_INK_SEC, false, false)
+		tip_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tip_l.add_theme_constant_override("line_spacing", 4)
+		tip_card.add_child(tip_l)
 
 
 func _build_gem_picker_inspector(
@@ -1578,7 +1735,7 @@ func _build_gem_picker_inspector(
 		gv.add_theme_constant_override("separation", 2)
 		row.add_child(gv)
 		gv.add_child(_make_label(str(gdef.get("name_zh", _inspected_gem_id)), 16, COL_INK, true, false))
-		var gd: Label = _make_label(str(gdef.get("desc_zh", "")), 13, COL_TEAL, false, false)
+		var gd: Label = _make_label(str(gdef.get("desc_zh", "")), 14, COL_CELADON_INK, false, false)
 		gd.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		gv.add_child(gd)
 
@@ -1589,7 +1746,7 @@ func _build_gem_picker_inspector(
 
 	var list_v: VBoxContainer = VBoxContainer.new()
 	list_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list_v.add_theme_constant_override("separation", 6)
+	list_v.add_theme_constant_override("separation", 8)
 	scroll.add_child(list_v)
 
 	for gid: String in gem_keys:
@@ -1620,26 +1777,29 @@ func _build_gem_picker_inspector(
 		rv.add_theme_constant_override("separation", 2)
 		rh.add_child(rv)
 
-		var tag: String = " [已镶嵌]" if is_cur else (" [可用 %d]" % maxi(0, free_cnt))
-		rv.add_child(_make_label(str(gdef.get("name_zh", gid)) + tag, 14, COL_INK, true, false))
-		var gdl: Label = _make_label(str(gdef.get("desc_zh", "")), 12, COL_INK_SEC, false, false)
+		var tag: String = "" if is_cur else (" [可用 %d]" % maxi(0, free_cnt))
+		rv.add_child(_make_label(str(gdef.get("name_zh", gid)) + tag, 15, COL_INK, true, false))
+		var gdl: Label = _make_label(str(gdef.get("desc_zh", "")), 14, COL_INK_SEC, false, false)
 		gdl.clip_text = true
 		rv.add_child(gdl)
 
-		var btn: Button = _make_action_button("已镶嵌" if is_cur else "镶嵌", not is_cur and free_cnt > 0, Vector2(78.0, 34.0), 13)
-		btn.disabled = is_cur or free_cnt <= 0
 		var cap_gid: String = gid
 		var cap_gnm: String = str(gdef.get("name_zh", gid))
-		btn.pressed.connect(func() -> void:
-			_inspected_gem_id = cap_gid
-			var sres: Dictionary = _rpg.socket_gem(hid, g_idx, cap_gid)
-			if bool(sres.get("ok", false)):
-				_set_feedback("已镶嵌音律晶石【%s】" % cap_gnm, true)
-			else:
-				_set_feedback("无法镶嵌：%s" % _translate_reason(str(sres.get("reason", ""))), false)
-			_rebuild_current_tab()
-		)
-		rh.add_child(btn)
+		if is_cur:
+			rh.add_child(_make_r40_pill("已镶嵌", COL_CELADON_BG, COL_CELADON_BORDER, COL_CELADON_INK, 14))
+		else:
+			var btn: Button = _make_action_button("镶嵌", free_cnt > 0, Vector2(84.0, 36.0), 14)
+			btn.disabled = free_cnt <= 0
+			btn.pressed.connect(func() -> void:
+				_inspected_gem_id = cap_gid
+				var sres: Dictionary = _rpg.socket_gem(hid, g_idx, cap_gid)
+				if bool(sres.get("ok", false)):
+					_set_feedback("已镶嵌音律晶石【%s】" % cap_gnm, true)
+				else:
+					_set_feedback("无法镶嵌：%s" % _translate_reason(str(sres.get("reason", ""))), false)
+				_rebuild_current_tab()
+			)
+			rh.add_child(btn)
 
 		row_card.add_child(_make_overlay_click_button(func() -> void:
 			_inspected_gem_id = cap_gid
@@ -1698,9 +1858,9 @@ func _build_tab_skills() -> void:
 	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_h.add_child(ttl)
 	if _get_r40_wind_seal_stage() >= 1:
-		top_h.add_child(_make_r40_pill("风印一阶 · 听风之纹", Color("#DFF5F0"), Color("#1F9D85"), Color("#0F6C5B"), 14))
-	top_h.add_child(_make_pill_badge("可用武技点 WP: %d" % wp_avail, COL_SUBCARD_BG, COL_TEAL))
-	top_h.add_child(_make_pill_badge("可用天赋点 SP: %d" % sp_avail, Color(0.99, 0.95, 0.84, 1.0), COL_GOLD_TEXT))
+		top_h.add_child(_make_r40_pill("风印一阶 · 听风之纹", COL_CELADON_BG, COL_CELADON_BORDER, COL_CELADON_INK, 14))
+	top_h.add_child(_make_pill_badge("可用武技点 WP: %d" % wp_avail, COL_CELADON_BG, COL_CELADON_INK))
+	top_h.add_child(_make_pill_badge("可用天赋点 SP: %d" % sp_avail, Color(0.996, 0.961, 0.867, 1.0), COL_GOLD_TEXT))
 
 	# Upper Split: Left (4 Active Arts + 1 Talent Art) | Right (Selected Upgrade + 6 Unlocked Arts Deck)
 	var upper_h: HBoxContainer = HBoxContainer.new()
@@ -1900,8 +2060,8 @@ func _build_tab_skills() -> void:
 			var prereq_ok: bool = (tier <= 1) or (n_idx > 0 and unlocked_passives.has(str((nodes[n_idx - 1] as Dictionary).get("id", ""))))
 			var can_unlock: bool = (not is_mastered) and prereq_ok and (sp_avail >= sp_cost)
 
-			var n_bg: Color = Color(0.90, 0.98, 0.93, 0.98) if is_mastered else (COL_CARD_BG if can_unlock else Color(0.92, 0.95, 0.97, 0.85))
-			var n_bd: Color = COL_HP_GREEN if is_mastered else (COL_ACCENT_SKY if can_unlock else COL_BORDER_SKY)
+			var n_bg: Color = Color(0.902, 0.969, 0.925, 0.98) if is_mastered else (COL_CARD_BG if can_unlock else Color(0.945, 0.918, 0.855, 0.88))
+			var n_bd: Color = COL_HP_GREEN if is_mastered else (COL_CELADON_BORDER if can_unlock else COL_BORDER_SKY)
 			var ncard: PanelContainer = PanelContainer.new()
 			ncard.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			ncard.add_theme_stylebox_override("panel", _make_panel_box(n_bg, n_bd, 2 if (is_mastered or can_unlock) else 1, 10, 10, 8))
@@ -1919,7 +2079,7 @@ func _build_tab_skills() -> void:
 			ntop.add_child(n_title)
 
 			var state_txt: String = "已掌握" if is_mastered else ("解锁 %dSP" % sp_cost if prereq_ok else "需前置")
-			var state_col: Color = COL_POS_GREEN if is_mastered else (COL_ACCENT_SKY if can_unlock else COL_MUTED)
+			var state_col: Color = COL_POS_GREEN if is_mastered else (COL_CELADON_INK if can_unlock else COL_MUTED)
 			ntop.add_child(_make_label(state_txt, 12, state_col, true, false))
 
 			var ndesc: Label = _make_label(str(nd.get("desc_zh", "")), 12, COL_INK_SEC, false, false)
@@ -1943,7 +2103,7 @@ func _build_tab_skills() -> void:
 
 
 func _build_art_slot_card(slot_label: String, eff: Dictionary, selected: bool, is_talent: bool) -> PanelContainer:
-	var bg: Color = Color(1.0, 0.985, 0.945, 0.98) if is_talent else COL_SUBCARD_BG
+	var bg: Color = COL_HONEY_SEL if (selected or is_talent) else COL_SUBCARD_BG
 	var bd: Color = COL_BORDER_GOLD if (selected or is_talent) else COL_BORDER_SKY
 	var card: PanelContainer = PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -2031,15 +2191,8 @@ func _polish_node_recursive(node: Node) -> void:
 			var sb_f: StyleBoxFlat = sb_orig as StyleBoxFlat
 			var need_dup: bool = false
 			var sb_new: StyleBoxFlat = null
-			if sb_f.bg_color.is_equal_approx(COL_SUBCARD_BG):
-				sb_new = sb_f.duplicate() as StyleBoxFlat
-				sb_new.bg_color = Color("#F7FBFE")
-				if sb_new.border_color.is_equal_approx(COL_BORDER_SKY):
-					sb_new.border_color = COL_R40_BORDER
-				need_dup = true
 			if is_pill_box and (sb_f.content_margin_left < 14.0 or sb_f.content_margin_right < 14.0 or sb_f.content_margin_top < 4.0):
-				if sb_new == null:
-					sb_new = sb_f.duplicate() as StyleBoxFlat
+				sb_new = sb_f.duplicate() as StyleBoxFlat
 				sb_new.content_margin_left = maxf(sb_new.content_margin_left, 14.0)
 				sb_new.content_margin_right = maxf(sb_new.content_margin_right, 14.0)
 				sb_new.content_margin_top = maxf(sb_new.content_margin_top, 4.0)
@@ -2329,18 +2482,19 @@ func _style_button(btn: Button, primary: bool) -> void:
 		btn.add_theme_stylebox_override("hover", _ui_theme.make_button_style(primary, true, false))
 		btn.add_theme_stylebox_override("pressed", _ui_theme.make_button_style(primary, false, true))
 	else:
-		var norm_bg: Color = COL_ACCENT_SKY if primary else COL_CARD_BG
-		var hov_bg: Color = Color(0.20, 0.58, 0.80, 1.0) if primary else COL_SKY_STRIP
-		var prs_bg: Color = Color(0.12, 0.44, 0.65, 1.0) if primary else COL_SUBCARD_BG
-		var bd: Color = COL_BORDER_GOLD if primary else COL_BORDER_SKY
+		var norm_bg: Color = COL_CELADON_BG if primary else COL_CARD_BG
+		var hov_bg: Color = Color("#CBEAEF") if primary else Color("#FBF0D9")
+		var prs_bg: Color = Color("#B6E0E7") if primary else COL_SUBCARD_BG
+		var bd: Color = COL_CELADON_BORDER if primary else COL_BORDER_SKY
 		btn.add_theme_stylebox_override("normal", _make_panel_box(norm_bg, bd, 1, 9, 10, 6))
 		btn.add_theme_stylebox_override("hover", _make_panel_box(hov_bg, COL_BORDER_GOLD, 1, 9, 10, 6))
 		btn.add_theme_stylebox_override("pressed", _make_panel_box(prs_bg, COL_BORDER_GOLD, 1, 9, 10, 6))
-	var dis_sb: StyleBoxFlat = _make_panel_box(Color(0.88, 0.92, 0.95, 0.65), Color(0.70, 0.78, 0.85, 0.70), 1, 9, 10, 6)
+	var dis_sb: StyleBoxFlat = _make_panel_box(Color(0.933, 0.902, 0.835, 0.65), Color(0.761, 0.651, 0.451, 0.45), 1, 9, 10, 6)
 	btn.add_theme_stylebox_override("disabled", dis_sb)
-	btn.add_theme_color_override("font_color", Color.WHITE if primary else COL_INK)
-	btn.add_theme_color_override("font_hover_color", Color.WHITE if primary else COL_INK)
-	btn.add_theme_color_override("font_pressed_color", Color.WHITE if primary else COL_INK)
+	var ink_col: Color = COL_CELADON_INK if primary else COL_INK
+	btn.add_theme_color_override("font_color", ink_col)
+	btn.add_theme_color_override("font_hover_color", ink_col)
+	btn.add_theme_color_override("font_pressed_color", ink_col)
 	btn.add_theme_color_override("font_disabled_color", COL_MUTED)
 
 
@@ -2355,7 +2509,7 @@ func _make_overlay_click_button(on_press: Callable) -> Button:
 	empty_sb.bg_color = Color(0.0, 0.0, 0.0, 0.0)
 	empty_sb.set_corner_radius_all(10)
 	var hov_sb: StyleBoxFlat = StyleBoxFlat.new()
-	hov_sb.bg_color = Color(0.15, 0.52, 0.74, 0.08)
+	hov_sb.bg_color = Color(0.847, 0.678, 0.353, 0.10)
 	hov_sb.border_color = COL_BORDER_GOLD
 	hov_sb.set_border_width_all(1)
 	hov_sb.set_corner_radius_all(10)
@@ -2375,10 +2529,10 @@ func _make_scroll_container() -> ScrollContainer:
 	var vbar: VScrollBar = sc.get_v_scroll_bar()
 	if vbar != null:
 		var track_sb: StyleBoxFlat = StyleBoxFlat.new()
-		track_sb.bg_color = Color(0.86, 0.92, 0.96, 0.70)
+		track_sb.bg_color = Color(0.933, 0.898, 0.824, 0.72)
 		track_sb.set_corner_radius_all(4)
 		var grab_sb: StyleBoxFlat = StyleBoxFlat.new()
-		grab_sb.bg_color = Color(0.45, 0.67, 0.82, 0.85)
+		grab_sb.bg_color = Color(0.761, 0.651, 0.451, 0.85)
 		grab_sb.set_corner_radius_all(4)
 		vbar.add_theme_stylebox_override("scroll", track_sb)
 		vbar.add_theme_stylebox_override("grabber", grab_sb)

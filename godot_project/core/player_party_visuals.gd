@@ -225,6 +225,7 @@ static func configure_party_sprite_actor(host: Node, actor: BattleSpriteActor, c
 		var mat_v: Variant = actor.get("_mat")
 		if mat_v is ShaderMaterial and (mat_v as ShaderMaterial).shader != sh_r39:
 			(mat_v as ShaderMaterial).shader = sh_r39
+	actor.set_outline_unify_mode(2)
 
 	actor.scale = Vector3.ONE
 	actor.set_meta("target_height_m", target_h)
@@ -1540,7 +1541,7 @@ static func probe_rings_for_safe_shore(
 			var cand: Vector3 = Vector3(wx, gy, wz)
 			if not host._is_capsule_clear_solid(host.player_body, cand):
 				continue
-			if absf(gy - from_pos.y) < 0.8 and not host._is_los_clear_solid(from_pos, cand):
+			if not host._is_los_clear_solid(from_pos, cand):
 				continue
 			var score: float = absf(r - 2.4) + absf(gy - maxf(0.0, host._r39_last_valid_safe_pos.y)) * 0.15
 			if score < best_score:
@@ -1558,7 +1559,7 @@ static func find_r39_rescue_shore_pos(host: Node, from_pos: Vector3) -> Vector3:
 			var d: float = Vector2(cand.x - from_pos.x, cand.z - from_pos.z).length() if use_xz else cand.distance_to(from_pos)
 			if d < R39_RESCUE_MIN_DIST_M or d > R39_RESCUE_MAX_DIST_M:
 				continue
-			if absf(cand.y - from_pos.y) < 0.8 and not host._is_los_clear_solid(from_pos, cand):
+			if not host._is_los_clear_solid(from_pos, cand):
 				continue
 			if is_r39_safe_land_spot(host, cand):
 				return cand

@@ -1,0 +1,1767 @@
+{
+  "ok": true,
+  "baseline_tag": "r40-baseline",
+  "diff_stat": ".agents/rules/auto_review_loop.md                  |    12 +\n .agents/rules/windbell_hamlet.md                   |    11 +-\n deliverables/round41/asset_archive_report.md       |    58 +\n deliverables/round41/collision_heatmap_r41.png     |   Bin 0 -> 261849 bytes\n deliverables/round41/e2e/e2e_01_west_gate_lv12.png |   Bin 0 -> 3536313 bytes\n .../round41/e2e/e2e_02_organ_stele_prompt.png      |   Bin 0 -> 3547797 bytes\n deliverables/round41/e2e/e2e_03_organ_dialogue.png |   Bin 0 -> 3449690 bytes\n .../round41/e2e/e2e_04_boss_combat_start.png       |   Bin 0 -> 3464672 bytes\n .../round41/e2e/e2e_05_boss_combat_mid.png         |   Bin 0 -> 3367237 bytes\n .../e2e/e2e_06_wind_seal_awakening_banner.png      |   Bin 0 -> 2547622 bytes\n .../round41/e2e/e2e_07_equip_tab_icons.png         |   Bin 0 -> 672468 bytes\n .../round41/e2e/e2e_08_skills_tab_gale_flash.png   |   Bin 0 -> 678865 bytes\n deliverables/round41/e2e/e2e_09_party_save_tab.png |   Bin 0 -> 605799 bytes\n .../round41/e2e/e2e_10_reloaded_persisted.png      |   Bin 0 -> 610106 bytes\n deliverables/round41/e2e/e2e_report.json           |   109 +\n .../round41/fixed_cams/cam01_town_plaza.png        |   Bin 0 -> 3587720 bytes\n .../round41/fixed_cams/cam02_hero_npc_lineup.png   |   Bin 0 -> 3820639 bytes\n .../round41/fixed_cams/cam03_harbor_market.png     |   Bin 0 -> 3342315 bytes\n .../round41/fixed_cams/cam04_north_outskirts.png   |   Bin 0 -> 4073126 bytes\n .../round41/fixed_cams/cam05_east_road_camp.png    |   Bin 0 -> 4074348 bytes\n .../round41/fixed_cams/cam06_west_gate_mill.png    |   Bin 0 -> 3627900 bytes\n .../fixed_cams/cam07_organ_stele_shot09.png        |   Bin 0 -> 4100055 bytes\n .../fixed_cams/cam08_boss_clearing_shot10.png      |   Bin 0 -> 3624763 bytes\n .../round41/fixed_cams/fixed_cams_manifest.json    |    96 +\n deliverables/round41/git_immutability.json         |    21 +\n .../round41/hudless_ui_bg/bg_01_dialogue_plaza.png |   Bin 0 -> 3820353 bytes\n .../round41/hudless_ui_bg/bg_02_shop_harbor.png    |   Bin 0 -> 3342746 bytes\n .../hudless_ui_bg/bg_03_growth_overlook.png        |   Bin 0 -> 4156268 bytes\n .../round41/hudless_ui_bg/bg_04_combat_field.png   |   Bin 0 -> 3677483 bytes\n .../hudless_ui_bg/hudless_ui_bg_manifest.json      |    29 +\n deliverables/round41/independent_visual_review.md  |   173 +\n deliverables/round41/inheritance_flatten_report.md |   167 +\n .../round41/logs/log_check_harness_r41.txt         |     2 +\n deliverables/round41/logs/log_e2e_r41.txt          |    66 +\n deliverables/round41/logs/log_fixed_cams_r41.txt   |    66 +\n .../round41/logs/log_hudless_ui_bg_r41.txt         |    66 +\n deliverables/round41/logs/log_perf_r41_run1.txt    |    66 +\n deliverables/round41/logs/log_perf_r41_run2.txt    |    66 +\n deliverables/round41/logs/log_perf_r41_run3.txt    |    66 +\n deliverables/round41/logs/log_wander_r41_bot0.txt  |    52 +\n deliverables/round41/logs/log_wander_r41_bot1.txt  |    52 +\n deliverables/round41/logs/log_wander_r41_bot2.txt  |    52 +\n deliverables/round41/logs/log_wander_r41_bot3.txt  |    52 +\n deliverables/round41/outline_style_compare.png     |   Bin 0 -> 2206384 bytes\n deliverables/round41/perf_r41_run1.json            |   109 +\n deliverables/round41/perf_r41_run2.json            |   109 +\n deliverables/round41/perf_r41_run3.json            |   109 +\n deliverables/round41/perf_r41_summary.json         |   363 +\n .../round41/r40_baseline/collision_heatmap_r40.png |   Bin 0 -> 256458 bytes\n .../round41/r40_baseline/collision_heatmap_r41.png |   Bin 0 -> 254270 bytes\n .../r40_baseline/e2e/e2e_01_west_gate_lv12.png     |   Bin 0 -> 3492142 bytes\n .../r40_baseline/e2e/e2e_02_organ_stele_prompt.png |   Bin 0 -> 3516151 bytes\n .../r40_baseline/e2e/e2e_03_organ_dialogue.png     |   Bin 0 -> 3367744 bytes\n .../r40_baseline/e2e/e2e_04_boss_combat_start.png  |   Bin 0 -> 3494051 bytes\n .../r40_baseline/e2e/e2e_05_boss_combat_mid.png    |   Bin 0 -> 3353059 bytes\n .../e2e/e2e_06_wind_seal_awakening_banner.png      |   Bin 0 -> 3498591 bytes\n .../r40_baseline/e2e/e2e_07_equip_tab_icons.png    |   Bin 0 -> 637605 bytes\n .../e2e/e2e_08_skills_tab_gale_flash.png           |   Bin 0 -> 650019 bytes\n .../r40_baseline/e2e/e2e_09_party_save_tab.png     |   Bin 0 -> 581664 bytes\n .../r40_baseline/e2e/e2e_10_reloaded_persisted.png |   Bin 0 -> 585057 bytes\n .../round41/r40_baseline/e2e/e2e_report.json       |   109 +\n .../r40_baseline/fixed_cams/cam01_town_plaza.png   |   Bin 0 -> 3536983 bytes\n .../fixed_cams/cam02_hero_npc_lineup.png           |   Bin 0 -> 3691361 bytes\n .../fixed_cams/cam03_harbor_market.png             |   Bin 0 -> 2991643 bytes\n .../fixed_cams/cam04_north_outskirts.png           |   Bin 0 -> 3773501 bytes\n .../fixed_cams/cam05_east_road_camp.png            |   Bin 0 -> 3504895 bytes\n .../fixed_cams/cam06_west_gate_mill.png            |   Bin 0 -> 3410438 bytes\n .../fixed_cams/cam07_organ_stele_shot09.png        |   Bin 0 -> 3748859 bytes\n .../fixed_cams/cam08_boss_clearing_shot10.png      |   Bin 0 -> 3552272 bytes\n .../fixed_cams/fixed_cams_manifest.json            |    96 +\n .../round41/r40_baseline/git_immutability.json     |    21 +\n .../r40_baseline/logs/log_check_harness_r40.txt    |     2 +\n .../round41/r40_baseline/logs/log_e2e_r40.txt      |     9 +\n .../r40_baseline/logs/log_fixed_cams_r40.txt       |     9 +\n .../round41/r40_baseline/logs/log_import_r40.txt   |    16 +\n .../r40_baseline/logs/log_perf_r40_run1.txt        |     9 +\n .../r40_baseline/logs/log_wander_r40_bot0.txt      |     9 +\n .../r40_baseline/logs/log_wander_r40_bot1.txt      |     9 +\n .../r40_baseline/logs/log_wander_r40_bot2.txt      |     9 +\n .../r40_baseline/logs/log_wander_r40_bot3.txt      |     9 +\n .../round41/r40_baseline/perf_r40_run1.json        |   109 +\n .../round41/r40_baseline/perf_r40_summary.json     |   129 +\n .../round41/r40_baseline/r41_gate_summary_r40.json | 23033 +++++++++++++++++++\n .../round41/r40_baseline/wander_bot_0.json         |  5415 +++++\n .../round41/r40_baseline/wander_bot_1.json         |  5627 +++++\n .../round41/r40_baseline/wander_bot_2.json         |  5646 +++++\n .../round41/r40_baseline/wander_bot_3.json         |  5311 +++++\n deliverables/round41/r40_baseline/wander_r40.json  | 22660 ++++++++++++++++++\n .../e2e/e2e_01_west_gate_lv12.png                  |   Bin 0 -> 3478517 bytes\n .../e2e/e2e_02_organ_stele_prompt.png              |   Bin 0 -> 3566494 bytes\n .../e2e/e2e_03_organ_dialogue.png                  |   Bin 0 -> 3470848 bytes\n .../e2e/e2e_04_boss_combat_start.png               |   Bin 0 -> 3494189 bytes\n .../e2e/e2e_05_boss_combat_mid.png                 |   Bin 0 -> 3348867 bytes\n .../e2e/e2e_06_wind_seal_awakening_banner.png      |   Bin 0 -> 3326527 bytes\n .../e2e/e2e_07_equip_tab_icons.png                 |   Bin 0 -> 664608 bytes\n .../e2e/e2e_08_skills_tab_gale_flash.png           |   Bin 0 -> 667087 bytes\n .../e2e/e2e_09_party_save_tab.png                  |   Bin 0 -> 591659 bytes\n .../e2e/e2e_10_reloaded_persisted.png              |   Bin 0 -> 596063 bytes\n .../round41/r41_c4_equivalence/e2e/e2e_report.json |   109 +\n .../fixed_cams/cam01_town_plaza.png                |   Bin 0 -> 3616939 bytes\n .../fixed_cams/cam02_hero_npc_lineup.png           |   Bin 0 -> 3800333 bytes\n .../fixed_cams/cam03_harbor_market.png             |   Bin 0 -> 3071589 bytes\n .../fixed_cams/cam04_north_outskirts.png           |   Bin 0 -> 3823396 bytes\n .../fixed_cams/cam05_east_road_camp.png            |   Bin 0 -> 3702374 bytes\n .../fixed_cams/cam06_west_gate_mill.png            |   Bin 0 -> 3467704 bytes\n .../fixed_cams/cam07_organ_stele_shot09.png        |   Bin 0 -> 3812004 bytes\n .../fixed_cams/cam08_boss_clearing_shot10.png      |   Bin 0 -> 3633509 bytes\n .../fixed_cams/fixed_cams_manifest.json            |    96 +\n .../r41_c4_equivalence/git_immutability.json       |    21 +\n .../logs/log_check_harness_r41.txt                 |     2 +\n .../r41_c4_equivalence/logs/log_e2e_r41.txt        |    64 +\n .../r41_c4_equivalence/logs/log_fixed_cams_r41.txt |    64 +\n .../r41_c4_equivalence/logs/log_import_r41.txt     |    22 +\n .../r41_c4_equivalence/logs/log_perf_r41_run1.txt  |    64 +\n .../round41/r41_c4_equivalence/perf_r41_run1.json  |   109 +\n .../r41_c4_equivalence/perf_r41_summary.json       |   129 +\n .../pixel_diff/diff_cam01_town_plaza.png           |   Bin 0 -> 18239 bytes\n .../pixel_diff/diff_cam02_hero_npc_lineup.png      |   Bin 0 -> 25373 bytes\n .../pixel_diff/diff_cam03_harbor_market.png        |   Bin 0 -> 11912 bytes\n .../pixel_diff/diff_cam04_north_outskirts.png      |   Bin 0 -> 14072 bytes\n .../pixel_diff/diff_cam05_east_road_camp.png       |   Bin 0 -> 14123 bytes\n .../pixel_diff/diff_cam06_west_gate_mill.png       |   Bin 0 -> 24072 bytes\n .../pixel_diff/diff_cam07_organ_stele_shot09.png   |   Bin 0 -> 44454 bytes\n .../pixel_diff/diff_cam08_boss_clearing_shot10.png |   Bin 0 -> 26405 bytes\n .../r41_c4_equivalence/pixel_diff_report.json      |    90 +\n .../r41_c4_equivalence/r41_gate_summary_r41.json   |   476 +\n deliverables/round41/r41_gate_summary_r41.json     | 21750 +++++++++++++++++\n deliverables/round41/rules_update_diff.md          |    15 +\n ...I换皮两版设计稿与新旧对比总板.png |   Bin 0 -> 9100721 bytes\n .../proposal_A_01_dialogue.png                     |   Bin 0 -> 3582090 bytes\n .../ui_redesign_proposals/proposal_A_02_shop.png   |   Bin 0 -> 2219163 bytes\n .../ui_redesign_proposals/proposal_A_03_growth.png |   Bin 0 -> 2135353 bytes\n .../ui_redesign_proposals/proposal_A_04_combat.png |   Bin 0 -> 3511295 bytes\n .../proposal_A_4screen_sheet.png                   |   Bin 0 -> 4851197 bytes\n .../proposal_B_01_dialogue.png                     |   Bin 0 -> 3535135 bytes\n .../ui_redesign_proposals/proposal_B_02_shop.png   |   Bin 0 -> 1959588 bytes\n .../ui_redesign_proposals/proposal_B_03_growth.png |   Bin 0 -> 1926112 bytes\n .../ui_redesign_proposals/proposal_B_04_combat.png |   Bin 0 -> 3481492 bytes\n .../proposal_B_4screen_sheet.png                   |   Bin 0 -> 4631609 bytes\n deliverables/round41/wander_bot_0.json             |  5277 +++++\n deliverables/round41/wander_bot_1.json             |  5277 +++++\n deliverables/round41/wander_bot_2.json             |  5267 +++++\n deliverables/round41/wander_bot_3.json             |  5277 +++++\n deliverables/round41/wander_r41.json               | 21093 +++++++++++++++++\n .../monsters/mon_road_bandit_boss_sheet.png        |   Bin 0 -> 225951 bytes\n .../monsters/mon_road_bandit_boss_sheet.png.import |    40 +\n .../sprites/monsters/mon_siphon_golem_sheet.png    |   Bin 0 -> 846645 bytes\n .../monsters/mon_siphon_golem_sheet.png.import     |    40 +\n .../assets/round41/textures/contact_shadow_ao.png  |   Bin 0 -> 9434 bytes\n .../round41/textures/contact_shadow_ao.png.import  |    40 +\n .../textures/organ_stele_weathered_carving.png     |   Bin 0 -> 111415 bytes\n .../organ_stele_weathered_carving.png.import       |    40 +\n .../organ_stele_weathered_carving_normal.png       |   Bin 0 -> 99700 bytes\n ...organ_stele_weathered_carving_normal.png.import |    40 +\n .../round41/textures/r41_mediterranean_lut.png     |   Bin 0 -> 2629 bytes\n .../textures/r41_mediterranean_lut.png.import      |    40 +\n godot_project/core/battle_sprite_actor.gd          |  1763 ++\n godot_project/core/battle_sprite_actor.gd.uid      |     1 +\n godot_project/core/ch1_world_builder.gd            |  3181 +++\n godot_project/core/ch1_world_builder.gd.uid        |     1 +\n godot_project/core/combat_actions.gd               |  1989 ++\n godot_project/core/combat_actions.gd.uid           |     1 +\n godot_project/core/combat_audio.gd                 |   403 +\n godot_project/core/combat_audio.gd.uid             |     1 +\n godot_project/core/combat_enemies.gd               |   903 +\n godot_project/core/combat_enemies.gd.uid           |     1 +\n godot_project/core/combat_engine.gd                |  2073 ++\n godot_project/core/combat_engine.gd.uid            |     1 +\n godot_project/core/combat_vfx.gd                   |  2116 ++\n godot_project/core/combat_vfx.gd.uid               |     1 +\n godot_project/core/combat_vfx_meshes.gd            |   569 +\n godot_project/core/combat_vfx_meshes.gd.uid        |     1 +\n godot_project/core/gather_manager.gd               |   600 +\n godot_project/core/gather_manager.gd.uid           |     1 +\n godot_project/core/growth_menu_tabs.gd             |  1269 +\n godot_project/core/growth_menu_tabs.gd.uid         |     1 +\n godot_project/core/growth_menu_ui.gd               |  2555 ++\n godot_project/core/growth_menu_ui.gd.uid           |     1 +\n godot_project/core/interaction_manager.gd          |  1323 ++\n godot_project/core/interaction_manager.gd.uid      |     1 +\n godot_project/core/lighting_backdrop.gd            |  1257 +\n godot_project/core/lighting_backdrop.gd.uid        |     1 +\n godot_project/core/lighting_rig.gd                 |   792 +\n godot_project/core/lighting_rig.gd.uid             |     1 +\n godot_project/core/materials.gd                    |  2179 ++\n godot_project/core/materials.gd.uid                |     1 +\n godot_project/core/materials_batcher.gd            |  2180 ++\n godot_project/core/materials_batcher.gd.uid        |     1 +\n godot_project/core/monster_manager.gd              |  1783 ++\n godot_project/core/monster_manager.gd.uid          |     1 +\n godot_project/core/monster_spawns.gd               |   840 +\n godot_project/core/monster_spawns.gd.uid           |     1 +\n godot_project/core/player_camera.gd                |  1987 ++\n godot_project/core/player_camera.gd.uid            |     1 +\n godot_project/core/player_controller.gd            |  2481 ++\n godot_project/core/player_controller.gd.uid        |     1 +\n godot_project/core/player_party_visuals.gd         |  1731 ++\n godot_project/core/player_party_visuals.gd.uid     |     1 +\n godot_project/core/quest_npc_markers.gd            |   211 +\n godot_project/core/quest_npc_markers.gd.uid        |     1 +\n godot_project/core/rpg_inventory_economy.gd        |  1251 +\n godot_project/core/rpg_inventory_economy.gd.uid    |     1 +\n godot_project/core/rpg_quests_save.gd              |  1098 +\n godot_project/core/rpg_quests_save.gd.uid          |     1 +\n godot_project/core/rpg_state.gd                    |  1841 ++\n godot_project/core/rpg_state.gd.uid                |     1 +\n godot_project/core/scene_batching.gd               |  1328 ++\n godot_project/core/scene_batching.gd.uid           |     1 +\n godot_project/core/town_services_panels.gd         |  1062 +\n godot_project/core/town_services_panels.gd.uid     |     1 +\n godot_project/core/town_services_ui.gd             |  1596 ++\n godot_project/core/town_services_ui.gd.uid         |     1 +\n godot_project/core/ui_hud.gd                       |  2015 ++\n godot_project/core/ui_hud.gd.uid                   |     1 +\n godot_project/core/ui_hud_combat.gd                |  2473 ++\n godot_project/core/ui_hud_combat.gd.uid            |     1 +\n godot_project/core/ui_hud_combat_overlays.gd       |  1773 ++\n godot_project/core/ui_hud_combat_overlays.gd.uid   |     1 +\n godot_project/core/ui_hud_dialogue.gd              |   703 +\n godot_project/core/ui_hud_dialogue.gd.uid          |     1 +\n godot_project/core/ui_hud_explore.gd               |  1927 ++\n godot_project/core/ui_hud_explore.gd.uid           |     1 +\n godot_project/core/ui_hud_minimap.gd               |  1635 ++\n godot_project/core/ui_hud_minimap.gd.uid           |     1 +\n godot_project/core/ui_theme.gd                     |   887 +\n godot_project/core/ui_theme.gd.uid                 |     1 +\n godot_project/core/windbell_city_scene.gd          |  2458 ++\n godot_project/core/windbell_city_scene.gd.uid      |     1 +\n godot_project/core/world/building_kit_r30.gd       |  2124 ++\n godot_project/core/world/building_kit_r30.gd.uid   |     1 +\n godot_project/core/world/building_kit_r33.gd       |  1966 ++\n godot_project/core/world/building_kit_r33.gd.uid   |     1 +\n .../core/world/building_kit_r33_facades.gd         |  1659 ++\n .../core/world/building_kit_r33_facades.gd.uid     |     1 +\n .../core/world/building_kit_r33_stairs.gd          |  2039 ++\n .../core/world/building_kit_r33_stairs.gd.uid      |     1 +\n godot_project/core/world/harbor_market_builder.gd  |  1494 ++\n .../core/world/harbor_market_builder.gd.uid        |     1 +\n godot_project/core/world/highlands_builder.gd      |  2288 ++\n godot_project/core/world/highlands_builder.gd.uid  |     1 +\n godot_project/core/world/highlands_foliage.gd      |  1428 ++\n godot_project/core/world/highlands_foliage.gd.uid  |     1 +\n godot_project/core/world/highlands_outskirts.gd    |  2020 ++\n .../core/world/highlands_outskirts.gd.uid          |     1 +\n godot_project/core/world/mid_interiors_builder.gd  |  1503 ++\n .../core/world/mid_interiors_builder.gd.uid        |     1 +\n godot_project/core/world/mid_interiors_shops.gd    |   974 +\n .../core/world/mid_interiors_shops.gd.uid          |     1 +\n godot_project/core/world/prop_3d_library.gd        |  1435 ++\n godot_project/core/world/prop_3d_library.gd.uid    |     1 +\n godot_project/core/world/south_bay_builder.gd      |  1415 ++\n godot_project/core/world/south_bay_builder.gd.uid  |     1 +\n godot_project/core/world/south_bay_props.gd        |  1605 ++\n godot_project/core/world/south_bay_props.gd.uid    |     1 +\n godot_project/core/world/tiered_terrain_builder.gd |  2407 ++\n .../core/world/tiered_terrain_builder.gd.uid       |     1 +\n godot_project/core/world/tiered_terrain_city.gd    |  2646 +++\n .../core/world/tiered_terrain_city.gd.uid          |     1 +\n godot_project/core/world/tiered_terrain_harbor.gd  |  2229 ++\n .../core/world/tiered_terrain_harbor.gd.uid        |     1 +\n godot_project/core/world/tree_3d_library.gd        |   636 +\n godot_project/core/world/tree_3d_library.gd.uid    |     1 +\n .../core/world/upper_interiors_builder.gd          |  1417 ++\n .../core/world/upper_interiors_builder.gd.uid      |     1 +\n godot_project/core/world/upper_interiors_chapel.gd |  1052 +\n .../core/world/upper_interiors_chapel.gd.uid       |     1 +\n godot_project/core/world/world_roads_builder.gd    |  2646 +++\n .../core/world/world_roads_builder.gd.uid          |     1 +\n godot_project/core/world_bootstrap.gd              |  1613 ++\n godot_project/core/world_bootstrap.gd.uid          |     1 +\n .../data/round41/e2e_ch1_west_gate_save.json       |   321 +\n godot_project/project.godot                        |     2 +-\n godot_project/scenes/round41/r41_gate_runner.tscn  |     6 +\n .../scenes/round41/r41_windbell_city.tscn          |    13 +\n .../scripts/round41_gate/r41_true_play_harness.gd  |  1595 ++\n .../round41_gate/r41_true_play_harness.gd.uid      |     1 +\n .../shaders/round41/r41_hd2d_sprite.gdshader       |   350 +\n .../shaders/round41/r41_hd2d_sprite.gdshader.uid   |     1 +\n .../shaders/round41/r41_sunbeam_shaft.gdshader     |    47 +\n .../shaders/round41/r41_sunbeam_shaft.gdshader.uid |     1 +\n .../round41/r41_wilderness_terrain_blend.gdshader  |   259 +\n .../r41_wilderness_terrain_blend.gdshader.uid      |     1 +\n tools/round41/audit_and_archive_assets.py          |   240 +\n tools/round41/build_outline_compare_board.py       |   330 +\n tools/round41/build_r41_boss_hd_sheets.py          |   601 +\n tools/round41/build_r41_showcase_and_launcher.py   |   517 +\n tools/round41/render_collision_heatmap.py          |   178 +\n tools/round41/render_ui_redesign_proposals.py      |  1252 +\n tools/round41/run_r41_true_play_gate.py            |   509 +\n ...�第四十一轮工程还债与画面专项.bat |    46 +\n 用户要求清单.md                              |     8 +\n 第四十一轮验收展板.png                    |   Bin 0 -> 13199770 bytes\n 项目状态.md                                    |   133 +-\n 293 files changed, 234876 insertions(+), 71 deletions(-)",
+  "changed_files": [
+    {
+      "status": "A",
+      "paths": [
+        ".agents/rules/auto_review_loop.md"
+      ]
+    },
+    {
+      "status": "M",
+      "paths": [
+        ".agents/rules/windbell_hamlet.md"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/asset_archive_report.md"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/collision_heatmap_r41.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/e2e/e2e_01_west_gate_lv12.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/e2e/e2e_02_organ_stele_prompt.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/e2e/e2e_03_organ_dialogue.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/e2e/e2e_04_boss_combat_start.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/e2e/e2e_05_boss_combat_mid.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/e2e/e2e_06_wind_seal_awakening_banner.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/e2e/e2e_07_equip_tab_icons.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/e2e/e2e_08_skills_tab_gale_flash.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/e2e/e2e_09_party_save_tab.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/e2e/e2e_10_reloaded_persisted.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/e2e/e2e_report.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/fixed_cams/cam01_town_plaza.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/fixed_cams/cam02_hero_npc_lineup.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/fixed_cams/cam03_harbor_market.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/fixed_cams/cam04_north_outskirts.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/fixed_cams/cam05_east_road_camp.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/fixed_cams/cam06_west_gate_mill.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/fixed_cams/cam07_organ_stele_shot09.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/fixed_cams/cam08_boss_clearing_shot10.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/fixed_cams/fixed_cams_manifest.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/git_immutability.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/hudless_ui_bg/bg_01_dialogue_plaza.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/hudless_ui_bg/bg_02_shop_harbor.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/hudless_ui_bg/bg_03_growth_overlook.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/hudless_ui_bg/bg_04_combat_field.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/hudless_ui_bg/hudless_ui_bg_manifest.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/independent_visual_review.md"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/inheritance_flatten_report.md"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/logs/log_check_harness_r41.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/logs/log_e2e_r41.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/logs/log_fixed_cams_r41.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/logs/log_hudless_ui_bg_r41.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/logs/log_perf_r41_run1.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/logs/log_perf_r41_run2.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/logs/log_perf_r41_run3.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/logs/log_wander_r41_bot0.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/logs/log_wander_r41_bot1.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/logs/log_wander_r41_bot2.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/logs/log_wander_r41_bot3.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/outline_style_compare.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/perf_r41_run1.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/perf_r41_run2.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/perf_r41_run3.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/perf_r41_summary.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/collision_heatmap_r40.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/collision_heatmap_r41.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/e2e/e2e_01_west_gate_lv12.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/e2e/e2e_02_organ_stele_prompt.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/e2e/e2e_03_organ_dialogue.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/e2e/e2e_04_boss_combat_start.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/e2e/e2e_05_boss_combat_mid.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/e2e/e2e_06_wind_seal_awakening_banner.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/e2e/e2e_07_equip_tab_icons.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/e2e/e2e_08_skills_tab_gale_flash.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/e2e/e2e_09_party_save_tab.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/e2e/e2e_10_reloaded_persisted.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/e2e/e2e_report.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/fixed_cams/cam01_town_plaza.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/fixed_cams/cam02_hero_npc_lineup.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/fixed_cams/cam03_harbor_market.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/fixed_cams/cam04_north_outskirts.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/fixed_cams/cam05_east_road_camp.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/fixed_cams/cam06_west_gate_mill.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/fixed_cams/cam07_organ_stele_shot09.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/fixed_cams/cam08_boss_clearing_shot10.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/fixed_cams/fixed_cams_manifest.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/git_immutability.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/logs/log_check_harness_r40.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/logs/log_e2e_r40.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/logs/log_fixed_cams_r40.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/logs/log_import_r40.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/logs/log_perf_r40_run1.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/logs/log_wander_r40_bot0.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/logs/log_wander_r40_bot1.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/logs/log_wander_r40_bot2.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/logs/log_wander_r40_bot3.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/perf_r40_run1.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/perf_r40_summary.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/r41_gate_summary_r40.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/wander_bot_0.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/wander_bot_1.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/wander_bot_2.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/wander_bot_3.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r40_baseline/wander_r40.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/e2e/e2e_01_west_gate_lv12.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/e2e/e2e_02_organ_stele_prompt.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/e2e/e2e_03_organ_dialogue.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/e2e/e2e_04_boss_combat_start.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/e2e/e2e_05_boss_combat_mid.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/e2e/e2e_06_wind_seal_awakening_banner.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/e2e/e2e_07_equip_tab_icons.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/e2e/e2e_08_skills_tab_gale_flash.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/e2e/e2e_09_party_save_tab.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/e2e/e2e_10_reloaded_persisted.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/e2e/e2e_report.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/fixed_cams/cam01_town_plaza.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/fixed_cams/cam02_hero_npc_lineup.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/fixed_cams/cam03_harbor_market.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/fixed_cams/cam04_north_outskirts.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/fixed_cams/cam05_east_road_camp.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/fixed_cams/cam06_west_gate_mill.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/fixed_cams/cam07_organ_stele_shot09.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/fixed_cams/cam08_boss_clearing_shot10.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/fixed_cams/fixed_cams_manifest.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/git_immutability.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/logs/log_check_harness_r41.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/logs/log_e2e_r41.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/logs/log_fixed_cams_r41.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/logs/log_import_r41.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/logs/log_perf_r41_run1.txt"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/perf_r41_run1.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/perf_r41_summary.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/pixel_diff/diff_cam01_town_plaza.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/pixel_diff/diff_cam02_hero_npc_lineup.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/pixel_diff/diff_cam03_harbor_market.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/pixel_diff/diff_cam04_north_outskirts.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/pixel_diff/diff_cam05_east_road_camp.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/pixel_diff/diff_cam06_west_gate_mill.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/pixel_diff/diff_cam07_organ_stele_shot09.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/pixel_diff/diff_cam08_boss_clearing_shot10.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/pixel_diff_report.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_c4_equivalence/r41_gate_summary_r41.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/r41_gate_summary_r41.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/rules_update_diff.md"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/ui_redesign_proposals/UI换皮两版设计稿与新旧对比总板.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/ui_redesign_proposals/proposal_A_01_dialogue.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/ui_redesign_proposals/proposal_A_02_shop.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/ui_redesign_proposals/proposal_A_03_growth.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/ui_redesign_proposals/proposal_A_04_combat.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/ui_redesign_proposals/proposal_A_4screen_sheet.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/ui_redesign_proposals/proposal_B_01_dialogue.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/ui_redesign_proposals/proposal_B_02_shop.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/ui_redesign_proposals/proposal_B_03_growth.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/ui_redesign_proposals/proposal_B_04_combat.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/ui_redesign_proposals/proposal_B_4screen_sheet.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/wander_bot_0.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/wander_bot_1.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/wander_bot_2.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/wander_bot_3.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "deliverables/round41/wander_r41.json"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/assets/round41/sprites/monsters/mon_road_bandit_boss_sheet.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/assets/round41/sprites/monsters/mon_road_bandit_boss_sheet.png.import"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/assets/round41/sprites/monsters/mon_siphon_golem_sheet.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/assets/round41/sprites/monsters/mon_siphon_golem_sheet.png.import"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/assets/round41/textures/contact_shadow_ao.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/assets/round41/textures/contact_shadow_ao.png.import"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/assets/round41/textures/organ_stele_weathered_carving.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/assets/round41/textures/organ_stele_weathered_carving.png.import"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/assets/round41/textures/organ_stele_weathered_carving_normal.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/assets/round41/textures/organ_stele_weathered_carving_normal.png.import"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/assets/round41/textures/r41_mediterranean_lut.png"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/assets/round41/textures/r41_mediterranean_lut.png.import"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/battle_sprite_actor.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/battle_sprite_actor.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ch1_world_builder.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ch1_world_builder.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/combat_actions.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/combat_actions.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/combat_audio.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/combat_audio.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/combat_enemies.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/combat_enemies.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/combat_engine.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/combat_engine.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/combat_vfx.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/combat_vfx.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/combat_vfx_meshes.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/combat_vfx_meshes.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/gather_manager.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/gather_manager.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/growth_menu_tabs.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/growth_menu_tabs.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/growth_menu_ui.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/growth_menu_ui.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/interaction_manager.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/interaction_manager.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/lighting_backdrop.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/lighting_backdrop.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/lighting_rig.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/lighting_rig.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/materials.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/materials.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/materials_batcher.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/materials_batcher.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/monster_manager.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/monster_manager.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/monster_spawns.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/monster_spawns.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/player_camera.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/player_camera.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/player_controller.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/player_controller.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/player_party_visuals.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/player_party_visuals.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/quest_npc_markers.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/quest_npc_markers.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/rpg_inventory_economy.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/rpg_inventory_economy.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/rpg_quests_save.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/rpg_quests_save.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/rpg_state.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/rpg_state.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/scene_batching.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/scene_batching.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/town_services_panels.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/town_services_panels.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/town_services_ui.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/town_services_ui.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_hud.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_hud.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_hud_combat.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_hud_combat.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_hud_combat_overlays.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_hud_combat_overlays.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_hud_dialogue.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_hud_dialogue.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_hud_explore.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_hud_explore.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_hud_minimap.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_hud_minimap.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_theme.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/ui_theme.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/windbell_city_scene.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/windbell_city_scene.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/building_kit_r30.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/building_kit_r30.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/building_kit_r33.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/building_kit_r33.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/building_kit_r33_facades.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/building_kit_r33_facades.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/building_kit_r33_stairs.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/building_kit_r33_stairs.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/harbor_market_builder.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/harbor_market_builder.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/highlands_builder.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/highlands_builder.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/highlands_foliage.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/highlands_foliage.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/highlands_outskirts.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/highlands_outskirts.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/mid_interiors_builder.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/mid_interiors_builder.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/mid_interiors_shops.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/mid_interiors_shops.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/prop_3d_library.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/prop_3d_library.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/south_bay_builder.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/south_bay_builder.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/south_bay_props.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/south_bay_props.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/tiered_terrain_builder.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/tiered_terrain_builder.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/tiered_terrain_city.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/tiered_terrain_city.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/tiered_terrain_harbor.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/tiered_terrain_harbor.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/tree_3d_library.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/tree_3d_library.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/upper_interiors_builder.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/upper_interiors_builder.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/upper_interiors_chapel.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/upper_interiors_chapel.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/world_roads_builder.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world/world_roads_builder.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world_bootstrap.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/core/world_bootstrap.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/data/round41/e2e_ch1_west_gate_save.json"
+      ]
+    },
+    {
+      "status": "M",
+      "paths": [
+        "godot_project/project.godot"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/scenes/round41/r41_gate_runner.tscn"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/scenes/round41/r41_windbell_city.tscn"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/scripts/round41_gate/r41_true_play_harness.gd"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/scripts/round41_gate/r41_true_play_harness.gd.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/shaders/round41/r41_hd2d_sprite.gdshader"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/shaders/round41/r41_hd2d_sprite.gdshader.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/shaders/round41/r41_sunbeam_shaft.gdshader"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/shaders/round41/r41_sunbeam_shaft.gdshader.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/shaders/round41/r41_wilderness_terrain_blend.gdshader"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "godot_project/shaders/round41/r41_wilderness_terrain_blend.gdshader.uid"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "tools/round41/audit_and_archive_assets.py"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "tools/round41/build_outline_compare_board.py"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "tools/round41/build_r41_boss_hd_sheets.py"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "tools/round41/build_r41_showcase_and_launcher.py"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "tools/round41/render_collision_heatmap.py"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "tools/round41/render_ui_redesign_proposals.py"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "tools/round41/run_r41_true_play_gate.py"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "启动第四十一轮工程还债与画面专项.bat"
+      ]
+    },
+    {
+      "status": "M",
+      "paths": [
+        "用户要求清单.md"
+      ]
+    },
+    {
+      "status": "A",
+      "paths": [
+        "第四十一轮验收展板.png"
+      ]
+    },
+    {
+      "status": "M",
+      "paths": [
+        "项目状态.md"
+      ]
+    }
+  ],
+  "violating_count": 0,
+  "violating_files": []
+}

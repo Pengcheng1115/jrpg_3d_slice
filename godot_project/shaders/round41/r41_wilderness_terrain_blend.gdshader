@@ -29,11 +29,11 @@ uniform float specular_strength : hint_range(0.0, 0.14) = 0.08;
 uniform float shadow_warmth : hint_range(0.0, 1.0) = 0.12;
 uniform float rim_strength : hint_range(0.0, 1.0) = 0.14;
 
-// Sunlit Mediterranean palette tints
-uniform vec3 grass_tint : source_color = vec3(0.92, 1.04, 0.84);
-uniform vec3 dirt_tint : source_color = vec3(1.06, 0.96, 0.80);
-uniform vec3 gravel_tint : source_color = vec3(0.95, 0.96, 0.90);
-uniform vec3 rock_tint : source_color = vec3(1.02, 0.98, 0.92);
+// Sunlit Mediterranean palette tints (muted sage-olive grass, warm sunlit ochre dirt)
+uniform vec3 grass_tint : source_color = vec3(0.84, 0.88, 0.69);
+uniform vec3 dirt_tint : source_color = vec3(1.02, 0.93, 0.78);
+uniform vec3 gravel_tint : source_color = vec3(0.94, 0.94, 0.88);
+uniform vec3 rock_tint : source_color = vec3(0.98, 0.95, 0.89);
 
 // Primary & secondary road centerline segments in XZ (xy = P0.xz, zw = P1.xz)
 uniform vec4 road_segment_a = vec4(0.0, -92.0, 0.0, -290.0);
@@ -162,7 +162,9 @@ void fragment() {
 
 	if (rock_w < 0.995 && path_core < 0.995) {
 		vec3 grass_rgb = sample_stochastic_grad(grass_albedo, wuv, stoch_w, duvx, duvy).rgb * grass_tint;
-		grass_rgb *= mix(vec3(0.86, 0.93, 0.82), vec3(1.13, 1.11, 0.94), smoothstep(0.22, 0.82, n_macro));
+		vec3 meadow_var = mix(vec3(0.82, 0.86, 0.72), vec3(1.03, 0.96, 0.80), smoothstep(0.24, 0.80, n_macro));
+		float dry_patch = smoothstep(0.56, 0.84, n_detail * 0.55 + n_macro * 0.45);
+		grass_rgb = mix(grass_rgb * meadow_var, grass_rgb * vec3(1.04, 0.93, 0.72), dry_patch * 0.28);
 		out_rgb = grass_rgb;
 		if (nrm_fade > 0.01) {
 			out_nrm = textureGrad(grass_normal, wuv, duvx, duvy).rgb;

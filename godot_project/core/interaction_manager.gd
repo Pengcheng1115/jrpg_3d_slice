@@ -562,6 +562,7 @@ func _spawn_all_npcs(specs: Array[Dictionary]) -> void:
 		actor.set_facing_yaw_deg(yaw)
 		actor.set_silhouette_config(false, R40_NPC_SIL_FILL, R40_NPC_SIL_RIM)
 		actor.set_relief_depth_enabled(false)
+		actor.set_outline_unify_mode(2)
 		actor.apply_r39_contact_shadow()
 		actor.set_meta("target_height_m", target_h)
 		actor.set_meta("visual_h_m", float(px_h) * px_size_m)
@@ -648,11 +649,11 @@ func _spawn_pigeons(points: Array[Vector3]) -> void:
 				ptex = ImageTexture.create_from_image(img)
 	if _mats != null and _mats.has_method("make_sprite_shader_mat"):
 		pmat = _mats.call("make_sprite_shader_mat", ptex, 4, 2, 0.0) as ShaderMaterial
+	var p_sh: Shader = _ensure_r40_sprite_shader()
 	if pmat == null:
-		var sh := ResourceLoader.load("res://shaders/round25_hd2d_xc2/r25_hd2d_sprite.gdshader") as Shader
 		pmat = ShaderMaterial.new()
-		if sh != null:
-			pmat.shader = sh
+	if p_sh != null and pmat.shader != p_sh:
+		pmat.shader = p_sh
 
 	for i in range(mini(6, points.size())):
 		var pt := points[i]
@@ -663,6 +664,7 @@ func _spawn_pigeons(points: Array[Vector3]) -> void:
 
 		var actor := BattleSpriteActor.new()
 		actor.setup_pigeon("pigeon_%d" % i, ptex, pmat, {})
+		actor.set_outline_unify_mode(2)
 		var yaw := float(i * 67 % 360)
 		actor.set_facing_yaw_deg(yaw)
 		holder.add_child(actor)
@@ -1220,7 +1222,7 @@ func get_npc_proportion_diagnostics() -> Dictionary:
 		var hframes_val: int = 0
 		if smat_v is ShaderMaterial:
 			var sm: ShaderMaterial = smat_v as ShaderMaterial
-			if sm.shader != null and "r39_hd2d_sprite" in sm.shader.resource_path:
+			if sm.shader != null and ("r39_hd2d_sprite" in sm.shader.resource_path or "r41_hd2d_sprite" in sm.shader.resource_path):
 				sh_ok = true
 			var st_v: Variant = sm.get_shader_parameter("sprite_tex")
 			if st_v is Texture2D:

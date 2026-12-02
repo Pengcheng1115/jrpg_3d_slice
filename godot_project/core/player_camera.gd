@@ -34,14 +34,21 @@ const COMBAT_TRAUMA_DECAY: float = 2.2
 const COMBAT_SHAKE_MAX_OFFSET: Vector2 = Vector2(0.24, 0.16)
 const COMBAT_SHAKE_MAX_ROLL_RAD: float = 0.024
 
-const R36_COMBAT_OVERHEAD_PITCH_DEG: float = -29.5
-const R36_COMBAT_OVERHEAD_DIST_MIN: float = 11.4
-const R36_COMBAT_OVERHEAD_DIST_MAX: float = 13.2
-const R36_COMBAT_OVERHEAD_DIST_DEFAULT: float = 12.2
-const R36_COMBAT_FREE3D_PITCH_DEG: float = -15.5
-const R36_COMBAT_FREE3D_DIST: float = 7.8
+const R36_COMBAT_OVERHEAD_PITCH_DEG: float = -26.8
+const R36_COMBAT_OVERHEAD_DIST_MIN: float = 12.6
+const R36_COMBAT_OVERHEAD_DIST_MAX: float = 14.8
+const R36_COMBAT_OVERHEAD_DIST_DEFAULT: float = 13.8
+const R36_COMBAT_FREE3D_PITCH_DEG: float = -14.2
+const R36_COMBAT_FREE3D_DIST: float = 8.6
 const R36_COMBAT_FOCUS_BIAS: float = 0.36
 const R36_COMBAT_FOCUS_MAX_M: float = 4.2
+
+const R42_BOSS_EXTRA_DIST_TALL: float = 1.4
+const R42_BOSS_EXTRA_DIST_UNIQUE: float = 0.6
+const R42_BOSS_PITCH_LIFT_TALL: float = 1.4
+const R42_BOSS_PITCH_LIFT_UNIQUE: float = 0.6
+const R42_BOSS_LOOK_Y_TALL: float = 0.60
+const R42_BOSS_LOOK_Y_UNIQUE: float = 0.25
 
 const R36_CINEMA_PITCH_DEG: float = -9.5
 const R36_CINEMA_FOV: float = 40.0
@@ -316,8 +323,10 @@ static func set_camera_mode_base(host: Node, mode_name: String, instant: bool = 
 	if has_backup:
 		host._mode_user_state[backup_key] = backup_val
 
+	var hr_tune: Dictionary = _get_combat_headroom_tuning(host)
+	var extra_dist_now: float = float(hr_tune.get("extra_dist", 0.0))
 	if host._camera_mode == "overhead":
-		host._cam_target_dist = host._cam_dist
+		host._cam_target_dist = host._cam_dist + extra_dist_now
 		host._indoor_align_active = host._indoor_align_active and host._is_interior_space()
 	else:
 		host._room_center_offset = Vector3.ZERO
@@ -725,8 +734,10 @@ static func set_camera_zoom_dist(host: Node, dist_m: float, instant: bool = fals
 	host._cam_dist = clampf(dist_m, z_min, z_max)
 	save_current_slot_user_state(host)
 
+	var hr_tune: Dictionary = _get_combat_headroom_tuning(host)
+	var extra_dist_now: float = float(hr_tune.get("extra_dist", 0.0))
 	if host._camera_mode == "overhead":
-		host._cam_target_dist = host._cam_dist
+		host._cam_target_dist = host._cam_dist + extra_dist_now
 	else:
 		host._instant_spring_snap = instant
 		probe_camera_spring_arm(host)
@@ -869,12 +880,47 @@ static func compute_overhead_safe_pitch_deg(
 	return maxf(safe_p, floor_min)
 
 
+static func _get_combat_headroom_tuning(host: Node) -> Dictionary:
+	if not bool(host.get("_combat_camera_active")) or bool(host.get("_cinema_cam_active")):
+		return {"extra_dist": 0.0, "pitch_lift": 0.0, "look_y_boost": 0.0}
+	var vis_h: float = 1.85
+	var is_unique: bool = false
+	var sp_id: String = ""
+	var hud_v: Variant = host.get("_ui_hud")
+	if hud_v is Object and is_instance_valid(hud_v):
+		var snap_v: Variant = (hud_v as Object).get("_last_combat_snap")
+		if snap_v is Dictionary and bool((snap_v as Dictionary).get("in_combat", false)):
+			var tgt_v: Variant = (snap_v as Dictionary).get("target", null)
+			if tgt_v is Dictionary:
+				var tgt: Dictionary = tgt_v as Dictionary
+				vis_h = float(tgt.get("visual_height", 1.85))
+				is_unique = bool(tgt.get("is_unique", false))
+				sp_id = str(tgt.get("species_id", ""))
+	if vis_h >= 2.6 or sp_id == "mon_siphon_golem":
+		return {
+			"extra_dist": R42_BOSS_EXTRA_DIST_TALL,
+			"pitch_lift": R42_BOSS_PITCH_LIFT_TALL,
+			"look_y_boost": R42_BOSS_LOOK_Y_TALL,
+		}
+	if is_unique:
+		return {
+			"extra_dist": R42_BOSS_EXTRA_DIST_UNIQUE,
+			"pitch_lift": R42_BOSS_PITCH_LIFT_UNIQUE,
+			"look_y_boost": R42_BOSS_LOOK_Y_UNIQUE,
+		}
+	return {"extra_dist": 0.0, "pitch_lift": 0.0, "look_y_boost": 0.0}
+
+
 static func probe_camera_spring_arm(host: Node) -> void:
 	if host.player_body == null:
 		return
 
+	var hr_probe: Dictionary = _get_combat_headroom_tuning(host)
+	var extra_d_probe: float = float(hr_probe.get("extra_dist", 0.0))
+	var hr_tune: Dictionary = _get_combat_headroom_tuning(host)
+	var extra_dist_now: float = float(hr_tune.get("extra_dist", 0.0))
 	if host._camera_mode == "overhead":
-		host._cam_target_dist = host._cam_dist
+		host._cam_target_dist = host._cam_dist + extra_dist_now + extra_d_probe
 		return
 
 	var ppos: Vector3 = host.player_body.global_position
@@ -883,7 +929,7 @@ static func probe_camera_spring_arm(host: Node) -> void:
 	var yaw_r: float = deg_to_rad(host._cam_yaw_deg)
 	var pitch_r: float = deg_to_rad(host._cam_pitch_deg)
 	var back_dir: Vector3 = Vector3(sin(yaw_r) * cos(pitch_r), -sin(pitch_r), cos(yaw_r) * cos(pitch_r)).normalized()
-	var desired: float = host._cam_dist
+	var desired: float = host._cam_dist + extra_d_probe
 	var min_pull_dist: float = 1.45 if host._is_interior_space() else 2.20
 
 	if host.player_body.is_inside_tree():
@@ -1007,8 +1053,12 @@ static func _update_camera_transform_base_and_cinema(host: Node, dt: float, forc
 	var tb: float = clampf(host._interior_blend_raw, 0.0, 1.0)
 	host._interior_blend = tb * tb * (3.0 - 2.0 * tb)
 
+	var hr_tune: Dictionary = _get_combat_headroom_tuning(host)
+	var extra_dist_now: float = float(hr_tune.get("extra_dist", 0.0))
+	var pitch_lift_now: float = float(hr_tune.get("pitch_lift", 0.0))
+	var look_y_boost_now: float = float(hr_tune.get("look_y_boost", 0.0))
 	if host._camera_mode == "overhead":
-		host._cam_target_dist = host._cam_dist
+		host._cam_target_dist = host._cam_dist + extra_dist_now
 
 	var slot: Dictionary = get_active_cam_slot(host)
 	var target_fov: float = float(slot.get("fov", 34.0))
@@ -1072,10 +1122,16 @@ static func _update_camera_transform_base_and_cinema(host: Node, dt: float, forc
 		body_origin.z + host._cam_pan_offset.z + host._room_center_offset.z
 	)
 
-	var safe_pitch_goal: float = host._cam_pitch_deg
+	var desired_pitch_goal: float = host._cam_pitch_deg
+	if host._combat_camera_active and not host._cinema_cam_active:
+		if host._camera_mode == "overhead":
+			desired_pitch_goal = clampf(host._cam_pitch_deg + pitch_lift_now, R38_COMBAT_OVERHEAD_PITCH_MIN, R38_COMBAT_OVERHEAD_PITCH_MAX)
+		else:
+			desired_pitch_goal = clampf(host._cam_pitch_deg + pitch_lift_now, -45.0, 28.0)
+	var safe_pitch_goal: float = desired_pitch_goal
 	if host._camera_mode == "overhead":
-		var check_dist: float = host._cam_dist if force_raw else host._cam_smooth_dist
-		safe_pitch_goal = compute_overhead_safe_pitch_deg(host, target_pt, host._cam_yaw_deg, host._cam_pitch_deg, check_dist)
+		var check_dist: float = (host._cam_dist + extra_dist_now) if force_raw else host._cam_smooth_dist
+		safe_pitch_goal = compute_overhead_safe_pitch_deg(host, target_pt, host._cam_yaw_deg, desired_pitch_goal, check_dist)
 
 	if force_raw:
 		host._cam_smooth_dist = host._cam_target_dist
@@ -1140,7 +1196,7 @@ static func _update_camera_transform_base_and_cinema(host: Node, dt: float, forc
 			var scale_k: float = R36_COMBAT_FOCUS_MAX_M / h_len
 			delta_f.x *= scale_k
 			delta_f.z *= scale_k
-		delta_f.y = clampf(delta_f.y, -0.9, 1.2)
+		delta_f.y = clampf(delta_f.y + look_y_boost_now, -0.9, 1.85)
 		if host._camera_mode == "free_3d":
 			var yaw_r_sh: float = deg_to_rad(host._cam_yaw_deg)
 			var cam_right_sh: Vector3 = Vector3(cos(yaw_r_sh), 0.0, -sin(yaw_r_sh)).normalized()

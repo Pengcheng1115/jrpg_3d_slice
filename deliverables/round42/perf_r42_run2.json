@@ -1,0 +1,109 @@
+{
+	"avg_fps": 118.8,
+	"dc_peak_pose": {
+		"cam_pos": [
+			-37.9,
+			4.25,
+			214.25
+		],
+		"cam_yaw_deg": -25.5,
+		"draw_calls": 985,
+		"objects": 1223,
+		"phase": "sb_s2_village_free3d",
+		"player_pos": [
+			-34.0,
+			0.9,
+			206.45
+		],
+		"primitives": 422679
+	},
+	"draw_calls_avg": 412,
+	"draw_calls_max": 985,
+	"frames": 2024,
+	"low_01pct_fps": 68.4,
+	"low_1pct_fps": 75.9,
+	"max_ms": 14.96,
+	"p99_ms": 12.42,
+	"pass": true,
+	"phases": {
+		"ext_emerald_highlands": {
+			"avg_fps": 116.0,
+			"dc_avg": 339,
+			"dc_max": 472,
+			"frames": 279,
+			"low_01pct_fps": 81.0,
+			"low_1pct_fps": 82.6,
+			"max_ms": 12.36,
+			"p99_ms": 11.92,
+			"spikes_over_33ms": 0
+		},
+		"ext_harbor_arcade_free3d": {
+			"avg_fps": 127.4,
+			"dc_avg": 555,
+			"dc_max": 589,
+			"frames": 306,
+			"low_01pct_fps": 89.2,
+			"low_1pct_fps": 93.4,
+			"max_ms": 11.22,
+			"p99_ms": 10.26,
+			"spikes_over_33ms": 0
+		},
+		"ext_north_outskirts": {
+			"avg_fps": 124.8,
+			"dc_avg": 261,
+			"dc_max": 289,
+			"frames": 300,
+			"low_01pct_fps": 77.7,
+			"low_1pct_fps": 83.2,
+			"max_ms": 12.86,
+			"p99_ms": 11.56,
+			"spikes_over_33ms": 0
+		},
+		"ext_plaza_overhead": {
+			"avg_fps": 132.7,
+			"dc_avg": 301,
+			"dc_max": 316,
+			"frames": 319,
+			"low_01pct_fps": 90.9,
+			"low_1pct_fps": 97.0,
+			"max_ms": 11.0,
+			"p99_ms": 9.96,
+			"spikes_over_33ms": 0
+		},
+		"r40_east_bandit_camp": {
+			"avg_fps": 119.3,
+			"dc_avg": 266,
+			"dc_max": 277,
+			"frames": 287,
+			"low_01pct_fps": 69.4,
+			"low_1pct_fps": 71.4,
+			"max_ms": 14.42,
+			"p99_ms": 13.72,
+			"spikes_over_33ms": 0
+		},
+		"r40_west_old_mill_plaza": {
+			"avg_fps": 106.3,
+			"dc_avg": 445,
+			"dc_max": 502,
+			"frames": 277,
+			"low_01pct_fps": 66.8,
+			"low_1pct_fps": 69.9,
+			"max_ms": 14.96,
+			"p99_ms": 13.48,
+			"spikes_over_33ms": 0
+		},
+		"sb_s2_village_free3d": {
+			"avg_fps": 106.3,
+			"dc_avg": 766,
+			"dc_max": 985,
+			"frames": 256,
+			"low_01pct_fps": 72.9,
+			"low_1pct_fps": 75.1,
+			"max_ms": 13.72,
+			"p99_ms": 13.1,
+			"spikes_over_33ms": 0
+		}
+	},
+	"spikes_over_33ms": 0,
+	"target_scene": "res://scenes/round41/r41_windbell_city.tscn"
+}

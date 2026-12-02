@@ -96,7 +96,7 @@ var _hit_flash_timer: float = 0.0
 var _hit_flash_duration: float = 0.16
 var _hit_flash_color: Color = Color(1.0, 0.96, 0.84)
 var _cur_hit_flash: float = 0.0
-var _outline_unify_mode: int = 0
+var _outline_unify_mode: int = 2
 var _foot_ao_strength: float = 0.30
 
 var _charge_aura_active: bool = false
@@ -330,8 +330,8 @@ func _compute_contact_shadow_dims() -> Dictionary:
 	var disc_w: float
 	var disc_d: float
 	if is_pigeon_mode or sr < 0.35:
-		disc_w = clampf(sr * 3.05, 0.52, 0.72)
-		disc_d = clampf(sr * 2.32, 0.40, 0.56)
+		disc_w = clampf(sr * 3.30, 0.56, 0.78)
+		disc_d = clampf(sr * 2.48, 0.44, 0.62)
 	elif sr >= 1.2:
 		var boss_sc: float = clampf(sr / 1.80, 0.82, 1.15)
 		disc_w = 3.80 * boss_sc
@@ -348,9 +348,9 @@ func _compute_contact_shadow_dims() -> Dictionary:
 	return {
 		"disc_w": disc_w,
 		"disc_d": disc_d,
-		"decal_d": clampf(sr * 2.6, 0.55, 4.6),
-		"sun_off_x": -0.16 * sun_sc,
-		"sun_off_z": -0.12 * sun_sc,
+		"decal_d": clampf(sr * (3.1 if is_pigeon_mode else 2.6), 0.64, 4.6),
+		"sun_off_x": 0.14 * sun_sc,
+		"sun_off_z": -0.16 * sun_sc,
 	}
 
 
@@ -558,6 +558,8 @@ func _rebuild_visuals(
 	_mat.set_shader_parameter("frame_row", 0)
 	_mat.set_shader_parameter("flip_h", false)
 	_mat.set_shader_parameter("billboard_y", bool(opts.get("billboard_y", true)))
+	_mat.set_shader_parameter("outline_unify_mode", _outline_unify_mode)
+	_mat.set_shader_parameter("foot_ao_strength", _foot_ao_strength)
 
 	var qm := QuadMesh.new()
 	qm.size = Vector2(quad_w, quad_h)

@@ -284,7 +284,7 @@ const R40_CH1_SPECIES_CONFIG: Dictionary = {
 		"target_height_m": 4.00,
 		"fallback_px_h": 235,
 		"shadow_radius": 1.35,
-		"alert_radius": 7.6,
+		"alert_radius": 8.2,
 		"patrol_speed": 1.40,
 		"chase_speed": 2.45,
 		"return_speed": 2.05,
@@ -659,9 +659,9 @@ const R40_CH1_SPAWNS: Array[Dictionary] = [
 		"zone_zh": "东境凉亭南坪",
 		"home_y": 9.0,
 		"waypoints": [
-			Vector3(152.0, 9.0, 10.0),
 			Vector3(158.0, 9.0, 14.5),
 			Vector3(150.0, 9.0, 15.5),
+			Vector3(152.0, 9.0, 10.0),
 		],
 	},
 	{
@@ -672,9 +672,9 @@ const R40_CH1_SPAWNS: Array[Dictionary] = [
 		"zone_zh": "东境果园北坪",
 		"home_y": 9.0,
 		"waypoints": [
-			Vector3(179.0, 9.0, -11.5),
 			Vector3(187.0, 9.0, -14.5),
 			Vector3(185.0, 9.0, -9.5),
+			Vector3(179.0, 9.0, -11.5),
 		],
 	},
 	{
@@ -685,9 +685,9 @@ const R40_CH1_SPAWNS: Array[Dictionary] = [
 		"zone_zh": "东境关道后段",
 		"home_y": 9.025,
 		"waypoints": [
+			Vector3(195.0, 9.025, 3.2),
 			Vector3(192.0, 9.025, -2.5),
 			Vector3(199.0, 9.025, 2.5),
-			Vector3(195.0, 9.025, 3.2),
 		],
 	},
 	{
@@ -698,10 +698,10 @@ const R40_CH1_SPAWNS: Array[Dictionary] = [
 		"zone_zh": "东境通世关前坪",
 		"home_y": 9.0,
 		"waypoints": [
-			Vector3(206.0, 9.0, -10.0),
 			Vector3(212.0, 9.025, -2.5),
 			Vector3(208.0, 9.025, 3.0),
 			Vector3(214.0, 9.0, -10.0),
+			Vector3(206.0, 9.0, -10.0),
 		],
 	},
 	{
@@ -764,10 +764,10 @@ const R40_CH1_SPAWNS: Array[Dictionary] = [
 		"zone_zh": "D1 西境古磨坊风脉遗迹",
 		"home_y": 9.028,
 		"waypoints": [
-			Vector3(-304.0, 9.028, 0.0),
-			Vector3(-308.5, 9.028, -4.0),
-			Vector3(-299.5, 9.028, -4.0),
-			Vector3(-304.0, 9.028, 4.5),
+			Vector3(-307.0, 9.028, 0.0),
+			Vector3(-310.2, 9.028, -3.5),
+			Vector3(-304.2, 9.028, -3.5),
+			Vector3(-307.0, 9.028, 3.8),
 		],
 	},
 ]

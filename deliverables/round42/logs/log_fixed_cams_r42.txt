@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.341 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+[R40 CH1 WORLD] west_gate_opened_count=1
+[R41 OPT_SMALL pre=true] shadows_off=4985 vis_culled=0
+[R40 BATCH] {"batched":true,"chunk_meshes":154,"chunk_size_m":120.0,"collider_bodies":154,"elapsed_ms":5825.8,"source_colliders_batched":10242,"source_meshes_batched":11994}
+[R40 GATHER] extra_added=6
+[R33 FOLIAGE_MM] batches=96 converted=339
+[R41 BLD_BATCH] merged_meshes=9339 into_batches=289
+[R41 OPT_SMALL pre=false] shadows_off=315 vis_culled=971
+[R41 FIXED_CAMS] saved=8/8
+ERROR: 3160 RID allocations of type 'N10RendererRD11MeshStorage4MeshE' were leaked at exit.
+ERROR: 989 RID allocations of type 'N10RendererRD15MaterialStorage8MaterialE' were leaked at exit.
+ERROR: 19 RID allocations of type 'N10RendererRD15MaterialStorage6ShaderE' were leaked at exit.
+ERROR: 152 RID allocations of type 'N10RendererRD14TextureStorage7TextureE' were leaked at exit.
+ERROR: 19 shaders of type SceneForwardClusteredShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+WARNING: 989 RIDs of type "UniformBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 146 RIDs of type "IndexArray" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 146 RIDs of type "IndexBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 63 RIDs of type "VertexArray" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 6342 RIDs of type "VertexBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 304 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 4472 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 90 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

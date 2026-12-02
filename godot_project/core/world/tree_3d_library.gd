@@ -121,30 +121,27 @@ static func _set_owner_rec(node: Node, owner_node: Node) -> void:
 		_set_owner_rec(ch, owner_node)
 
 
-## Lift any legacy dark foliage tint smoothly into bright natural seasonal range [0.86..1.08].
+## Lift dark tints softly into natural Mediterranean foliage range while damping neon lime green.
 static func _normalize_foliage_tint(c: Color) -> Color:
 	var luma := 0.299 * c.r + 0.587 * c.g + 0.114 * c.b
 	if luma < 0.001:
-		return Color(0.98, 1.00, 0.96, 1.0)
-	if luma < 0.72:
-		var target_luma := clampf(lerpf(0.88, 0.99, luma / 0.72), 0.86, 1.04)
+		return Color(0.86, 0.90, 0.78, 1.0)
+	var base := c
+	if luma < 0.68:
+		var target_luma := clampf(lerpf(0.76, 0.90, luma / 0.68), 0.74, 0.94)
 		var ratio := target_luma / luma
-		var lifted := Color(
-			lerpf(target_luma, c.r * ratio, 0.52),
-			lerpf(target_luma, c.g * ratio, 0.52),
-			lerpf(target_luma, c.b * ratio, 0.52),
+		base = Color(
+			lerpf(target_luma, c.r * ratio, 0.54),
+			lerpf(target_luma, c.g * ratio, 0.54),
+			lerpf(target_luma, c.b * ratio, 0.54),
 			1.0
 		)
-		return Color(
-			clampf(lifted.r, 0.80, 1.08),
-			clampf(lifted.g, 0.84, 1.08),
-			clampf(lifted.b, 0.78, 1.06),
-			1.0
-		)
+	var rb_max := maxf(base.r, base.b)
+	var safe_g := minf(base.g, rb_max * 1.12 + 0.03)
 	return Color(
-		clampf(c.r, 0.80, 1.08),
-		clampf(c.g, 0.84, 1.08),
-		clampf(c.b, 0.78, 1.08),
+		clampf(base.r, 0.68, 1.04),
+		clampf(safe_g, 0.72, 0.96),
+		clampf(base.b, 0.58, 0.92),
 		1.0
 	)
 
@@ -336,10 +333,10 @@ static func _spawn_tree_common(
 		)
 		var bark_mat := _get_bark_mat()
 		var core_mat := _get_cached_foliage_mat(
-			tex_stem, core_tint, false, wind_sway * 0.42, 0.34, 0.08, 0.65, 0.88
+			tex_stem, core_tint, false, wind_sway * 0.42, 0.28, 0.05, 0.62, 0.90
 		)
 		var leaves_mat := _get_cached_foliage_mat(
-			tex_stem, safe_tint, true, wind_sway, 0.38, 0.14, 0.72, 0.84
+			tex_stem, safe_tint, true, wind_sway, 0.30, 0.09, 0.68, 0.88
 		)
 		_apply_tree_materials_and_no_batch(inst, mats, bark_mat, core_mat, leaves_mat, vis_end_m)
 
@@ -358,12 +355,12 @@ static func add_3d_pine_tall(
 	pos: Vector3,
 	scale_f: float = 1.0,
 	yaw_deg: float = 0.0,
-	foliage_tint: Color = Color(1.0, 1.0, 1.0)
+	foliage_tint: Color = Color(0.84, 0.88, 0.76)
 ) -> Node3D:
 	return _spawn_tree_common(
 		parent, mats, pname, pos, scale_f, yaw_deg,
 		GLB_PINE_TALL, "r28_pine_needles", foliage_tint,
-		0.38, 0.048, Color(0.92, 0.96, 0.92, 1.0)
+		0.38, 0.048, Color(0.88, 0.91, 0.86, 1.0)
 	)
 
 
@@ -374,12 +371,12 @@ static func add_3d_pine_cluster(
 	pos: Vector3,
 	scale_f: float = 1.0,
 	yaw_deg: float = 0.0,
-	foliage_tint: Color = Color(1.0, 1.0, 1.0)
+	foliage_tint: Color = Color(0.82, 0.87, 0.74)
 ) -> Node3D:
 	return _spawn_tree_common(
 		parent, mats, pname, pos, scale_f, yaw_deg,
 		GLB_PINE_CLUSTER, "r28_pine_needles", foliage_tint,
-		0.48, 0.046, Color(0.92, 0.96, 0.92, 1.0)
+		0.48, 0.046, Color(0.88, 0.91, 0.85, 1.0)
 	)
 
 
@@ -390,12 +387,12 @@ static func add_3d_oak_organic(
 	pos: Vector3,
 	scale_f: float = 1.0,
 	yaw_deg: float = 0.0,
-	foliage_tint: Color = Color(1.0, 1.0, 1.0)
+	foliage_tint: Color = Color(0.95, 0.91, 0.76)
 ) -> Node3D:
 	return _spawn_tree_common(
 		parent, mats, pname, pos, scale_f, yaw_deg,
 		GLB_OAK, "r28_oak_leaves", foliage_tint,
-		0.42, 0.056, Color(0.93, 0.96, 0.90, 1.0)
+		0.42, 0.056, Color(0.90, 0.92, 0.86, 1.0)
 	)
 
 
@@ -406,12 +403,12 @@ static func add_3d_cypress(
 	pos: Vector3,
 	scale_f: float = 1.0,
 	yaw_deg: float = 0.0,
-	foliage_tint: Color = Color(1.0, 1.0, 1.0)
+	foliage_tint: Color = Color(0.78, 0.85, 0.74)
 ) -> Node3D:
 	return _spawn_tree_common(
 		parent, mats, pname, pos, scale_f, yaw_deg,
 		GLB_CYPRESS, "r28_cypress_leaves", foliage_tint,
-		0.28, 0.040, Color(0.92, 0.96, 0.92, 1.0),
+		0.28, 0.040, Color(0.86, 0.90, 0.84, 1.0),
 		280.0
 	)
 
@@ -530,3 +527,110 @@ static func add_3d_cliff_vine(
 				for si in range(mi.mesh.get_surface_count()):
 					mi.set_surface_override_material(si, vine_mat)
 	return inst
+
+
+static func add_3d_grove_multimesh(
+	parent: Node3D,
+	mats: Materials,
+	gname: String,
+	kind: String,
+	transforms: Array[Transform3D],
+	colors: Array[Color],
+	vis_end_m: float = 240.0,
+	cast_shadows: bool = false
+) -> MultiMeshInstance3D:
+	if parent == null or transforms.is_empty():
+		return null
+	var spec_map: Dictionary = {
+		"pine": [GLB_PINE_TALL, "r28_pine_needles", 0.008],
+		"pine_tall": [GLB_PINE_TALL, "r28_pine_needles", 0.008],
+		"pine_c": [GLB_PINE_CLUSTER, "r28_pine_needles", 0.008],
+		"pine_cluster": [GLB_PINE_CLUSTER, "r28_pine_needles", 0.008],
+		"oak": [GLB_OAK, "r28_oak_leaves", 0.010],
+		"cypress": [GLB_CYPRESS, "r28_cypress_leaves", 0.008],
+		"shrub": [GLB_SHRUB, "r28_shrub_blossoms", 0.010],
+	}
+	var sp: Array = spec_map.get(kind, [GLB_PINE_TALL, "r28_pine_needles", 0.008]) as Array
+	var glb_path: String = str(sp[0])
+	var tex_stem: String = str(sp[1])
+	var sway_val: float = float(sp[2])
+
+	var inst := _load_glb_scene(glb_path, mats)
+	if inst == null:
+		return null
+
+	var r29_sh: Shader = null
+	if ResourceLoader.exists("res://shaders/round29_circular_city/r29_foliage_3d.gdshader"):
+		r29_sh = ResourceLoader.load("res://shaders/round29_circular_city/r29_foliage_3d.gdshader") as Shader
+	var bark_mat := _get_cached_foliage_mat(
+		"r28_tree_bark", Color(1.0, 0.97, 0.94, 1.0), false, 0.0,
+		0.08, 0.08, 0.46, 0.90, Vector2.ONE, 0.55, true
+	).duplicate() as ShaderMaterial
+	var core_mat := _get_cached_foliage_mat(
+		tex_stem, Color(0.90, 0.92, 0.86, 1.0), false, sway_val * 0.5,
+		0.24, 0.04, 0.44, 0.90, Vector2.ONE, 0.62, false
+	).duplicate() as ShaderMaterial
+	var leaves_mat := _get_cached_foliage_mat(
+		tex_stem, Color(1.0, 1.0, 1.0, 1.0), true, sway_val,
+		0.28, 0.06, 0.46, 0.88, Vector2.ONE, 0.68, false
+	).duplicate() as ShaderMaterial
+	for fm: ShaderMaterial in [bark_mat, core_mat, leaves_mat]:
+		if fm != null:
+			if r29_sh != null:
+				fm.shader = r29_sh
+			fm.set_shader_parameter(&"wind_speed", 0.85)
+
+	var first_mmi: MultiMeshInstance3D = null
+	var mesh_idx: int = 0
+	var stack: Array[Dictionary] = [{"node": inst, "xf": Transform3D.IDENTITY}]
+	while not stack.is_empty():
+		var item: Dictionary = stack.pop_back() as Dictionary
+		var cur: Node = item["node"] as Node
+		var cur_xf: Transform3D = item["xf"] as Transform3D
+		if cur != inst and cur is Node3D:
+			cur_xf = cur_xf * (cur as Node3D).transform
+		for ch in cur.get_children():
+			stack.append({"node": ch, "xf": cur_xf})
+		if cur is MeshInstance3D:
+			var mi := cur as MeshInstance3D
+			if mi.mesh == null:
+				continue
+			var src_mesh: Mesh = mi.mesh.duplicate() as Mesh
+			for si in range(src_mesh.get_surface_count()):
+				var orig := src_mesh.surface_get_material(si)
+				var mname := orig.resource_name if orig != null else ""
+				var tmat: ShaderMaterial = leaves_mat
+				if "bark" in mname or (mname.is_empty() and si == 0):
+					tmat = bark_mat
+				elif "core" in mname or (mname.is_empty() and si == 1):
+					tmat = core_mat
+				src_mesh.surface_set_material(si, tmat)
+
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.use_colors = true
+			mm.instance_count = transforms.size()
+			mm.mesh = src_mesh
+			for ti in range(transforms.size()):
+				var xf_final: Transform3D = transforms[ti] * cur_xf
+				mm.set_instance_transform(ti, xf_final)
+				var col: Color = colors[ti] if ti < colors.size() else Color.WHITE
+				mm.set_instance_color(ti, col)
+
+			var mmi := MultiMeshInstance3D.new()
+			mmi.name = gname if mesh_idx == 0 else "%s_%d" % [gname, mesh_idx]
+			mesh_idx += 1
+			mmi.multimesh = mm
+			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mmi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+			mmi.visibility_range_end = vis_end_m
+			mmi.visibility_range_end_margin = 10.0
+			mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
+			parent.add_child(mmi)
+			if mats != null:
+				mats.mark_no_batch(mmi)
+			if first_mmi == null:
+				first_mmi = mmi
+
+	inst.free()
+	return first_mmi

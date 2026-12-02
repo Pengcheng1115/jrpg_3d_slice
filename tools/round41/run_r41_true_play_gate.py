@@ -35,8 +35,13 @@ PRE_R41_ROUND_RE = re.compile(
 
 
 def _kill_stray_godot() -> None:
+    ps_cmd = (
+        "Get-CimInstance Win32_Process -Filter \"Name like 'Godot%'\" | "
+        "Where-Object { $_.CommandLine -and $_.CommandLine -like '*jrpg_3d_slice*' } | "
+        "ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
+    )
     subprocess.run(
-        ["powershell", "-NoProfile", "-Command", "Stop-Process -Name 'Godot*' -Force -ErrorAction SilentlyContinue"],
+        ["powershell", "-NoProfile", "-Command", ps_cmd],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
         timeout=15,

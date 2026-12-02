@@ -1,0 +1,151 @@
+{
+  "schema_version": "r42_ui_theme_tokens_v1",
+  "project_title_zh": "晨风镇物语",
+  "fonts": {
+    "ui_medium": "res://assets/fonts/round5_ui/LXGWWenKaiGB-Medium.ttf",
+    "ui_regular": "res://assets/fonts/round5_ui/LXGWWenKaiGB-Regular.ttf",
+    "brush_title": "res://assets/fonts/round5_ui/MaShanZheng-Regular.ttf",
+    "num_bold": "res://assets/fonts/round5_ui/Bitter-Bold.ttf",
+    "num_extrabold": "res://assets/fonts/round5_ui/Bitter-ExtraBold.ttf"
+  },
+  "design_A_light": {
+    "id": "design_A_light",
+    "name_zh": "风铃金箔手札 · 晴日浅光版",
+    "subtitle_zh": "晴日暖调羊皮纸、浅海青釉与香槟金细线手札",
+    "style_summary_zh": "全屏菜单与悬浮 HUD 统一采用晴日浅光羊皮纸底色、浅香槟金边线、温润胡桃木墨迹与柔和海青釉点缀按钮，轻盈通透零割裂",
+    "colors": {
+      "bg_primary": "#FCF8EE",
+      "bg_secondary": "#F5EEDF",
+      "bg_elevated": "#FFFDF8",
+      "bg_dark_panel": "#3A2B1F",
+      "bg_dark_glass": "#2B1E14D9",
+      "ink_primary": "#3A2B1F",
+      "ink_secondary": "#6B533D",
+      "ink_muted": "#8F755D",
+      "ink_on_dark": "#3A2B1F",
+      "ink_on_deep": "#FDF9EF",
+      "accent_sky": "#3F9DAB",
+      "accent_brass": "#C4903C",
+      "accent_gold_bright": "#E2BB6B",
+      "accent_gold_deep": "#9E691D",
+      "hp_fill": "#38A272",
+      "hp_hi": "#6BD19E",
+      "hp_track": "#E1D7C3",
+      "wind_resonance": "#39A6B8",
+      "wind_resonance_hi": "#7BD2DF",
+      "break_amber": "#D86940",
+      "danger_crimson": "#C64942",
+      "delta_pos": "#2A9161",
+      "delta_neg": "#C44740",
+      "border_outer": "#C2A673",
+      "border_inner": "#D8AD5A",
+      "menu_bg_primary": "#FCF8EE",
+      "menu_bg_elevated": "#FFFDF8",
+      "menu_bg_secondary": "#F5EEDF",
+      "menu_border_azure": "#C2A673",
+      "menu_border_gold": "#D8AD5A",
+      "menu_backdrop_wash": "#38281A",
+      "hud_bg": "#FBF6EA",
+      "hud_bg_elevated": "#FEFBF3",
+      "hud_rim_azure": "#6BB8C4",
+      "hud_rim_gold": "#D5AB5E",
+      "hud_text": "#3A2B1F",
+      "hud_text_muted": "#705842",
+      "celadon_fill": "#DDF2F4",
+      "celadon_hover": "#CBEAEF",
+      "celadon_pressed": "#B6E0E7",
+      "celadon_border": "#5EAAB6",
+      "celadon_ink": "#1B4A54",
+      "tag_bg": "#F7F1E3"
+    },
+    "alpha": {
+      "hud_panel": 0.88,
+      "menu_panel": 0.96,
+      "dark_substrip": 0.88,
+      "menu_backdrop_wash": 0.64,
+      "disabled_slot": 0.52
+    },
+    "metrics": {
+      "border_outer_px": 1,
+      "border_inner_px": 1,
+      "corner_radius_lg": 12,
+      "corner_radius_md": 8,
+      "corner_radius_sm": 5,
+      "padding_panel": 14,
+      "gap_card": 10,
+      "font_sizes": {
+        "title_lg": 28,
+        "header_md": 22,
+        "body": 16,
+        "caption": 14,
+        "num_lg": 24,
+        "num_md": 16,
+        "num_sm": 14
+      }
+    },
+    "layout_anchors": {
+      "explore_zone": {
+        "anchor": "top_left",
+        "x": 28,
+        "y": 24,
+        "w": 360,
+        "h": 88
+      },
+      "explore_minimap": {
+        "anchor": "top_right",
+        "cx": 1816,
+        "cy": 104,
+        "r": 74
+      },
+      "explore_party": {
+        "anchor": "bottom_left",
+        "x": 28,
+        "y": 946,
+        "w": 520,
+        "h": 102
+      },
+      "explore_quickbar": {
+        "anchor": "bottom_right",
+        "x": 1612,
+        "y": 948,
+        "w": 280,
+        "h": 100
+      },
+      "combat_enemy_top": {
+        "anchor": "top_center",
+        "x": 650,
+        "y": 10,
+        "w": 620,
+        "h": 72
+      },
+      "combat_concert_party": {
+        "anchor": "mid_left",
+        "x": 28,
+        "y": 318,
+        "w": 258,
+        "h": 340
+      },
+      "combat_arts_wheel": {
+        "anchor": "bottom_right",
+        "cx": 1768,
+        "cy": 936,
+        "w": 370,
+        "h": 280
+      },
+      "combat_quickbar": {
+        "anchor": "bottom_center_right",
+        "x": 1110,
+        "y": 976,
+        "w": 438,
+        "h": 72
+      },
+      "menu_frame": {
+        "anchor": "center",
+        "x": 48,
+        "y": 28,
+        "w": 1824,
+        "h": 1020
+      }
+    }
+  }
+}

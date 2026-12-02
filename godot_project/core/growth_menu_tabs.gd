@@ -10,9 +10,9 @@ func build_tab_items(m) -> void:
 	root_v.add_theme_constant_override("separation", 12)
 	m._body_host.add_child(root_v)
 
-	# 5 Category Subtabs
+	# Level-2 Category Sub-pills (soft sea-celadon active style)
 	var cat_bar: PanelContainer = PanelContainer.new()
-	cat_bar.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_R40_PEARL, m.COL_BORDER_SKY, 1, 10, 10, 8))
+	cat_bar.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_SKY_STRIP, m.COL_BORDER_SKY, 1, 10, 10, 8))
 	root_v.add_child(cat_bar)
 
 	var cat_h: HBoxContainer = HBoxContainer.new()
@@ -24,6 +24,7 @@ func build_tab_items(m) -> void:
 		var cnt_items: int = m._rpg.get_items_by_category(cid).size()
 		var btn: Button = m._make_action_button("%s (%d)" % [str(c_def["label"]), cnt_items], cid == m._selected_item_cat, Vector2(160.0, 40.0), 15)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		m._style_subtab_pill_button(btn, cid == m._selected_item_cat)
 		var cap_cid: String = cid
 		btn.pressed.connect(func() -> void:
 			m._selected_item_cat = cap_cid
@@ -32,7 +33,7 @@ func build_tab_items(m) -> void:
 		)
 		cat_h.add_child(btn)
 
-	# Body Split: Left Items Grid | Right Use + F1-F4 Quickbar + Pouch
+	# Body Split: Left (Items Grid + Persistent Bottom 3-Slot Flavor Pouch Strip) | Right (Selected Detail + F1-F4 Quickbar)
 	var body_h: HBoxContainer = HBoxContainer.new()
 	body_h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body_h.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -46,16 +47,37 @@ func build_tab_items(m) -> void:
 		else:
 			m._selected_item_id = ""
 
+	var left_col: VBoxContainer = VBoxContainer.new()
+	left_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_col.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left_col.add_theme_constant_override("separation", 12)
+	body_h.add_child(left_col)
+
 	var left_panel: PanelContainer = PanelContainer.new()
 	left_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left_panel.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_CARD_BG, m.COL_BORDER_SKY, 1, 12, 14, 14))
-	body_h.add_child(left_panel)
+	left_col.add_child(left_panel)
+
+	var left_inner_v: VBoxContainer = VBoxContainer.new()
+	left_inner_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_inner_v.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left_inner_v.add_theme_constant_override("separation", 10)
+	left_panel.add_child(left_inner_v)
 
 	var left_scroll: ScrollContainer = m._make_scroll_container()
 	left_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	left_panel.add_child(left_scroll)
+	left_inner_v.add_child(left_scroll)
+
+	var cat_label_zh: String = "行囊物品"
+	for c_meta: Dictionary in m.ITEM_CATS:
+		if str(c_meta["id"]) == m._selected_item_cat:
+			cat_label_zh = str(c_meta["label"])
+			break
+	var total_item_qty: int = 0
+	for row_q: Dictionary in items_list:
+		total_item_qty += int(row_q.get("count", 0))
 
 	if items_list.is_empty():
 		var empty_l: Label = m._make_label("该分类当前没有道具，可采集野外资源、开启宝箱或前往各地商铺购入。", 15, m.COL_MUTED, false, false)
@@ -65,8 +87,8 @@ func build_tab_items(m) -> void:
 		var item_grid: GridContainer = GridContainer.new()
 		item_grid.columns = 2
 		item_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		item_grid.add_theme_constant_override("h_separation", 12)
-		item_grid.add_theme_constant_override("v_separation", 12)
+		item_grid.add_theme_constant_override("h_separation", 14)
+		item_grid.add_theme_constant_override("v_separation", 14)
 		left_scroll.add_child(item_grid)
 
 		for row_dict: Dictionary in items_list:
@@ -80,9 +102,10 @@ func build_tab_items(m) -> void:
 
 			var icard: PanelContainer = PanelContainer.new()
 			icard.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			icard.custom_minimum_size = Vector2(0.0, 128.0 if items_list.size() <= 6 else 108.0)
 			icard.clip_contents = true
-			var card_sb: StyleBoxFlat = m._make_panel_box(Color("#F2F9FF") if is_sel else m.COL_R40_PEARL, m.COL_BORDER_GOLD if is_sel else m.COL_R40_BORDER, 2 if is_sel else 1, 12, 0, 0)
-			card_sb.shadow_color = Color(0.10, 0.24, 0.36, 0.08)
+			var card_sb: StyleBoxFlat = m._make_panel_box(m.COL_HONEY_SEL if is_sel else m.COL_R40_PEARL, m.COL_BORDER_GOLD if is_sel else m.COL_R40_BORDER, 2 if is_sel else 1, 12, 0, 0)
+			card_sb.shadow_color = Color(0.22, 0.16, 0.10, 0.09)
 			card_sb.shadow_size = 5
 			icard.add_theme_stylebox_override("panel", card_sb)
 			item_grid.add_child(icard)
@@ -103,10 +126,10 @@ func build_tab_items(m) -> void:
 			var pad_m: MarginContainer = MarginContainer.new()
 			pad_m.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			pad_m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			pad_m.add_theme_constant_override("margin_left", 14)
-			pad_m.add_theme_constant_override("margin_right", 14)
-			pad_m.add_theme_constant_override("margin_top", 12)
-			pad_m.add_theme_constant_override("margin_bottom", 12)
+			pad_m.add_theme_constant_override("margin_left", 16)
+			pad_m.add_theme_constant_override("margin_right", 16)
+			pad_m.add_theme_constant_override("margin_top", 15)
+			pad_m.add_theme_constant_override("margin_bottom", 15)
 			outer_h.add_child(pad_m)
 
 			var ih: HBoxContainer = HBoxContainer.new()
@@ -119,7 +142,7 @@ func build_tab_items(m) -> void:
 			iframe.custom_minimum_size = Vector2(68.0, 68.0)
 			iframe.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 			iframe.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			iframe.add_theme_stylebox_override("panel", m._make_panel_box(Color("#F7FBFE"), accent_col, 2, 10, 5, 5))
+			iframe.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_SUBCARD_BG, accent_col, 2, 10, 5, 5))
 			ih.add_child(iframe)
 			var iicon: TextureRect = m._make_icon_rect(m._resolve_item_icon(row_dict), 58)
 			iicon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -128,7 +151,7 @@ func build_tab_items(m) -> void:
 			var iv: VBoxContainer = VBoxContainer.new()
 			iv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			iv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			iv.add_theme_constant_override("separation", 5)
+			iv.add_theme_constant_override("separation", 6)
 			ih.add_child(iv)
 
 			var itop: HBoxContainer = HBoxContainer.new()
@@ -160,7 +183,7 @@ func build_tab_items(m) -> void:
 			if sell_est > 0:
 				meta_h.add_child(m._make_r40_pill("回收 %dG" % sell_est, Color("#FFF6DF"), m.COL_BORDER_GOLD, m.COL_R40_GOLD_INK, 14))
 			elif str(row_dict.get("category", "")) == "key":
-				meta_h.add_child(m._make_r40_pill("重要珍藏", m.COL_SKY_STRIP, m.COL_BORDER_SKY, m.COL_ACCENT_SKY, 14))
+				meta_h.add_child(m._make_r40_pill("重要珍藏", m.COL_CELADON_BG, m.COL_CELADON_BORDER, m.COL_CELADON_INK, 14))
 
 			var cap_iid: String = iid
 			icard.add_child(m._make_overlay_click_button(func() -> void:
@@ -168,19 +191,115 @@ func build_tab_items(m) -> void:
 				m._rebuild_current_tab()
 			))
 
-	# Right Column: Selected Item Action + F1-F4 Quickbar + 3 Pouch Slots
-	var right_scroll: ScrollContainer = m._make_scroll_container()
-	right_scroll.custom_minimum_size = Vector2(540.0, 0.0)
-	right_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body_h.add_child(right_scroll)
+	var cat_div: ColorRect = ColorRect.new()
+	cat_div.custom_minimum_size = Vector2(0.0, 1.0)
+	cat_div.color = Color(0.761, 0.651, 0.451, 0.35)
+	left_inner_v.add_child(cat_div)
 
+	var cat_foot: HBoxContainer = HBoxContainer.new()
+	cat_foot.add_theme_constant_override("separation", 10)
+	left_inner_v.add_child(cat_foot)
+
+	var cat_summary_txt: String = "%s · 共 %d 种物品（累计 %d 件）· 点击查看详情并绑定快捷栏" % [cat_label_zh, items_list.size(), total_item_qty] if not items_list.is_empty() else "%s · 暂无库存 · 可在商铺选购或野外探索获取" % cat_label_zh
+	var cat_summary_lbl: Label = m._make_label(cat_summary_txt, 14, m.COL_MUTED, false, false)
+	cat_summary_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cat_foot.add_child(cat_summary_lbl)
+
+	var quick_bound_cnt: int = 0
+	for qk_id: String in m._rpg.get_quick_items():
+		if qk_id != "":
+			quick_bound_cnt += 1
+	var p_slots_sum: Array[Dictionary] = m._rpg.get_pouch_slots()
+	var active_pouch_cnt: int = 0
+	for ps_sum: Dictionary in p_slots_sum:
+		if str(ps_sum.get("item_id", "")) != "" and float(ps_sum.get("remaining_sec", 0.0)) > 0.0:
+			active_pouch_cnt += 1
+	if m._selected_item_cat == "pouch":
+		cat_foot.add_child(m._make_r40_pill("干粮生效 %d / 3" % active_pouch_cnt, m.COL_CELADON_BG, m.COL_CELADON_BORDER, m.COL_CELADON_INK, 14))
+	elif m._selected_item_cat == "consumable" or m._selected_item_cat == "tactical":
+		cat_foot.add_child(m._make_r40_pill("快捷栏已配 %d / 4" % quick_bound_cnt, m.COL_CELADON_BG, m.COL_CELADON_BORDER, m.COL_CELADON_INK, 14))
+
+	# Dedicated Persistent Bottom Strip in Left Column: 3-Slot Flavor Pouch (eliminates left empty void & right crowding)
+	var p_card: PanelContainer = PanelContainer.new()
+	p_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	p_card.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_R40_PEARL, m.COL_BORDER_GOLD, 1, 12, 14, 12))
+	left_col.add_child(p_card)
+
+	var pv: VBoxContainer = VBoxContainer.new()
+	pv.add_theme_constant_override("separation", 10)
+	p_card.add_child(pv)
+
+	var p_hdr: HBoxContainer = HBoxContainer.new()
+	p_hdr.add_theme_constant_override("separation", 10)
+	pv.add_child(p_hdr)
+	var p_ttl: Label = m._make_label("风味干粮盒（3 槽 · 全队实时持续增益）", 17, m.COL_R40_TITLE_INK, true, false)
+	p_ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	p_hdr.add_child(p_ttl)
+	p_hdr.add_child(m._make_label("在「风味干粮盒」分类选中点心后点击放入", 14, m.COL_MUTED, false, false))
+
+	var p_slots: Array[Dictionary] = m._rpg.get_pouch_slots()
+	var can_assign_pouch: bool = (m._selected_item_id != "" and str(m._rpg.get_item_def(m._selected_item_id).get("category", "")) == "pouch")
+
+	var pouch_grid: GridContainer = GridContainer.new()
+	pouch_grid.columns = 3
+	pouch_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pouch_grid.add_theme_constant_override("h_separation", 10)
+	pv.add_child(pouch_grid)
+
+	for p_idx: int in range(3):
+		var ps: Dictionary = p_slots[p_idx] if p_idx < p_slots.size() else {}
+		var pid: String = str(ps.get("item_id", ""))
+		var rem: float = float(ps.get("remaining_sec", 0.0))
+		var active_p: bool = (pid != "" and rem > 0.0)
+		var pdef: Dictionary = m._rpg.get_item_def(pid) if active_p else {}
+
+		var prow: PanelContainer = PanelContainer.new()
+		prow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		prow.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_HONEY_SEL if active_p else m.COL_SUBCARD_BG, m.COL_BORDER_GOLD if active_p else m.COL_BORDER_SKY, 1, 8, 10, 8))
+		pouch_grid.add_child(prow)
+
+		var ph: HBoxContainer = HBoxContainer.new()
+		ph.add_theme_constant_override("separation", 8)
+		prow.add_child(ph)
+		var pic: TextureRect = m._make_icon_rect(m._resolve_item_icon(pdef) if active_p else m._resolve_icon("item_bread"), 38)
+		pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ph.add_child(pic)
+
+		var pinf: VBoxContainer = VBoxContainer.new()
+		pinf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pinf.add_theme_constant_override("separation", 2)
+		ph.add_child(pinf)
+
+		if active_p:
+			var rsec: int = roundi(rem)
+			pinf.add_child(m._make_label("%s (%02d:%02d)" % [str(ps.get("name_zh", pid)), rsec / 60, rsec % 60], 14, m.COL_R40_TITLE_INK, true, false))
+			pinf.add_child(m._make_label(m._format_mods_list(ps.get("mods", []) as Array), 14, m.COL_POS_GREEN, false, false))
+		else:
+			pinf.add_child(m._make_label("干粮槽 %d（空闲）" % (p_idx + 1), 14, m.COL_MUTED, true, false))
+			pinf.add_child(m._make_label("待放入烘焙美食", 14, m.COL_MUTED, false, false))
+
+		var put_btn: Button = m._make_action_button("放入", can_assign_pouch, Vector2(72.0, 34.0), 14)
+		put_btn.disabled = not can_assign_pouch
+		var cap_pidx: int = p_idx
+		put_btn.pressed.connect(func() -> void:
+			var pres: Dictionary = m._rpg.equip_pouch_item(cap_pidx, m._selected_item_id)
+			if bool(pres.get("ok", false)):
+				m._set_feedback("已在干粮槽 %d 放入【%s】" % [cap_pidx + 1, str(m._rpg.get_item_def(m._selected_item_id).get("name_zh", m._selected_item_id))], true)
+			else:
+				m._set_feedback("放入失败：%s" % m._translate_reason(str(pres.get("reason", ""))), false)
+			m._rebuild_current_tab()
+		)
+		ph.add_child(put_btn)
+
+	# Right Column: Focused cleanly on Selected Item Action + F1-F4 Quickbar with comfortable breathing room
 	var right_v: VBoxContainer = VBoxContainer.new()
-	right_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right_v.custom_minimum_size = Vector2(540.0, 0.0)
+	right_v.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	right_v.add_theme_constant_override("separation", 12)
-	right_scroll.add_child(right_v)
+	body_h.add_child(right_v)
 
 	var sel_card: PanelContainer = PanelContainer.new()
-	sel_card.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_R40_PEARL, m.COL_BORDER_GOLD, 1, 12, 14, 12))
+	sel_card.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_R40_PEARL, m.COL_BORDER_GOLD, 1, 12, 16, 14))
 	right_v.add_child(sel_card)
 
 	var sel_v: VBoxContainer = VBoxContainer.new()
@@ -202,7 +321,7 @@ func build_tab_items(m) -> void:
 		var s_frame: PanelContainer = PanelContainer.new()
 		s_frame.custom_minimum_size = Vector2(70.0, 70.0)
 		s_frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		s_frame.add_theme_stylebox_override("panel", m._make_panel_box(Color("#F7FBFE"), m._resolve_r40_rarity_accent(str(idef.get("rarity", "common"))), 2, 12, 5, 5))
+		s_frame.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_SUBCARD_BG, m._resolve_r40_rarity_accent(str(idef.get("rarity", "common"))), 2, 12, 5, 5))
 		sh.add_child(s_frame)
 		var s_ic: TextureRect = m._make_icon_rect(m._resolve_item_icon(idef), 60)
 		s_ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -224,7 +343,7 @@ func build_tab_items(m) -> void:
 		if sell_sel > 0:
 			tag_parts.append("商铺回收约 %d G" % sell_sel)
 		if not tag_parts.is_empty():
-			var tag_l: Label = m._make_label("  |  ".join(tag_parts), 14, m.COL_R40_SOURCE_INK, false, false)
+			var tag_l: Label = m._make_label("  ·  ".join(tag_parts), 14, m.COL_R40_SOURCE_INK, false, false)
 			tag_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			sv.add_child(tag_l)
 
@@ -247,7 +366,7 @@ func build_tab_items(m) -> void:
 
 		if field_ok and (cat_s == "consumable" or cat_s == "pouch"):
 			var use_lbl: String = "放入干粮盒并激活" if cat_s == "pouch" else "立即在探索中使用"
-			var ubtn: Button = m._make_action_button(use_lbl, true, Vector2(0.0, 40.0), 15)
+			var ubtn: Button = m._make_action_button(use_lbl, true, Vector2(0.0, 42.0), 15)
 			var cap_use_id: String = m._selected_item_id
 			var cap_use_nm: String = str(idef.get("name_zh", cap_use_id))
 			ubtn.pressed.connect(func() -> void:
@@ -259,33 +378,18 @@ func build_tab_items(m) -> void:
 				m._rebuild_current_tab()
 			)
 			sel_v.add_child(ubtn)
-
-		if can_assign_quick:
-			var bind_row: HBoxContainer = HBoxContainer.new()
-			bind_row.add_theme_constant_override("separation", 6)
-			sel_v.add_child(bind_row)
-			var b_lbl: Label = m._make_label("快捷装配：", 14, m.COL_R40_DESC_INK, true, false)
-			b_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			bind_row.add_child(b_lbl)
-			for f_idx: int in range(4):
-				var fbtn: Button = m._make_action_button("绑F%d" % (f_idx + 1), true, Vector2(78.0, 36.0), 14)
-				fbtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-				var cap_fidx: int = f_idx
-				var cap_fid_item: String = m._selected_item_id
-				fbtn.pressed.connect(func() -> void:
-					_bind_quick_slot(m, cap_fidx, cap_fid_item)
-				)
-				bind_row.add_child(fbtn)
 	else:
 		sel_v.add_child(m._make_label("请选择左侧道具查看详情、使用或装配至 F1–F4 快捷栏", 15, m.COL_MUTED, false, false))
 
-	# 4-Slot Quickbar (F1-F4)
+	# 4-Slot Quickbar (F1-F4) with generous breathing room
 	var qb_card: PanelContainer = PanelContainer.new()
-	qb_card.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_R40_PEARL, m.COL_BORDER_SKY, 1, 12, 14, 12))
+	qb_card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	qb_card.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_R40_PEARL, m.COL_BORDER_SKY, 1, 12, 16, 14))
 	right_v.add_child(qb_card)
 
 	var qb_v: VBoxContainer = VBoxContainer.new()
-	qb_v.add_theme_constant_override("separation", 8)
+	qb_v.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	qb_v.add_theme_constant_override("separation", 10)
 	qb_card.add_child(qb_v)
 	qb_v.add_child(m._make_label("快捷栏配置 [F1 – F4 / 战斗 5–8]", 17, m.COL_R40_TITLE_INK, true, false))
 
@@ -294,14 +398,15 @@ func build_tab_items(m) -> void:
 		var qid: String = quick_arr[q_idx] if q_idx < quick_arr.size() else ""
 		var qdef: Dictionary = m._rpg.get_item_def(qid) if qid != "" else {}
 		var qrow: PanelContainer = PanelContainer.new()
-		qrow.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_SUBCARD_BG, m.COL_BORDER_SKY, 1, 8, 10, 8))
+		qrow.custom_minimum_size = Vector2(0.0, 62.0)
+		qrow.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_SUBCARD_BG, m.COL_BORDER_SKY, 1, 10, 12, 10))
 		qb_v.add_child(qrow)
 
 		var qh: HBoxContainer = HBoxContainer.new()
-		qh.add_theme_constant_override("separation", 8)
+		qh.add_theme_constant_override("separation", 10)
 		qrow.add_child(qh)
-		qh.add_child(m._make_r40_pill("F%d" % (q_idx + 1), m.COL_SKY_STRIP, m.COL_BORDER_SKY, m.COL_ACCENT_SKY, 14))
-		var qic: TextureRect = m._make_icon_rect(m._resolve_item_icon(qdef) if qid != "" else m._resolve_icon("ui_bag"), 36)
+		qh.add_child(m._make_r40_pill("F%d" % (q_idx + 1), m.COL_CELADON_BG, m.COL_CELADON_BORDER, m.COL_CELADON_INK, 14))
+		var qic: TextureRect = m._make_icon_rect(m._resolve_item_icon(qdef) if qid != "" else m._resolve_icon("ui_bag"), 38)
 		qic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		qh.add_child(qic)
 		var qname_l: Label = m._make_label(
@@ -323,68 +428,20 @@ func build_tab_items(m) -> void:
 		qh.add_child(set_btn)
 
 		if qid != "":
-			var clr_btn: Button = m._make_action_button("清空", false, Vector2(66.0, 36.0), 14)
+			var clr_btn: Button = m._make_action_button("清空", false, Vector2(68.0, 36.0), 14)
 			clr_btn.pressed.connect(func() -> void:
 				_bind_quick_slot(m, cap_qidx, "")
 			)
 			qh.add_child(clr_btn)
 
-	# 3-Slot Flavor Pouch
-	var p_card: PanelContainer = PanelContainer.new()
-	p_card.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_R40_PEARL, m.COL_BORDER_SKY, 1, 12, 14, 12))
-	right_v.add_child(p_card)
+	var qb_spacer: Control = Control.new()
+	qb_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	qb_v.add_child(qb_spacer)
 
-	var pv: VBoxContainer = VBoxContainer.new()
-	pv.add_theme_constant_override("separation", 8)
-	p_card.add_child(pv)
-	pv.add_child(m._make_label("风味干粮盒（3 槽 · 全队实时持续增益）", 17, m.COL_R40_TITLE_INK, true, false))
-
-	var p_slots: Array[Dictionary] = m._rpg.get_pouch_slots()
-	var can_assign_pouch: bool = (m._selected_item_id != "" and str(m._rpg.get_item_def(m._selected_item_id).get("category", "")) == "pouch")
-
-	for p_idx: int in range(3):
-		var ps: Dictionary = p_slots[p_idx] if p_idx < p_slots.size() else {}
-		var pid: String = str(ps.get("item_id", ""))
-		var rem: float = float(ps.get("remaining_sec", 0.0))
-		var active_p: bool = (pid != "" and rem > 0.0)
-		var pdef: Dictionary = m._rpg.get_item_def(pid) if active_p else {}
-
-		var prow: PanelContainer = PanelContainer.new()
-		prow.add_theme_stylebox_override("panel", m._make_panel_box(Color("#FFF9EB") if active_p else m.COL_SUBCARD_BG, m.COL_BORDER_GOLD if active_p else m.COL_BORDER_SKY, 1, 8, 10, 8))
-		pv.add_child(prow)
-
-		var ph: HBoxContainer = HBoxContainer.new()
-		ph.add_theme_constant_override("separation", 10)
-		prow.add_child(ph)
-		var pic: TextureRect = m._make_icon_rect(m._resolve_item_icon(pdef) if active_p else m._resolve_icon("item_bread"), 40)
-		pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		ph.add_child(pic)
-
-		var pinf: VBoxContainer = VBoxContainer.new()
-		pinf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		pinf.add_theme_constant_override("separation", 2)
-		ph.add_child(pinf)
-
-		if active_p:
-			var rsec: int = roundi(rem)
-			pinf.add_child(m._make_label("%s  (%02d:%02d)" % [str(ps.get("name_zh", pid)), rsec / 60, rsec % 60], 15, m.COL_R40_TITLE_INK, true, false))
-			pinf.add_child(m._make_label(m._format_mods_list(ps.get("mods", []) as Array), 14, m.COL_POS_GREEN, false, false))
-		else:
-			pinf.add_child(m._make_label("干粮槽 %d（空闲）" % (p_idx + 1), 15, m.COL_MUTED, true, false))
-			pinf.add_child(m._make_label("从「风味干粮盒」分类中选定美食放入", 14, m.COL_MUTED, false, false))
-
-		var put_btn: Button = m._make_action_button("放入干粮", can_assign_pouch, Vector2(96.0, 36.0), 14)
-		put_btn.disabled = not can_assign_pouch
-		var cap_pidx: int = p_idx
-		put_btn.pressed.connect(func() -> void:
-			var pres: Dictionary = m._rpg.equip_pouch_item(cap_pidx, m._selected_item_id)
-			if bool(pres.get("ok", false)):
-				m._set_feedback("已在干粮槽 %d 放入【%s】" % [cap_pidx + 1, str(m._rpg.get_item_def(m._selected_item_id).get("name_zh", m._selected_item_id))], true)
-			else:
-				m._set_feedback("放入失败：%s" % m._translate_reason(str(pres.get("reason", ""))), false)
-			m._rebuild_current_tab()
-		)
-		ph.add_child(put_btn)
+	var qb_tip: Label = m._make_label("快捷提示：探索时按 [F1–F4] 即刻使用，战斗中按数字键 [5–8] 投掷或服药，不占队友行动回合。", 14, m.COL_MUTED, false, false)
+	qb_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	qb_tip.add_theme_constant_override("line_spacing", 4)
+	qb_v.add_child(qb_tip)
 
 
 func _bind_quick_slot(m, slot_idx: int, item_id: String) -> void:
@@ -498,7 +555,7 @@ func build_tab_quests(m) -> void:
 			var is_sel: bool = (qid_tmp == m._selected_quest_id)
 			var is_trk: bool = (qid_tmp == tracked_id)
 
-			var card_bg: Color = Color(0.92, 0.98, 0.94, 0.98) if sk == "ready" else (Color(0.99, 0.98, 0.94, 0.98) if is_sel else m.COL_SUBCARD_BG)
+			var card_bg: Color = Color(0.914, 0.969, 0.933, 0.98) if sk == "ready" else (m.COL_HONEY_SEL if is_sel else m.COL_SUBCARD_BG)
 			var card_bd: Color = m.COL_BORDER_GOLD if is_sel else (m.COL_HP_GREEN if sk == "ready" else m.COL_BORDER_SKY)
 			var qcard: PanelContainer = PanelContainer.new()
 			qcard.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -514,12 +571,12 @@ func build_tab_quests(m) -> void:
 			qtop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			qtop.add_theme_constant_override("separation", 6)
 			qrow.add_child(qtop)
-			qtop.add_child(m._make_pill_badge("主线" if is_main else "支线", Color(0.99, 0.94, 0.80, 1.0) if is_main else m.COL_SKY_STRIP, m.COL_GOLD_TEXT if is_main else m.COL_ACCENT_SKY))
+			qtop.add_child(m._make_pill_badge("主线" if is_main else "支线", Color(0.996, 0.957, 0.851, 1.0) if is_main else m.COL_CELADON_BG, m.COL_GOLD_TEXT if is_main else m.COL_CELADON_INK))
 			var ttl_l: Label = m._make_label(title_zh, 15, m.COL_INK, true, false)
 			ttl_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			qtop.add_child(ttl_l)
 			if is_trk and sk != "completed":
-				qtop.add_child(m._make_pill_badge("追踪中", Color(1.0, 0.95, 0.78, 1.0), m.COL_GOLD_TEXT))
+				qtop.add_child(m._make_pill_badge("追踪中", Color(1.0, 0.957, 0.824, 1.0), m.COL_GOLD_TEXT))
 			qtop.add_child(m._make_pill_badge(str(sec["title"]), m.COL_CARD_BG, sec["col"] as Color))
 
 			var objs: Array = qsnap.get("objectives", []) as Array
@@ -579,12 +636,12 @@ func build_tab_quests(m) -> void:
 	var hdr_h: HBoxContainer = HBoxContainer.new()
 	hdr_h.add_theme_constant_override("separation", 8)
 	rv.add_child(hdr_h)
-	hdr_h.add_child(m._make_pill_badge("主线任务" if sel_main else "支线任务", Color(0.99, 0.94, 0.80, 1.0) if sel_main else m.COL_SKY_STRIP, m.COL_GOLD_TEXT if sel_main else m.COL_ACCENT_SKY))
+	hdr_h.add_child(m._make_pill_badge("主线任务" if sel_main else "支线任务", Color(0.996, 0.957, 0.851, 1.0) if sel_main else m.COL_CELADON_BG, m.COL_GOLD_TEXT if sel_main else m.COL_CELADON_INK))
 	var st_zh: String = "可交付" if sel_sk == "ready" else ("进行中" if sel_sk == "active" else ("可接取" if sel_sk == "available" else "已完成"))
-	var st_col: Color = m.COL_POS_GREEN if sel_sk == "ready" else (m.COL_ACCENT_SKY if sel_sk == "active" else (m.COL_GOLD_TEXT if sel_sk == "available" else m.COL_MUTED))
+	var st_col: Color = m.COL_POS_GREEN if sel_sk == "ready" else (m.COL_CELADON_INK if sel_sk == "active" else (m.COL_GOLD_TEXT if sel_sk == "available" else m.COL_MUTED))
 	hdr_h.add_child(m._make_pill_badge(st_zh, m.COL_SUBCARD_BG, st_col))
 	if sel_trk and sel_sk != "completed":
-		hdr_h.add_child(m._make_pill_badge("当前HUD追踪", Color(1.0, 0.95, 0.78, 1.0), m.COL_GOLD_TEXT))
+		hdr_h.add_child(m._make_pill_badge("当前HUD追踪", Color(1.0, 0.957, 0.824, 1.0), m.COL_GOLD_TEXT))
 
 	rv.add_child(m._make_label(str(sel_q.get("title_zh", sel_q.get("title", m._selected_quest_id))), 20, m.COL_INK, true, false))
 
@@ -794,12 +851,12 @@ func build_tab_party_save(m) -> void:
 		var sh_top: HBoxContainer = HBoxContainer.new()
 		sh_top.add_theme_constant_override("separation", 8)
 		sv.add_child(sh_top)
-		sh_top.add_child(m._make_pill_badge("出战 %d 号位" % (s_idx + 1), m.COL_SKY_STRIP, m.COL_ACCENT_SKY))
+		sh_top.add_child(m._make_pill_badge("出战 %d 号位" % (s_idx + 1), m.COL_CELADON_BG, m.COL_CELADON_INK))
 		sh_top.add_child(m._make_icon_rect(m._resolve_role_icon(str(st.get("role", "attacker"))), 20))
 		sh_top.add_child(m._make_label(str(st.get("name_zh", hid)), 17, m.COL_INK, true, false))
-		sh_top.add_child(m._make_label("Lv.%d" % int(st.get("level", 1)), 15, m.COL_ACCENT_SKY, true, true))
+		sh_top.add_child(m._make_label("Lv.%d" % int(st.get("level", 1)), 15, m.COL_CELADON_INK, true, true))
 		if is_lead:
-			sh_top.add_child(m._make_pill_badge("当前领队", Color(0.99, 0.93, 0.78, 1.0), m.COL_GOLD_TEXT))
+			sh_top.add_child(m._make_pill_badge("当前领队", Color(0.996, 0.945, 0.816, 1.0), m.COL_GOLD_TEXT))
 
 		sv.add_child(m._make_label("HP %d/%d  |  攻击 %d  |  魔力 %d  |  防御 %d  |  敏捷 %d" % [
 			int(st.get("hp", 0)), int(st.get("max_hp", 1)),
@@ -972,8 +1029,8 @@ func _build_waystones_card(m) -> PanelContainer:
 	var outer: PanelContainer = PanelContainer.new()
 	outer.name = "R40WaystoneFastTravelPanel"
 	outer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var sb: StyleBoxFlat = m._make_panel_box(Color("#F4FAFE"), m.COL_BORDER_GOLD, 2, 12, 14, 12)
-	sb.shadow_color = Color(0.11, 0.25, 0.38, 0.10)
+	var sb: StyleBoxFlat = m._make_panel_box(Color("#FCF8EE"), m.COL_BORDER_GOLD, 2, 12, 14, 12)
+	sb.shadow_color = Color(0.22, 0.16, 0.10, 0.10)
 	sb.shadow_size = 5
 	outer.add_theme_stylebox_override("panel", sb)
 
@@ -991,7 +1048,7 @@ func _build_waystones_card(m) -> PanelContainer:
 	var ttl: Label = m._make_label("传世路碑快速传送", 19, m.COL_R40_TITLE_INK, true, false)
 	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr_h.add_child(ttl)
-	hdr_h.add_child(m._make_r40_pill("快捷键 [F]", m.COL_SKY_STRIP, m.COL_BORDER_SKY, m.COL_ACCENT_SKY, 14))
+	hdr_h.add_child(m._make_r40_pill("快捷键 [F]", m.COL_CELADON_BG, m.COL_CELADON_BORDER, m.COL_CELADON_INK, 14))
 
 	var waystones: Array = []
 	if m._rpg != null and m._rpg.has_method("get_waystones"):
@@ -1023,7 +1080,7 @@ func _build_waystones_card(m) -> PanelContainer:
 
 		var wcard: PanelContainer = PanelContainer.new()
 		wcard.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		wcard.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_R40_PEARL if discovered else Color("#F1F5F8"), m.COL_BORDER_SKY if discovered else Color("#C2D2DE"), 1, 10, 12, 10))
+		wcard.add_theme_stylebox_override("panel", m._make_panel_box(m.COL_R40_PEARL if discovered else m.COL_SUBCARD_BG, m.COL_BORDER_SKY, 1, 10, 12, 10))
 		ws_grid.add_child(wcard)
 
 		var wh: HBoxContainer = HBoxContainer.new()
@@ -1050,7 +1107,7 @@ func _build_waystones_card(m) -> PanelContainer:
 			)
 			wh.add_child(tbtn)
 		else:
-			wh.add_child(m._make_r40_pill("未发现", Color("#EAEFF4"), Color("#B9C7D4"), m.COL_MUTED, 14))
+			wh.add_child(m._make_r40_pill("未发现", Color("#EFE8D8"), m.COL_BORDER_SKY, m.COL_MUTED, 14))
 
 	return outer
 

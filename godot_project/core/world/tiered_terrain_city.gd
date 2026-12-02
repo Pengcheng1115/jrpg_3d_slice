@@ -5,6 +5,9 @@ extends RefCounted
 ## NOTE: Intentionally omits `class_name` to prevent cyclic preloads.
 
 var _tb: Node = null
+var _r42_soft_plaza_mat: ShaderMaterial = null
+var _r42_fountain_water_mat: ShaderMaterial = null
+var _r42_pier_wood_mat: ShaderMaterial = null
 
 
 func _init(tb: Node = null) -> void:
@@ -239,18 +242,62 @@ func _build_upper_fountain_plaza(parent: Node3D) -> void:
 	_tb._mats.add_solid_cylinder(g, "FountainMidBowl", Vector3(0.0, 0.96, 0.0), 0.84, 0.18, "plaza_flagstone", 12, 2.0, Color(0.96, 0.93, 0.88), _tb.LAYER_SOLID, true)
 	_tb._mats.add_solid_cylinder(g, "FountainUpperShaft", Vector3(0.0, 1.14, 0.0), 0.28, 0.96, "stone_foundation", 8, 1.8, Color.WHITE, _tb.LAYER_SOLID, true)
 	_tb._mats.add_solid_cylinder(g, "FountainTopBowl", Vector3(0.0, 2.08, 0.0), 0.50, 0.18, "plaza_flagstone", 10, 1.5, Color(0.96, 0.93, 0.88), _tb.LAYER_SOLID, true)
-	_tb._mats.add_solid_cylinder(g, "FountainBronzeBase", Vector3(0.0, 2.20, 0.0), 0.13, 0.22, "wood_oak_furniture", 10, 0.6, Color(1.24, 0.96, 0.44), _tb.LAYER_SOLID, true)
+	_tb._mats.add_solid_cylinder(g, "FountainStoneCollar", Vector3(0.0, 2.20, 0.0), 0.15, 0.22, "curb_stone", 10, 0.8, Color(0.90, 0.88, 0.82), _tb.LAYER_SOLID, true)
 
+	# Sculpted pixel-stone tiered windbell finial + weathered bronze windbell pendants & spire tip (replaces smooth brown cone)
+	var finial_tex: Texture2D = null
+	var finial_abs: String = ProjectSettings.globalize_path("res://assets/round42/textures/pixel_ancient_finial_stone.png")
+	if FileAccess.file_exists(finial_abs):
+		var fimg := Image.load_from_file(finial_abs)
+		if fimg != null and not fimg.is_empty():
+			finial_tex = ImageTexture.create_from_image(fimg)
+	var finial_mat := StandardMaterial3D.new()
+	if finial_tex != null:
+		finial_mat.albedo_texture = finial_tex
+	finial_mat.albedo_color = Color(0.96, 0.94, 0.88)
+	finial_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	finial_mat.roughness = 0.86
+	finial_mat.uv1_scale = Vector3(2.0, 2.0, 1.0)
 	var spire_mesh: ArrayMesh = Prop3DLibrary._get_lathe_mesh(
 		_tb._mats,
 		[
-			Vector2(0.11, 0.00), Vector2(0.075, 0.12), Vector2(0.20, 0.17),
-			Vector2(0.17, 0.23), Vector2(0.10, 0.31), Vector2(0.052, 0.37),
-			Vector2(0.036, 0.49), Vector2(0.020, 0.58), Vector2(0.042, 0.62), Vector2(0.008, 0.66)
+			Vector2(0.13, 0.00), Vector2(0.10, 0.10), Vector2(0.24, 0.16),
+			Vector2(0.22, 0.22), Vector2(0.11, 0.27), Vector2(0.08, 0.35),
+			Vector2(0.15, 0.41), Vector2(0.06, 0.48), Vector2(0.036, 0.58), Vector2(0.014, 0.68)
 		],
-		12, "wood_oak_furniture", 0.6, Color(1.34, 1.08, 0.52), 0.06, true, true
+		12, "curb_stone", 0.8, Color(0.95, 0.93, 0.88), 0.06, true, true
 	)
-	Prop3DLibrary._spawn_mesh(g, _tb._mats, "Spire_FountainFinial", spire_mesh, Vector3(0.0, 2.38, 0.0), Vector3.ZERO, true, false)
+	var spire_mi := MeshInstance3D.new()
+	spire_mi.name = "Spire_FountainFinial"
+	spire_mi.mesh = spire_mesh
+	spire_mi.material_override = finial_mat
+	spire_mi.position = Vector3(0.0, 2.38, 0.0)
+	spire_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	g.add_child(spire_mi)
+	_tb._mats.mark_no_batch(spire_mi)
+
+	var bronze_abs: String = ProjectSettings.globalize_path("res://assets/round42/textures/bronze_organ_pipe_pixel.png")
+	var bell_mat := StandardMaterial3D.new()
+	if FileAccess.file_exists(bronze_abs):
+		var bimg := Image.load_from_file(bronze_abs)
+		if bimg != null and not bimg.is_empty():
+			bell_mat.albedo_texture = ImageTexture.create_from_image(bimg)
+	bell_mat.albedo_color = Color(0.84, 0.78, 0.62)
+	bell_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	bell_mat.metallic = 0.36
+	bell_mat.roughness = 0.56
+	var apex_cm := CylinderMesh.new(); apex_cm.top_radius = 0.006; apex_cm.bottom_radius = 0.042; apex_cm.height = 0.18; apex_cm.radial_segments = 8
+	var apex_mi := MeshInstance3D.new(); apex_mi.name = "FountainFinialBronzeTip"; apex_mi.mesh = apex_cm; apex_mi.material_override = bell_mat
+	apex_mi.position = Vector3(0.0, 3.09, 0.0); apex_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	g.add_child(apex_mi); _tb._mats.mark_no_batch(apex_mi)
+	var charm_cm := CylinderMesh.new(); charm_cm.top_radius = 0.024; charm_cm.bottom_radius = 0.040; charm_cm.height = 0.09; charm_cm.radial_segments = 6
+	for ci_b: int in range(4):
+		var ca_b: float = float(ci_b) * PI * 0.5 + PI * 0.25
+		var c_mi := MeshInstance3D.new(); c_mi.name = "FountainFinialBell_%d" % ci_b
+		c_mi.mesh = charm_cm; c_mi.material_override = bell_mat
+		c_mi.position = Vector3(cos(ca_b) * 0.18, 2.50, sin(ca_b) * 0.18)
+		c_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		g.add_child(c_mi); _tb._mats.mark_no_batch(c_mi)
 
 	# Carved stone scroll corbel brackets supporting MidBowl (replaces dangling red tags)
 	for bi in range(4):
@@ -261,6 +308,13 @@ func _build_upper_fountain_plaza(parent: Node3D) -> void:
 	_tb._add_water_disc(g, "FountainWaterMain", Vector3(0.0, 0.42, 0.0), 2.04, 32, true, Vector2(0.0, 1.0), 32.0, 0.015, 0.96)
 	_tb._add_water_disc(g, "FountainWaterMid", Vector3(0.0, 1.15, 0.0), 0.74, 24, true, Vector2(0.0, 1.0), 32.0, 0.015, 0.96)
 	_tb._add_water_disc(g, "FountainWaterTop", Vector3(0.0, 2.27, 0.0), 0.41, 16, true, Vector2(0.0, 1.0), 32.0, 0.015, 0.96)
+	var fw_mat: ShaderMaterial = _get_r42_fountain_water_mat()
+	for fw_name: String in ["FountainWaterMain", "FountainWaterMid", "FountainWaterTop"]:
+		var fw_node: Node = g.get_node_or_null(fw_name)
+		if fw_node is MeshInstance3D:
+			var fw_mi := fw_node as MeshInstance3D
+			fw_mi.material_override = fw_mat
+			_tb._mats.mark_no_batch(fw_mi)
 	_tb._add_water_foam_ring(g, "FountainPlinthFoamRing", Vector3(0.0, 0.435, 0.0), 0.64, 1.04, 0.24, 24)
 	_add_fountain_arched_water_jets(g)
 	_tb._add_fountain_particles(g, Vector3(0.0, 3.04, 0.0))
@@ -553,6 +607,7 @@ func _build_tier2_upper_ring() -> void:
 		_tb._mats.add_annulus_sector(g, "Upper_Deck_" + str(oa[3]), _tb.UPPER_Y, 49.00, 59.20, 9.15, float(oa[0]), float(oa[1]), segs, str(oa[2]), 4.2, oa[4] as Color, true, _tb.LAYER_WALKABLE, false)
 
 	_build_upper_fountain_plaza(g)
+	_apply_soft_plaza_mortar(g)
 
 	# 9.0m Curved Retaining Cliff & Balustrades with REAL >= 4.2m Gateways at the 3 Upper Sky-Bridge Connections!
 	# Retaining cliff #6 split at 161.2 deg so `bridge_tavern_manor_cliff` steps pass cleanly onto Manor Lobe!
@@ -1166,9 +1221,10 @@ func _build_harbor_lagoon_bridge(parent: Node3D, pts: Array[Vector3], width_m: f
 	# Central Over-Water Octagonal Harbor Gazebo Deck at [0.0, 1.2, 104.5] (0.35m thick -> bottom 0.85m, >= 0.07m clear of 0.925m bridge bottom!)
 	_tb._mats.add_solid_cylinder(br, "HarborGazebo_Deck", gz_pos + Vector3(0.0, -0.35, 0.0), gz_r, 0.35, "harbor_wood_pier", 8, 2.8, Color(1.02, 0.98, 0.92), _tb.LAYER_WALKABLE, true)
 	_tb._mats.add_solid_cylinder(br, "HarborGazebo_SubRim", gz_pos + Vector3(0.0, -0.54, 0.0), gz_r - 0.12, 0.16, "curb_stone", 8, 2.6, Color.WHITE, _tb.LAYER_SOLID, true)
+	_add_harbor_shoreline_foam(br, gz_pos, gz_r)
 
-	# 8 Grounded Stone Seabed Piers (-4.15m -> 0.20m below seabed -3.95m!) + Pavilion Posts at ±42/75/105/138 deg
-	var post_angles_deg: Array[float] = [42.0, 75.0, 105.0, 138.0, 222.0, 255.0, 285.0, 318.0]
+	# 8 Grounded Stone Seabed Piers (-4.15m -> 0.20m below seabed -3.95m!) + Pavilion Posts at +-44/75/105/134/224/255/285/312 deg
+	var post_angles_deg: Array[float] = [44.0, 75.0, 105.0, 134.0, 224.0, 255.0, 285.0, 312.0]
 	for gi in range(post_angles_deg.size()):
 		var deg_g: float = post_angles_deg[gi]
 		var ga: float = deg_to_rad(deg_g)
@@ -1178,8 +1234,8 @@ func _build_harbor_lagoon_bridge(parent: Node3D, pts: Array[Vector3], width_m: f
 		_tb._mats.add_solid_cylinder(br, "GazeboSeabedPier_%d" % gi, Vector3(px, _tb.SEABED_Y - 0.35, pz), 0.28, pier_h, "water_stone_moss", 8, 3.0, Color(0.88, 0.92, 0.90), _tb.LAYER_SOLID, true)
 		_tb._mats.add_solid_prop_box(br, "GazeboPavilionPost_%d" % gi, Vector3(px, gz_pos.y + 1.55, pz), Vector3(0.18, 3.10, 0.18), Vector3.ZERO, "timber_beam_dark", 1.8, Color.WHITE, _tb.LAYER_SOLID, true)
 
-	# Side rails strictly along the closed North & South bays (leaving East [-42..+42] & West [138..222] wide open!)
-	for bay: Array in [[42.0, 75.0], [75.0, 105.0], [105.0, 138.0], [222.0, 255.0], [255.0, 285.0], [285.0, 318.0]]:
+	# Side rails strictly along the closed North & South bays (leaving East [-48..+44] & West [134..224] wide open!)
+	for bay: Array in [[44.0, 75.0], [75.0, 105.0], [105.0, 134.0], [224.0, 255.0], [255.0, 285.0], [285.0, 312.0]]:
 		var a0_r: float = deg_to_rad(float(bay[0]))
 		var a1_r: float = deg_to_rad(float(bay[1]))
 		var p_a: Vector3 = Vector3(gz_pos.x + cos(a0_r) * (gz_r - 0.34), gz_pos.y, gz_pos.z + sin(a0_r) * (gz_r - 0.34))
@@ -1188,8 +1244,9 @@ func _build_harbor_lagoon_bridge(parent: Node3D, pts: Array[Vector3], width_m: f
 		var r_span: Vector3 = p_b - p_a
 		var r_len: float = maxf(0.4, Vector2(r_span.x, r_span.z).length() - 0.22)
 		var r_yaw: float = rad_to_deg(atan2(-r_span.z, r_span.x))
+		var out_dir: Vector3 = Vector3(r_mid.x - gz_pos.x, 0.0, r_mid.z - gz_pos.z).normalized()
 		_tb._mats.add_solid_prop_box(br, "GazeboRail_%.0f" % float(bay[0]), r_mid + Vector3(0.0, 0.92, 0.0), Vector3(r_len, 0.14, 0.12), Vector3(0.0, r_yaw, 0.0), "wood_oak_furniture", 1.6, Color.WHITE, _tb.LAYER_SOLID | _tb.LAYER_GUARDRAIL, true)
-		_tb._mats.add_world_collider_box(br, "GazeboGuardCol_%.0f" % float(bay[0]), r_mid + Vector3(0.0, 0.52, 0.0), Vector3(r_len, 1.04, 0.20), r_yaw, _tb.LAYER_GUARDRAIL, true)
+		_tb._mats.add_world_collider_box(br, "GazeboGuardCol_%.0f" % float(bay[0]), r_mid + out_dir * 0.14 + Vector3(0.0, 0.80, 0.0), Vector3(r_len + 0.44, 3.20, 0.40), r_yaw, _tb.LAYER_GUARDRAIL, true)
 
 	Prop3DLibrary.add_3d_conical_turret(br, _tb._mats, "HarborGazebo_RoofCanopy", gz_pos + Vector3(0.0, 3.12, 0.0), Vector3(1.56, 0.95, 1.56), 22.5, "roof_slate_blue", Color(1.24, 1.36, 1.46))
 	var soffit_mi: MeshInstance3D = _tb._mats.add_solid_cylinder(br, "HarborGazebo_EaveSoffit", gz_pos + Vector3(0.0, 3.04, 0.0), gz_r - 0.12, 0.10, "wood_oak_furniture", 8, 2.4, Color(1.16, 0.96, 0.72), 0, false)
@@ -1335,16 +1392,22 @@ func _build_curved_mitered_bridge_mesh(
 
 	st.generate_tangents()
 	var deck_mesh: ArrayMesh = st.commit()
-	var deck_mat: ShaderMaterial = _tb._mats.get_world_mat(deck_tex, Vector2.ONE, Color(1.02, 0.98, 0.92), false, false)
+	var is_pier_wood: bool = (deck_tex == "harbor_wood_pier")
+	var deck_mat: ShaderMaterial = _get_r42_soft_pier_wood_mat() if is_pier_wood else _tb._mats.get_world_mat(deck_tex, Vector2.ONE, Color(1.02, 0.98, 0.92), false, false)
 	if deck_mesh != null and deck_mesh.get_surface_count() > 0:
 		deck_mesh.surface_set_material(0, deck_mat)
 	var deck_mi: MeshInstance3D = MeshInstance3D.new()
 	deck_mi.name = prefix + "_Deck"
 	deck_mi.mesh = deck_mesh
+	if is_pier_wood:
+		deck_mi.material_override = deck_mat
 	deck_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	deck_mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 	parent.add_child(deck_mi)
-	_tb._mats._register_mesh_for_batch(deck_mi, true)
+	if is_pier_wood:
+		_tb._mats.mark_no_batch(deck_mi)
+	else:
+		_tb._mats._register_mesh_for_batch(deck_mi, true)
 	deck_mi.add_child(sb_walk)
 	_tb._mats._register_collider_for_batch(sb_walk, true)
 
@@ -1392,7 +1455,8 @@ func _build_curved_mitered_bridge_mesh(
 			var bay_inner: float = maxf(0.15, blen - 0.20)
 			_tb._mats.add_solid_prop_box(parent, "%s_Rail_%d_%d" % [prefix, int(sgn_r), bk], b_mid + Vector3(0.0, rail_y_off, 0.0), Vector3(rail_thick_w, 0.10 if slim_arch else 0.12, bay_inner), Vector3(b_pitch, b_yaw, 0.0), rail_tex, 2.0, Color.WHITE, _tb.LAYER_SOLID | _tb.LAYER_GUARDRAIL, true)
 			_tb._mats.add_solid_prop_box(parent, "%s_RailCurb_%d_%d" % [prefix, int(sgn_r), bk], b_mid + Vector3(0.0, curb_y_off, 0.0), Vector3(rail_thick_w, curb_h, bay_inner), Vector3(b_pitch, b_yaw, 0.0), post_tex, 2.0, Color.WHITE, _tb.LAYER_SOLID | _tb.LAYER_GUARDRAIL, true)
-			_tb._mats.add_world_collider_box(parent, "%s_GuardCol_%d_%d" % [prefix, int(sgn_r), bk], b_mid + Vector3(0.0, 0.72, 0.0), Vector3(0.42, 1.85, blen + 0.16), b_yaw, _tb.LAYER_GUARDRAIL, true)
+			var guard_out: Vector3 = Vector3(cos(deg_to_rad(b_yaw)), 0.0, -sin(deg_to_rad(b_yaw))) * (sgn_r * 0.09)
+			_tb._mats.add_world_collider_box(parent, "%s_GuardCol_%d_%d" % [prefix, int(sgn_r), bk], b_mid + guard_out + Vector3(0.0, 0.98, 0.0), Vector3(0.42, 2.40, blen + 0.16), b_yaw, _tb.LAYER_GUARDRAIL, true)
 
 
 # ---------------------------------------------------------------------------
@@ -1463,19 +1527,19 @@ func _build_parkour_routes() -> void:
 		{"pos": pk5_ctr, "stand_pos": pk5_ctr + Vector3(-0.88, 0.0, 0.88), "size": Vector2(4.00, 4.00), "yaw": 0.0, "kind": "balcony"},
 	])
 
-	# Route 6: Crown Windmill East Stone Ledges -> Elevated Windmill Vista Deck (+27.20m, >= 9m clear of Windbell Chapel!)
+	# Route 6: Crown Windmill Inner-Crown Stone Ledges -> Elevated Windmill Vista Deck (+27.20m, >= 2.1m clear inside CrownBal & >= 9m clear of Windbell Chapel!)
 	var wm_steps: Array = []
 	var wm_specs: Array = [
-		[-72.0, 24.64, 1.80, "ledge"],
-		[-41.0, 25.28, 1.80, "ledge"],
-		[-10.0, 25.92, 1.80, "ledge"],
-		[ 21.0, 26.56, 1.80, "ledge"],
-		[ 56.0, 27.20, 4.20, "balcony"],
+		[184.0, 24.64, 1.70, "ledge",   5.10],
+		[154.0, 25.28, 1.70, "ledge",   5.30],
+		[118.0, 25.92, 1.70, "ledge",   6.00],
+		[ 86.0, 26.56, 1.70, "ledge",   5.65],
+		[ 56.0, 27.20, 4.20, "balcony", 6.50],
 	]
 	for ws in wm_specs:
 		var wa: Array = ws as Array
 		var ang_r: float = deg_to_rad(float(wa[0]))
-		var r_wm: float = 5.15 if float(wa[1]) < 27.0 else 6.50
+		var r_wm: float = float(wa[4])
 		var sz_f: float = float(wa[2])
 		var wyaw: float = -float(wa[0]) + 90.0
 		var wpos: Vector3 = Vector3(_tb.WINDMILL_POS.x + cos(ang_r) * r_wm, float(wa[1]), _tb.WINDMILL_POS.z + sin(ang_r) * r_wm)
@@ -1485,7 +1549,7 @@ func _build_parkour_routes() -> void:
 			var l_st := Vector3(-0.88, 0.0, 0.88)
 			step_d["stand_pos"] = wpos + Vector3(l_st.x * cos(yr_w) + l_st.z * sin(yr_w), 0.0, -l_st.x * sin(yr_w) + l_st.z * cos(yr_w))
 		wm_steps.append(step_d)
-	_build_single_parkour_route(g, "parkour_crown_windmill", "顶冠巨风车观景高台", _tb.CROWN_Y, Vector3(20.6, _tb.CROWN_Y, -19.8), wm_steps)
+	_build_single_parkour_route(g, "parkour_crown_windmill", "顶冠巨风车观景高台", _tb.CROWN_Y, Vector3(12.2, _tb.CROWN_Y, -16.4), wm_steps)
 
 func _build_single_parkour_route(
 	parent: Node3D,
@@ -1993,8 +2057,9 @@ func _build_tier1_mid_ring() -> void:
 	for mi: Variant in mid_inner_arcs:
 		var ma: Array = mi as Array
 		var segs: int = maxi(3, int(ceil((float(ma[1]) - float(ma[0])) / 6.0)))
+		var r_in_arc: float = 59.14 if str(ma[2]).begins_with("MidInner_Stair") else 59.68
 		_tb._mats.add_annulus_sector(
-			g, "Mid_Deck_" + str(ma[2]), _tb.MID_Y, 59.68, 65.86, 9.15,
+			g, "Mid_Deck_" + str(ma[2]), _tb.MID_Y, r_in_arc, 65.86, 9.15,
 			float(ma[0]), float(ma[1]), segs, str(ma[3]), 4.2, ma[4] as Color,
 			true, _tb.LAYER_WALKABLE, false
 		)
@@ -2271,6 +2336,14 @@ func _build_mid_perimeter_walls_and_harbor_cliff(parent: Node3D) -> void:
 		var fa: Array = sf as Array
 		_build_round_bastion_tower(g, str(fa[0]), fa[1] as Vector3, 3.30, 14.6, "roof_terracotta", Color(1.0, 0.94, 0.88))
 
+	for rim_g: Variant in [[22.0, 26.2], [26.2, 30.2], [30.2, 34.2]]:
+		var ra: Array = rim_g as Array
+		var r_pa: Vector2 = _tb._polar_xz(91.55, float(ra[0]))
+		var r_pb: Vector2 = _tb._polar_xz(91.55, float(ra[1]))
+		var r_span: Vector2 = r_pb - r_pa
+		var r_mid: Vector2 = (r_pa + r_pb) * 0.5
+		_tb._mats.add_world_collider_box(g, "CurtainWall7_HarborFort_Guard22_%.0f" % float(ra[0]), Vector3(r_mid.x, _tb.MID_Y + 1.80, r_mid.y), Vector3(r_span.length() + 0.45, 3.60, 0.52), rad_to_deg(atan2(-r_span.y, r_span.x)), _tb.LAYER_GUARDRAIL, true)
+
 	var harbor_cliff_arcs: Array = [
 		[ 33.8,  39.8,  3],
 		[ 48.2,  91.5, 12],
@@ -2403,3 +2476,171 @@ func _seal_mid_sw_waterfall_gorge_edges(parent: Node3D) -> void:
 				Vector3(oxz.x, _tb.MID_Y + 1.30, oxz.y),
 				Vector3(ochord, 2.60, 0.62), -amid + 90.0, _tb.LAYER_GUARDRAIL, true
 			)
+
+
+func _get_r42_fountain_water_mat() -> ShaderMaterial:
+	if _r42_fountain_water_mat != null:
+		return _r42_fountain_water_mat
+	var sh: Shader = ResourceLoader.load("res://shaders/round42/r42_fountain_water.gdshader") as Shader
+	if sh == null:
+		sh = Shader.new()
+		sh.code = """shader_type spatial;
+render_mode cull_back, depth_draw_never, blend_mix, specular_schlick_ggx;
+void fragment() {
+	ALBEDO = vec3(0.18, 0.62, 0.74);
+	ALPHA = 0.78;
+	ROUGHNESS = 0.04;
+}
+"""
+	var sm := ShaderMaterial.new()
+	sm.shader = sh
+	_r42_fountain_water_mat = sm
+	return sm
+
+
+func _get_r42_soft_plaza_mat() -> ShaderMaterial:
+	if _r42_soft_plaza_mat != null:
+		return _r42_soft_plaza_mat
+	var ref_mat: Material = _tb._mats.get_world_mat("plaza_flagstone", Vector2.ONE, Color(1.02, 1.00, 0.95), false, false)
+	var alb: Texture2D = null
+	var nrm: Texture2D = null
+	var rgh: Texture2D = null
+	if ref_mat is ShaderMaterial:
+		var sref: ShaderMaterial = ref_mat as ShaderMaterial
+		alb = sref.get_shader_parameter("albedo_tex") as Texture2D
+		nrm = sref.get_shader_parameter("normal_tex") as Texture2D
+		rgh = sref.get_shader_parameter("rough_tex") as Texture2D
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_back, depth_draw_opaque, diffuse_burley, specular_schlick_ggx;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D rough_tex : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+void fragment() {
+	vec3 col = texture(albedo_tex, UV).rgb * vec3(1.02, 1.00, 0.95);
+	float luma = dot(col, vec3(0.299, 0.587, 0.114));
+	float mortar_t = 1.0 - smoothstep(0.22, 0.52, luma);
+	col = mix(col, vec3(0.56, 0.53, 0.47), mortar_t * 0.62);
+	ALBEDO = col;
+	NORMAL_MAP = texture(normal_tex, UV).rgb;
+	NORMAL_MAP_DEPTH = 0.52;
+	ROUGHNESS = clamp(texture(rough_tex, UV).r * 0.94, 0.45, 0.98);
+	SPECULAR = 0.12;
+}
+"""
+	var sm := ShaderMaterial.new()
+	sm.shader = sh
+	if alb != null:
+		sm.set_shader_parameter("albedo_tex", alb)
+	if nrm != null:
+		sm.set_shader_parameter("normal_tex", nrm)
+	if rgh != null:
+		sm.set_shader_parameter("rough_tex", rgh)
+	_r42_soft_plaza_mat = sm
+	return sm
+
+
+func _apply_soft_plaza_mortar(group: Node3D) -> void:
+	if group == null:
+		return
+	var mat: ShaderMaterial = _get_r42_soft_plaza_mat()
+	for ch: Node in group.get_children():
+		if ch is MeshInstance3D:
+			var mi: MeshInstance3D = ch as MeshInstance3D
+			var nm: String = String(mi.name)
+			if "FountainCore" in nm or "GuildLobe" in nm or "GuildPad" in nm or "ManorLobe" in nm or "ManorPad" in nm or "Stair" in nm:
+				mi.material_override = mat
+				_tb._mats.mark_no_batch(mi)
+
+
+func _get_r42_soft_pier_wood_mat() -> ShaderMaterial:
+	if _r42_pier_wood_mat != null:
+		return _r42_pier_wood_mat
+	var ref_mat: Material = _tb._mats.get_world_mat("harbor_wood_pier", Vector2.ONE, Color(1.02, 0.98, 0.92), false, false)
+	var alb: Texture2D = null
+	var nrm: Texture2D = null
+	var rgh: Texture2D = null
+	if ref_mat is ShaderMaterial:
+		var sref: ShaderMaterial = ref_mat as ShaderMaterial
+		alb = sref.get_shader_parameter("albedo_tex") as Texture2D
+		nrm = sref.get_shader_parameter("normal_tex") as Texture2D
+		rgh = sref.get_shader_parameter("rough_tex") as Texture2D
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_back, depth_draw_opaque, diffuse_burley, specular_schlick_ggx;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D rough_tex : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+varying vec3 v_wpos;
+void vertex() {
+	v_wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+void fragment() {
+	vec3 near_col = texture(albedo_tex, UV).rgb * vec3(1.02, 0.98, 0.92);
+	vec3 far_col = textureLod(albedo_tex, UV, 2.8).rgb * vec3(1.02, 0.98, 0.92);
+	float cam_d = length(CAMERA_POSITION_WORLD - v_wpos);
+	float dist_t = smoothstep(8.0, 24.0, cam_d);
+	vec3 warm_wood = vec3(0.46, 0.35, 0.25);
+	vec3 col = mix(near_col, mix(far_col, warm_wood, 0.24), dist_t);
+	ALBEDO = col;
+	NORMAL_MAP = texture(normal_tex, UV).rgb;
+	NORMAL_MAP_DEPTH = mix(0.58, 0.16, dist_t);
+	ROUGHNESS = clamp(texture(rough_tex, UV).r * 0.96, 0.62, 0.98);
+	SPECULAR = 0.08;
+}
+"""
+	var sm := ShaderMaterial.new()
+	sm.shader = sh
+	if alb != null:
+		sm.set_shader_parameter("albedo_tex", alb)
+	if nrm != null:
+		sm.set_shader_parameter("normal_tex", nrm)
+	if rgh != null:
+		sm.set_shader_parameter("rough_tex", rgh)
+	_r42_pier_wood_mat = sm
+	return sm
+
+
+func _add_harbor_shoreline_foam(parent: Node3D, _gz_pos: Vector3, _gz_r: float) -> void:
+	# Soft procedural frothy foam ribbon hugging strictly along the curved stone quay waterline (zero pier rectangular patch!)
+	var f_sh := Shader.new()
+	f_sh.code = """shader_type spatial;
+render_mode cull_back, depth_draw_never, blend_mix, unshaded;
+void fragment() {
+	float v_edge = smoothstep(0.0, 0.22, UV.y) * (1.0 - smoothstep(0.58, 1.0, UV.y));
+	float u_fade = smoothstep(0.0, 0.06, UV.x) * (1.0 - smoothstep(0.94, 1.0, UV.x));
+	float wave = 0.5 + 0.5 * sin(UV.x * 58.0 + TIME * 2.1) * cos(UV.y * 8.0 - TIME * 1.4);
+	float wisp = smoothstep(0.28, 0.84, wave);
+	ALBEDO = vec3(0.90, 0.96, 1.0);
+	ALPHA = v_edge * u_fade * mix(0.24, 0.56, wisp);
+}
+"""
+	var f_mat := ShaderMaterial.new()
+	f_mat.shader = f_sh
+	f_mat.render_priority = 2
+
+	var water_y: float = _tb.WATER_Y
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var r_in: float = 59.82
+	var r_out: float = 60.86
+	var segs: int = 28
+	for i: int in range(segs):
+		var u0: float = float(i) / float(segs)
+		var u1: float = float(i + 1) / float(segs)
+		var a0: float = deg_to_rad(lerpf(46.0, 134.0, u0))
+		var a1: float = deg_to_rad(lerpf(46.0, 134.0, u1))
+		var p00 := Vector3(cos(a0) * r_in, water_y + 0.025, sin(a0) * r_in)
+		var p01 := Vector3(cos(a0) * r_out, water_y + 0.025, sin(a0) * r_out)
+		var p11 := Vector3(cos(a1) * r_out, water_y + 0.025, sin(a1) * r_out)
+		var p10 := Vector3(cos(a1) * r_in, water_y + 0.025, sin(a1) * r_in)
+		_tb._emit_quad_uv(st, p00, p01, p11, p10, Vector3.UP, Vector2(u0, 0.0), Vector2(u0, 1.0), Vector2(u1, 1.0), Vector2(u1, 0.0))
+	var quay_mesh: ArrayMesh = st.commit()
+	var q_mi := MeshInstance3D.new()
+	q_mi.name = "HarborQuayFoamStrip"
+	q_mi.mesh = quay_mesh
+	q_mi.material_override = f_mat
+	q_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	q_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	parent.add_child(q_mi)
+	_tb._mats.mark_no_batch(q_mi)

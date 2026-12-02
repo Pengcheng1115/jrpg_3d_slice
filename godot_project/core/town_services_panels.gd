@@ -44,6 +44,18 @@ func build_shop_catalog_panel(u, shop_id: String, equip_first: bool, filter_mode
 	grid.add_theme_constant_override("v_separation", 14)
 	u._content_vbox.add_child(grid)
 
+	var use_paged_card_h: bool = (filtered.size() > 6)
+	if use_paged_card_h:
+		u.set_scroll_hint(true, "▼ 向下滚动查看更多商品（共 %d 件）" % filtered.size())
+
+	var item_cat_zh: Dictionary = {
+		"consumable": "回复药剂",
+		"tactical": "战备投掷",
+		"pouch": "风味干粮",
+		"material": "锻造素材",
+		"key": "重要珍藏",
+	}
+
 	for entry: Dictionary in filtered:
 		var eid: String = str(entry.get("id", ""))
 		var etype: String = str(entry.get("entry_type", "item"))
@@ -51,7 +63,7 @@ func build_shop_catalog_panel(u, shop_id: String, equip_first: bool, filter_mode
 		var rar: String = str(entry.get("rarity", "common"))
 		var price: int = int(entry.get("price", 0))
 		var accent_col: Color = u._resolve_r40_rarity_accent(rar)
-		var source_zh: String = str(entry.get("source_zh", ""))
+		var source_zh: String = _format_shop_card_source(shop_id, str(entry.get("source_zh", "")))
 
 		var icon_tex: Texture2D = null
 		if etype == "equipment":
@@ -62,38 +74,44 @@ func build_shop_catalog_panel(u, shop_id: String, equip_first: bool, filter_mode
 			icon_tex = th.resolve_item_icon(entry)
 
 		var owned_cnt: int = 0
+		var tag_label: String = "随身补给"
 		if etype == "equipment":
 			owned_cnt = int((owned_eq.get(eid, {}) as Dictionary).get("count", 0))
+			var slot_s: String = str(entry.get("slot", ""))
+			tag_label = str(slot_labels.get(slot_s, slot_s))
 		elif etype == "gem":
 			owned_cnt = int(owned_gems.get(eid, 0))
+			tag_label = "音律晶石"
 		else:
 			owned_cnt = u._rpg.get_item_count(eid)
+			tag_label = str(item_cat_zh.get(str(entry.get("category", "")), "随身补给"))
 
 		var shell: Dictionary = u._make_r40_card_shell(grid, accent_col, icon_tex, false)
+		var card_panel: PanelContainer = shell["card"] as PanelContainer
+		if use_paged_card_h and card_panel != null:
+			card_panel.custom_minimum_size = Vector2(0.0, 206.0)
 		var info_v: VBoxContainer = shell["info_v"] as VBoxContainer
 
+		# Row 1: Clean Title + Price
 		var top_h: HBoxContainer = HBoxContainer.new()
-		top_h.add_theme_constant_override("separation", 8)
+		top_h.add_theme_constant_override("separation", 10)
 		info_v.add_child(top_h)
 
 		var nm_lbl: Label = u._make_label(ename, 19, u.COL_R40_TITLE_INK, true, false)
 		nm_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nm_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		top_h.add_child(nm_lbl)
-
-		if etype == "equipment":
-			var slot_s: String = str(entry.get("slot", ""))
-			top_h.add_child(u._make_r40_pill(str(slot_labels.get(slot_s, slot_s)), u.COL_SKY_STRIP, u.COL_BORDER_SKY, u.COL_ACCENT_SKY, 14))
-		elif etype == "gem":
-			top_h.add_child(u._make_r40_pill("音律晶石", Color("#F3EEFC"), Color("#B088DB"), Color("#7238AD"), 14))
-
-		top_h.add_child(u._make_r40_pill("持有 %d" % owned_cnt, Color("#F1F6FA"), Color("#BDD4E6"), u.COL_MUTED, 14))
 		top_h.add_child(u._make_r40_price_label("%d G" % price))
 
+		# Row 2: Merged Muted Subheader Line (slot/category + owned count)
+		info_v.add_child(u._make_label("%s · 持有 %d" % [tag_label, owned_cnt], 14, u.COL_MUTED, false, false))
+
+		# Row 3: Description
 		var desc_s: String = str(entry.get("desc_zh", ""))
 		if not desc_s.is_empty():
 			info_v.add_child(u._make_r40_desc_label(desc_s))
 
+		# Row 4: Stat Deltas (single horizontal colored line)
 		var can_use: bool = false
 		var req_lv: int = 1
 		var eq_slot: String = "weapon"
@@ -106,18 +124,33 @@ func build_shop_catalog_panel(u, shop_id: String, equip_first: bool, filter_mode
 				eq_slot = "acc1"
 			u._append_r40_equip_comparison(info_v, entry, target_name, target_lv, can_use, req_lv, eq_slot)
 
-		if not source_zh.is_empty():
-			var src_lbl: Label = u._make_label("来源：%s" % source_zh, 14, u.COL_R40_SOURCE_INK, false, false)
-			src_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			info_v.add_child(src_lbl)
+		var card_spacer: Control = Control.new()
+		card_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		info_v.add_child(card_spacer)
 
-		var act_h: HBoxContainer = u._make_r40_action_bar(info_v)
+		# Row 5: Alternate source (when non-redundant) left + Max 2 Action Buttons right (separation = 10)
+		var bot_h: HBoxContainer = HBoxContainer.new()
+		bot_h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bot_h.add_theme_constant_override("separation", 10)
+		info_v.add_child(bot_h)
+
+		var src_lbl: Label = u._make_label(("另见：%s" % source_zh) if not source_zh.is_empty() else "", 14, u.COL_R40_SOURCE_INK, false, false)
+		src_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		src_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		src_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		bot_h.add_child(src_lbl)
+
+		var act_h: HBoxContainer = HBoxContainer.new()
+		act_h.alignment = BoxContainer.ALIGNMENT_END
+		act_h.add_theme_constant_override("separation", 10)
+		bot_h.add_child(act_h)
+
 		var cap_sid: String = shop_id
 		var cap_eid: String = eid
 		var cap_etype: String = etype
 		var cap_ename: String = ename
 
-		var buy_btn: Button = u._make_action_button("购买", cur_gold >= price, Vector2(96.0, 38.0), 15)
+		var buy_btn: Button = u._make_action_button("购买", cur_gold >= price, Vector2(92.0, 38.0), 15)
 		buy_btn.disabled = (cur_gold < price)
 		buy_btn.pressed.connect(func() -> void:
 			var bres: Dictionary = u._rpg.buy_from_shop(cap_sid, cap_eid, cap_etype)
@@ -131,7 +164,7 @@ func build_shop_catalog_panel(u, shop_id: String, equip_first: bool, filter_mode
 		act_h.add_child(buy_btn)
 
 		if etype == "item" and str(entry.get("category", "")) != "key":
-			var buy3_btn: Button = u._make_action_button("买×3", cur_gold >= price * 3, Vector2(84.0, 38.0), 14)
+			var buy3_btn: Button = u._make_action_button("买×3", cur_gold >= price * 3, Vector2(88.0, 38.0), 14)
 			buy3_btn.disabled = (cur_gold < price * 3)
 			buy3_btn.pressed.connect(func() -> void:
 				var ok_cnt: int = 0
@@ -145,30 +178,9 @@ func build_shop_catalog_panel(u, shop_id: String, equip_first: bool, filter_mode
 			)
 			act_h.add_child(buy3_btn)
 		elif etype == "equipment" and can_use:
-			var can_buy_eq: bool = (cur_gold >= price) and (target_lv >= req_lv)
 			var cap_eqs: String = eq_slot
-			var bne_btn: Button = u._make_action_button("购并装", can_buy_eq, Vector2(94.0, 38.0), 14)
-			bne_btn.disabled = not can_buy_eq
-			if target_lv < req_lv:
-				bne_btn.tooltip_text = "%s 当前 Lv.%d，需 Lv.%d 方可穿戴" % [target_name, target_lv, req_lv]
-			bne_btn.pressed.connect(func() -> void:
-				var bres2: Dictionary = u._rpg.buy_from_shop(cap_sid, cap_eid, "equipment")
-				if not bool(bres2.get("ok", false)):
-					u._set_feedback("购买失败：金币不足", false)
-					u._rebuild_service_content()
-					return
-				var eres2: Dictionary = u._rpg.equip_item(u._selected_hero_id, cap_eqs, cap_eid)
-				if bool(eres2.get("ok", false)):
-					u._set_feedback("已购入【%s】(-%dG) 并直接为 %s 装备！" % [cap_ename, price, target_name], true)
-				else:
-					u._set_feedback("已购入【%s】(-%dG)，但未能穿戴（请检查等级或部位）" % [cap_ename, price], true)
-				u.service_action_completed.emit({"kind": "buy_and_equip", "entry_id": cap_eid, "hero_id": u._selected_hero_id, "price": price})
-				u._rebuild_service_content()
-			)
-			act_h.add_child(bne_btn)
-
 			if owned_cnt > 0:
-				var eq_now_btn: Button = u._make_action_button("穿戴", target_lv >= req_lv, Vector2(78.0, 38.0), 14)
+				var eq_now_btn: Button = u._make_action_button("穿戴", target_lv >= req_lv, Vector2(92.0, 38.0), 15)
 				eq_now_btn.disabled = (target_lv < req_lv)
 				eq_now_btn.tooltip_text = "直接为 %s 穿戴已有装备" % target_name
 				eq_now_btn.pressed.connect(func() -> void:
@@ -180,6 +192,27 @@ func build_shop_catalog_panel(u, shop_id: String, equip_first: bool, filter_mode
 					u._rebuild_service_content()
 				)
 				act_h.add_child(eq_now_btn)
+			else:
+				var can_buy_eq: bool = (cur_gold >= price) and (target_lv >= req_lv)
+				var bne_btn: Button = u._make_action_button("买并装", can_buy_eq, Vector2(98.0, 38.0), 14)
+				bne_btn.disabled = not can_buy_eq
+				if target_lv < req_lv:
+					bne_btn.tooltip_text = "%s 当前 Lv.%d，需 Lv.%d 方可穿戴" % [target_name, target_lv, req_lv]
+				bne_btn.pressed.connect(func() -> void:
+					var bres2: Dictionary = u._rpg.buy_from_shop(cap_sid, cap_eid, "equipment")
+					if not bool(bres2.get("ok", false)):
+						u._set_feedback("购买失败：金币不足", false)
+						u._rebuild_service_content()
+						return
+					var eres2: Dictionary = u._rpg.equip_item(u._selected_hero_id, cap_eqs, cap_eid)
+					if bool(eres2.get("ok", false)):
+						u._set_feedback("已购入【%s】(-%dG) 并直接为 %s 装备！" % [cap_ename, price, target_name], true)
+					else:
+						u._set_feedback("已购入【%s】(-%dG)，但未能穿戴（请检查等级或部位）" % [cap_ename, price], true)
+					u.service_action_completed.emit({"kind": "buy_and_equip", "entry_id": cap_eid, "hero_id": u._selected_hero_id, "price": price})
+					u._rebuild_service_content()
+				)
+				act_h.add_child(bne_btn)
 
 
 func build_bakery_panel(u) -> void:
@@ -199,7 +232,7 @@ func build_bakery_panel(u) -> void:
 		var price: int = int(idef.get("price", 0))
 		var have_cnt: int = u._rpg.get_item_count(iid)
 		var is_pouch: bool = (str(idef.get("category", "")) == "pouch")
-		var source_zh: String = str(idef.get("source_zh", ""))
+		var source_zh: String = _format_shop_card_source("bakery", str(idef.get("source_zh", "")))
 		var rar: String = str(idef.get("rarity", "uncommon" if is_pouch else "common"))
 		var accent_col: Color = u.COL_ACCENT_GOLD if is_pouch else u._resolve_r40_rarity_accent(rar)
 		var itex: Texture2D = th.resolve_item_icon(idef)
@@ -208,29 +241,39 @@ func build_bakery_panel(u) -> void:
 		var info_v: VBoxContainer = shell["info_v"] as VBoxContainer
 
 		var top_h: HBoxContainer = HBoxContainer.new()
-		top_h.add_theme_constant_override("separation", 8)
+		top_h.add_theme_constant_override("separation", 10)
 		info_v.add_child(top_h)
 
 		var nm_lbl: Label = u._make_label(str(idef.get("name_zh", iid)), 19, u.COL_R40_TITLE_INK, true, false)
 		nm_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		top_h.add_child(nm_lbl)
-		top_h.add_child(u._make_r40_pill("风味干粮" if is_pouch else "随身补给", Color("#FFF6DF") if is_pouch else u.COL_SKY_STRIP, u.COL_BORDER_GOLD if is_pouch else u.COL_BORDER_SKY, u.COL_R40_GOLD_PRICE if is_pouch else u.COL_ACCENT_SKY, 14))
-		top_h.add_child(u._make_r40_pill("持有 %d" % have_cnt, Color("#F1F6FA"), Color("#BDD4E6"), u.COL_MUTED, 14))
 		top_h.add_child(u._make_r40_price_label("%d G" % price))
+
+		info_v.add_child(u._make_label("%s · 持有 %d" % ["风味干粮" if is_pouch else "随身补给", have_cnt], 14, u.COL_MUTED, false, false))
 
 		var desc_s: String = str(idef.get("desc_zh", ""))
 		if not desc_s.is_empty():
 			info_v.add_child(u._make_r40_desc_label(desc_s))
-		if not source_zh.is_empty():
-			var src_l: Label = u._make_label("来源：%s" % source_zh, 14, u.COL_R40_SOURCE_INK, false, false)
-			src_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			info_v.add_child(src_l)
 
-		var act_h: HBoxContainer = u._make_r40_action_bar(info_v)
+		var bot_h: HBoxContainer = HBoxContainer.new()
+		bot_h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bot_h.add_theme_constant_override("separation", 10)
+		info_v.add_child(bot_h)
+
+		var src_l: Label = u._make_label(("来源：%s" % source_zh) if not source_zh.is_empty() else "", 14, u.COL_R40_SOURCE_INK, false, false)
+		src_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		src_l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		src_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		bot_h.add_child(src_l)
+
+		var act_h: HBoxContainer = HBoxContainer.new()
+		act_h.alignment = BoxContainer.ALIGNMENT_END
+		act_h.add_theme_constant_override("separation", 10)
+		bot_h.add_child(act_h)
 		var cap_iid: String = iid
 		var cap_nm: String = str(idef.get("name_zh", iid))
 
-		var bbtn: Button = u._make_action_button("购买", cur_gold >= price, Vector2(96.0, 38.0), 15)
+		var bbtn: Button = u._make_action_button("购买", cur_gold >= price, Vector2(92.0, 38.0), 15)
 		bbtn.disabled = (cur_gold < price)
 		bbtn.pressed.connect(func() -> void:
 			var bres: Dictionary = u._rpg.buy_from_shop("harbor_market", cap_iid, "item")
@@ -350,32 +393,42 @@ func build_sell_recycle_panel(u) -> void:
 		var info_v: VBoxContainer = shell["info_v"] as VBoxContainer
 
 		var top_h: HBoxContainer = HBoxContainer.new()
-		top_h.add_theme_constant_override("separation", 8)
+		top_h.add_theme_constant_override("separation", 10)
 		info_v.add_child(top_h)
 
 		var nm_l: Label = u._make_label(ename, 19, u.COL_R40_TITLE_INK, true, false)
 		nm_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nm_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		top_h.add_child(nm_l)
-		top_h.add_child(u._make_r40_pill(cat_tag, u.COL_SKY_STRIP, u.COL_BORDER_SKY, u.COL_ACCENT_SKY, 14))
-		var qty_txt: String = "可售 ×%d" % sell_qty if locked_qty <= 0 else ("可售 ×%d (已穿戴 %d)" % [sell_qty, locked_qty])
-		top_h.add_child(u._make_r40_pill(qty_txt, Color("#E7F7EF"), Color("#68C299"), u.COL_POS_GREEN, 14))
 		top_h.add_child(u._make_r40_price_label("+%d G" % unit_price))
+
+		var qty_txt: String = "%s · 可售 ×%d" % [cat_tag, sell_qty] if locked_qty <= 0 else ("%s · 可售 ×%d（已穿戴 %d）" % [cat_tag, sell_qty, locked_qty])
+		info_v.add_child(u._make_label(qty_txt, 14, u.COL_MUTED, false, false))
 
 		var desc_s: String = str(row_d.get("desc_zh", ""))
 		if not desc_s.is_empty():
 			info_v.add_child(u._make_r40_desc_label(desc_s))
-		if not source_zh.is_empty():
-			var src_l: Label = u._make_label("来源：%s" % source_zh, 14, u.COL_R40_SOURCE_INK, false, false)
-			src_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			info_v.add_child(src_l)
 
-		var act_h: HBoxContainer = u._make_r40_action_bar(info_v)
+		var bot_h: HBoxContainer = HBoxContainer.new()
+		bot_h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bot_h.add_theme_constant_override("separation", 10)
+		info_v.add_child(bot_h)
+
+		var src_l: Label = u._make_label(("来源：%s" % source_zh) if not source_zh.is_empty() else "", 14, u.COL_R40_SOURCE_INK, false, false)
+		src_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		src_l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		src_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		bot_h.add_child(src_l)
+
+		var act_h: HBoxContainer = HBoxContainer.new()
+		act_h.alignment = BoxContainer.ALIGNMENT_END
+		act_h.add_theme_constant_override("separation", 10)
+		bot_h.add_child(act_h)
 		var cap_etype: String = etype
 		var cap_eid: String = eid
 		var cap_ename: String = ename
 
-		var sell1_btn: Button = u._make_action_button("卖出", true, Vector2(96.0, 38.0), 15)
+		var sell1_btn: Button = u._make_action_button("卖出", true, Vector2(92.0, 38.0), 15)
 		sell1_btn.pressed.connect(func() -> void:
 			u._execute_sell(cap_etype, cap_eid, cap_ename, 1)
 		)
@@ -448,7 +501,7 @@ func build_alchemy_panel(u) -> void:
 		var ttl: Label = u._make_label("%s ×%d" % [rname, out_qty], 19, u.COL_R40_TITLE_INK, true, false)
 		ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		top_h.add_child(ttl)
-		top_h.add_child(u._make_r40_pill("已持有 %d" % have_out, Color("#F1F6FA"), Color("#BDD4E6"), u.COL_MUTED, 14))
+		top_h.add_child(u._make_r40_pill("已持有 %d" % have_out, u.COL_SKY_STRIP, u.COL_BORDER_SKY, u.COL_MUTED, 14))
 		var cost_lbl: Label = u._make_r40_price_label("%d G" % g_cost)
 		if cur_gold < g_cost:
 			cost_lbl.add_theme_color_override("font_color", u.COL_NEG_CORAL)
@@ -478,7 +531,7 @@ func build_alchemy_panel(u) -> void:
 			var mtex: Texture2D = th.resolve_item_icon(mdef)
 			var ok_ing: bool = (have_q >= need_q)
 			var ing_pill: PanelContainer = PanelContainer.new()
-			ing_pill.add_theme_stylebox_override("panel", u._make_panel_box(Color("#E7F7EF") if ok_ing else Color("#FDEEEC"), Color("#239B6C") if ok_ing else Color("#D94B43"), 1, 8, 8, 3))
+			ing_pill.add_theme_stylebox_override("panel", u._make_panel_box(Color("#E9F6EE") if ok_ing else Color("#FDEEEC"), Color("#38A272") if ok_ing else Color("#C44740"), 1, 8, 8, 3))
 			ing_flow.add_child(ing_pill)
 			var one_ing_h: HBoxContainer = HBoxContainer.new()
 			one_ing_h.add_theme_constant_override("separation", 5)
@@ -486,7 +539,7 @@ func build_alchemy_panel(u) -> void:
 			var m_icon: TextureRect = u._make_icon_rect(mtex, 24)
 			m_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			one_ing_h.add_child(m_icon)
-			one_ing_h.add_child(u._make_label("%s %d/%d" % [mname, have_q, need_q], 14, Color("#0F6E47") if ok_ing else Color("#B63028"), true, false))
+			one_ing_h.add_child(u._make_label("%s %d/%d" % [mname, have_q, need_q], 14, u.COL_POS_GREEN if ok_ing else u.COL_NEG_CORAL, true, false))
 
 		if not source_hints.is_empty():
 			var hint_lbl: Label = u._make_label("素材出处：" + "  |  ".join(source_hints), 14, u.COL_R40_SOURCE_INK, false, false)
@@ -593,7 +646,7 @@ func build_forge_enhance_panel(u) -> void:
 				mic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				mat_h.add_child(mic)
 				var mat_ok: bool = have_mat >= mat_qty
-				mat_h.add_child(u._make_r40_pill("%s %d/%d" % [str(mdef.get("name_zh", mat_id)), have_mat, mat_qty], Color("#E7F7EF") if mat_ok else Color("#FDEEEC"), Color("#239B6C") if mat_ok else Color("#D94B43"), Color("#0F6E47") if mat_ok else Color("#B63028"), 14))
+				mat_h.add_child(u._make_r40_pill("%s %d/%d" % [str(mdef.get("name_zh", mat_id)), have_mat, mat_qty], Color("#E9F6EE") if mat_ok else Color("#FDEEEC"), Color("#38A272") if mat_ok else Color("#C44740"), u.COL_POS_GREEN if mat_ok else u.COL_NEG_CORAL, 14))
 			var price_l: Label = u._make_r40_price_label("%d G" % g_cost)
 			if cur_gold < g_cost:
 				price_l.add_theme_color_override("font_color", u.COL_NEG_CORAL)
@@ -681,7 +734,7 @@ func build_inn_rest_panel(u) -> void:
 		htop.add_theme_constant_override("separation", 10)
 		hv.add_child(htop)
 		htop.add_child(u._make_label("%s  Lv.%d" % [hname, lv], 19, u.COL_R40_TITLE_INK, true, false))
-		htop.add_child(u._make_r40_pill("HP %d/%d" % [int(st.get("hp", 0)), int(st.get("max_hp", 1))], Color("#E7F7EF"), Color("#68C299"), u.COL_POS_GREEN, 14))
+		htop.add_child(u._make_r40_pill("HP %d/%d" % [int(st.get("hp", 0)), int(st.get("max_hp", 1))], Color("#E9F6EE"), Color("#38A272"), u.COL_POS_GREEN, 14))
 		var next_txt: String = "已满级" if exp_next <= 0 else "EXP %d / %d (距升级还需 %d)" % [exp_cur, exp_next, need_to_lv]
 		var nl_lbl: Label = u._make_label(next_txt, 15, u.COL_R40_DESC_INK, false, false)
 		nl_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -756,7 +809,7 @@ func build_cathedral_bless_panel(u) -> void:
 		top_h.add_theme_constant_override("separation", 10)
 		hv.add_child(top_h)
 		top_h.add_child(u._make_label("%s  Lv.%d" % [hname, int(st.get("level", 1))], 19, u.COL_R40_TITLE_INK, true, false))
-		top_h.add_child(u._make_r40_pill("未分配潜能点：%d" % int(st.get("free_potential_pts", 0)), Color("#EDF5FC"), u.COL_BORDER_SKY, u.COL_ACCENT_SKY, 14))
+		top_h.add_child(u._make_r40_pill("未分配潜能点：%d" % int(st.get("free_potential_pts", 0)), u.COL_CELADON_BG, u.COL_CELADON_BORDER, u.COL_CELADON_INK, 14))
 		var alloc_txt: String = ("已分配：" + "  ".join(parts)) if spent_total > 0 else "尚未分配任何自由潜能点"
 		hv.add_child(u._make_r40_desc_label(alloc_txt))
 
@@ -821,22 +874,22 @@ func append_guild_quest_card(u, qsnap: Dictionary, status_key: String, tracked_i
 	var is_ready: bool = (status_key == "ready")
 	var is_done: bool = (status_key == "completed")
 
-	var accent_col: Color = u.COL_POS_GREEN if is_ready else (u.COL_ACCENT_SKY if status_key == "active" else (u.COL_ACCENT_GOLD if status_key == "available" else Color("#7C9BB3")))
-	var card_bg: Color = Color("#F5FDF8") if is_ready else (Color("#F7FAFD") if is_done else u.COL_R40_CARD_PEARL)
+	var accent_col: Color = u.COL_POS_GREEN if is_ready else (u.COL_ACCENT_SKY if status_key == "active" else (u.COL_ACCENT_GOLD if status_key == "available" else Color("#A79374")))
+	var card_bg: Color = Color("#F2FAF4") if is_ready else (u.COL_SUBCARD_BG if is_done else u.COL_R40_CARD_PEARL)
 	var shell: Dictionary = u._make_r40_card_shell(u._content_vbox, accent_col, u._resolve_quest_icon(qsnap), is_ready or is_tracked, card_bg)
 	var bv: VBoxContainer = shell["info_v"] as VBoxContainer
 
 	var top_h: HBoxContainer = HBoxContainer.new()
 	top_h.add_theme_constant_override("separation", 8)
 	bv.add_child(top_h)
-	top_h.add_child(u._make_r40_pill("主线" if is_main else "支线", Color("#FFF6DF") if is_main else u.COL_SKY_STRIP, u.COL_BORDER_GOLD if is_main else u.COL_BORDER_SKY, u.COL_R40_GOLD_PRICE if is_main else u.COL_ACCENT_SKY, 14))
+	top_h.add_child(u._make_r40_pill("主线" if is_main else "支线", Color("#FFF6DF") if is_main else u.COL_CELADON_BG, u.COL_BORDER_GOLD if is_main else u.COL_CELADON_BORDER, u.COL_R40_GOLD_PRICE if is_main else u.COL_CELADON_INK, 14))
 	var ttl_l: Label = u._make_label(title_zh, 19, u.COL_R40_TITLE_INK, true, false)
 	ttl_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_h.add_child(ttl_l)
 
 	var state_zh: String = "已完成" if is_done else ("可交付领赏" if is_ready else ("进行中" if status_key == "active" else "可接取"))
-	var state_col: Color = u.COL_MUTED if is_done else (u.COL_POS_GREEN if is_ready else (u.COL_ACCENT_SKY if status_key == "active" else u.COL_R40_GOLD_PRICE))
-	top_h.add_child(u._make_r40_pill(state_zh, Color("#FFFFFF"), state_col, state_col, 14))
+	var state_col: Color = u.COL_MUTED if is_done else (u.COL_POS_GREEN if is_ready else (u.COL_CELADON_INK if status_key == "active" else u.COL_R40_GOLD_PRICE))
+	top_h.add_child(u._make_r40_pill(state_zh, u.COL_CARD_BG, state_col, state_col, 14))
 	if is_tracked and not is_done:
 		top_h.add_child(u._make_r40_pill("HUD追踪中", Color("#FFF6DF"), u.COL_BORDER_GOLD, u.COL_R40_GOLD_PRICE, 14))
 
@@ -972,3 +1025,38 @@ func _build_legacy_bounties_panel(u) -> void:
 			u._handle_bounty_click(cap_bdef)
 		)
 		act_h.add_child(btn)
+
+
+func _format_shop_card_source(shop_id: String, raw_source: String) -> String:
+	var s: String = raw_source.strip_edges()
+	if s.is_empty():
+		return ""
+	var skip_tokens: Array[String] = []
+	match shop_id:
+		"harbor_market":
+			skip_tokens = ["海港大市集", "海港市集"]
+		"weapon_shop", "hawk_smithy":
+			skip_tokens = ["霍克锻造工坊", "霍克工坊"]
+		"item_shop", "alchemy_atelier":
+			skip_tokens = ["星露炼金馆"]
+		"bakery":
+			skip_tokens = ["米娅面包坊"]
+		"caravan_trader":
+			skip_tokens = ["北郊行脚商"]
+		"south_bay_stall":
+			skip_tokens = ["南湾海货摊"]
+	if skip_tokens.is_empty():
+		return s
+	var kept: Array[String] = []
+	for part: String in s.split("/"):
+		var clean_p: String = part.strip_edges()
+		if clean_p.is_empty():
+			continue
+		var is_cur_shop: bool = false
+		for tok: String in skip_tokens:
+			if clean_p.contains(tok):
+				is_cur_shop = true
+				break
+		if not is_cur_shop:
+			kept.append(clean_p)
+	return " / ".join(kept)

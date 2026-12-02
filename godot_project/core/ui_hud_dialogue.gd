@@ -35,6 +35,10 @@ const RESIDENT_BADGES: Dictionary = {
 	"tavern_patron": "旅人",
 	"tavern_bard": "诗人",
 	"house04_resident": "居民",
+	"monument": "铭碑",
+	"stele": "铭碑",
+	"plaque": "铭碑",
+	"chronicle": "镇志",
 	"narrator": "手账",
 }
 
@@ -51,72 +55,78 @@ func init_r40_styles() -> void:
 	hud._r40_dlg_styles_ready = true
 
 	hud._sb_r40_dlg_card = UIHud._make_flat_box(
-		Color(0.988, 0.994, 1.0, 0.975),
-		Color(0.875, 0.639, 0.227, 0.96),
-		2, 16, 40.0, 30.0
+		UIHud.COL_PARCHMENT_ELEV,
+		UIHud.COL_BORDER_CHAMPAGNE,
+		2, 16, 38.0, 22.0
 	)
-	hud._sb_r40_dlg_card.shadow_color = Color(0.08, 0.19, 0.30, 0.18)
+	hud._sb_r40_dlg_card.shadow_color = Color(0.22, 0.16, 0.10, 0.18)
 	hud._sb_r40_dlg_card.shadow_size = 10
 	hud._sb_r40_dlg_card.shadow_offset = Vector2(0.0, 4.0)
 
 	hud._sb_r40_dlg_portrait = UIHud._make_flat_box(
-		Color(0.925, 0.965, 0.992, 0.98),
-		Color(0.875, 0.639, 0.227, 1.0),
-		3, 14, 8.0, 8.0
+		UIHud.COL_PARCHMENT_ELEV,
+		UIHud.COL_BORDER_GOLD,
+		3, 120, 0.0, 0.0
 	)
-	hud._sb_r40_dlg_portrait.shadow_color = Color(0.10, 0.22, 0.34, 0.18)
-	hud._sb_r40_dlg_portrait.shadow_size = 6
+	hud._sb_r40_dlg_portrait.shadow_color = Color(0.22, 0.16, 0.10, 0.20)
+	hud._sb_r40_dlg_portrait.shadow_size = 8
 
 	hud._sb_r40_dlg_nameplate = UIHud._make_flat_box(
-		Color(0.106, 0.275, 0.412, 0.96),
-		Color(0.937, 0.784, 0.435, 1.0),
-		2, 12, 20.0, 7.0
+		Color(0.988, 0.933, 0.788, 0.98),
+		UIHud.COL_BORDER_GOLD,
+		2, 10, 18.0, 6.0
 	)
-	hud._sb_r40_dlg_nameplate.shadow_color = Color(0.06, 0.16, 0.26, 0.22)
-	hud._sb_r40_dlg_nameplate.shadow_size = 6
+	hud._sb_r40_dlg_nameplate.shadow_color = Color(0.22, 0.16, 0.10, 0.16)
+	hud._sb_r40_dlg_nameplate.shadow_size = 5
 
 	hud._sb_r40_dlg_continue_pill = UIHud._make_flat_box(
-		Color(0.906, 0.957, 0.992, 0.96),
-		Color(0.427, 0.651, 0.812, 0.92),
-		1, 10, 12.0, 4.0
+		UIHud.COL_CELADON_FILL,
+		UIHud.COL_CELADON_BORDER,
+		1, 9, 12.0, 4.0
 	)
 	hud._sb_r40_dlg_esc_pill = UIHud._make_flat_box(
-		Color(0.957, 0.976, 0.992, 0.94),
-		Color(0.663, 0.773, 0.855, 0.90),
-		1, 10, 10.0, 4.0
+		UIHud.COL_PARCHMENT_SUB,
+		UIHud.COL_BORDER_CHAMPAGNE,
+		1, 9, 10.0, 4.0
 	)
 
 	hud._sb_r40_prompt = UIHud._make_flat_box(
-		Color(0.106, 0.255, 0.380, 0.90),
-		Color(0.922, 0.765, 0.420, 0.96),
-		2, 18, 22.0, 8.0
+		UIHud.COL_PARCHMENT_BG,
+		UIHud.COL_BORDER_GOLD,
+		2, 16, 20.0, 7.0
 	)
+	hud._sb_r40_prompt.shadow_color = Color(0.22, 0.16, 0.10, 0.16)
+	hud._sb_r40_prompt.shadow_size = 6
 	hud._sb_r40_toast = UIHud._make_flat_box(
-		Color(0.969, 0.988, 1.0, 0.97),
-		Color(0.875, 0.639, 0.227, 1.0),
+		UIHud.COL_PARCHMENT_ELEV,
+		UIHud.COL_BORDER_GOLD,
 		2, 12, 22.0, 9.0
 	)
+	hud._sb_r40_toast.shadow_color = Color(0.22, 0.16, 0.10, 0.16)
+	hud._sb_r40_toast.shadow_size = 6
 	hud._sb_r40_help = UIHud._make_flat_box(
-		Color(0.953, 0.976, 0.996, 0.96),
-		Color(0.541, 0.714, 0.839, 1.0),
-		2, 14, 16.0, 14.0
+		UIHud.COL_PARCHMENT_BG,
+		UIHud.COL_BORDER_CHAMPAGNE,
+		2, 14, 14.0, 12.0
 	)
+	hud._sb_r40_help.shadow_color = Color(0.22, 0.16, 0.10, 0.16)
+	hud._sb_r40_help.shadow_size = 6
 	hud._sb_r40_regen_badge = UIHud._make_flat_box(
-		Color(0.082, 0.353, 0.247, 0.92),
-		Color(0.337, 0.851, 0.639, 0.96),
-		1, 10, 12.0, 6.0
+		Color(0.886, 0.957, 0.918, 0.95),
+		UIHud.COL_HP_EMERALD_LIGHT,
+		1, 9, 10.0, 4.0
 	)
 	hud._sb_r40_regen_done_badge = UIHud._make_flat_box(
-		Color(0.114, 0.420, 0.310, 0.92),
-		Color(0.922, 0.765, 0.420, 0.96),
-		1, 10, 12.0, 6.0
+		Color(0.992, 0.941, 0.816, 0.96),
+		UIHud.COL_BORDER_GOLD,
+		1, 9, 10.0, 4.0
 	)
 	hud._sb_r40_seal_banner = UIHud._make_flat_box(
-		Color(0.071, 0.212, 0.318, 0.94),
-		Color(0.937, 0.784, 0.435, 1.0),
-		2, 14, 22.0, 14.0
+		Color(0.082, 0.068, 0.052, 0.94),
+		UIHud.COL_BORDER_GOLD,
+		2, 14, 22.0, 12.0
 	)
-	hud._sb_r40_seal_banner.shadow_color = Color(0.05, 0.14, 0.22, 0.35)
+	hud._sb_r40_seal_banner.shadow_color = Color(0.03, 0.02, 0.02, 0.45)
 	hud._sb_r40_seal_banner.shadow_size = 12
 
 
@@ -188,9 +198,10 @@ func build_dialogue_and_prompt() -> void:
 	hud._dlg_esc_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud._dlg_esc_pill.add_child(hud._dlg_esc_lbl)
 
-	# Portrait frame on the left
+	# Portrait frame on the left (circular gold-rimmed medallion)
 	hud._dlg_portrait_frame = PanelContainer.new()
 	hud._dlg_portrait_frame.name = "DialoguePortraitFrame"
+	hud._dlg_portrait_frame.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
 	hud._dlg_portrait_frame.mouse_filter = Control.MOUSE_FILTER_STOP
 	hud._dlg_portrait_frame.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	hud._dlg_portrait_frame.add_theme_stylebox_override("panel", hud._sb_r40_dlg_portrait)
@@ -234,6 +245,16 @@ func build_dialogue_and_prompt() -> void:
 	hud._dlg_emblem_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hud._dlg_emblem_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud._dlg_emblem_vbox.add_child(hud._dlg_emblem_lbl)
+
+	var ring_ov: Panel = hud._dlg_wrap.get_node_or_null("DialoguePortraitGoldRing") as Panel
+	if ring_ov == null:
+		ring_ov = Panel.new()
+		ring_ov.name = "DialoguePortraitGoldRing"
+		ring_ov.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var sb_ring: StyleBoxFlat = UIHud._make_flat_box(Color(0.0, 0.0, 0.0, 0.0), UIHud.COL_BORDER_GOLD, 3, 120, 0.0, 0.0)
+		ring_ov.add_theme_stylebox_override("panel", sb_ring)
+		hud._dlg_wrap.add_child(ring_ov)
+		hud._dlg_wrap.move_child(ring_ov, hud._dlg_portrait_frame.get_index() + 1)
 
 	# Straddling speaker nameplate
 	hud._dlg_nameplate = PanelContainer.new()
@@ -417,7 +438,12 @@ func show_dialogue(
 	if hud._dlg_esc_pill != null:
 		hud._dlg_esc_pill.visible = true
 
-	var ptex: Texture2D = resolve_r40_portrait_cached(portrait_id, expr_idx)
+	var effective_pid: String = portrait_id
+	var is_plaque_speaker: bool = clean_name.contains("碑") or clean_name.contains("铭牌") or clean_name.contains("告示") or clean_name.contains("镇志")
+	if is_plaque_speaker:
+		effective_pid = "chronicle" if (clean_name.contains("镇志") or clean_name.contains("手记")) else "monument"
+
+	var ptex: Texture2D = null if is_plaque_speaker else resolve_r40_portrait_cached(effective_pid, expr_idx)
 	if ptex != null:
 		hud._dlg_portrait_rect.texture = ptex
 		hud._dlg_portrait_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -426,7 +452,7 @@ func show_dialogue(
 	else:
 		hud._dlg_portrait_rect.visible = false
 		hud._dlg_emblem_wrap.visible = true
-		var badge: String = str(RESIDENT_BADGES.get(portrait_id, "居民"))
+		var badge: String = str(RESIDENT_BADGES.get(effective_pid, "铭碑" if is_plaque_speaker else "居民"))
 		hud._dlg_emblem_lbl.text = badge
 
 	hud._sync_component_visibility()
@@ -492,32 +518,31 @@ func layout_dialogue_and_prompt() -> void:
 	init_r40_styles()
 	var vp: Vector2 = hud._get_viewport_size_safe()
 	var s: float = hud._scale_factor(vp)
-	var margin: float = roundf(24.0 * s)
+	var margin: float = roundf(22.0 * s)
 
-	var max_side_clear_w: float = vp.x - (roundf(348.0 * s) + margin + 28.0 * s) * 2.0
-	var dlg_w: float = clampf(vp.x * 0.54, minf(780.0 * s, max_side_clear_w), max_side_clear_w)
-	var port_sz: float = roundf(192.0 * s)
-	var card_h: float = roundf(196.0 * s)
-	var nameplate_h: float = roundf(48.0 * s)
-	var nameplate_rise: float = roundf(22.0 * s)
+	var dlg_w: float = clampf(roundf(930.0 * s), minf(760.0 * s, vp.x - 48.0 * s), minf(1140.0, vp.x - 48.0 * s))
+	var port_sz: float = roundf(158.0 * s)
+	var card_h: float = roundf(158.0 * s)
+	var nameplate_h: float = roundf(40.0 * s)
+	var nameplate_rise: float = roundf(18.0 * s)
 	var wrap_h: float = maxf(port_sz, card_h + nameplate_rise)
 
-	var card_x: float = port_sz - 14.0 * s
+	var card_x: float = port_sz - 22.0 * s
 	var card_w: float = dlg_w - card_x
-	var pad_l: float = 40.0 * s
-	var pad_r: float = 36.0 * s
-	var pad_t: float = 38.0 * s
-	var pad_b: float = 24.0 * s
+	var pad_l: float = 42.0 * s
+	var pad_r: float = 28.0 * s
+	var pad_t: float = 30.0 * s
+	var pad_b: float = 18.0 * s
 	var text_w: float = maxf(240.0, card_w - pad_l - pad_r)
 
 	if hud._dlg_body_lbl != null:
-		hud._style_label(hud._dlg_body_lbl, hud._font_body, roundi(24.0 * s), Color("#132B40"))
+		hud._style_label(hud._dlg_body_lbl, hud._font_body, roundi(22.0 * s), UIHud.COL_INK_WALNUT, false)
 		hud._dlg_body_lbl.add_theme_constant_override("line_spacing", roundi(9.0 * s))
 		hud._dlg_body_lbl.custom_minimum_size = Vector2(text_w, 0.0)
 	if hud._dlg_hint_lbl != null:
-		hud._style_label(hud._dlg_hint_lbl, hud._font_ui, roundi(15.0 * s), Color("#18466B"))
+		hud._style_label(hud._dlg_hint_lbl, hud._font_ui, roundi(14.5 * s), UIHud.COL_CELADON_INK, false)
 	if hud._dlg_esc_lbl != null:
-		hud._style_label(hud._dlg_esc_lbl, hud._font_ui, roundi(15.0 * s), Color("#47637A"))
+		hud._style_label(hud._dlg_esc_lbl, hud._font_ui, roundi(14.5 * s), UIHud.COL_INK_WALNUT_MUTED, false)
 
 	if hud._dlg_card != null and hud._sb_r40_dlg_card != null:
 		hud._sb_r40_dlg_card.content_margin_left = pad_l
@@ -533,27 +558,33 @@ func layout_dialogue_and_prompt() -> void:
 		hud._dlg_card.position = Vector2(card_x, wrap_h - actual_card_h)
 
 	hud._dlg_wrap.size = Vector2(dlg_w, wrap_h)
-	hud._dlg_wrap.position = Vector2((vp.x - dlg_w) * 0.5, vp.y - wrap_h - margin)
+	hud._dlg_wrap.position = Vector2(roundf((vp.x - dlg_w) * 0.5), vp.y - wrap_h - margin)
 
 	if hud._dlg_portrait_frame != null:
+		if hud._sb_r40_dlg_portrait != null:
+			hud._sb_r40_dlg_portrait.set_corner_radius_all(int(ceil(port_sz * 0.5)))
 		hud._dlg_portrait_frame.size = Vector2(port_sz, port_sz)
 		hud._dlg_portrait_frame.position = Vector2(0.0, wrap_h - port_sz)
 		if hud._dlg_portrait_clip != null:
-			hud._dlg_portrait_clip.custom_minimum_size = Vector2(port_sz - 36.0 * s, port_sz - 36.0 * s)
+			hud._dlg_portrait_clip.custom_minimum_size = Vector2(port_sz, port_sz)
 		if hud._dlg_emblem_icon != null:
-			hud._dlg_emblem_icon.custom_minimum_size = Vector2(54.0 * s, 54.0 * s)
+			hud._dlg_emblem_icon.custom_minimum_size = Vector2(48.0 * s, 48.0 * s)
 		if hud._dlg_emblem_lbl != null:
-			hud._style_label(hud._dlg_emblem_lbl, hud._font_ui, roundi(19.0 * s), Color("#132B40"))
+			hud._style_label(hud._dlg_emblem_lbl, hud._font_ui, roundi(17.5 * s), UIHud.COL_INK_WALNUT, false)
+		var ring_ov: Panel = hud._dlg_wrap.get_node_or_null("DialoguePortraitGoldRing") as Panel
+		if ring_ov != null:
+			ring_ov.size = Vector2(port_sz, port_sz)
+			ring_ov.position = hud._dlg_portrait_frame.position
 
 	if hud._dlg_nameplate != null and hud._dlg_name_lbl != null:
-		hud._style_label(hud._dlg_name_lbl, hud._font_ui, roundi(22.0 * s), Color("#FFFDF6"), true)
-		hud._dlg_nameplate.custom_minimum_size = Vector2(roundf(276.0 * s), nameplate_h)
+		hud._style_label(hud._dlg_name_lbl, hud._font_ui, roundi(19.5 * s), UIHud.COL_INK_WALNUT, false)
+		hud._dlg_nameplate.custom_minimum_size = Vector2(roundf(220.0 * s), nameplate_h)
 		hud._dlg_nameplate.reset_size()
 		var np_min: Vector2 = hud._dlg_nameplate.get_combined_minimum_size()
-		hud._dlg_nameplate.size = Vector2(maxf(roundf(276.0 * s), np_min.x), maxf(nameplate_h, np_min.y))
-		var np_x: float = port_sz + 16.0 * s
+		hud._dlg_nameplate.size = Vector2(maxf(roundf(220.0 * s), np_min.x), maxf(nameplate_h, np_min.y))
+		var np_x: float = port_sz + 14.0 * s
 		var card_top: float = hud._dlg_card.position.y if hud._dlg_card != null else (wrap_h - card_h)
-		var np_y: float = card_top - hud._dlg_nameplate.size.y * 0.46
+		var np_y: float = card_top - hud._dlg_nameplate.size.y * 0.48
 		hud._dlg_nameplate.position = Vector2(np_x, np_y)
 
 	if hud._dlg_click_catcher != null:
@@ -569,15 +600,15 @@ func layout_prompt_position() -> void:
 		return
 	var vp: Vector2 = hud._get_viewport_size_safe()
 	var s: float = hud._scale_factor(vp)
-	hud._style_label(hud._prompt_lbl, hud._font_ui, roundi(20.0 * s), UIHud.COL_CREAM_TEXT, true)
-	hud._prompt_panel.custom_minimum_size = Vector2(roundf(256.0 * s), roundf(50.0 * s))
+	hud._style_label(hud._prompt_lbl, hud._font_ui, roundi(18.5 * s), UIHud.COL_INK_WALNUT, false)
+	hud._prompt_panel.custom_minimum_size = Vector2(roundf(236.0 * s), roundf(46.0 * s))
 	hud._prompt_panel.reset_size()
 	var pr_min: Vector2 = hud._prompt_panel.get_combined_minimum_size()
-	hud._prompt_panel.size = Vector2(maxf(roundf(256.0 * s), pr_min.x), maxf(roundf(50.0 * s), pr_min.y))
+	hud._prompt_panel.size = Vector2(maxf(roundf(236.0 * s), pr_min.x), maxf(roundf(46.0 * s), pr_min.y))
 
-	var bottom_y: float = vp.y - roundf(118.0 * s)
+	var bottom_y: float = vp.y - roundf(112.0 * s)
 	if (hud._dlg_open or hud._showcase_preview) and hud._dlg_wrap != null:
-		bottom_y = hud._dlg_wrap.position.y - hud._prompt_panel.size.y - roundf(36.0 * s)
+		bottom_y = hud._dlg_wrap.position.y - hud._prompt_panel.size.y - roundf(28.0 * s)
 	hud._prompt_panel.position = Vector2((vp.x - hud._prompt_panel.size.x) * 0.5, bottom_y)
 
 

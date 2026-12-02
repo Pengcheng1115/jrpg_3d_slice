@@ -9,7 +9,7 @@ extends RefCounted
 const ART_KEY_LABELS: Array[String] = ["J", "K", "L", "U"]
 const R38_MAX_READINESS_PILLS: int = 3
 const R38_MAX_BUFF_PILLS: int = 2
-const R38_BANNER_FADE_SEC: float = 0.60
+const R38_BANNER_FADE_SEC: float = 0.15
 
 const POSITIONAL_BADGE_MAP: Dictionary = {
 	"rear": "背+35%",
@@ -44,36 +44,74 @@ class _R35TalentRingControl extends Control:
 			return
 		var c: Vector2 = sz * 0.5
 		var rad: float = minf(sz.x, sz.y) * 0.5 - 4.0
-		var bg_col: Color = Color(0.141, 0.325, 0.482, 0.90) if is_ready else Color(0.106, 0.255, 0.380, 0.86)
+		var bg_col: Color = Color(1.0, 0.953, 0.804, 0.96) if is_ready else Color(0.992, 0.973, 0.922, 0.94)
 		draw_circle(c, rad, bg_col)
-		draw_arc(c, rad - 2.0, 0.0, TAU, 48, Color(0.075, 0.192, 0.294, 0.92), 6.0, true)
+		draw_arc(c, rad - 2.0, 0.0, TAU, 48, Color(0.84, 0.78, 0.67, 0.92), 6.0, true)
 
-		var arc_col: Color = Color(0.122, 0.651, 0.788, 1.0)
+		var arc_col: Color = Color(0.224, 0.651, 0.722, 1.0)
 		if is_ready:
 			var glow: float = 0.5 + 0.5 * sin(pulse_t * 6.5)
-			arc_col = Color("#EBC36B").lerp(Color("#FFF0A6"), glow * 0.65)
+			arc_col = Color("#D8AD5A").lerp(Color("#F4CE72"), glow * 0.65)
 		elif wind_lit:
-			arc_col = Color("#FFD768")
+			arc_col = Color("#E0A832")
 
 		if charge_ratio > 0.005:
 			var span: float = TAU * clampf(charge_ratio, 0.0, 1.0)
 			draw_arc(c, rad - 2.0, -PI * 0.5, -PI * 0.5 + span, 48, arc_col, 5.5, true)
 
-		var rim_col: Color = Color("#FFD768") if (is_ready or wind_lit) else Color(0.400, 0.769, 0.863, 0.88)
-		draw_arc(c, rad, 0.0, TAU, 48, rim_col, 2.0 if (is_ready or wind_lit) else 1.4, true)
+		var rim_col: Color = Color("#D8AD5A") if (is_ready or wind_lit) else Color("#5EAAB6")
+		draw_arc(c, rad, 0.0, TAU, 48, rim_col, 2.2 if (is_ready or wind_lit) else 1.6, true)
 
 
 var hud: UIHud = null
+var _sb_enemy_std: StyleBoxFlat = null
+var _sb_enemy_gold: StyleBoxFlat = null
+var _sb_combo_bar: StyleBoxFlat = null
+var _sb_combo_idle: StyleBoxFlat = null
+var _sb_cmb_st_break: StyleBoxFlat = null
+var _sb_cmb_st_topple: StyleBoxFlat = null
+var _sb_cmb_st_shatter: StyleBoxFlat = null
+var _sb_enemy_elite: StyleBoxFlat = null
+var _sb_enemy_aggro: StyleBoxFlat = null
+var _sb_enemy_weakness: StyleBoxFlat = null
+var _sb_enemy_prime: StyleBoxFlat = null
+var _cmb_prime_pill: PanelContainer = null
+var _lock_marker_mode: String = "head"
 
 
 func _init(owner_hud: UIHud = null) -> void:
 	hud = owner_hud
 
 
+func _ensure_combat_slim_styles() -> void:
+	if _sb_enemy_std != null:
+		return
+	_sb_enemy_std = UIHud._make_flat_box(UIHud.COL_PARCHMENT_BG, UIHud.COL_BORDER_CHAMPAGNE, 2, 10, 12.0, 2.5)
+	_sb_enemy_std.shadow_color = Color(0.22, 0.16, 0.10, 0.14)
+	_sb_enemy_std.shadow_size = 5
+	_sb_enemy_std.shadow_offset = Vector2(0.0, 2.0)
+
+	_sb_enemy_gold = UIHud._make_flat_box(UIHud.COL_PARCHMENT_ELEV, UIHud.COL_BORDER_GOLD, 2, 10, 12.0, 2.5)
+	_sb_enemy_gold.shadow_color = Color(0.75, 0.56, 0.22, 0.18)
+	_sb_enemy_gold.shadow_size = 5
+	_sb_enemy_gold.shadow_offset = Vector2(0.0, 2.0)
+
+	_sb_combo_bar = UIHud._make_flat_box(UIHud.COL_PARCHMENT_SUB, UIHud.COL_BORDER_CHAMPAGNE, 1, 8, 10.0, 1.5)
+	_sb_combo_idle = UIHud._make_flat_box(UIHud.COL_TAG_PARCHMENT, UIHud.COL_BORDER_CHAMPAGNE, 1, 5, 7.0, 0.5)
+	_sb_cmb_st_break = UIHud._make_flat_box(UIHud.COL_CELADON_FILL, UIHud.COL_CELADON_BORDER, 1, 5, 7.0, 0.5)
+	_sb_cmb_st_topple = UIHud._make_flat_box(Color(0.992, 0.941, 0.816, 0.96), UIHud.COL_BORDER_GOLD, 1, 5, 7.0, 0.5)
+	_sb_cmb_st_shatter = UIHud._make_flat_box(UIHud.COL_DANGER_CRIMSON_LIGHT, Color("#FFE09E"), 1, 5, 7.0, 0.5)
+	_sb_enemy_elite = UIHud._make_flat_box(Color("#EBC36B"), Color("#FFF3BA"), 1, 5, 6.0, 0.5)
+	_sb_enemy_aggro = UIHud._make_flat_box(Color(0.992, 0.941, 0.816, 0.96), UIHud.COL_BORDER_GOLD, 1, 5, 7.0, 0.5)
+	_sb_enemy_weakness = UIHud._make_flat_box(UIHud.COL_CELADON_FILL, UIHud.COL_CELADON_BORDER, 1, 5, 7.0, 0.5)
+	_sb_enemy_prime = UIHud._make_flat_box(Color(0.74, 0.22, 0.14, 0.96), Color(0.98, 0.80, 0.42, 0.96), 1, 5, 8.0, 0.5)
+
+
 # ---------------------------------------------------------------------------
 # Combat HUD Construction
 # ---------------------------------------------------------------------------
 func build_combat_hud() -> void:
+	_ensure_combat_slim_styles()
 	hud._r35_combat_root = Control.new()
 	hud._r35_combat_root.name = "R35CombatHUD"
 	hud._r35_combat_root.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -82,8 +120,10 @@ func build_combat_hud() -> void:
 	hud._r35_combat_root.z_index = 2
 	hud._root.add_child(hud._r35_combat_root)
 
-	# 0. Projected 2D Target Lock Overhead Pill (D.5 combat clarity)
-	hud._sb_cmb_lock_marker = UIHud._make_flat_box(Color(0.08, 0.14, 0.22, 0.90), Color("#FFD966"), 2, 10, 10.0, 3.0)
+	# 0. Projected 2D Target Lock Marker (D.5 combat clarity; auto-flanks tall Bosses)
+	hud._sb_cmb_lock_marker = UIHud._make_flat_box(Color(0.992, 0.976, 0.933, 0.93), UIHud.COL_BORDER_GOLD, 2, 10, 10.0, 2.5)
+	hud._sb_cmb_lock_marker.shadow_color = Color(0.18, 0.13, 0.08, 0.22)
+	hud._sb_cmb_lock_marker.shadow_size = 4
 	hud._cmb_lock_marker = PanelContainer.new()
 	hud._cmb_lock_marker.name = "CombatTargetLockMarker"
 	hud._cmb_lock_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -98,7 +138,7 @@ func build_combat_hud() -> void:
 	hud._cmb_lock_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud._cmb_lock_marker.add_child(hud._cmb_lock_lbl)
 
-	# 1. Top-Center Enemy Plate + Combo Track + Telegraph Bar
+	# 1. Top-Center Slim Enemy Plate + Combo Track + Telegraph Bar
 	hud._cmb_enemy_wrap = VBoxContainer.new()
 	hud._cmb_enemy_wrap.name = "CombatEnemyPlateWrap"
 	hud._cmb_enemy_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -106,21 +146,23 @@ func build_combat_hud() -> void:
 
 	hud._cmb_enemy_card = PanelContainer.new()
 	hud._cmb_enemy_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._cmb_enemy_card.add_theme_stylebox_override("panel", hud._sb_glass_std)
+	hud._cmb_enemy_card.add_theme_stylebox_override("panel", _sb_enemy_std)
 	hud._cmb_enemy_wrap.add_child(hud._cmb_enemy_card)
 
 	var ec_vb: VBoxContainer = VBoxContainer.new()
+	ec_vb.name = "EnemyCardVBox"
 	ec_vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud._cmb_enemy_card.add_child(ec_vb)
 
 	var ec_top: HBoxContainer = HBoxContainer.new()
+	ec_top.name = "EnemyHeaderRow"
 	ec_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ec_vb.add_child(ec_top)
 
 	hud._cmb_elite_pill = PanelContainer.new()
 	hud._cmb_elite_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud._cmb_elite_pill.visible = false
-	hud._cmb_elite_pill.add_theme_stylebox_override("panel", UIHud._make_flat_box(Color("#EBC36B"), Color("#FFF3BA"), 1, 5, 7.0, 2.0))
+	hud._cmb_elite_pill.add_theme_stylebox_override("panel", _sb_enemy_elite)
 	ec_top.add_child(hud._cmb_elite_pill)
 
 	hud._cmb_elite_lbl = Label.new()
@@ -143,9 +185,19 @@ func build_combat_hud() -> void:
 	ec_sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ec_top.add_child(ec_sp)
 
+	hud._cmb_weakness_pill = PanelContainer.new()
+	hud._cmb_weakness_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud._cmb_weakness_pill.add_theme_stylebox_override("panel", _sb_enemy_weakness)
+	ec_top.add_child(hud._cmb_weakness_pill)
+
+	hud._cmb_weakness_lbl = Label.new()
+	hud._cmb_weakness_lbl.text = "风系弱点"
+	hud._cmb_weakness_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud._cmb_weakness_pill.add_child(hud._cmb_weakness_lbl)
+
 	hud._cmb_aggro_pill = PanelContainer.new()
 	hud._cmb_aggro_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._cmb_aggro_pill.add_theme_stylebox_override("panel", UIHud._make_flat_box(Color(0.14, 0.30, 0.44, 0.90), Color("#EBC36B"), 1, 6, 9.0, 2.0))
+	hud._cmb_aggro_pill.add_theme_stylebox_override("panel", _sb_enemy_aggro)
 	ec_top.add_child(hud._cmb_aggro_pill)
 
 	hud._cmb_aggro_lbl = Label.new()
@@ -154,14 +206,16 @@ func build_combat_hud() -> void:
 	hud._cmb_aggro_pill.add_child(hud._cmb_aggro_lbl)
 
 	var ec_hp_hb: HBoxContainer = HBoxContainer.new()
+	ec_hp_hb.name = "EnemyHpRow"
 	ec_hp_hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ec_vb.add_child(ec_hp_hb)
 
 	hud._cmb_enemy_hp_bar = ProgressBar.new()
+	hud._cmb_enemy_hp_bar.show_percentage = false
 	hud._cmb_enemy_hp_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hud._cmb_enemy_hp_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hud._cmb_enemy_hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._style_bar(hud._cmb_enemy_hp_bar, UITheme.COL_HP_TRACK, Color("#E85555"), 5)
+	hud._style_bar(hud._cmb_enemy_hp_bar, UIHud.COL_HP_TRACK_LIGHT, UIHud.COL_DANGER_CRIMSON_LIGHT, 4)
 	hud._cmb_enemy_hp_bar.max_value = 680.0
 	hud._cmb_enemy_hp_bar.value = 680.0
 	ec_hp_hb.add_child(hud._cmb_enemy_hp_bar)
@@ -174,14 +228,16 @@ func build_combat_hud() -> void:
 
 	hud._cmb_combo_panel = PanelContainer.new()
 	hud._cmb_combo_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._cmb_combo_panel.add_theme_stylebox_override("panel", hud._sb_glass_std)
+	hud._cmb_combo_panel.add_theme_stylebox_override("panel", _sb_combo_bar)
 	hud._cmb_enemy_wrap.add_child(hud._cmb_combo_panel)
 
 	var cmb_vb: VBoxContainer = VBoxContainer.new()
+	cmb_vb.name = "ComboTrackVBox"
 	cmb_vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud._cmb_combo_panel.add_child(cmb_vb)
 
 	var cmb_hb: HBoxContainer = HBoxContainer.new()
+	cmb_hb.name = "ComboStagesRow"
 	cmb_hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cmb_vb.add_child(cmb_hb)
 
@@ -196,11 +252,11 @@ func build_combat_hud() -> void:
 			var arr_lbl: Label = Label.new()
 			arr_lbl.text = "→"
 			arr_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			hud._apply_lbl(arr_lbl, hud._font_ui, 13, UITheme.COL_INK_ON_DARK_MUTED)
+			hud._apply_lbl(arr_lbl, hud._font_ui, 12, UIHud.COL_INK_WALNUT_MUTED)
 			cmb_hb.add_child(arr_lbl)
 		var st_pill: PanelContainer = PanelContainer.new()
 		st_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		st_pill.add_theme_stylebox_override("panel", hud._sb_glass_sub)
+		st_pill.add_theme_stylebox_override("panel", _sb_combo_idle)
 		cmb_hb.add_child(st_pill)
 		var st_lbl: Label = Label.new()
 		st_lbl.text = str(stages[si][1])
@@ -240,25 +296,22 @@ func build_combat_hud() -> void:
 	hud._cmb_vuln_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud._cmb_vuln_pill.add_child(hud._cmb_vuln_lbl)
 
+	_cmb_prime_pill = PanelContainer.new()
+	_cmb_prime_pill.visible = false
+	_cmb_prime_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cmb_prime_pill.add_theme_stylebox_override("panel", _sb_enemy_prime)
+	cmb_hb.add_child(_cmb_prime_pill)
+
 	hud._cmb_prime_lbl = Label.new()
 	hud._cmb_prime_lbl.text = ""
 	hud._cmb_prime_lbl.visible = false
 	hud._cmb_prime_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cmb_hb.add_child(hud._cmb_prime_lbl)
-
-	hud._cmb_weakness_pill = PanelContainer.new()
-	hud._cmb_weakness_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._cmb_weakness_pill.add_theme_stylebox_override("panel", hud._sb_glass_sub)
-	cmb_hb.add_child(hud._cmb_weakness_pill)
-
-	hud._cmb_weakness_lbl = Label.new()
-	hud._cmb_weakness_lbl.text = "风系弱点"
-	hud._cmb_weakness_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._cmb_weakness_pill.add_child(hud._cmb_weakness_lbl)
+	_cmb_prime_pill.add_child(hud._cmb_prime_lbl)
 
 	hud._cmb_combo_timer_bar = ProgressBar.new()
+	hud._cmb_combo_timer_bar.show_percentage = false
 	hud._cmb_combo_timer_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._style_bar(hud._cmb_combo_timer_bar, UITheme.COL_HP_TRACK, UITheme.COL_BREAK_CORAL, 3)
+	hud._style_bar(hud._cmb_combo_timer_bar, UIHud.COL_HP_TRACK_LIGHT, UIHud.COL_BREAK_CORAL_LIGHT, 2)
 	hud._cmb_combo_timer_bar.max_value = 1.0
 	hud._cmb_combo_timer_bar.value = 0.0
 	cmb_vb.add_child(hud._cmb_combo_timer_bar)
@@ -279,10 +332,11 @@ func build_combat_hud() -> void:
 	tel_hb.add_child(hud._cmb_telegraph_name_lbl)
 
 	hud._cmb_telegraph_bar = ProgressBar.new()
+	hud._cmb_telegraph_bar.show_percentage = false
 	hud._cmb_telegraph_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hud._cmb_telegraph_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hud._cmb_telegraph_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._style_bar(hud._cmb_telegraph_bar, Color(0.18, 0.06, 0.08, 0.92), Color("#FF9D3B"), 4, Color("#FFD768"))
+	hud._style_bar(hud._cmb_telegraph_bar, Color(0.24, 0.08, 0.07, 0.92), Color("#FF9D3B"), 4, Color("#FFD768"))
 	hud._cmb_telegraph_bar.max_value = 1.0
 	hud._cmb_telegraph_bar.value = 0.0
 	tel_hb.add_child(hud._cmb_telegraph_bar)
@@ -322,8 +376,9 @@ func build_combat_hud() -> void:
 	lhb.add_child(hud._cmb_leash_timer_lbl)
 
 	hud._cmb_leash_bar = ProgressBar.new()
+	hud._cmb_leash_bar.show_percentage = false
 	hud._cmb_leash_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud._style_bar(hud._cmb_leash_bar, Color(0.18, 0.11, 0.04, 0.92), Color("#FFB43B"), 3, Color("#FFE28A"))
+	hud._style_bar(hud._cmb_leash_bar, UIHud.COL_HP_TRACK_LIGHT, UIHud.COL_BREAK_CORAL_LIGHT, 3)
 	hud._cmb_leash_bar.max_value = 1.0
 	hud._cmb_leash_bar.value = 0.0
 	lvb.add_child(hud._cmb_leash_bar)
@@ -348,11 +403,13 @@ func build_combat_hud() -> void:
 	hud._cmb_left_vbox.add_child(hud._cmb_concert_btn)
 
 	var c_vb: VBoxContainer = VBoxContainer.new()
+	c_vb.name = "ConcertInnerVBox"
 	c_vb.set_anchors_preset(Control.PRESET_FULL_RECT)
 	c_vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud._cmb_concert_btn.add_child(c_vb)
 
 	var c_top: HBoxContainer = HBoxContainer.new()
+	c_top.name = "ConcertTopRow"
 	c_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c_vb.add_child(c_top)
 
@@ -372,6 +429,8 @@ func build_combat_hud() -> void:
 
 	hud._cmb_concert_val_lbl = Label.new()
 	hud._cmb_concert_val_lbl.text = "0.0 / 3"
+	hud._cmb_concert_val_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
+	hud._cmb_concert_val_lbl.size_flags_horizontal = Control.SIZE_SHRINK_END
 	hud._cmb_concert_val_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	hud._cmb_concert_val_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c_top.add_child(hud._cmb_concert_val_lbl)
@@ -383,9 +442,10 @@ func build_combat_hud() -> void:
 	hud._cmb_concert_segs.clear()
 	for _si: int in range(3):
 		var seg_bar: ProgressBar = ProgressBar.new()
+		seg_bar.show_percentage = false
 		seg_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		seg_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		hud._style_bar(seg_bar, UITheme.COL_HP_TRACK, UITheme.COL_RESONANCE_TEAL, 4)
+		hud._style_bar(seg_bar, UIHud.COL_HP_TRACK_LIGHT, UIHud.COL_RESONANCE_TEAL_LIGHT, 4)
 		seg_bar.max_value = 100.0
 		seg_bar.value = 0.0
 		seg_hb.add_child(seg_bar)
@@ -464,8 +524,9 @@ func build_combat_hud() -> void:
 		badge_pill.add_child(badge_lbl)
 
 		var hp_bar: ProgressBar = ProgressBar.new()
+		hp_bar.show_percentage = false
 		hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		hud._style_bar(hp_bar, UITheme.COL_HP_TRACK, UITheme.COL_HP_EMERALD, 4)
+		hud._style_bar(hp_bar, UIHud.COL_HP_TRACK_LIGHT, UIHud.COL_HP_EMERALD_LIGHT, 4)
 		hp_bar.max_value = 180.0
 		hp_bar.value = 180.0
 		pvb.add_child(hp_bar)
@@ -537,7 +598,7 @@ func build_combat_hud() -> void:
 		arc_c.add_child(a_icon)
 
 		var cd_fill: ColorRect = ColorRect.new()
-		cd_fill.color = Color(0.04, 0.12, 0.20, 0.72)
+		cd_fill.color = Color(0.16, 0.12, 0.09, 0.58)
 		cd_fill.visible = false
 		cd_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		arc_c.add_child(cd_fill)
@@ -545,7 +606,7 @@ func build_combat_hud() -> void:
 		var cd_scrim: PanelContainer = PanelContainer.new()
 		cd_scrim.visible = false
 		cd_scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		cd_scrim.add_theme_stylebox_override("panel", UIHud._make_flat_box(Color(0.05, 0.14, 0.24, 0.92), Color("#66C4DC"), 1, 6, 6.0, 2.0))
+		cd_scrim.add_theme_stylebox_override("panel", UIHud._make_flat_box(Color(0.14, 0.10, 0.07, 0.90), UIHud.COL_BORDER_GOLD, 1, 6, 6.0, 2.0))
 		arc_c.add_child(cd_scrim)
 
 		var cd_lbl: Label = Label.new()
@@ -568,7 +629,7 @@ func build_combat_hud() -> void:
 		var tag_pill: PanelContainer = PanelContainer.new()
 		tag_pill.visible = false
 		tag_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tag_pill.add_theme_stylebox_override("panel", UIHud._make_flat_box(Color(0.08, 0.22, 0.34, 0.92), Color("#66C4DC"), 1, 4, 4.0, 1.0))
+		tag_pill.add_theme_stylebox_override("panel", hud._sb_tag_pos)
 		arc_c.add_child(tag_pill)
 
 		var tag_lbl: Label = Label.new()
@@ -729,7 +790,7 @@ func _create_defense_pill(btn_name: String, key_text: String, title_text: String
 
 	var scrim: ColorRect = ColorRect.new()
 	scrim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scrim.color = Color(0.05, 0.14, 0.22, 0.56)
+	scrim.color = Color(0.24, 0.19, 0.14, 0.44)
 	scrim.visible = false
 	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	btn.add_child(scrim)
@@ -808,6 +869,7 @@ func _build_r38_party_card_extensions() -> void:
 
 		var sub_wrap: VBoxContainer = VBoxContainer.new()
 		sub_wrap.name = "CombatHeroSubRows_%d" % pi
+		sub_wrap.clip_contents = true
 		sub_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hud._cmb_party_vbox.add_child(sub_wrap)
 		hud._cmb_party_vbox.move_child(sub_wrap, pbtn.get_index() + 1)
@@ -815,6 +877,7 @@ func _build_r38_party_card_extensions() -> void:
 		var skill_banner: PanelContainer = PanelContainer.new()
 		skill_banner.name = "AllySkillBanner_%d" % pi
 		skill_banner.visible = false
+		skill_banner.clip_contents = true
 		skill_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		skill_banner.add_theme_stylebox_override("panel", hud._sb_r38_banner_map["default"] as StyleBoxFlat)
 		sub_wrap.add_child(skill_banner)
@@ -829,6 +892,7 @@ func _build_r38_party_card_extensions() -> void:
 		var pills_hbox: HBoxContainer = HBoxContainer.new()
 		pills_hbox.name = "AllyTacticalPills_%d" % pi
 		pills_hbox.visible = false
+		pills_hbox.clip_contents = true
 		pills_hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sub_wrap.add_child(pills_hbox)
 
@@ -973,7 +1037,7 @@ func update_combat_hud(snapshot: Dictionary, cam_3d: Camera3D = null) -> void:
 	if uniq_i != hud._prev_enemy_unique:
 		hud._prev_enemy_unique = uniq_i
 		if hud._cmb_enemy_card != null:
-			hud._cmb_enemy_card.add_theme_stylebox_override("panel", hud._sb_glass_gold if is_unique else hud._sb_glass_std)
+			hud._cmb_enemy_card.add_theme_stylebox_override("panel", _sb_enemy_gold if is_unique else _sb_enemy_std)
 		if hud._cmb_elite_pill != null:
 			hud._cmb_elite_pill.visible = is_unique
 
@@ -1025,12 +1089,13 @@ func update_combat_hud(snapshot: Dictionary, cam_3d: Camera3D = null) -> void:
 			if int(cp.get("_active", -1)) != act_i:
 				cp["_active"] = act_i
 				if active_st:
-					var sb_st: StyleBoxFlat = hud._sb_combo_break if st_id == "break" else (hud._sb_combo_topple if st_id == "topple" else hud._sb_combo_shatter)
+					var sb_st: StyleBoxFlat = _sb_cmb_st_break if st_id == "break" else (_sb_cmb_st_topple if st_id == "topple" else _sb_cmb_st_shatter)
+					var st_ink: Color = UIHud.COL_INK_ON_DEEP if st_id == "gale_shatter" else (UIHud.COL_CELADON_INK if st_id == "break" else UIHud.COL_INK_WALNUT)
 					pill.add_theme_stylebox_override("panel", sb_st)
-					lbl.add_theme_color_override("font_color", Color("#142E46"))
+					lbl.add_theme_color_override("font_color", st_ink)
 				else:
-					pill.add_theme_stylebox_override("panel", hud._sb_glass_sub)
-					lbl.add_theme_color_override("font_color", UITheme.COL_INK_ON_DARK_MUTED)
+					pill.add_theme_stylebox_override("panel", _sb_combo_idle)
+					lbl.add_theme_color_override("font_color", UIHud.COL_INK_WALNUT_MUTED)
 			var next_cp_txt: String = ("%s %ss" % [str(cp["title"]), c_t_str]) if active_st else str(cp["title"])
 			if str(cp.get("_txt", "")) != next_cp_txt:
 				cp["_txt"] = next_cp_txt
@@ -1070,9 +1135,15 @@ func update_combat_hud(snapshot: Dictionary, cam_3d: Camera3D = null) -> void:
 			prime_txt = last_burst
 		if prime_txt != hud._prev_prime_txt:
 			hud._prev_prime_txt = prime_txt
-			hud._cmb_prime_lbl.visible = not prime_txt.is_empty()
-			if not prime_txt.is_empty():
+			var show_prime: bool = not prime_txt.is_empty()
+			if _cmb_prime_pill != null:
+				_cmb_prime_pill.visible = show_prime
+			hud._cmb_prime_lbl.visible = show_prime
+			if show_prime:
 				hud._cmb_prime_lbl.text = prime_txt
+				hud._cmb_prime_lbl.add_theme_color_override("font_color", Color(1.0, 0.98, 0.93, 1.0))
+				hud._cmb_prime_lbl.add_theme_color_override("font_outline_color", Color(0.16, 0.08, 0.04, 0.95))
+				hud._cmb_prime_lbl.add_theme_constant_override("outline_size", 1)
 
 	var tel_active: bool = bool(target.get("telegraph_active", false))
 	var tel_i: int = 1 if tel_active else 0
@@ -1122,13 +1193,13 @@ func update_combat_hud(snapshot: Dictionary, cam_3d: Camera3D = null) -> void:
 		if hud._cmb_concert_hint_lbl != null:
 			if bars_bucket == 2:
 				hud._cmb_concert_hint_lbl.text = "[Q] 晨风合奏就绪！点击或按键发动"
-				hud._cmb_concert_hint_lbl.add_theme_color_override("font_color", Color("#FFE89E"))
+				hud._cmb_concert_hint_lbl.add_theme_color_override("font_color", UIHud.COL_GOLD_INK_LIGHT)
 			elif bars_bucket == 1:
 				hud._cmb_concert_hint_lbl.text = "[Z/X] 消耗 1 格援护 / 拉起队友"
-				hud._cmb_concert_hint_lbl.add_theme_color_override("font_color", Color("#9AE9F5"))
+				hud._cmb_concert_hint_lbl.add_theme_color_override("font_color", UIHud.COL_CELADON_INK)
 			else:
 				hud._cmb_concert_hint_lbl.text = "普攻与接技积攒协奏共鸣"
-				hud._cmb_concert_hint_lbl.add_theme_color_override("font_color", UITheme.COL_INK_ON_DARK_MUTED)
+				hud._cmb_concert_hint_lbl.add_theme_color_override("font_color", UIHud.COL_INK_WALNUT_MUTED)
 
 	var party_arr: Array = snapshot.get("party", []) as Array
 	for pi: int in range(hud._cmb_party_cards.size()):
@@ -1152,12 +1223,19 @@ func update_combat_hud(snapshot: Dictionary, cam_3d: Camera3D = null) -> void:
 			pcard["_style_key"] = style_key
 			if style_key == 3:
 				pbtn.add_theme_stylebox_override("normal", hud._sb_glass_danger)
-			elif style_key == 2:
-				pbtn.add_theme_stylebox_override("normal", hud._sb_party_aggro)
-			elif style_key == 1:
-				pbtn.add_theme_stylebox_override("normal", hud._sb_glass_gold)
+				(pcard["name_lbl"] as Label).add_theme_color_override("font_color", UIHud.COL_INK_ON_DEEP)
+				(pcard["hp_lbl"] as Label).add_theme_color_override("font_color", UIHud.COL_INK_ON_DEEP)
+				(pcard["tal_lbl"] as Label).add_theme_color_override("font_color", Color("#FFE894"))
 			else:
-				pbtn.add_theme_stylebox_override("normal", hud._sb_btn_glass_norm)
+				if style_key == 2:
+					pbtn.add_theme_stylebox_override("normal", hud._sb_party_aggro)
+				elif style_key == 1:
+					pbtn.add_theme_stylebox_override("normal", hud._sb_glass_gold)
+				else:
+					pbtn.add_theme_stylebox_override("normal", hud._sb_btn_glass_norm)
+				(pcard["name_lbl"] as Label).add_theme_color_override("font_color", UIHud.COL_INK_WALNUT)
+				(pcard["hp_lbl"] as Label).add_theme_color_override("font_color", UIHud.COL_INK_WALNUT)
+				(pcard["tal_lbl"] as Label).add_theme_color_override("font_color", UIHud.COL_CELADON_INK)
 
 		var role_str: String = str(pinfo.get("role", "attacker"))
 		var p_name: String = hud._resolve_hero_zh(hid, str(pinfo.get("name_zh", hid)))
@@ -1182,23 +1260,23 @@ func update_combat_hud(snapshot: Dictionary, cam_3d: Camera3D = null) -> void:
 			if badge_key == 4:
 				blbl.text = "[Z/X] 拉起"
 				bpill.add_theme_stylebox_override("panel", hud._sb_glass_danger)
-				blbl.add_theme_color_override("font_color", UITheme.COL_INK_ON_DARK)
+				blbl.add_theme_color_override("font_color", UIHud.COL_INK_ON_DEEP)
 			elif badge_key == 3:
 				blbl.text = "倒下"
 				bpill.add_theme_stylebox_override("panel", hud._sb_glass_danger)
-				blbl.add_theme_color_override("font_color", UITheme.COL_INK_ON_DARK)
+				blbl.add_theme_color_override("font_color", UIHud.COL_INK_ON_DEEP)
 			elif badge_key == 2:
 				blbl.text = "仇恨"
 				bpill.add_theme_stylebox_override("panel", hud._sb_badge_aggro)
-				blbl.add_theme_color_override("font_color", Color("#142E46"))
+				blbl.add_theme_color_override("font_color", UIHud.COL_INK_ON_DEEP)
 			elif badge_key == 1:
 				blbl.text = "主控"
 				bpill.add_theme_stylebox_override("panel", hud._sb_badge_leader)
-				blbl.add_theme_color_override("font_color", Color("#142E46"))
+				blbl.add_theme_color_override("font_color", UIHud.COL_INK_WALNUT)
 			else:
 				blbl.text = "[%d]" % [pi + 1]
 				bpill.add_theme_stylebox_override("panel", hud._sb_keycap)
-				blbl.add_theme_color_override("font_color", UITheme.COL_INK_ON_DARK)
+				blbl.add_theme_color_override("font_color", UIHud.COL_INK_WALNUT)
 
 		var hp_val: int = int(pinfo.get("hp", 0))
 		var max_hp: int = maxi(1, int(pinfo.get("max_hp", 1)))
@@ -1220,14 +1298,17 @@ func update_combat_hud(snapshot: Dictionary, cam_3d: Camera3D = null) -> void:
 		hud._prev_pos_sector = sector
 		if hud._cmb_pos_banner != null and hud._cmb_pos_lbl != null:
 			if sector == "rear":
-				hud._cmb_pos_lbl.text = "背击方位有效 · 伤害 +35%"
+				hud._cmb_pos_lbl.text = "◀ 背击方位有效 · 伤害 +35%"
 				hud._cmb_pos_banner.add_theme_stylebox_override("panel", hud._sb_glass_gold)
+				hud._cmb_pos_lbl.add_theme_color_override("font_color", UIHud.COL_GOLD_INK_LIGHT)
 			elif sector == "flank":
-				hud._cmb_pos_lbl.text = "侧击方位有效 · 伤害 +25%"
-				hud._cmb_pos_banner.add_theme_stylebox_override("panel", hud._sb_glass_elev)
+				hud._cmb_pos_lbl.text = "◀ 侧击方位有效 · 伤害 +25%"
+				hud._cmb_pos_banner.add_theme_stylebox_override("panel", hud._sb_tag_pos)
+				hud._cmb_pos_lbl.add_theme_color_override("font_color", UIHud.COL_CELADON_INK)
 			else:
 				hud._cmb_pos_lbl.text = "正面交锋 · 移动绕至侧背可增伤"
 				hud._cmb_pos_banner.add_theme_stylebox_override("panel", hud._sb_glass_std)
+				hud._cmb_pos_lbl.add_theme_color_override("font_color", UIHud.COL_INK_WALNUT_MUTED)
 
 	var l_arts: Array = snapshot.get("leader_arts", []) as Array
 	for ai: int in range(hud._cmb_art_cards.size()):
@@ -1301,13 +1382,17 @@ func update_combat_hud(snapshot: Dictionary, cam_3d: Camera3D = null) -> void:
 			var tag_pill: PanelContainer = acard["tag_pill"] as PanelContainer
 			tag_pill.visible = not tag_txt.is_empty()
 			if not tag_txt.is_empty():
-				(acard["tag_lbl"] as Label).text = tag_txt
+				var tag_lbl: Label = acard["tag_lbl"] as Label
+				tag_lbl.text = tag_txt
 				if tag_style_mode == 2:
 					tag_pill.add_theme_stylebox_override("panel", hud._sb_tag_pos)
+					tag_lbl.add_theme_color_override("font_color", UIHud.COL_CELADON_INK)
 				elif tag_style_mode == 1:
 					tag_pill.add_theme_stylebox_override("panel", hud._sb_tag_combo)
+					tag_lbl.add_theme_color_override("font_color", UIHud.COL_GOLD_INK_LIGHT)
 				else:
 					tag_pill.add_theme_stylebox_override("panel", hud._sb_keycap)
+					tag_lbl.add_theme_color_override("font_color", UIHud.COL_INK_WALNUT)
 
 	if l_arts.size() >= 5 and l_arts[4] is Dictionary:
 		var td: Dictionary = l_arts[4] as Dictionary
@@ -1421,13 +1506,13 @@ func _update_defense_pill_visual(
 	if sub_txt != prev_sub and sub_lbl != null:
 		sub_lbl.text = sub_txt
 	if col_mode != prev_col_mode and sub_lbl != null:
-		var col: Color = Color("#FFE294")
+		var col: Color = UIHud.COL_GOLD_INK_LIGHT
 		if col_mode == 2:
-			col = Color("#7CEEFF")
+			col = UIHud.COL_CELADON_INK
 		elif col_mode == 3:
-			col = Color("#FFE89E")
+			col = UIHud.COL_DANGER_CRIMSON_LIGHT
 		elif col_mode == 0:
-			col = UITheme.COL_INK_ON_DARK_MUTED
+			col = UIHud.COL_INK_WALNUT_MUTED
 		sub_lbl.add_theme_color_override("font_color", col)
 
 
@@ -1446,32 +1531,74 @@ func _update_target_lock_marker(target: Dictionary, snapshot: Dictionary) -> voi
 		return
 	var epos: Vector3 = wp_v as Vector3
 	var vis_h: float = maxf(1.25, float(target.get("visual_height", 1.85)))
-	var world_pt: Vector3 = Vector3(epos.x, epos.y + vis_h + 0.94, epos.z)
-	if hud._cam_3d_ref.is_position_behind(world_pt):
+	var is_boss_like: bool = vis_h >= 2.55 or bool(target.get("is_unique", false))
+	var head_pt: Vector3 = Vector3(epos.x, epos.y + vis_h + 0.94, epos.z)
+	var chest_pt: Vector3 = Vector3(epos.x, epos.y + vis_h * 0.60, epos.z)
+	if hud._cam_3d_ref.is_position_behind(chest_pt):
 		hud._cmb_lock_marker.visible = false
 		return
+
 	var vp: Vector2 = hud._get_viewport_size_safe()
 	var s: float = hud._scale_factor(vp)
-	var sp: Vector2 = hud._cam_3d_ref.unproject_position(world_pt)
-	if sp.x < -80.0 or sp.x > vp.x + 80.0 or sp.y < -80.0 or sp.y > vp.y + 80.0:
-		hud._cmb_lock_marker.visible = false
-		return
-	var msz: Vector2 = hud._cmb_lock_marker.size
-	if msz.x < 10.0 or msz.y < 10.0:
-		hud._cmb_lock_marker.reset_size()
-		msz = hud._cmb_lock_marker.get_combined_minimum_size()
-		hud._cmb_lock_marker.size = msz
-	var px: float = clampf(sp.x - msz.x * 0.5, 12.0 * s, maxf(12.0 * s, vp.x - msz.x - 12.0 * s))
-	var py: float = clampf(sp.y - msz.y, 10.0 * s, maxf(10.0 * s, vp.y - msz.y - 10.0 * s))
+	var sp_chest: Vector2 = hud._cam_3d_ref.unproject_position(chest_pt)
+	var head_behind: bool = hud._cam_3d_ref.is_position_behind(head_pt)
+	var sp_head: Vector2 = sp_chest if head_behind else hud._cam_3d_ref.unproject_position(head_pt)
+
 	var plate_x0: float = 460.0 * s
 	var plate_x1: float = 1460.0 * s
-	var plate_min_y: float = 142.0 * s
+	var plate_min_y: float = 96.0 * s
 	if hud._cmb_enemy_wrap != null and hud._cmb_enemy_wrap.visible and hud._cmb_enemy_wrap.size.x > 10.0:
-		plate_x0 = minf(plate_x0, hud._cmb_enemy_wrap.position.x - 12.0 * s)
-		plate_x1 = maxf(plate_x1, hud._cmb_enemy_wrap.position.x + hud._cmb_enemy_wrap.size.x + 12.0 * s)
-		plate_min_y = maxf(plate_min_y, hud._cmb_enemy_wrap.position.y + hud._cmb_enemy_wrap.size.y + 8.0 * s)
-	if (px + msz.x) > plate_x0 and px < plate_x1:
-		py = clampf(maxf(py, plate_min_y), 10.0 * s, maxf(10.0 * s, vp.y - msz.y - 10.0 * s))
+		plate_x0 = hud._cmb_enemy_wrap.position.x - 16.0 * s
+		plate_x1 = hud._cmb_enemy_wrap.position.x + hud._cmb_enemy_wrap.size.x + 16.0 * s
+		plate_min_y = hud._cmb_enemy_wrap.position.y + hud._cmb_enemy_wrap.size.y + 10.0 * s
+
+	var cur_sz: Vector2 = hud._cmb_lock_marker.size
+	var est_h: float = maxf(cur_sz.y, 28.0 * s)
+	var est_w: float = maxf(cur_sz.x, 96.0 * s)
+	var head_hits_plate: bool = head_behind or ((sp_head.x + est_w * 0.5) > plate_x0 and (sp_head.x - est_w * 0.5) < plate_x1 and (sp_head.y - est_h) < plate_min_y + 18.0 * s)
+
+	var use_flank: bool = is_boss_like or head_hits_plate
+	var px: float = 0.0
+	var py: float = 0.0
+	if use_flank:
+		if sp_chest.x < -120.0 or sp_chest.x > vp.x + 120.0 or sp_chest.y < -120.0 or sp_chest.y > vp.y + 120.0:
+			hud._cmb_lock_marker.visible = false
+			return
+		var flank_dx: float = clampf(vis_h * 34.0 * s, 96.0 * s, 165.0 * s)
+		var place_right: bool = (sp_chest.x + flank_dx + est_w) <= (vp.x - 315.0 * s) or (sp_chest.x - flank_dx - est_w) < 270.0 * s
+		var want_mode: String = "flank_r" if place_right else "flank_l"
+		if _lock_marker_mode != want_mode and hud._cmb_lock_lbl != null:
+			_lock_marker_mode = want_mode
+			hud._cmb_lock_lbl.text = "◀ 锁定目标" if place_right else "锁定目标 ▶"
+			hud._cmb_lock_marker.reset_size()
+			hud._cmb_lock_marker.size = hud._cmb_lock_marker.get_combined_minimum_size()
+		var msz: Vector2 = hud._cmb_lock_marker.size
+		if msz.x < 10.0 or msz.y < 10.0:
+			hud._cmb_lock_marker.reset_size()
+			msz = hud._cmb_lock_marker.get_combined_minimum_size()
+			hud._cmb_lock_marker.size = msz
+		var raw_px: float = (sp_chest.x + flank_dx) if place_right else (sp_chest.x - flank_dx - msz.x)
+		px = clampf(raw_px, 14.0 * s, maxf(14.0 * s, vp.x - msz.x - 14.0 * s))
+		py = clampf(sp_chest.y - msz.y * 0.5, plate_min_y + 22.0 * s, maxf(plate_min_y + 22.0 * s, vp.y * 0.64 - msz.y))
+	else:
+		if sp_head.x < -80.0 or sp_head.x > vp.x + 80.0 or sp_head.y < -80.0 or sp_head.y > vp.y + 80.0:
+			hud._cmb_lock_marker.visible = false
+			return
+		if _lock_marker_mode != "head" and hud._cmb_lock_lbl != null:
+			_lock_marker_mode = "head"
+			hud._cmb_lock_lbl.text = "▼ 锁定目标"
+			hud._cmb_lock_marker.reset_size()
+			hud._cmb_lock_marker.size = hud._cmb_lock_marker.get_combined_minimum_size()
+		var msz: Vector2 = hud._cmb_lock_marker.size
+		if msz.x < 10.0 or msz.y < 10.0:
+			hud._cmb_lock_marker.reset_size()
+			msz = hud._cmb_lock_marker.get_combined_minimum_size()
+			hud._cmb_lock_marker.size = msz
+		px = clampf(sp_head.x - msz.x * 0.5, 12.0 * s, maxf(12.0 * s, vp.x - msz.x - 12.0 * s))
+		py = clampf(sp_head.y - msz.y, 10.0 * s, maxf(10.0 * s, vp.y - msz.y - 10.0 * s))
+		if (px + msz.x) > plate_x0 and px < plate_x1:
+			py = clampf(maxf(py, plate_min_y + 8.0 * s), 10.0 * s, maxf(10.0 * s, vp.y - msz.y - 10.0 * s))
+
 	hud._cmb_lock_marker.position = Vector2(roundf(px), roundf(py))
 	hud._cmb_lock_marker.visible = true
 
@@ -1570,6 +1697,8 @@ func _update_r38_party_extensions(snapshot: Dictionary) -> void:
 			if str(ext.get("_banner_tone", "")) != b_tone:
 				ext["_banner_tone"] = b_tone
 				sbanner.add_theme_stylebox_override("panel", hud._sb_r38_banner_map.get(b_tone, hud._sb_r38_banner_map["default"]) as StyleBoxFlat)
+				var b_ink: Color = Color(0.20, 0.14, 0.09, 1.0) if (b_tone == "default" or b_tone == "white") else UIHud._tone_text_color(b_tone)
+				(ext["skill_lbl"] as Label).add_theme_color_override("font_color", b_ink)
 			if has_la_timer:
 				var alpha: float = clampf(la_rem / R38_BANNER_FADE_SEC, 0.0, 1.0) if la_rem < R38_BANNER_FADE_SEC else 1.0
 				if absf(sbanner.modulate.a - alpha) >= 0.02:
@@ -1613,11 +1742,9 @@ func _update_hero_pills(ext: Dictionary, pinfo: Dictionary, alive: bool) -> bool
 			raw_arts = av as Array
 			break
 
-	var used_r: int = 0
+	var r_cands: Array[Dictionary] = []
 	if not raw_arts.is_empty():
 		for item_v: Variant in raw_arts:
-			if used_r >= R38_MAX_READINESS_PILLS:
-				break
 			var txt: String = ""
 			var tone: String = "default"
 			var is_ready: bool = true
@@ -1646,9 +1773,7 @@ func _update_hero_pills(ext: Dictionary, pinfo: Dictionary, alive: bool) -> bool
 				)
 			if txt.is_empty():
 				continue
-			_apply_readiness_pill_slot(r_pills[used_r] as Dictionary, txt, is_ready, tone)
-			used_r += 1
-			any_visible = true
+			r_cands.append({"txt": txt, "ready": is_ready, "tone": tone})
 	elif hud._rpg_state != null:
 		var hid: String = str(pinfo.get("hero_id", ""))
 		var cds_v: Variant = pinfo.get("art_cds", [])
@@ -1656,8 +1781,6 @@ func _update_hero_pills(ext: Dictionary, pinfo: Dictionary, alive: bool) -> bool
 		var astate: Dictionary = hud._rpg_state.get_hero_arts_state(hid)
 		var slots_arr: Array = astate.get("active_slots", []) as Array
 		for si: int in range(slots_arr.size()):
-			if used_r >= R38_MAX_READINESS_PILLS:
-				break
 			var aid: String = str(slots_arr[si])
 			if aid.is_empty():
 				continue
@@ -1682,15 +1805,7 @@ func _update_hero_pills(ext: Dictionary, pinfo: Dictionary, alive: bool) -> bool
 			var cd_val: float = float(cds[si]) if si < cds.size() else 0.0
 			var ready_now: bool = cd_val <= 0.05
 			var p_txt: String = ("%s·就绪" % tag_short) if ready_now else ("%s %ds" % [tag_short, ceili(cd_val)])
-			_apply_readiness_pill_slot(r_pills[used_r] as Dictionary, p_txt, ready_now, _resolve_pill_tone(combo_a, kind_a, tag_short))
-			used_r += 1
-			any_visible = true
-
-	for rem_i: int in range(used_r, r_pills.size()):
-		var rp_off: Dictionary = r_pills[rem_i] as Dictionary
-		if str(rp_off.get("_key", "")) != "":
-			rp_off["_key"] = ""
-			(rp_off["panel"] as PanelContainer).visible = false
+			r_cands.append({"txt": p_txt, "ready": ready_now, "tone": _resolve_pill_tone(combo_a, kind_a, tag_short)})
 
 	var raw_buffs: Array = []
 	for bk: String in ["active_buffs", "buffs"]:
@@ -1699,18 +1814,62 @@ func _update_hero_pills(ext: Dictionary, pinfo: Dictionary, alive: bool) -> bool
 			raw_buffs = bv as Array
 			break
 
-	var used_b: int = 0
+	var b_cands: Array[String] = []
 	for b_v: Variant in raw_buffs:
-		if used_b >= R38_MAX_BUFF_PILLS:
-			break
 		var b_txt: String = _format_buff_tag(b_v)
-		if b_txt.is_empty():
-			continue
-		var bp: Dictionary = b_pills[used_b] as Dictionary
-		if str(bp.get("_txt", "")) != b_txt:
-			bp["_txt"] = b_txt
+		if not b_txt.is_empty():
+			b_cands.append(b_txt)
+
+	# Cap inline pills strictly to 3 total per hero card; overflow shown as compact "+N"
+	var max_inline: int = 3
+	var total_cands: int = r_cands.size() + b_cands.size()
+	var keep_r: int = mini(r_pills.size(), r_cands.size())
+	var keep_b: int = mini(b_pills.size(), b_cands.size())
+	var overflow_n: int = 0
+	if total_cands > max_inline:
+		keep_r = mini(2 if b_cands.is_empty() else 1, mini(r_pills.size(), r_cands.size()))
+		keep_b = mini(2 - keep_r, mini(maxi(0, b_pills.size() - 1), b_cands.size()))
+		overflow_n = total_cands - (keep_r + keep_b)
+	elif keep_r + keep_b > max_inline:
+		keep_b = maxi(0, max_inline - keep_r)
+
+	var used_r: int = 0
+	for ri: int in range(keep_r):
+		var rc: Dictionary = r_cands[ri]
+		_apply_readiness_pill_slot(r_pills[ri] as Dictionary, str(rc["txt"]), bool(rc["ready"]), str(rc["tone"]))
+		used_r += 1
+		any_visible = true
+
+	for rem_i: int in range(used_r, r_pills.size()):
+		var rp_off: Dictionary = r_pills[rem_i] as Dictionary
+		if str(rp_off.get("_key", "")) != "":
+			rp_off["_key"] = ""
+			(rp_off["panel"] as PanelContainer).visible = false
+
+	var used_b: int = 0
+	for bi: int in range(keep_b):
+		var bp: Dictionary = b_pills[bi] as Dictionary
+		var b_txt: String = b_cands[bi]
+		var b_key: String = "b|%s" % b_txt
+		if str(bp.get("_txt", "")) != b_key:
+			bp["_txt"] = b_key
+			(bp["panel"] as PanelContainer).add_theme_stylebox_override("panel", hud._sb_r38_pill_buff)
 			(bp["lbl"] as Label).text = b_txt
+			(bp["lbl"] as Label).add_theme_color_override("font_color", UIHud.COL_CELADON_INK)
 			(bp["panel"] as PanelContainer).visible = true
+		used_b += 1
+		any_visible = true
+
+	if overflow_n > 0 and used_b < b_pills.size():
+		var ov_bp: Dictionary = b_pills[used_b] as Dictionary
+		var ov_txt: String = "态+%d" % overflow_n
+		var ov_key: String = "o|%s" % ov_txt
+		if str(ov_bp.get("_txt", "")) != ov_key:
+			ov_bp["_txt"] = ov_key
+			(ov_bp["panel"] as PanelContainer).add_theme_stylebox_override("panel", hud._sb_r38_pill_tones["gold"] as StyleBoxFlat)
+			(ov_bp["lbl"] as Label).text = ov_txt
+			(ov_bp["lbl"] as Label).add_theme_color_override("font_color", UIHud.COL_GOLD_INK_LIGHT)
+			(ov_bp["panel"] as PanelContainer).visible = true
 		used_b += 1
 		any_visible = true
 
@@ -1734,27 +1893,23 @@ func _apply_readiness_pill_slot(slot_d: Dictionary, txt: String, is_ready: bool,
 	lbl.text = txt
 	if is_ready:
 		panel.add_theme_stylebox_override("panel", hud._sb_r38_pill_tones.get(tone, hud._sb_r38_pill_tones["default"]) as StyleBoxFlat)
-		var txt_col: Color = Color("#FFE08A")
+		var txt_col: Color = UIHud.COL_INK_WALNUT
 		match tone:
-			"break":
-				txt_col = Color("#8FF7D8")
-			"taunt":
-				txt_col = Color("#FFE08A")
+			"break", "buff", "default":
+				txt_col = UIHud.COL_CELADON_INK
+			"taunt", "shatter":
+				txt_col = Color("#8A2E14")
 			"heal":
-				txt_col = Color("#8FF7D8")
-			"buff":
-				txt_col = Color("#8FF7D8")
-			"gold":
-				txt_col = Color("#FFE894")
+				txt_col = Color("#175237")
+			"gold", "topple":
+				txt_col = UIHud.COL_GOLD_INK_LIGHT
 		lbl.add_theme_color_override("font_color", txt_col)
-		lbl.add_theme_color_override("font_outline_color", Color(0.05, 0.08, 0.14, 0.95))
-		lbl.add_theme_constant_override("outline_size", 3)
+		lbl.add_theme_constant_override("outline_size", 0)
 	else:
 		panel.add_theme_stylebox_override("panel", hud._sb_r38_pill_cd)
-		var cd_col: Color = Color("#FF9F89") if tone == "taunt" else Color("#FFE08A")
+		var cd_col: Color = Color("#9B4229") if tone == "taunt" else UIHud.COL_INK_WALNUT_MUTED
 		lbl.add_theme_color_override("font_color", cd_col)
-		lbl.add_theme_color_override("font_outline_color", Color(0.05, 0.08, 0.14, 0.95))
-		lbl.add_theme_constant_override("outline_size", 3)
+		lbl.add_theme_constant_override("outline_size", 0)
 
 
 static func _format_buff_tag(entry: Variant) -> String:
@@ -1959,149 +2114,171 @@ func layout_combat(vp: Vector2, s: float, margin: float) -> void:
 	if hud._r35_combat_root == null:
 		return
 
-	# 1. Top-Center Enemy Plate + Leash Strip + Retreat Button
-	var ew: float = roundf(660.0 * s)
+	# 1. Top-Center Slim Enemy Plate + Leash Strip & Top-Right Retreat Pair
+	var ew: float = roundf(600.0 * s)
 	if hud._cmb_enemy_wrap != null:
-		hud._cmb_enemy_wrap.add_theme_constant_override("separation", roundi(5.0 * s))
-		hud._apply_lbl(hud._cmb_elite_lbl, hud._font_ui, roundi(12.0 * s), UITheme.COL_INK_PRIMARY)
-		hud._apply_lbl(hud._cmb_enemy_name_lbl, hud._font_ui, roundi(20.0 * s), UITheme.COL_INK_ON_DARK, true)
-		hud._apply_lbl(hud._cmb_enemy_lv_lbl, hud._font_num, roundi(16.0 * s), Color("#FFE294"))
-		hud._apply_lbl(hud._cmb_aggro_lbl, hud._font_ui, roundi(13.0 * s), Color("#FFE294"))
-		hud._cmb_enemy_hp_bar.custom_minimum_size = Vector2(0.0, roundf(14.0 * s))
-		hud._apply_lbl(hud._cmb_enemy_hp_lbl, hud._font_num, roundi(14.0 * s), UITheme.COL_INK_ON_DARK)
-		hud._cmb_enemy_hp_lbl.custom_minimum_size = Vector2(106.0 * s, 0.0)
-		hud._apply_lbl(hud._cmb_weakness_lbl, hud._font_ui, roundi(13.0 * s), Color("#9AE9F5"))
-		hud._apply_lbl(hud._cmb_prime_lbl, hud._font_ui, roundi(13.0 * s), Color("#FFE294"))
-		hud._apply_lbl(hud._cmb_guard_stance_lbl, hud._font_ui, roundi(11.5 * s), Color("#142E46"))
-		hud._apply_lbl(hud._cmb_vuln_lbl, hud._font_ui, roundi(11.5 * s), Color("#FFFFFF"))
+		hud._cmb_enemy_wrap.add_theme_constant_override("separation", roundi(2.0 * s))
+		var ec_vb: VBoxContainer = hud._cmb_enemy_card.get_node_or_null("EnemyCardVBox") as VBoxContainer
+		if ec_vb != null:
+			ec_vb.add_theme_constant_override("separation", roundi(2.0 * s))
+		var ec_top: HBoxContainer = ec_vb.get_node_or_null("EnemyHeaderRow") as HBoxContainer if ec_vb != null else null
+		if ec_top != null:
+			ec_top.add_theme_constant_override("separation", roundi(6.0 * s))
+		var cmb_vb: VBoxContainer = hud._cmb_combo_panel.get_node_or_null("ComboTrackVBox") as VBoxContainer if hud._cmb_combo_panel != null else null
+		if cmb_vb != null:
+			cmb_vb.add_theme_constant_override("separation", roundi(2.0 * s))
+		var cmb_hb: HBoxContainer = cmb_vb.get_node_or_null("ComboStagesRow") as HBoxContainer if cmb_vb != null else null
+		if cmb_hb != null:
+			cmb_hb.add_theme_constant_override("separation", roundi(4.0 * s))
+		hud._apply_lbl(hud._cmb_elite_lbl, hud._font_ui, roundi(11.0 * s), UIHud.COL_INK_WALNUT)
+		hud._apply_lbl(hud._cmb_enemy_name_lbl, hud._font_ui, roundi(16.0 * s), UIHud.COL_INK_WALNUT)
+		hud._apply_lbl(hud._cmb_enemy_lv_lbl, hud._font_num, roundi(13.5 * s), UIHud.COL_GOLD_INK_LIGHT)
+		hud._apply_lbl(hud._cmb_aggro_lbl, hud._font_ui, roundi(11.5 * s), UIHud.COL_GOLD_INK_LIGHT)
+		hud._cmb_enemy_hp_bar.custom_minimum_size = Vector2(0.0, roundf(8.5 * s))
+		hud._apply_lbl(hud._cmb_enemy_hp_lbl, hud._font_num, roundi(12.5 * s), UIHud.COL_INK_WALNUT)
+		hud._cmb_enemy_hp_lbl.custom_minimum_size = Vector2(96.0 * s, 0.0)
+		hud._apply_lbl(hud._cmb_weakness_lbl, hud._font_ui, roundi(11.5 * s), UIHud.COL_CELADON_INK)
+		hud._apply_lbl(hud._cmb_prime_lbl, hud._font_ui, roundi(11.5 * s), Color(1.0, 0.98, 0.93, 1.0), true)
+		hud._cmb_prime_lbl.add_theme_color_override("font_outline_color", Color(0.16, 0.08, 0.04, 0.95))
+		hud._cmb_prime_lbl.add_theme_constant_override("outline_size", 1)
+		hud._apply_lbl(hud._cmb_guard_stance_lbl, hud._font_ui, roundi(11.0 * s), UIHud.COL_INK_WALNUT)
+		hud._apply_lbl(hud._cmb_vuln_lbl, hud._font_ui, roundi(11.0 * s), UIHud.COL_INK_ON_DEEP)
 		for cp: Dictionary in hud._cmb_combo_pills:
-			hud._apply_lbl(cp["lbl"] as Label, hud._font_ui, roundi(13.0 * s), UITheme.COL_INK_ON_DARK_MUTED)
+			hud._apply_lbl(cp["lbl"] as Label, hud._font_ui, roundi(11.5 * s), UIHud.COL_INK_WALNUT_MUTED)
 			cp["_active"] = -1
-		hud._cmb_combo_timer_bar.custom_minimum_size = Vector2(0.0, roundf(5.0 * s))
-		hud._apply_lbl(hud._cmb_telegraph_name_lbl, hud._font_ui, roundi(14.0 * s), Color("#FFE294"))
-		hud._cmb_telegraph_bar.custom_minimum_size = Vector2(0.0, roundf(10.0 * s))
-		hud._apply_lbl(hud._cmb_telegraph_hint_lbl, hud._font_ui, roundi(12.5 * s), Color("#FFF3BA"))
+		hud._cmb_combo_timer_bar.custom_minimum_size = Vector2(0.0, roundf(3.0 * s))
+		hud._apply_lbl(hud._cmb_telegraph_name_lbl, hud._font_ui, roundi(13.0 * s), UIHud.COL_INK_ON_DEEP)
+		hud._cmb_telegraph_bar.custom_minimum_size = Vector2(0.0, roundf(9.0 * s))
+		hud._apply_lbl(hud._cmb_telegraph_hint_lbl, hud._font_ui, roundi(11.5 * s), Color("#FFF4C2"))
 
 		if hud._cmb_leash_panel != null:
 			var lvb: VBoxContainer = hud._cmb_leash_panel.get_node_or_null("LeashVBox") as VBoxContainer
 			if lvb != null:
-				lvb.add_theme_constant_override("separation", roundi(4.0 * s))
-			hud._apply_lbl(hud._cmb_leash_lbl, hud._font_ui, roundi(13.5 * s), Color("#FFE89E"), true)
-			hud._apply_lbl(hud._cmb_leash_timer_lbl, hud._font_ui, roundi(12.5 * s), Color("#FFF3C4"))
+				lvb.add_theme_constant_override("separation", roundi(3.0 * s))
+			hud._apply_lbl(hud._cmb_leash_lbl, hud._font_ui, roundi(12.5 * s), Color("#8A2E14"))
+			hud._apply_lbl(hud._cmb_leash_timer_lbl, hud._font_ui, roundi(12.0 * s), UIHud.COL_INK_WALNUT)
 			if hud._cmb_leash_bar != null:
-				hud._cmb_leash_bar.custom_minimum_size = Vector2(0.0, roundf(6.0 * s))
+				hud._cmb_leash_bar.custom_minimum_size = Vector2(0.0, roundf(5.0 * s))
 
 		hud._cmb_enemy_wrap.custom_minimum_size = Vector2(ew, 0.0)
 		hud._cmb_enemy_wrap.reset_size()
 		var emin: Vector2 = hud._cmb_enemy_wrap.get_combined_minimum_size()
 		hud._cmb_enemy_wrap.size = Vector2(ew, emin.y)
-		hud._cmb_enemy_wrap.position = Vector2((vp.x - ew) * 0.5, roundf(18.0 * s))
+		hud._cmb_enemy_wrap.position = Vector2((vp.x - ew) * 0.5, roundf(8.0 * s))
 
 	if hud._cmb_lock_marker != null and hud._cmb_lock_lbl != null:
-		hud._apply_lbl(hud._cmb_lock_lbl, hud._font_ui, roundi(14.0 * s), Color("#FFE894"), true)
-		hud._cmb_lock_lbl.add_theme_constant_override("outline_size", roundi(3.0 * s))
+		hud._apply_lbl(hud._cmb_lock_lbl, hud._font_ui, roundi(13.0 * s), UIHud.COL_INK_WALNUT)
 		hud._cmb_lock_marker.reset_size()
 		hud._cmb_lock_marker.size = hud._cmb_lock_marker.get_combined_minimum_size()
 
 	if hud._cmb_retreat_btn != null:
-		var rw: float = roundf(106.0 * s)
-		var rh: float = roundf(36.0 * s)
-		hud._cmb_retreat_btn.add_theme_font_size_override("font_size", roundi(13.5 * s))
+		var rw: float = roundf(98.0 * s)
+		var mute_h: float = hud._audio_mute_btn.size.y if (hud._audio_mute_btn != null and hud._audio_mute_btn.size.y > 10.0) else roundf(32.0 * s)
+		var rh: float = mute_h
+		hud._cmb_retreat_btn.add_theme_font_size_override("font_size", roundi(13.0 * s))
 		hud._cmb_retreat_btn.custom_minimum_size = Vector2(rw, rh)
 		hud._cmb_retreat_btn.size = Vector2(rw, rh)
-		var ex: float = hud._cmb_enemy_wrap.position.x if hud._cmb_enemy_wrap != null else (vp.x - ew) * 0.5
-		hud._cmb_retreat_btn.position = Vector2(ex + ew + roundf(10.0 * s), roundf(18.0 * s))
+		var mute_w: float = hud._audio_mute_btn.size.x if (hud._audio_mute_btn != null and hud._audio_mute_btn.size.x > 10.0) else roundf(108.0 * s)
+		var mute_x: float = hud._audio_mute_btn.position.x if (hud._audio_mute_btn != null and hud._audio_mute_btn.position.x > vp.x * 0.5) else (vp.x - mute_w - margin)
+		hud._cmb_retreat_btn.position = Vector2(mute_x - rw - roundf(8.0 * s), roundf(8.0 * s))
 
-	# 2. Left Edge Concert Gauge + Enhanced Party Cards
+	# 2. Left Edge Concert Gauge + Slim Party Cards (sunlit vellum glass)
 	if hud._cmb_left_vbox != null:
-		var lw: float = roundf(292.0 * s)
-		hud._cmb_left_vbox.add_theme_constant_override("separation", roundi(7.0 * s))
-		hud._cmb_concert_btn.custom_minimum_size = Vector2(lw, roundf(82.0 * s))
-		hud._cmb_concert_icon.custom_minimum_size = Vector2(22.0 * s, 22.0 * s)
-		hud._apply_lbl(hud._cmb_concert_title_lbl, hud._font_ui, roundi(16.0 * s), UITheme.COL_INK_ON_DARK)
-		hud._apply_lbl(hud._cmb_concert_val_lbl, hud._font_num, roundi(16.0 * s), Color("#FFE294"))
-		hud._apply_lbl(hud._cmb_concert_hint_lbl, hud._font_ui, roundi(12.5 * s), UITheme.COL_INK_ON_DARK_MUTED)
+		var lw: float = roundf(242.0 * s)
+		hud._cmb_left_vbox.add_theme_constant_override("separation", roundi(5.0 * s))
+		hud._cmb_concert_btn.custom_minimum_size = Vector2(lw, roundf(66.0 * s))
+		var c_vb_lay: VBoxContainer = hud._cmb_concert_btn.get_node_or_null("ConcertInnerVBox") as VBoxContainer
+		if c_vb_lay != null:
+			c_vb_lay.offset_left = roundf(10.0 * s)
+			c_vb_lay.offset_right = -roundf(10.0 * s)
+			c_vb_lay.offset_top = roundf(4.0 * s)
+			c_vb_lay.offset_bottom = -roundf(4.0 * s)
+			c_vb_lay.add_theme_constant_override("separation", roundi(2.5 * s))
+		var c_top_lay: HBoxContainer = c_vb_lay.get_node_or_null("ConcertTopRow") as HBoxContainer if c_vb_lay != null else null
+		if c_top_lay != null:
+			c_top_lay.add_theme_constant_override("separation", roundi(5.0 * s))
+		hud._cmb_concert_icon.custom_minimum_size = Vector2(20.0 * s, 20.0 * s)
+		hud._apply_lbl(hud._cmb_concert_title_lbl, hud._font_ui, roundi(14.5 * s), UIHud.COL_INK_WALNUT)
+		hud._apply_lbl(hud._cmb_concert_val_lbl, hud._font_num, roundi(14.5 * s), UIHud.COL_GOLD_INK_LIGHT)
+		hud._apply_lbl(hud._cmb_concert_hint_lbl, hud._font_ui, roundi(11.5 * s), UIHud.COL_INK_WALNUT_MUTED)
 		hud._prev_concert_bars_bucket = -1
 		for sbar: ProgressBar in hud._cmb_concert_segs:
-			sbar.custom_minimum_size = Vector2(0.0, roundf(11.0 * s))
+			sbar.custom_minimum_size = Vector2(0.0, roundf(8.0 * s))
 
-		hud._cmb_party_vbox.add_theme_constant_override("separation", roundi(4.0 * s))
-		var ch: float = roundf(92.0 * s)
+		hud._cmb_party_vbox.add_theme_constant_override("separation", roundi(3.0 * s))
+		var ch: float = roundf(74.0 * s)
 		for pi: int in range(hud._cmb_party_cards.size()):
 			var pcard: Dictionary = hud._cmb_party_cards[pi]
 			var pbtn: Button = pcard["btn"] as Button
 			pbtn.custom_minimum_size = Vector2(lw, ch)
+			pcard["_style_key"] = -1
+			pcard["_badge_key"] = -1
 			var phb: HBoxContainer = pcard["hbox"] as HBoxContainer
-			phb.add_theme_constant_override("separation", roundi(8.0 * s))
-			phb.offset_left = 8.0 * s
-			phb.offset_right = -8.0 * s
-			phb.offset_top = 5.0 * s
-			phb.offset_bottom = -5.0 * s
+			phb.add_theme_constant_override("separation", roundi(7.0 * s))
+			phb.offset_left = 7.0 * s
+			phb.offset_right = -7.0 * s
+			phb.offset_top = 3.0 * s
+			phb.offset_bottom = -3.0 * s
 			var pbox: Control = pcard["port_box"] as Control
-			pbox.custom_minimum_size = Vector2(48.0 * s, 48.0 * s)
+			pbox.custom_minimum_size = Vector2(42.0 * s, 42.0 * s)
 			var ri: TextureRect = pcard["role_icon"] as TextureRect
-			ri.size = Vector2(18.0 * s, 18.0 * s)
-			ri.position = Vector2(32.0 * s, 34.0 * s)
-			hud._apply_lbl(pcard["name_lbl"] as Label, hud._font_ui, roundi(15.0 * s), UITheme.COL_INK_ON_DARK)
-			hud._apply_lbl(pcard["badge_lbl"] as Label, hud._font_num, roundi(11.5 * s), UITheme.COL_INK_ON_DARK)
-			(pcard["hp_bar"] as ProgressBar).custom_minimum_size = Vector2(0.0, roundf(8.0 * s))
-			hud._apply_lbl(pcard["hp_lbl"] as Label, hud._font_num, roundi(13.0 * s), UITheme.COL_INK_ON_DARK)
-			hud._apply_lbl(pcard["tal_lbl"] as Label, hud._font_num, roundi(12.0 * s), Color("#9AE9F5"))
+			ri.size = Vector2(15.0 * s, 15.0 * s)
+			ri.position = Vector2(28.0 * s, 29.0 * s)
+			hud._apply_lbl(pcard["name_lbl"] as Label, hud._font_ui, roundi(14.0 * s), UIHud.COL_INK_WALNUT)
+			hud._apply_lbl(pcard["badge_lbl"] as Label, hud._font_num, roundi(11.0 * s), UIHud.COL_INK_WALNUT)
+			(pcard["hp_bar"] as ProgressBar).custom_minimum_size = Vector2(0.0, roundf(6.5 * s))
+			hud._apply_lbl(pcard["hp_lbl"] as Label, hud._font_num, roundi(12.0 * s), UIHud.COL_INK_WALNUT)
+			hud._apply_lbl(pcard["tal_lbl"] as Label, hud._font_num, roundi(11.0 * s), UIHud.COL_CELADON_INK)
 
 			if pi < hud._r38_party_exts.size():
 				var ext: Dictionary = hud._r38_party_exts[pi]
 				var pvb: VBoxContainer = ext.get("pvb", null) as VBoxContainer
 				if pvb != null:
-					pvb.add_theme_constant_override("separation", roundi(2.0 * s))
+					pvb.add_theme_constant_override("separation", roundi(1.5 * s))
 				var row1: HBoxContainer = ext.get("row1", null) as HBoxContainer
 				if row1 != null:
 					row1.add_theme_constant_override("separation", roundi(4.0 * s))
-				hud._apply_lbl(ext["decay_lbl"] as Label, hud._font_ui, roundi(10.5 * s), Color("#FFF2B8"), true)
-				(ext["decay_lbl"] as Label).add_theme_color_override("font_outline_color", Color(0.05, 0.08, 0.14, 0.95))
-				(ext["decay_lbl"] as Label).add_theme_constant_override("outline_size", 3)
-				hud._apply_lbl(ext["taunt_lbl"] as Label, hud._font_ui, roundi(10.5 * s), Color("#FFE08A"), true)
-				(ext["taunt_lbl"] as Label).add_theme_color_override("font_outline_color", Color(0.05, 0.08, 0.14, 0.95))
-				(ext["taunt_lbl"] as Label).add_theme_constant_override("outline_size", 3)
+				hud._apply_lbl(ext["decay_lbl"] as Label, hud._font_ui, roundi(10.0 * s), UIHud.COL_GOLD_INK_LIGHT)
+				hud._apply_lbl(ext["taunt_lbl"] as Label, hud._font_ui, roundi(10.0 * s), UIHud.COL_INK_ON_DEEP)
 				var arow: HBoxContainer = ext.get("aggro_row", null) as HBoxContainer
 				if arow != null:
-					arow.add_theme_constant_override("separation", roundi(5.0 * s))
-				hud._apply_lbl(ext["aggro_lbl"] as Label, hud._font_ui, roundi(10.0 * s), Color("#D8F4FF"), true)
-				(ext["aggro_lbl"] as Label).add_theme_constant_override("outline_size", 2)
-				(ext["aggro_bar"] as ProgressBar).custom_minimum_size = Vector2(0.0, maxf(6.0, roundf(6.5 * s)))
+					arow.add_theme_constant_override("separation", roundi(4.0 * s))
+				hud._apply_lbl(ext["aggro_lbl"] as Label, hud._font_ui, roundi(10.0 * s), UIHud.COL_INK_WALNUT_MUTED)
+				(ext["aggro_bar"] as ProgressBar).custom_minimum_size = Vector2(0.0, maxf(5.0, roundf(5.5 * s)))
 				var sw: VBoxContainer = ext["sub_wrap"] as VBoxContainer
-				sw.add_theme_constant_override("separation", roundi(3.0 * s))
+				sw.add_theme_constant_override("separation", roundi(2.5 * s))
 				sw.custom_minimum_size = Vector2(lw, 0.0)
-				(ext["skill_banner"] as PanelContainer).custom_minimum_size = Vector2(lw, roundf(23.0 * s))
-				hud._apply_lbl(ext["skill_lbl"] as Label, hud._font_ui, roundi(12.5 * s), Color("#FFFFFF"), true)
-				(ext["pills_hbox"] as HBoxContainer).add_theme_constant_override("separation", roundi(6.0 * s))
+				(ext["skill_banner"] as PanelContainer).custom_minimum_size = Vector2(lw, roundf(20.0 * s))
+				var b_tone_cur: String = str(ext.get("_banner_tone", "default"))
+				var b_ink_cur: Color = Color(0.20, 0.14, 0.09, 1.0) if (b_tone_cur == "default" or b_tone_cur == "white") else UIHud._tone_text_color(b_tone_cur)
+				hud._apply_lbl(ext["skill_lbl"] as Label, hud._font_ui, roundi(11.5 * s), b_ink_cur)
+				(ext["pills_hbox"] as HBoxContainer).add_theme_constant_override("separation", roundi(4.0 * s))
 				for rp_v: Variant in (ext["r_pills"] as Array):
 					var rp: Dictionary = rp_v as Dictionary
 					var rl_rp: Label = rp["lbl"] as Label
-					hud._apply_lbl(rl_rp, hud._font_ui, roundi(12.0 * s), Color("#FFE08A"), true)
-					rl_rp.add_theme_color_override("font_outline_color", Color(0.05, 0.08, 0.14, 0.95))
-					rl_rp.add_theme_constant_override("outline_size", 3)
+					hud._apply_lbl(rl_rp, hud._font_ui, roundi(10.5 * s), UIHud.COL_INK_WALNUT)
 					rp["_key"] = ""
 				for bp_v: Variant in (ext["b_pills"] as Array):
 					var bp: Dictionary = bp_v as Dictionary
 					var bl_bp: Label = bp["lbl"] as Label
-					hud._apply_lbl(bl_bp, hud._font_ui, roundi(12.0 * s), Color("#8FF7D8"), true)
-					bl_bp.add_theme_color_override("font_outline_color", Color(0.05, 0.08, 0.14, 0.95))
-					bl_bp.add_theme_constant_override("outline_size", 3)
+					hud._apply_lbl(bl_bp, hud._font_ui, roundi(10.5 * s), UIHud.COL_CELADON_INK)
+					bp["_txt"] = ""
 
 		hud._cmb_left_vbox.reset_size()
 		var lmin: Vector2 = hud._cmb_left_vbox.get_combined_minimum_size()
 		hud._cmb_left_vbox.size = Vector2(maxf(lw, lmin.x), lmin.y)
-		hud._cmb_left_vbox.position = Vector2(margin, roundf(90.0 * s))
+		hud._cmb_left_vbox.position = Vector2(margin, roundf(12.0 * s))
 
 	hud._mod_overlays.layout_ally_feed(vp, s, margin)
 
 	# 3. Bottom-Right Positional Banner + Arc Art Cluster + Defense + Quickbar
 	if hud._cmb_pos_banner != null and hud._cmb_pos_lbl != null:
-		hud._apply_lbl(hud._cmb_pos_lbl, hud._font_ui, roundi(14.0 * s), UITheme.COL_INK_ON_DARK)
-		var pb_w: float = roundf(276.0 * s)
-		var pb_h: float = roundf(32.0 * s)
+		hud._apply_lbl(hud._cmb_pos_lbl, hud._font_ui, roundi(13.5 * s), UIHud.COL_INK_WALNUT_MUTED)
+		var pb_w: float = roundf(274.0 * s)
+		var pb_h: float = roundf(30.0 * s)
 		hud._cmb_pos_banner.size = Vector2(pb_w, pb_h)
-		hud._cmb_pos_banner.position = Vector2(vp.x - pb_w - margin, vp.y - roundf(424.0 * s))
+		hud._cmb_pos_banner.position = Vector2(vp.x - pb_w - margin, vp.y - roundf(402.0 * s))
+		hud._prev_pos_sector = "__init__"
 
 	var art_w: float = roundf(92.0 * s)
 	var art_h: float = roundf(96.0 * s)
@@ -2119,37 +2296,38 @@ func layout_combat(vp: Vector2, s: float, margin: float) -> void:
 		abtn.position = vp + art_offsets[ai]
 
 		var ic: TextureRect = acard["icon"] as TextureRect
-		var ic_sz: float = roundf(44.0 * s)
+		var ic_sz: float = roundf(42.0 * s)
 		ic.size = Vector2(ic_sz, ic_sz)
-		ic.position = Vector2((art_w - ic_sz) * 0.5, roundf(20.0 * s))
+		ic.position = Vector2((art_w - ic_sz) * 0.5, roundf(23.0 * s))
 
 		(acard["key_pill"] as PanelContainer).position = Vector2(4.0 * s, 4.0 * s)
-		hud._apply_lbl(acard["key_lbl"] as Label, hud._font_num, roundi(11.5 * s), UITheme.COL_INK_ON_DARK)
+		hud._apply_lbl(acard["key_lbl"] as Label, hud._font_num, roundi(13.0 * s), UIHud.COL_INK_WALNUT)
 
 		var tp: PanelContainer = acard["tag_pill"] as PanelContainer
-		hud._apply_lbl(acard["tag_lbl"] as Label, hud._font_ui, roundi(10.5 * s), UITheme.COL_INK_ON_DARK)
+		hud._apply_lbl(acard["tag_lbl"] as Label, hud._font_ui, roundi(10.5 * s), UIHud.COL_CELADON_INK)
 		tp.reset_size()
 		tp.position = Vector2(art_w - tp.get_combined_minimum_size().x - 4.0 * s, 5.0 * s)
+		acard["_tag_key"] = "__init__"
 
 		var wcp: PanelContainer = acard["wc_pill"] as PanelContainer
-		hud._apply_lbl(acard["wc_lbl"] as Label, hud._font_ui, roundi(10.5 * s), UITheme.COL_INK_PRIMARY)
+		hud._apply_lbl(acard["wc_lbl"] as Label, hud._font_ui, roundi(10.5 * s), UIHud.COL_INK_WALNUT)
 		wcp.reset_size()
 		var wc_min: Vector2 = wcp.get_combined_minimum_size()
 		wcp.position = Vector2((art_w - wc_min.x) * 0.5, roundf(-wc_min.y * 0.6 - 7.0 * s))
 
 		var nl: Label = acard["name_lbl"] as Label
-		hud._apply_lbl(nl, hud._font_ui, roundi(12.0 * s), UITheme.COL_INK_ON_DARK, true)
+		hud._apply_lbl(nl, hud._font_ui, roundi(12.0 * s), UIHud.COL_INK_WALNUT)
 		nl.position = Vector2(4.0 * s, cur_h - roundf(22.0 * s))
 		nl.size = Vector2(art_w - 8.0 * s, roundf(18.0 * s))
 
 		var cds: PanelContainer = acard["cd_scrim"] as PanelContainer
-		hud._apply_lbl(acard["cd_lbl"] as Label, hud._font_num_extra_r35, roundi(16.0 * s), Color.WHITE)
+		hud._apply_lbl(acard["cd_lbl"] as Label, hud._font_num_extra_r35, roundi(16.0 * s), UIHud.COL_INK_ON_DEEP)
 		cds.reset_size()
 		var cds_min: Vector2 = cds.get_combined_minimum_size()
 		cds.position = Vector2((art_w - cds_min.x) * 0.5, (cur_h - cds_min.y) * 0.5 - 4.0 * s)
 
 	for ai: int in range(hud._r38_art_synergy_exts.size()):
-		hud._apply_lbl((hud._r38_art_synergy_exts[ai] as Dictionary)["lbl"] as Label, hud._font_ui, roundi(10.5 * s), UITheme.COL_INK_PRIMARY)
+		hud._apply_lbl((hud._r38_art_synergy_exts[ai] as Dictionary)["lbl"] as Label, hud._font_ui, roundi(10.5 * s), UIHud.COL_INK_WALNUT)
 		reposition_art_synergy_pill(ai, art_w, s)
 
 	if hud._cmb_talent_btn != null:
@@ -2157,24 +2335,24 @@ func layout_combat(vp: Vector2, s: float, margin: float) -> void:
 		hud._cmb_talent_btn.size = Vector2(tsz, tsz)
 		hud._cmb_talent_btn.position = vp + Vector2(-146.0 * s, -174.0 * s)
 		if hud._cmb_talent_icon != null:
-			var ti_sz: float = roundf(40.0 * s)
+			var ti_sz: float = roundf(36.0 * s)
 			hud._cmb_talent_icon.size = Vector2(ti_sz, ti_sz)
-			hud._cmb_talent_icon.position = Vector2((tsz - ti_sz) * 0.5, roundf(22.0 * s))
+			hud._cmb_talent_icon.position = Vector2((tsz - ti_sz) * 0.5, roundf(27.0 * s))
 		var tkp: PanelContainer = hud._cmb_talent_btn.get_node_or_null("TalentKeyPill") as PanelContainer
 		if tkp != null:
-			hud._apply_lbl(hud._cmb_talent_key_lbl, hud._font_num, roundi(11.5 * s), UITheme.COL_INK_ON_DARK)
+			hud._apply_lbl(hud._cmb_talent_key_lbl, hud._font_num, roundi(13.0 * s), UIHud.COL_INK_WALNUT)
 			tkp.reset_size()
-			tkp.position = Vector2((tsz - tkp.get_combined_minimum_size().x) * 0.5, roundf(4.0 * s))
+			tkp.position = Vector2((tsz - tkp.get_combined_minimum_size().x) * 0.5, roundf(3.0 * s))
 		if hud._cmb_talent_name_lbl != null:
-			hud._apply_lbl(hud._cmb_talent_name_lbl, hud._font_ui, roundi(11.0 * s), UITheme.COL_INK_ON_DARK, true)
+			hud._apply_lbl(hud._cmb_talent_name_lbl, hud._font_ui, roundi(11.0 * s), UIHud.COL_INK_WALNUT)
 			hud._cmb_talent_name_lbl.position = Vector2(10.0 * s, tsz - roundf(45.0 * s))
 			hud._cmb_talent_name_lbl.size = Vector2(tsz - 20.0 * s, roundf(17.0 * s))
 		if hud._cmb_talent_pct_lbl != null:
-			hud._apply_lbl(hud._cmb_talent_pct_lbl, hud._font_num, roundi(12.5 * s), Color("#FFE294"), true)
+			hud._apply_lbl(hud._cmb_talent_pct_lbl, hud._font_num, roundi(12.5 * s), UIHud.COL_GOLD_INK_LIGHT)
 			hud._cmb_talent_pct_lbl.position = Vector2(12.0 * s, tsz - roundf(26.0 * s))
 			hud._cmb_talent_pct_lbl.size = Vector2(tsz - 24.0 * s, roundf(17.0 * s))
 		if hud._cmb_talent_syn_pill != null and hud._cmb_talent_syn_lbl != null:
-			hud._apply_lbl(hud._cmb_talent_syn_lbl, hud._font_ui, roundi(10.5 * s), UITheme.COL_INK_PRIMARY)
+			hud._apply_lbl(hud._cmb_talent_syn_lbl, hud._font_ui, roundi(10.5 * s), UIHud.COL_INK_WALNUT)
 			hud._cmb_talent_syn_pill.reset_size()
 			var tsmin: Vector2 = hud._cmb_talent_syn_pill.get_combined_minimum_size()
 			hud._cmb_talent_syn_pill.position = Vector2((tsz - tsmin.x) * 0.5, -tsmin.y - roundf(3.0 * s))
@@ -2199,33 +2377,35 @@ func layout_combat(vp: Vector2, s: float, margin: float) -> void:
 	if hud._cmb_dodge_btn != null:
 		_layout_defense_pill(hud._cmb_dodge_btn, hud._cmb_dodge_key_lbl, hud._cmb_dodge_title_lbl, hud._cmb_dodge_sub_lbl, dw, dh, s)
 		hud._cmb_dodge_btn.position = Vector2(cq_x - dw - dgap, cq_y)
+		hud._prev_dodge_sub_col_mode = -1
 	if hud._cmb_guard_btn != null:
 		_layout_defense_pill(hud._cmb_guard_btn, hud._cmb_guard_key_lbl, hud._cmb_guard_title_lbl, hud._cmb_guard_sub_lbl, gw, dh, s)
 		var dodge_left: float = hud._cmb_dodge_btn.position.x if hud._cmb_dodge_btn != null else cq_x
 		hud._cmb_guard_btn.position = Vector2(dodge_left - gw - dgap, cq_y)
+		hud._prev_guard_sub_col_mode = -1
 
 	if hud._cmb_chain_overlay != null:
 		var cpw: float = roundf(680.0 * s)
 		var cph: float = roundf(154.0 * s)
 		hud._cmb_chain_portrait.custom_minimum_size = Vector2(86.0 * s, 86.0 * s)
-		hud._apply_lbl(hud._cmb_chain_actor_lbl, hud._font_ui, roundi(15.0 * s), UITheme.COL_INK_ON_DARK)
-		hud._apply_lbl(hud._cmb_chain_step_lbl, hud._font_num, roundi(13.0 * s), Color("#FFE294"))
+		hud._apply_lbl(hud._cmb_chain_actor_lbl, hud._font_ui, roundi(15.0 * s), UIHud.COL_INK_WALNUT)
+		hud._apply_lbl(hud._cmb_chain_step_lbl, hud._font_num, roundi(13.0 * s), UIHud.COL_GOLD_INK_LIGHT)
 		for bdict: Dictionary in hud._cmb_chain_art_btns:
 			(bdict["btn"] as Button).custom_minimum_size = Vector2(124.0 * s, 126.0 * s)
-			hud._apply_lbl(bdict["key_lbl"] as Label, hud._font_num, roundi(13.0 * s), Color("#FFE294"))
+			hud._apply_lbl(bdict["key_lbl"] as Label, hud._font_num, roundi(13.0 * s), UIHud.COL_GOLD_INK_LIGHT)
 			(bdict["icon"] as TextureRect).custom_minimum_size = Vector2(46.0 * s, 46.0 * s)
-			hud._apply_lbl(bdict["name_lbl"] as Label, hud._font_ui, roundi(13.5 * s), UITheme.COL_INK_ON_DARK)
-			hud._apply_lbl(bdict["tag_lbl"] as Label, hud._font_ui, roundi(11.5 * s), Color("#9AE9F5"))
+			hud._apply_lbl(bdict["name_lbl"] as Label, hud._font_ui, roundi(13.5 * s), UIHud.COL_INK_WALNUT)
+			hud._apply_lbl(bdict["tag_lbl"] as Label, hud._font_ui, roundi(11.5 * s), UIHud.COL_CELADON_INK)
 		hud._cmb_chain_picker_panel.size = Vector2(cpw, cph)
 		hud._cmb_chain_picker_panel.position = Vector2((vp.x - cpw) * 0.5, vp.y - cph - roundf(28.0 * s))
 
 		# R36 Chain progress bar sits cleanly above picker so upper-mid Cut-in stays unobstructed
 		var ctw: float = roundf(680.0 * s)
-		hud._apply_lbl(hud._cmb_chain_title_lbl, hud._font_ui, roundi(20.0 * s), Color("#FFE89E"))
+		hud._apply_lbl(hud._cmb_chain_title_lbl, hud._font_ui, roundi(20.0 * s), UIHud.COL_GOLD_INK_LIGHT)
 		for mp: Dictionary in hud._cmb_chain_mult_pills:
-			hud._apply_lbl(mp["lbl"] as Label, hud._font_num, roundi(15.5 * s), UITheme.COL_INK_ON_DARK_MUTED)
+			hud._apply_lbl(mp["lbl"] as Label, hud._font_num, roundi(15.5 * s), UIHud.COL_INK_WALNUT_MUTED)
 			mp["_state"] = -1
-		hud._apply_lbl(hud._cmb_chain_dmg_lbl, hud._font_num_extra_r35, roundi(20.0 * s), UITheme.COL_INK_ON_DARK)
+		hud._apply_lbl(hud._cmb_chain_dmg_lbl, hud._font_num_extra_r35, roundi(20.0 * s), UIHud.COL_INK_WALNUT)
 		hud._cmb_chain_top_panel.custom_minimum_size = Vector2(ctw, 0.0)
 		hud._cmb_chain_top_panel.reset_size()
 		var ct_min: Vector2 = hud._cmb_chain_top_panel.get_combined_minimum_size()
@@ -2238,9 +2418,9 @@ func layout_combat(vp: Vector2, s: float, margin: float) -> void:
 
 
 func _layout_defense_pill(btn: Button, key_lbl: Label, title_lbl: Label, sub_lbl: Label, w: float, h: float, s: float) -> void:
-	hud._apply_lbl(key_lbl, hud._font_num, roundi(11.5 * s), UITheme.COL_INK_ON_DARK)
-	hud._apply_lbl(title_lbl, hud._font_ui, roundi(14.5 * s), UITheme.COL_INK_ON_DARK)
-	hud._apply_lbl(sub_lbl, hud._font_ui, roundi(12.0 * s), Color("#FFE294"))
+	hud._apply_lbl(key_lbl, hud._font_num, roundi(13.0 * s), UIHud.COL_INK_WALNUT)
+	hud._apply_lbl(title_lbl, hud._font_ui, roundi(14.5 * s), UIHud.COL_INK_WALNUT)
+	hud._apply_lbl(sub_lbl, hud._font_ui, roundi(12.0 * s), UIHud.COL_GOLD_INK_LIGHT)
 	btn.custom_minimum_size = Vector2(w, h)
 	btn.size = Vector2(w, h)
 

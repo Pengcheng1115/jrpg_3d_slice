@@ -27,6 +27,27 @@ const COL_GOLD_ACCENT := Color("#D9A84E")
 const R32_COL_ESPRESSO := Color("#3B2414")
 const SEPIA_FADE_COLOR := Color(0.082, 0.055, 0.036, 0.0)
 
+# Lightened Proposal A ("风铃金箔手札 · 晴日浅光版") Unified HUD Palette
+const COL_PARCHMENT_BG := Color(0.984, 0.965, 0.918, 0.88)        # #FBF6EA @ 0.88
+const COL_PARCHMENT_ELEV := Color(0.996, 0.984, 0.953, 0.94)      # #FEFBF3 @ 0.94
+const COL_PARCHMENT_SUB := Color(0.961, 0.933, 0.875, 0.90)       # #F5EEDF @ 0.90
+const COL_TAG_PARCHMENT := Color(0.969, 0.945, 0.890, 0.96)       # #F7F1E3
+const COL_BORDER_CHAMPAGNE := Color(0.761, 0.651, 0.451, 0.90)    # #C2A673
+const COL_BORDER_GOLD := Color(0.847, 0.678, 0.353, 1.0)          # #D8AD5A
+const COL_INK_WALNUT := Color(0.227, 0.169, 0.122, 1.0)           # #3A2B1F
+const COL_INK_WALNUT_MUTED := Color(0.439, 0.345, 0.259, 1.0)     # #705842
+const COL_CELADON_FILL := Color(0.867, 0.949, 0.957, 0.95)        # #DDF2F4
+const COL_CELADON_HOVER := Color(0.796, 0.918, 0.937, 0.98)       # #CBEAEF
+const COL_CELADON_BORDER := Color(0.369, 0.667, 0.714, 0.95)      # #5EAAB6
+const COL_CELADON_INK := Color(0.106, 0.290, 0.329, 1.0)          # #1B4A54
+const COL_INK_ON_DEEP := Color(0.992, 0.976, 0.937, 1.0)          # #FDF9EF
+const COL_HP_TRACK_LIGHT := Color(0.882, 0.843, 0.765, 0.94)      # #E1D7C3
+const COL_HP_EMERALD_LIGHT := Color(0.220, 0.635, 0.447, 1.0)     # #38A272
+const COL_RESONANCE_TEAL_LIGHT := Color(0.224, 0.651, 0.722, 1.0) # #39A6B8
+const COL_BREAK_CORAL_LIGHT := Color(0.847, 0.412, 0.251, 1.0)    # #D86940
+const COL_DANGER_CRIMSON_LIGHT := Color(0.776, 0.286, 0.259, 1.0) # #C64942
+const COL_GOLD_INK_LIGHT := Color(0.561, 0.373, 0.086, 1.0)       # #8F5F16
+
 const R34_OUTSKIRTS_SWITCH_Z := -105.0
 const R37_HIGHLANDS_SWITCH_Z := -290.5
 const R38_SOUTH_BAY_SWITCH_Z := 125.0
@@ -710,87 +731,100 @@ static func _build_sky_gold_bezel_texture() -> Texture2D:
 	var img: Image = Image.create(sz, sz, false, Image.FORMAT_RGBA8)
 	var center: float = (float(sz) - 1.0) * 0.5
 	var r_outer: float = float(sz) * 0.492
-	var r_gold_in: float = float(sz) * 0.464
-	var r_az_in: float = float(sz) * 0.448
+	var r_gold_in: float = float(sz) * 0.460
+	var r_parch_in: float = float(sz) * 0.364
+	var r_hair_in: float = float(sz) * 0.354
 	for y: int in range(sz):
 		for x: int in range(sz):
 			var dx: float = float(x) - center
 			var dy: float = float(y) - center
 			var dist: float = sqrt(dx * dx + dy * dy)
-			if dist > r_outer + 1.2 or dist < r_az_in - 1.5:
+			if dist > r_outer + 1.4 or dist < r_hair_in - 1.2:
 				img.set_pixel(x, y, Color(0.0, 0.0, 0.0, 0.0))
 			elif dist >= r_gold_in:
-				var rim_t: float = clampf(1.0 - absf(dist - (r_outer + r_gold_in) * 0.5) / maxf(1.0, (r_outer - r_gold_in) * 0.65), 0.0, 1.0)
-				var col: Color = Color(0.84, 0.64, 0.24, 0.96).lerp(Color(1.0, 0.92, 0.62, 1.0), rim_t * 0.72)
+				var rim_t: float = clampf(1.0 - absf(dist - (r_outer + r_gold_in) * 0.5) / maxf(1.0, (r_outer - r_gold_in) * 0.60), 0.0, 1.0)
+				var col: Color = Color(0.761, 0.616, 0.345, 0.98).lerp(Color(0.953, 0.855, 0.569, 1.0), rim_t * 0.78)
 				if dist > r_outer:
-					col.a *= clampf(1.0 - (dist - r_outer) / 1.2, 0.0, 1.0)
+					col.a *= clampf(1.0 - (dist - r_outer) / 1.4, 0.0, 1.0)
 				img.set_pixel(x, y, col)
+			elif dist >= r_parch_in:
+				var band_t: float = clampf((dist - r_parch_in) / maxf(1.0, r_gold_in - r_parch_in), 0.0, 1.0)
+				var col_p: Color = Color(0.984, 0.965, 0.918, 0.96).lerp(Color(0.945, 0.902, 0.808, 0.96), band_t)
+				# Subtle champagne-gold compass ticks at N/E/S/W
+				var on_tick: bool = (absf(dx) < 2.2 or absf(dy) < 2.2) and band_t > 0.28 and band_t < 0.82
+				if on_tick:
+					col_p = Color(0.761, 0.651, 0.451, 0.95)
+				img.set_pixel(x, y, col_p)
 			else:
-				var col2: Color = Color(0.18, 0.46, 0.68, 0.90).lerp(Color(0.45, 0.80, 0.92, 0.94), clampf((dist - r_az_in) / maxf(1.0, r_gold_in - r_az_in), 0.0, 1.0))
-				if dist < r_az_in:
-					col2.a *= clampf(1.0 - (r_az_in - dist) / 1.5, 0.0, 1.0)
-				img.set_pixel(x, y, col2)
+				var col_h: Color = Color(0.761, 0.651, 0.451, 0.96)
+				if dist < r_hair_in:
+					col_h.a *= clampf(1.0 - (r_hair_in - dist) / 1.2, 0.0, 1.0)
+				img.set_pixel(x, y, col_h)
 	return ImageTexture.create_from_image(img)
 
 
 func _init_r35_styleboxes() -> void:
-	_sb_glass_std = _make_flat_box(UITheme.COL_HUD_BG, UITheme.COL_HUD_RIM_AZURE, 1, 11, 12.0, 7.0)
-	_sb_glass_std.shadow_color = Color(0.03, 0.10, 0.18, 0.35)
+	_sb_glass_std = _make_flat_box(COL_PARCHMENT_BG, COL_BORDER_CHAMPAGNE, 2, 11, 12.0, 7.0)
+	_sb_glass_std.shadow_color = Color(0.22, 0.16, 0.10, 0.16)
 	_sb_glass_std.shadow_size = 6
+	_sb_glass_std.shadow_offset = Vector2(0.0, 2.0)
 
-	_sb_glass_sub = _make_flat_box(Color(0.086, 0.212, 0.322, 0.82), Color(0.400, 0.769, 0.863, 0.65), 1, 8, 8.0, 3.0)
-	_sb_glass_gold = _make_flat_box(UITheme.COL_HUD_BG_ELEVATED, UITheme.COL_HUD_RIM_GOLD, 2, 11, 10.0, 6.0)
-	_sb_glass_gold.shadow_color = Color(0.92, 0.74, 0.32, 0.28)
+	_sb_glass_sub = _make_flat_box(COL_PARCHMENT_SUB, COL_BORDER_CHAMPAGNE, 1, 8, 8.0, 3.0)
+	_sb_glass_gold = _make_flat_box(COL_PARCHMENT_ELEV, COL_BORDER_GOLD, 2, 11, 10.0, 6.0)
+	_sb_glass_gold.shadow_color = Color(0.75, 0.56, 0.22, 0.22)
 	_sb_glass_gold.shadow_size = 6
+	_sb_glass_gold.shadow_offset = Vector2(0.0, 2.0)
 
-	_sb_glass_elev = _make_flat_box(Color(0.118, 0.278, 0.416, 0.92), UITheme.COL_HUD_RIM_GOLD, 2, 12, 12.0, 9.0)
-	_sb_glass_danger = _make_flat_box(Color(0.32, 0.09, 0.10, 0.88), Color("#FF886A"), 2, 10, 12.0, 7.0)
-	_sb_btn_glass_norm = _make_flat_box(Color(0.118, 0.278, 0.412, 0.84), Color(0.400, 0.769, 0.863, 0.72), 1, 10, 10.0, 6.0)
-	_sb_keycap = _make_flat_box(Color(0.075, 0.192, 0.294, 0.94), UITheme.COL_HUD_RIM_GOLD, 1, 5, 5.0, 2.0)
+	_sb_glass_elev = _make_flat_box(COL_PARCHMENT_ELEV, COL_BORDER_GOLD, 2, 12, 12.0, 8.0)
+	_sb_glass_elev.shadow_color = Color(0.22, 0.16, 0.10, 0.18)
+	_sb_glass_elev.shadow_size = 7
+	_sb_glass_danger = _make_flat_box(Color(0.776, 0.286, 0.259, 0.95), Color("#FFE0B8"), 2, 10, 12.0, 6.0)
+	_sb_btn_glass_norm = _make_flat_box(COL_PARCHMENT_ELEV, COL_BORDER_CHAMPAGNE, 2, 10, 10.0, 6.0)
+	_sb_keycap = _make_flat_box(Color(1.0, 0.976, 0.906, 0.98), COL_BORDER_GOLD, 2, 7, 7.0, 2.5)
 
-	_sb_badge_leader = _make_flat_box(Color("#EBC36B"), Color("#FFF4C2"), 1, 5, 5.0, 1.0)
-	_sb_badge_aggro = _make_flat_box(Color("#D94B43"), Color("#FFD199"), 1, 5, 5.0, 1.0)
-	_sb_party_aggro = _make_flat_box(Color(0.24, 0.12, 0.16, 0.88), Color("#FF7D5C"), 2, 10, 10.0, 6.0)
+	_sb_badge_leader = _make_flat_box(Color("#EBC36B"), Color("#FFF4C2"), 1, 6, 6.0, 1.5)
+	_sb_badge_aggro = _make_flat_box(COL_DANGER_CRIMSON_LIGHT, Color("#FFD6B8"), 1, 6, 6.0, 1.5)
+	_sb_party_aggro = _make_flat_box(Color(0.996, 0.949, 0.929, 0.94), COL_DANGER_CRIMSON_LIGHT, 2, 10, 10.0, 6.0)
 
-	_sb_combo_break = _make_flat_box(Color(0.11, 0.40, 0.56, 0.94), Color("#6CE4FF"), 2, 7, 8.0, 3.0)
-	_sb_combo_topple = _make_flat_box(Color(0.46, 0.31, 0.09, 0.94), Color("#FFD86E"), 2, 7, 8.0, 3.0)
-	_sb_combo_shatter = _make_flat_box(Color(0.44, 0.14, 0.18, 0.96), Color("#FF9D7E"), 2, 7, 8.0, 3.0)
-	_sb_stance_iron = _make_flat_box(Color(0.20, 0.27, 0.35, 0.92), Color("#B8D2E8"), 1, 7, 8.0, 3.0)
-	_sb_vuln_coral = _make_flat_box(Color(0.42, 0.14, 0.12, 0.92), Color("#FF8D72"), 1, 7, 8.0, 3.0)
+	_sb_combo_break = _make_flat_box(COL_CELADON_FILL, COL_CELADON_BORDER, 2, 7, 8.0, 2.0)
+	_sb_combo_topple = _make_flat_box(Color(0.992, 0.941, 0.816, 0.96), COL_BORDER_GOLD, 2, 7, 8.0, 2.0)
+	_sb_combo_shatter = _make_flat_box(COL_DANGER_CRIMSON_LIGHT, Color("#FFE09E"), 2, 7, 8.0, 2.0)
+	_sb_stance_iron = _make_flat_box(Color(0.929, 0.910, 0.871, 0.95), Color(0.541, 0.502, 0.439, 0.95), 1, 7, 8.0, 2.0)
+	_sb_vuln_coral = _make_flat_box(COL_BREAK_CORAL_LIGHT, Color("#FFE2C4"), 1, 7, 8.0, 2.0)
 
-	_sb_tag_pos = _make_flat_box(Color(0.11, 0.36, 0.42, 0.92), Color("#5CE6C8"), 1, 5, 6.0, 1.0)
-	_sb_tag_combo = _make_flat_box(Color(0.44, 0.28, 0.08, 0.92), Color("#FFD966"), 1, 5, 6.0, 1.0)
+	_sb_tag_pos = _make_flat_box(COL_CELADON_FILL, COL_CELADON_BORDER, 1, 6, 6.0, 1.5)
+	_sb_tag_combo = _make_flat_box(Color(0.992, 0.941, 0.816, 0.96), COL_BORDER_GOLD, 1, 6, 6.0, 1.5)
 
 	_sb_bar_fill_gold = StyleBoxFlat.new()
-	_sb_bar_fill_gold.bg_color = Color("#F5C85C")
+	_sb_bar_fill_gold.bg_color = COL_BORDER_GOLD
 	_sb_bar_fill_gold.set_corner_radius_all(3)
 	_sb_bar_fill_sky = StyleBoxFlat.new()
-	_sb_bar_fill_sky.bg_color = Color("#4CD2F0")
+	_sb_bar_fill_sky.bg_color = COL_RESONANCE_TEAL_LIGHT
 	_sb_bar_fill_sky.set_corner_radius_all(3)
 	_sb_bar_fill_teal = StyleBoxFlat.new()
-	_sb_bar_fill_teal.bg_color = Color(0.24, 0.45, 0.62, 0.72)
+	_sb_bar_fill_teal.bg_color = Color(0.68, 0.62, 0.52, 0.72)
 	_sb_bar_fill_teal.set_corner_radius_all(3)
 
-	_sb_chain_cur = _make_flat_box(Color(0.50, 0.35, 0.10, 0.96), Color("#FFE278"), 2, 8, 10.0, 4.0)
-	_sb_chain_done = _make_flat_box(Color(0.11, 0.34, 0.46, 0.92), Color("#6CE0FF"), 1, 8, 10.0, 4.0)
+	_sb_chain_cur = _make_flat_box(Color(0.992, 0.941, 0.816, 0.96), COL_BORDER_GOLD, 2, 8, 10.0, 4.0)
+	_sb_chain_done = _make_flat_box(COL_CELADON_FILL, COL_CELADON_BORDER, 1, 8, 10.0, 4.0)
 
 	_ensure_theme()
 	_sb_menu_card_bright = _theme.make_menu_card_style(14, true)
-	_sb_banner_bright_victory = _make_flat_box(Color(0.965, 0.984, 1.0, 0.96), Color("#DFA33A"), 3, 18, 28.0, 18.0)
-	_sb_banner_bright_victory.shadow_color = Color(0.06, 0.16, 0.28, 0.34)
+	_sb_banner_bright_victory = _make_flat_box(COL_PARCHMENT_ELEV, COL_BORDER_GOLD, 3, 18, 28.0, 18.0)
+	_sb_banner_bright_victory.shadow_color = Color(0.22, 0.16, 0.10, 0.22)
 	_sb_banner_bright_victory.shadow_size = 16
-	_sb_banner_bright_retreat = _make_flat_box(Color(0.953, 0.969, 0.988, 0.95), Color("#6BA8CC"), 3, 18, 28.0, 18.0)
-	_sb_banner_badge_bright = _make_flat_box(Color(0.894, 0.949, 0.984, 0.96), Color("#64A8CF"), 1, 10, 12.0, 6.0)
+	_sb_banner_bright_retreat = _make_flat_box(COL_PARCHMENT_BG, COL_CELADON_BORDER, 3, 18, 28.0, 18.0)
+	_sb_banner_badge_bright = _make_flat_box(COL_TAG_PARCHMENT, COL_BORDER_CHAMPAGNE, 1, 10, 12.0, 6.0)
 
 	_sb_banner_timer_bg = StyleBoxFlat.new()
-	_sb_banner_timer_bg.bg_color = Color(0.82, 0.89, 0.95, 0.90)
+	_sb_banner_timer_bg.bg_color = COL_HP_TRACK_LIGHT
 	_sb_banner_timer_bg.set_corner_radius_all(3)
 	_sb_banner_timer_fill = StyleBoxFlat.new()
-	_sb_banner_timer_fill.bg_color = Color("#2785BD")
+	_sb_banner_timer_fill.bg_color = COL_RESONANCE_TEAL_LIGHT
 	_sb_banner_timer_fill.set_corner_radius_all(3)
 
-	_sb_elev_active = _make_flat_box(Color(0.98, 0.89, 0.68, 0.96), Color("#B87E28"), 2, 8, 14.0, 6.0)
-	_sb_elev_hover = _make_flat_box(Color(0.92, 0.96, 1.0, 0.94), Color("#6BA8CC"), 1, 8, 14.0, 6.0)
+	_sb_elev_active = _make_flat_box(Color(0.988, 0.929, 0.776, 0.96), COL_BORDER_GOLD, 2, 8, 14.0, 6.0)
+	_sb_elev_hover = _make_flat_box(COL_CELADON_FILL, COL_CELADON_BORDER, 1, 8, 14.0, 6.0)
 	_sb_elev_idle = StyleBoxEmpty.new()
 
 
@@ -799,59 +833,69 @@ func _init_r38_styleboxes() -> void:
 		return
 	_r38_styles_ready = true
 
-	_sb_r38_leash_panel = _make_flat_box(Color(0.26, 0.14, 0.06, 0.88), Color("#FFB43B"), 2, 10, 12.0, 6.0)
-	_sb_r38_decay_pill = _make_flat_box(Color(0.32, 0.17, 0.07, 0.94), Color("#FFD87A"), 1, 6, 8.0, 2.0)
-	_sb_r38_taunt_pill = _make_flat_box(Color(0.46, 0.14, 0.14, 0.96), Color("#FFC278"), 2, 6, 8.0, 2.0)
+	_sb_r38_leash_panel = _make_flat_box(Color(0.996, 0.945, 0.847, 0.95), COL_BREAK_CORAL_LIGHT, 2, 10, 12.0, 5.0)
+	_sb_r38_decay_pill = _make_flat_box(Color(0.992, 0.941, 0.816, 0.96), COL_BORDER_CHAMPAGNE, 1, 6, 7.0, 2.0)
+	_sb_r38_taunt_pill = _make_flat_box(COL_DANGER_CRIMSON_LIGHT, Color("#FFD6B8"), 2, 6, 7.0, 2.0)
 
 	_sb_r38_aggro_track = StyleBoxFlat.new()
-	_sb_r38_aggro_track.bg_color = Color(0.06, 0.14, 0.22, 0.86)
+	_sb_r38_aggro_track.bg_color = COL_HP_TRACK_LIGHT
 	_sb_r38_aggro_track.set_corner_radius_all(3)
 	_sb_r38_aggro_calm = StyleBoxFlat.new()
-	_sb_r38_aggro_calm.bg_color = Color("#58C4E0")
+	_sb_r38_aggro_calm.bg_color = COL_RESONANCE_TEAL_LIGHT
 	_sb_r38_aggro_calm.set_corner_radius_all(3)
 	_sb_r38_aggro_warn = StyleBoxFlat.new()
-	_sb_r38_aggro_warn.bg_color = Color("#F5BE4F")
+	_sb_r38_aggro_warn.bg_color = Color("#E09B32")
 	_sb_r38_aggro_warn.set_corner_radius_all(3)
 	_sb_r38_aggro_hot = StyleBoxFlat.new()
-	_sb_r38_aggro_hot.bg_color = Color("#F06250")
+	_sb_r38_aggro_hot.bg_color = COL_DANGER_CRIMSON_LIGHT
 	_sb_r38_aggro_hot.set_corner_radius_all(3)
 
-	_sb_r38_pill_cd = _make_flat_box(Color(0.08, 0.19, 0.30, 0.92), Color("#6AA6CE"), 1, 8, 9.0, 3.5)
-	_sb_r38_pill_buff = _make_flat_box(Color(0.09, 0.36, 0.30, 0.94), Color("#7BF2CC"), 1, 8, 9.0, 3.5)
+	_sb_r38_pill_cd = _make_flat_box(COL_PARCHMENT_SUB, COL_BORDER_CHAMPAGNE, 1, 8, 8.0, 2.5)
+	_sb_r38_pill_buff = _make_flat_box(COL_CELADON_FILL, COL_CELADON_BORDER, 1, 8, 8.0, 2.5)
 
 	_sb_r38_pill_tones = {
-		"default": _make_flat_box(Color(0.11, 0.31, 0.45, 0.92), Color("#74D8F0"), 1, 8, 9.0, 3.5),
-		"break": _make_flat_box(Color(0.10, 0.38, 0.52, 0.94), Color("#68E4FF"), 1, 8, 9.0, 3.5),
-		"taunt": _make_flat_box(Color(0.42, 0.23, 0.08, 0.94), Color("#FFC96E"), 1, 8, 9.0, 3.5),
-		"heal": _make_flat_box(Color(0.09, 0.37, 0.25, 0.94), Color("#68E8A6"), 1, 8, 9.0, 3.5),
-		"buff": _make_flat_box(Color(0.10, 0.35, 0.36, 0.94), Color("#6EE8DE"), 1, 8, 9.0, 3.5),
-		"gold": _make_flat_box(Color(0.44, 0.31, 0.09, 0.94), Color("#FFE070"), 1, 8, 9.0, 3.5),
+		"default": _make_flat_box(COL_CELADON_FILL, COL_CELADON_BORDER, 1, 8, 8.0, 2.5),
+		"break": _make_flat_box(COL_CELADON_FILL, COL_CELADON_BORDER, 1, 8, 8.0, 2.5),
+		"taunt": _make_flat_box(Color(0.988, 0.906, 0.875, 0.96), COL_BREAK_CORAL_LIGHT, 1, 8, 8.0, 2.5),
+		"heal": _make_flat_box(Color(0.886, 0.957, 0.918, 0.96), COL_HP_EMERALD_LIGHT, 1, 8, 8.0, 2.5),
+		"buff": _make_flat_box(COL_CELADON_FILL, COL_CELADON_BORDER, 1, 8, 8.0, 2.5),
+		"gold": _make_flat_box(Color(0.992, 0.941, 0.816, 0.96), COL_BORDER_GOLD, 1, 8, 8.0, 2.5),
+		"topple": _make_flat_box(Color(0.992, 0.941, 0.816, 0.96), COL_BORDER_GOLD, 1, 8, 8.0, 2.5),
+		"shatter": _make_flat_box(Color(0.988, 0.906, 0.875, 0.96), COL_DANGER_CRIMSON_LIGHT, 1, 8, 8.0, 2.5),
 	}
 
 	_sb_r38_banner_map = {
-		"default": _make_flat_box(Color(0.10, 0.26, 0.40, 0.90), Color("#74D6F2"), 1, 8, 10.0, 3.0),
-		"wind": _make_flat_box(Color(0.09, 0.35, 0.38, 0.92), Color("#68F0D2"), 1, 8, 10.0, 3.0),
-		"fire": _make_flat_box(Color(0.44, 0.18, 0.11, 0.92), Color("#FF9C66"), 1, 8, 10.0, 3.0),
-		"ice": _make_flat_box(Color(0.11, 0.29, 0.49, 0.92), Color("#80CCFF"), 1, 8, 10.0, 3.0),
-		"heal": _make_flat_box(Color(0.09, 0.37, 0.25, 0.92), Color("#6CEBA6"), 1, 8, 10.0, 3.0),
-		"gold": _make_flat_box(Color(0.44, 0.30, 0.09, 0.92), Color("#FFE278"), 1, 8, 10.0, 3.0),
-		"white": _make_flat_box(Color(0.12, 0.28, 0.42, 0.90), Color("#C6ECFF"), 1, 8, 10.0, 3.0),
+		"default": _make_flat_box(COL_PARCHMENT_BG, COL_BORDER_CHAMPAGNE, 1, 8, 9.0, 2.5),
+		"wind": _make_flat_box(COL_CELADON_FILL, COL_CELADON_BORDER, 1, 8, 9.0, 2.5),
+		"fire": _make_flat_box(Color(0.988, 0.914, 0.882, 0.95), COL_BREAK_CORAL_LIGHT, 1, 8, 9.0, 2.5),
+		"ice": _make_flat_box(COL_CELADON_FILL, COL_CELADON_BORDER, 1, 8, 9.0, 2.5),
+		"heal": _make_flat_box(Color(0.886, 0.957, 0.918, 0.95), COL_HP_EMERALD_LIGHT, 1, 8, 9.0, 2.5),
+		"gold": _make_flat_box(Color(0.992, 0.941, 0.816, 0.95), COL_BORDER_GOLD, 1, 8, 9.0, 2.5),
+		"white": _make_flat_box(COL_PARCHMENT_ELEV, COL_BORDER_CHAMPAGNE, 1, 8, 9.0, 2.5),
 	}
 
 	_sb_r38_bubble_map = {
-		"default": _make_flat_box(Color(0.06, 0.19, 0.32, 0.94), Color("#7BE0FF"), 2, 10, 12.0, 5.0),
-		"wind": _make_flat_box(Color(0.06, 0.28, 0.30, 0.95), Color("#6CF6DC"), 2, 10, 12.0, 5.0),
-		"fire": _make_flat_box(Color(0.36, 0.13, 0.08, 0.95), Color("#FF9D6E"), 2, 10, 12.0, 5.0),
-		"ice": _make_flat_box(Color(0.08, 0.22, 0.42, 0.95), Color("#8AD4FF"), 2, 10, 12.0, 5.0),
-		"heal": _make_flat_box(Color(0.06, 0.30, 0.19, 0.95), Color("#75F4AE"), 2, 10, 12.0, 5.0),
-		"gold": _make_flat_box(Color(0.38, 0.24, 0.07, 0.95), Color("#FFE57F"), 2, 10, 12.0, 5.0),
-		"white": _make_flat_box(Color(0.08, 0.21, 0.35, 0.94), Color("#DCF4FF"), 2, 10, 12.0, 5.0),
+		"default": _make_flat_box(Color(0.988, 0.969, 0.922, 0.95), COL_BORDER_CHAMPAGNE, 2, 9, 10.0, 4.0),
+		"wind": _make_flat_box(Color(0.988, 0.969, 0.922, 0.95), COL_BORDER_CHAMPAGNE, 2, 9, 10.0, 4.0),
+		"fire": _make_flat_box(Color(0.988, 0.969, 0.922, 0.95), COL_BORDER_CHAMPAGNE, 2, 9, 10.0, 4.0),
+		"ice": _make_flat_box(Color(0.988, 0.969, 0.922, 0.95), COL_BORDER_CHAMPAGNE, 2, 9, 10.0, 4.0),
+		"heal": _make_flat_box(Color(0.988, 0.969, 0.922, 0.95), COL_BORDER_CHAMPAGNE, 2, 9, 10.0, 4.0),
+		"gold": _make_flat_box(Color(0.988, 0.969, 0.922, 0.95), COL_BORDER_CHAMPAGNE, 2, 9, 10.0, 4.0),
+		"white": _make_flat_box(Color(0.988, 0.969, 0.922, 0.95), COL_BORDER_CHAMPAGNE, 2, 9, 10.0, 4.0),
 	}
+	for b_sb: Variant in _sb_r38_bubble_map.values():
+		if b_sb is StyleBoxFlat:
+			var sbf: StyleBoxFlat = b_sb as StyleBoxFlat
+			sbf.shadow_color = Color(0.22, 0.16, 0.10, 0.14)
+			sbf.shadow_size = 4
+			sbf.shadow_offset = Vector2(0.0, 1.5)
 
-	_sb_r38_art_synergy = _make_flat_box(Color(0.14, 0.33, 0.47, 0.94), Color("#FFD86B"), 2, 10, 10.0, 6.0)
-	_sb_r38_synergy_glow = _make_flat_box(Color(0.95, 0.78, 0.32, 0.18), Color("#FFE88A"), 2, 12, 0.0, 0.0)
-	_sb_r38_synergy_pill = _make_flat_box(Color(0.45, 0.31, 0.08, 0.95), Color("#FFE47A"), 1, 6, 6.0, 1.0)
-	_sb_r38_feed_card = _make_flat_box(Color(0.08, 0.20, 0.32, 0.82), Color(0.42, 0.78, 0.90, 0.72), 1, 10, 12.0, 8.0)
+	_sb_r38_art_synergy = _make_flat_box(Color(0.996, 0.965, 0.875, 0.96), COL_BORDER_GOLD, 2, 10, 10.0, 6.0)
+	_sb_r38_synergy_glow = _make_flat_box(Color(0.95, 0.78, 0.32, 0.18), COL_BORDER_GOLD, 2, 12, 0.0, 0.0)
+	_sb_r38_synergy_pill = _make_flat_box(Color("#EBC36B"), Color("#FFF4C2"), 1, 6, 6.0, 1.0)
+	_sb_r38_feed_card = _make_flat_box(COL_PARCHMENT_BG, COL_BORDER_CHAMPAGNE, 2, 10, 12.0, 8.0)
+	_sb_r38_feed_card.shadow_color = Color(0.22, 0.16, 0.10, 0.15)
+	_sb_r38_feed_card.shadow_size = 5
 
 
 static func _make_flat_box(
@@ -882,7 +926,7 @@ func _style_label(lbl: Label, font_res: Font, fsize: int, col: Color, with_dark_
 	lbl.add_theme_font_size_override("font_size", fsize)
 	lbl.add_theme_color_override("font_color", col)
 	if with_dark_outline:
-		lbl.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.12, 0.92))
+		lbl.add_theme_color_override("font_outline_color", Color(0.16, 0.11, 0.07, 0.94))
 		lbl.add_theme_constant_override("outline_size", 3)
 	else:
 		lbl.add_theme_constant_override("outline_size", 0)
@@ -899,17 +943,18 @@ func _style_btn_glass(btn: Button, gold_rim: bool = false) -> void:
 		btn.add_theme_font_override("font", _font_ui)
 	var base: StyleBoxFlat = _sb_glass_gold if gold_rim else _sb_btn_glass_norm
 	var hov := base.duplicate() as StyleBoxFlat
-	hov.bg_color = base.bg_color.lightened(0.12)
-	hov.border_color = UITheme.COL_HUD_RIM_GOLD
+	hov.bg_color = Color(0.996, 0.969, 0.894, 0.97)
+	hov.border_color = COL_BORDER_GOLD
 	var prs := base.duplicate() as StyleBoxFlat
-	prs.bg_color = base.bg_color.darkened(0.12)
+	prs.bg_color = Color(0.949, 0.902, 0.800, 0.97)
+	prs.border_color = Color(0.722, 0.541, 0.220, 1.0)
 	btn.add_theme_stylebox_override("normal", base)
 	btn.add_theme_stylebox_override("hover", hov)
 	btn.add_theme_stylebox_override("pressed", prs)
 	btn.add_theme_stylebox_override("focus", hov)
-	btn.add_theme_color_override("font_color", UITheme.COL_INK_ON_DARK)
-	btn.add_theme_color_override("font_hover_color", Color("#FFF8DE"))
-	btn.add_theme_color_override("font_pressed_color", Color("#FFE08A"))
+	btn.add_theme_color_override("font_color", COL_INK_WALNUT)
+	btn.add_theme_color_override("font_hover_color", COL_INK_WALNUT)
+	btn.add_theme_color_override("font_pressed_color", COL_INK_WALNUT)
 
 
 func _style_btn_bright(btn: Button, primary: bool = false) -> void:
@@ -918,20 +963,20 @@ func _style_btn_bright(btn: Button, primary: bool = false) -> void:
 	if _font_ui != null:
 		btn.add_theme_font_override("font", _font_ui)
 	var base: StyleBoxFlat = _make_flat_box(
-		Color("#2785BD") if primary else Color("#EDF4FA"),
-		Color("#DFA33A") if primary else Color("#8AB6D6"),
+		COL_CELADON_FILL if primary else COL_PARCHMENT_ELEV,
+		COL_CELADON_BORDER if primary else COL_BORDER_CHAMPAGNE,
 		1, 9, 12.0, 6.0
 	)
 	var hov := base.duplicate() as StyleBoxFlat
-	hov.bg_color = base.bg_color.lightened(0.08)
-	hov.border_color = Color("#DFA33A")
+	hov.bg_color = COL_CELADON_HOVER if primary else Color(0.984, 0.941, 0.851, 0.98)
+	hov.border_color = COL_BORDER_GOLD
 	var prs := base.duplicate() as StyleBoxFlat
-	prs.bg_color = base.bg_color.darkened(0.10)
+	prs.bg_color = Color(0.714, 0.878, 0.906, 0.98) if primary else Color(0.949, 0.886, 0.745, 0.98)
 	btn.add_theme_stylebox_override("normal", base)
 	btn.add_theme_stylebox_override("hover", hov)
 	btn.add_theme_stylebox_override("pressed", prs)
 	btn.add_theme_stylebox_override("focus", hov)
-	var col := Color.WHITE if primary else UITheme.COL_INK_PRIMARY
+	var col: Color = COL_CELADON_INK if primary else COL_INK_WALNUT
 	btn.add_theme_color_override("font_color", col)
 	btn.add_theme_color_override("font_hover_color", col)
 	btn.add_theme_color_override("font_pressed_color", col)
@@ -942,7 +987,7 @@ func _style_bar(
 	track_col: Color,
 	fill_col: Color,
 	radius: int = 5,
-	border_col: Color = Color(0.40, 0.77, 0.86, 0.45)
+	border_col: Color = Color(0.761, 0.651, 0.451, 0.75)
 ) -> void:
 	if bar == null:
 		return
@@ -961,21 +1006,21 @@ func _style_bar(
 static func _tone_text_color(tone: String) -> Color:
 	match tone:
 		"gold":
-			return Color(0.99, 0.88, 0.45, 1.0)
+			return Color("#8F5F16")
 		"wind", "teal":
-			return Color(0.38, 0.93, 0.82, 1.0)
+			return Color("#1B4A54")
 		"fire":
-			return Color(1.00, 0.55, 0.34, 1.0)
+			return Color("#A83E1B")
 		"ice":
-			return Color(0.54, 0.86, 1.00, 1.0)
+			return Color("#1B527A")
 		"heal":
-			return Color(0.46, 0.96, 0.62, 1.0)
+			return Color("#17593B")
 		"red":
-			return Color(1.00, 0.43, 0.38, 1.0)
+			return Color("#9E2924")
 		"purple":
-			return Color(0.80, 0.64, 1.00, 1.0)
+			return Color("#593385")
 		_:
-			return Color(0.98, 0.96, 0.90, 1.0)
+			return Color("#3A2B1F")
 
 
 static func _resolve_skill_tone(elem_s: String, kind_s: String, text_s: String) -> String:
@@ -1048,18 +1093,23 @@ func _apply_layout() -> void:
 		_vignette_rect.position = Vector2.ZERO
 		_vignette_rect.size = vp
 	if _fade_rect != null:
-		_fade_rect.size = vp
+		_fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	if _minimap_wrap != null:
-		_minimap_wrap.position = Vector2(vp.x - margin - map_d, margin)
+		_minimap_wrap.position = Vector2(vp.x - margin - map_d, roundf(12.0 * s))
 		_minimap_wrap.size = Vector2(map_d, map_d)
 	if _minimap_canvas != null:
+		_minimap_canvas.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		_minimap_canvas.position = Vector2.ZERO
 		_minimap_canvas.size = Vector2(map_d, map_d)
 	if _minimap_arrow_overlay != null:
+		_minimap_arrow_overlay.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		_minimap_arrow_overlay.position = Vector2.ZERO
 		_minimap_arrow_overlay.size = Vector2(map_d, map_d)
 	var map_i := int(roundf(map_d))
 	_mod_minimap.sync_static_minimap_caches(Vector2i(map_i, map_i))
 	_mod_minimap.ensure_arrow_overlay_order()
+	_mod_minimap.layout_compass_badge(map_d, s)
 
 	_mod_explore.layout_explore(vp, s, margin, map_d)
 	_mod_dialogue.layout_dialogue_and_prompt()
@@ -1082,6 +1132,8 @@ func _sync_component_visibility() -> void:
 		_minimap_wrap.visible = show_explore and (not _in_isolated_pocket)
 	if _r35_explore_root != null:
 		_r35_explore_root.visible = show_explore
+	if _squad_wrap != null:
+		_squad_wrap.visible = show_explore and (not _dlg_open)
 	if _settings_popover != null:
 		_settings_popover.visible = show_explore and _settings_open and (not _dlg_open)
 	if _exp_quick_wrap != null:

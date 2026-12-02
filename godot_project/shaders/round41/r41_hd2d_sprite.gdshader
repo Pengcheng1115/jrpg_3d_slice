@@ -32,7 +32,7 @@ uniform float hit_flash : hint_range(0.0, 1.0) = 0.0;
 uniform float hit_flash_amount : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 hit_flash_color : source_color = vec3(1.0, 0.96, 0.85);
 uniform float foot_ao_strength : hint_range(0.0, 1.0) = 0.28;
-uniform int outline_unify_mode = 0;
+uniform int outline_unify_mode = 2;
 uniform vec3 outline_tint : source_color = vec3(0.16, 0.12, 0.10);
 
 uniform float action_lean : hint_range(-0.6, 0.6) = 0.0;
@@ -210,7 +210,7 @@ void fragment() {
 				base_rgb = mix(base_rgb, outline_tint, 0.88);
 			}
 		} else if (!is_relief_back && outline_unify_mode == 2 && tex.a >= alpha_scissor && min_nb < alpha_scissor) {
-			// Sel-out: sample 1.6px inward along alpha gradient for rich garment/skin color-keyed rim
+			// Sel-out: sample 1.35..2.15px inward along alpha gradient for rich garment/skin color-keyed rim
 			vec2 grad_in = normalize(vec2(s_r.a - s_l.a, s_d.a - s_u.a) + vec2(0.0001));
 			vec4 s_in1 = _sample_cell_rgba(cell_uv + grad_in * px_step * 1.35, frame_origin, grid_dims, inset);
 			vec4 s_in2 = _sample_cell_rgba(cell_uv + grad_in * px_step * 2.15, frame_origin, grid_dims, inset);
@@ -220,8 +220,17 @@ void fragment() {
 			} else if (s_in1.a >= alpha_scissor) {
 				in_col = s_in1.rgb * tint.rgb;
 			}
-			vec3 selout_ink = mix(outline_tint, in_col * 0.44, 0.78);
-			base_rgb = mix(base_rgb, mix(selout_ink, in_col, 0.22), 0.90);
+			float in_luma = dot(in_col, vec3(0.299, 0.587, 0.114));
+			vec3 selout_ink = mix(outline_tint, in_col * 0.42, 0.72);
+			vec3 final_edge = mix(selout_ink, in_col, 0.22);
+			if (in_luma > 0.72) {
+				float edge_luma = dot(final_edge, vec3(0.299, 0.587, 0.114));
+				if (edge_luma > 0.42) {
+					final_edge *= 0.42 / max(edge_luma, 0.001);
+				}
+				final_edge = max(final_edge, outline_tint * 0.85);
+			}
+			base_rgb = mix(base_rgb, final_edge, 0.90);
 		}
 
 		if (!is_relief_back && (relief_k > 0.001 || near_soft > 0.001)) {

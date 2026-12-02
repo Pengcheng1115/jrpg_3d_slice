@@ -484,9 +484,9 @@ func _build_module1_north_highway_widening() -> void:
 				Vector3(sgn_b * 7.55, MID_Y, bz_off), -90.0 if sgn_b > 0.0 else 90.0
 			)
 
-	# 2 High Royal Banner Arches spanning |x| = 7.20m cleanly ABOVE NorthSeaGrandBridge!
-	for az: float in [-118.0, -152.6]:
-		_add_high_road_banner_arch_z(g, "NorthPromBannerArch_%.0f" % absf(az), Vector3(0.0, MID_Y, az), 7.20, 6.20, "crimson_gold")
+	# 2 High Royal Banner Arches spanning cleanly above NorthSeaGrandBridge (arch at z=-152.6 proportioned to fit cam04 sky)
+	_add_high_road_banner_arch_z(g, "NorthPromBannerArch_118", Vector3(0.0, MID_Y, -118.0), 7.20, 6.20, "crimson_gold")
+	_add_high_road_banner_arch_z(g, "NorthPromBannerArch_152", Vector3(0.0, MID_Y, -152.6), 7.45, 4.45, "crimson_gold")
 
 	# Asymmetric Supply Carts & cargo barrels flanking outer embankment edges
 	_add_merchant_cart(g, "NorthPromCart_W", Vector3(-9.8, MID_Y, -136.5), 14.0)
@@ -498,13 +498,31 @@ func _build_module1_north_highway_widening() -> void:
 		_spawn_roadside_tree(g, "cypress", Vector3(-11.4 - fmod(absf(tz), 3.0) * 0.6, MID_Y, tz - 1.5), 1.08 if int(absf(tz)) % 4 == 0 else 0.96, 15.0 + tz * 0.2)
 		_spawn_roadside_tree(g, "oak", Vector3(12.2 + fmod(absf(tz), 4.0) * 0.5, MID_Y, tz + 3.2), 1.04, -25.0 + tz * 0.3)
 
-	# Seal NorthPromenade South bridgehead moat drops ([-7.64, 9.02, -92.48]) with 3.2m guardrails
+	# Seal NorthPromenade South bridgehead moat drops & East/West NorthGate->CurtainWall chasm pockets with 3.2m guardrails
 	for sgn_pm: float in [-1.0, 1.0]:
 		var pm_tag: String = "W" if sgn_pm < 0.0 else "E"
-		var px_in: float = minf(sgn_pm * 4.45, sgn_pm * 8.35)
-		var px_out: float = maxf(sgn_pm * 4.45, sgn_pm * 8.35)
+		var px_in: float = minf(sgn_pm * 4.45, sgn_pm * 8.20)
+		var px_out: float = maxf(sgn_pm * 4.45, sgn_pm * 8.20)
 		_add_split_rail_guard_line(g, "NorthPromSouthGuard_%s" % pm_tag, Vector3(px_in, MID_Y, -92.65), Vector3(px_out, MID_Y, -92.65))
 		_add_split_rail_guard_line(g, "NorthPromCheekGuard_%s" % pm_tag, Vector3(sgn_pm * 4.55, MID_Y, -92.65), Vector3(sgn_pm * 4.55, MID_Y, -91.35))
+		_add_split_rail_guard_line(g, "NorthPromEmbankRim_%s" % pm_tag, Vector3(sgn_pm * 8.15, MID_Y, -97.65), Vector3(sgn_pm * 8.15, MID_Y, -92.65))
+		_add_split_rail_guard_line(g, "NorthMainlandCornerDiag_%s" % pm_tag, Vector3(sgn_pm * 8.15, MID_Y, -97.65), Vector3(sgn_pm * 13.35, MID_Y, -91.00))
+		var tw_a := Vector2(sgn_pm * 8.20, -89.80)
+		var tw_b := Vector2(sgn_pm * 10.65, -90.45)
+		var tw_mid := (tw_a + tw_b) * 0.5
+		var tw_d := tw_b - tw_a
+		_mats.add_world_collider_box(
+			g, "NorthGateTowerCurtainSeal_%s" % pm_tag,
+			Vector3(tw_mid.x, MID_Y + 1.60, tw_mid.y),
+			Vector3(tw_d.length() + 0.45, 3.20, 0.52),
+			rad_to_deg(atan2(-tw_d.y, tw_d.x)), LAYER_GUARDRAIL, true
+		)
+		_mats.add_world_collider_box(
+			g, "NorthPromOuterCheekSeal_%s" % pm_tag,
+			Vector3(sgn_pm * 8.20, MID_Y + 1.60, -91.225),
+			Vector3(0.52, 3.20, 3.10),
+			0.0, LAYER_GUARDRAIL, true
+		)
 
 	# NW & NE Outer Corner Triangle Fillers + cam04 flush turf bridge & sunlit grass-tuft/shrub feathering
 	_add_circle_to_z_north_filler(g, "NorthCornerFill_NW", -88.00, -45.45, 160.04, -153.32, 10, MID_Y, SKIRT_BOT_Y, "grass_terrace_wheat", Color(0.97, 1.01, 0.93))
@@ -705,18 +723,21 @@ func _build_module3_east_royal_trade_road() -> void:
 	var road_tint: Color = Color(1.01, 0.99, 0.95)
 	var meadow_tint: Color = Color(0.98, 1.02, 0.93)
 
-	# Unified 12.04m cobble road deck (softer Mediterranean cobbles without heavy black grout)
+	# Unified 12.04m cobble road deck with subtle sandy-ochre & moss fBM breakup (no monotonous stripe in cam05)
 	_add_road_cliff_box(g, "EastRoad_GateApron", 91.54, 91.80, -4.04, 4.04, SKIRT_BOT_Y, MID_Y + 0.025, "r36_outskirts_cobble_road", 4.2, Color(0.96, 0.94, 0.89))
-	_add_road_cliff_box(g, "EastRoad_Cobble_Main", 91.80, 242.00, -6.02, 6.02, SKIRT_BOT_Y, MID_Y + 0.025, "r36_outskirts_cobble_road", 4.2, Color(0.96, 0.94, 0.89))
+	var east_cobble_mat: ShaderMaterial = _get_r42_east_road_cobble_mat()
+	var ec_main: MeshInstance3D = _add_road_cliff_box(g, "EastRoad_Cobble_Main", 91.80, 242.00, -6.02, 6.02, SKIRT_BOT_Y, MID_Y + 0.025, "r36_outskirts_cobble_road", 4.2, Color(0.96, 0.94, 0.89))
+	if ec_main != null and east_cobble_mat != null:
+		_mats.mark_no_batch(ec_main)
+		ec_main.material_override = east_cobble_mat
 	# Open +110m distant world trade road continuation (x = +242.00..+355.00)
-	_add_road_cliff_box(g, "EastRoad_ExtCobble_Main", 242.00, 355.00, -6.02, 6.02, SKIRT_BOT_Y, MID_Y + 0.025, "r36_outskirts_cobble_road", 4.2, Color(0.96, 0.94, 0.89))
+	var ec_ext: MeshInstance3D = _add_road_cliff_box(g, "EastRoad_ExtCobble_Main", 242.00, 355.00, -6.02, 6.02, SKIRT_BOT_Y, MID_Y + 0.025, "r36_outskirts_cobble_road", 4.2, Color(0.96, 0.94, 0.89))
+	if ec_ext != null and east_cobble_mat != null:
+		_mats.mark_no_batch(ec_ext)
+		ec_ext.material_override = east_cobble_mat
 
 	for sgn_z: float in [-1.0, 1.0]:
 		var ztag: String = "N" if sgn_z < 0.0 else "S"
-		var zv0: float = minf(sgn_z * 6.02, sgn_z * 6.66)
-		var zv1: float = maxf(sgn_z * 6.02, sgn_z * 6.66)
-		_add_road_cliff_box(g, "EastRoad_VergeW_%s" % ztag, 91.80, 223.98, zv0, zv1, SKIRT_BOT_Y, MID_Y + 0.012, "r36_outskirts_dirt_edge", 3.2, Color(0.95, 0.96, 0.88))
-		_add_road_cliff_box(g, "EastRoad_ExtVerge_%s" % ztag, 238.02, 355.00, zv0, zv1, SKIRT_BOT_Y, MID_Y + 0.012, "r36_outskirts_dirt_edge", 3.2, Color(0.95, 0.96, 0.88))
 
 		var zm0: float = minf(sgn_z * 6.02, sgn_z * 38.00)
 		var zm1: float = maxf(sgn_z * 6.02, sgn_z * 38.00)
@@ -732,27 +753,43 @@ func _build_module3_east_royal_trade_road() -> void:
 		var zo1: float = maxf(sgn_z * 9.84, sgn_z * 38.00)
 		_add_grass_cliff_box(g, "EastRoad_GateWing_%s" % ztag, 224.00, 238.00, zo0, zo1, SKIRT_BOT_Y, MID_Y, meadow_tint)
 
-	for ci_x: int in range(96, 222, 6):
-		var c_len: float = 1.45 + 0.25 * float((ci_x / 6) % 3)
+	# Organic irregular pebble & mossy fieldstone road edge clusters extending past camp (x = 98..330)
+	var edge_rng := RandomNumberGenerator.new()
+	edge_rng.seed = 4205
+	for ci_x: int in range(98, 330, 5):
+		if ci_x >= 222 and ci_x <= 240:
+			continue
 		for csgn: float in [-1.0, 1.0]:
-			var cz: float = csgn * (6.06 + 0.05 * float(((ci_x + (3 if csgn > 0.0 else 0)) / 6) % 2))
-			var curb_mi: MeshInstance3D = _mats.add_solid_prop_box(
-				g, "EastRoad_CurbStone_%s_%d" % ["S" if csgn > 0.0 else "N", ci_x],
-				Vector3(float(ci_x) + csgn * 1.1, MID_Y + 0.015, cz),
-				Vector3(c_len, 0.06, 0.34),
-				Vector3(0.0, csgn * 2.5 * float(((ci_x / 6) % 3) - 1), 0.0),
-				"curb_stone", 1.6, Color(0.88, 0.92, 0.84), 0, false
+			if edge_rng.randf() < 0.24:
+				continue
+			var cx_j: float = float(ci_x) + edge_rng.randf_range(-2.1, 2.1)
+			var cz_j: float = csgn * edge_rng.randf_range(4.85, 6.85)
+			var cw_j: float = edge_rng.randf_range(0.42, 1.22)
+			var cd_j: float = edge_rng.randf_range(0.24, 0.72)
+			var pebble_mi: MeshInstance3D = _mats.add_solid_prop_box(
+				g, "EastRoad_EdgeStone_%s_%d" % ["S" if csgn > 0.0 else "N", ci_x],
+				Vector3(cx_j, MID_Y + 0.012, cz_j),
+				Vector3(cw_j, 0.055, cd_j),
+				Vector3(0.0, edge_rng.randf_range(-44.0, 44.0), 0.0),
+				"water_stone_moss" if (ci_x % 2 == 0) else "r36_outskirts_cliff_rock",
+				1.6, Color(0.84, 0.84, 0.78), 0, false
 			)
-			curb_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			curb_mi.visibility_range_end = 78.0
+			pebble_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			pebble_mi.visibility_range_end = 96.0
+	_scatter_wilderness_dressings(g, "EastRoad_BorderTuftsMMI", [
+		[100.0, 222.0, -7.35, -4.85],
+		[100.0, 222.0,  4.85,  7.35],
+		[240.0, 336.0, -7.45, -4.85],
+		[240.0, 336.0,  4.85,  7.45],
+	], MID_Y + 0.004, 42059, 82, 220, 128)
 
-	# Roadside curbs, milestones & streetlamps along x = 104..222 (clear of (108, 6) Captain anchor & (214, 9.5) ore node!)
+	# Roadside milestones & clean mossy cairns along x = 104..222 (no stray pole on EastRoad_Cairn_164)
 	for mx: float in [128.0, 172.0, 208.0]:
 		_add_carved_waypost_monolith(g, "EastRoad_Milestone_%.0f" % mx, Vector3(mx, MID_Y, -7.8), 180.0)
 	for lx: float in [104.0, 134.0, 164.0, 194.0, 220.0]:
 		var on_south: bool = (int(lx) % 20 == 4)
 		var lz: float = 6.90 if on_south else -6.90
-		_add_wilderness_stone_cairn(g, "EastRoad_Cairn_%.0f" % lx, Vector3(lx, MID_Y, lz), 1.02, 180.0 if on_south else 0.0, int(lx) % 20 == 4)
+		_add_wilderness_stone_cairn(g, "EastRoad_Cairn_%.0f" % lx, Vector3(lx, MID_Y, lz), 1.02, 180.0 if on_south else 0.0, false)
 
 	# East World Gate Approach Enrichment (x = 185..235)
 	_add_road_lantern_post(g, "EastRoad_GatePlazaLamp_N", Vector3(225.2, MID_Y + 0.025, -8.8), 0.0, true, 1.50, 14.0, 0.5)
@@ -771,20 +808,33 @@ func _build_module3_east_royal_trade_road() -> void:
 	# Merchant Rest Camp & Wagon at (186.0, 9.0, 14.5)
 	_build_merchant_rest_camp(g, "EastRoad_MerchantCamp", Vector3(186.0, MID_Y, 14.5), -150.0)
 
-	# Sunlit Fruit Orchards, Timber Split-Rail Orchard Fences & Crates
+	# Sunlit Fruit Orchards, Timber Split-Rail Orchard Fences w/ Stone Terminal Posts & Bushes
 	_add_split_rail_fence_plain(g, "EastRoad_OrchardFence_N", Vector3(114.0, MID_Y, -19.5), Vector3(210.0, MID_Y, -19.5))
 	_add_split_rail_fence_plain(g, "EastRoad_OrchardFence_S", Vector3(114.0, MID_Y,  21.5), Vector3(172.0, MID_Y,  21.5))
+	for f_end: Array in [
+		[Vector3(114.0, MID_Y, -19.5), "NW"], [Vector3(210.0, MID_Y, -19.5), "NE"],
+		[Vector3(114.0, MID_Y,  21.5), "SW"], [Vector3(172.0, MID_Y,  21.5), "SE"],
+	]:
+		var fp: Vector3 = f_end[0] as Vector3
+		var ftag: String = str(f_end[1])
+		_mats.add_solid_prop_box(g, "EastRoad_FenceEndPost_%s" % ftag, fp + Vector3(0.0, 0.62, 0.0), Vector3(0.56, 1.24, 0.56), Vector3.ZERO, "r36_ruins_carved_stone", 1.8, Color(0.86, 0.85, 0.79), LAYER_SOLID | LAYER_GUARDRAIL, true)
+		_mats.add_solid_prop_box(g, "EastRoad_FenceEndCap_%s" % ftag, fp + Vector3(0.0, 1.30, 0.0), Vector3(0.68, 0.16, 0.68), Vector3.ZERO, "curb_stone", 1.6, Color(0.90, 0.89, 0.83), 0, true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_scatter_wilderness_dressings(g, "EastRoad_FenceShrub_%s" % ftag, [[fp.x - 1.6, fp.x + 1.6, fp.z - 1.5, fp.z + 1.5]], MID_Y, 42080 + ftag.hash() % 97, 3, 12, 6)
+	var e_olive: Color = Color(0.76, 0.84, 0.72)
+	var e_cedar: Color = Color(0.72, 0.80, 0.69)
+	var e_cypress: Color = Color(0.75, 0.83, 0.71)
+	var e_ochre: Color = Color(0.96, 0.89, 0.70)
 	for ox: float in [106.0, 118.0, 130.0, 144.0, 156.0, 168.0, 182.0, 196.0, 210.0, 222.0]:
-		_spawn_roadside_tree(g, "oak" if int(ox) % 3 == 0 else "cypress", Vector3(ox, MID_Y, -30.5 - fmod(ox, 4.0)), 1.14 + 0.05 * float(int(ox) % 3), ox * 2.1, Color(0.96, 1.00, 0.86))
-		_spawn_roadside_tree(g, "pine" if int(ox) % 4 == 0 else "oak", Vector3(ox + 5.0, MID_Y, 30.0 + fmod(ox, 4.0)), 1.12 + 0.05 * float(int(ox) % 3), -ox * 1.7, Color(0.95, 1.00, 0.88))
+		_spawn_roadside_tree(g, "oak" if int(ox) % 3 == 0 else "cypress", Vector3(ox, MID_Y, -30.5 - fmod(ox, 4.0)), 1.06 + 0.08 * float(int(ox) % 3), ox * 2.1, e_ochre if int(ox) % 3 == 0 else e_cypress)
+		_spawn_roadside_tree(g, "pine_c" if int(ox) % 4 == 0 else "oak", Vector3(ox + 5.0, MID_Y, 30.0 + fmod(ox, 4.0)), 1.02 + 0.08 * float(int(ox) % 3), -ox * 1.7, e_cedar if int(ox) % 4 == 0 else e_ochre)
 	for aex: Variant in [
-		["oak", 192.0, -21.0, 1.06], ["cypress", 206.0, 21.0, 1.04],
-		["pine", 140.0, -34.0, 1.24], ["pine_c", 162.0, -34.5, 1.28], ["cypress", 188.0, -34.0, 1.22],
-		["pine", 150.0,  34.0, 1.22], ["pine_c", 174.0,  34.5, 1.26], ["cypress", 200.0,  34.0, 1.20],
-		["oak", 228.0, -23.0, 1.10], ["oak",     228.0, 23.0, 1.08],
+		["oak", 192.0, -21.0, 1.04, e_ochre], ["cypress", 206.0, 21.0, 1.08, e_cypress],
+		["pine", 140.0, -34.0, 1.18, e_olive], ["pine_c", 162.0, -34.5, 1.12, e_cedar], ["cypress", 188.0, -34.0, 1.24, e_cypress],
+		["pine", 150.0,  34.0, 1.14, e_olive], ["pine_c", 174.0,  34.5, 1.08, e_cedar], ["cypress", 200.0,  34.0, 1.20, e_cypress],
+		["oak", 228.0, -23.0, 1.08, e_ochre], ["oak",     228.0, 23.0, 1.06, e_ochre],
 	]:
 		var ae: Array = aex as Array
-		_spawn_roadside_tree(g, str(ae[0]), Vector3(float(ae[1]), MID_Y, float(ae[2])), float(ae[3]), float(ae[1]) * 1.1)
+		_spawn_roadside_tree(g, str(ae[0]), Vector3(float(ae[1]), MID_Y, float(ae[2])), float(ae[3]), float(ae[1]) * 1.1, ae[4] as Color)
 	_add_fruit_orchard_crates(g, "EastRoad_OrchardHarvest_S", Vector3(124.0, MID_Y, 12.5))
 
 	# Low craggy stone border embankments softening EastRoad outer perimeter edges
@@ -799,12 +849,12 @@ func _build_module3_east_royal_trade_road() -> void:
 			rk_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			rk_mi.visibility_range_end = 115.0
 
-	# East World Gatehouse at x = 232.0m (facing -X -> rot_y = -90 deg)
-	_build_world_triumphal_gate_node(g, "EastWorld_Gatehouse", Vector3(232.0, MID_Y, 0.0), -90.0, 11.8, "crimson_gold")
+	# East World Stone Watch-Pillars at x = 232.0m (proportioned cleanly inside cam05 sky without decapitated roof)
+	_build_world_triumphal_gate_node(g, "EastWorld_Gatehouse", Vector3(232.0, MID_Y, 0.0), -90.0, 11.8, "crimson_gold", true)
 
-	# Continuous Perimeter Guardrails (z = -37.2, z = +37.2, open East road wings at x = +240.5, 0 duplicate corners!)
-	_add_split_rail_guard_line(g, "EastRoad_PerimN", Vector3(93.0, MID_Y, -37.2), Vector3(240.5, MID_Y, -37.2))
-	_add_split_rail_guard_line(g, "EastRoad_PerimS", Vector3(93.0, MID_Y,  37.2), Vector3(240.5, MID_Y,  37.2))
+	# Continuous Perimeter Guardrails (z = -37.2, z = +37.2 extending inside curtain wall x=82.8, open East road wings at x = +240.5)
+	_add_split_rail_guard_line(g, "EastRoad_PerimN", Vector3(82.8, MID_Y, -37.2), Vector3(240.5, MID_Y, -37.2))
+	_add_split_rail_guard_line(g, "EastRoad_PerimS", Vector3(82.8, MID_Y,  37.2), Vector3(240.5, MID_Y,  37.2))
 	_add_split_rail_guard_line(g, "EastRoad_PerimE_N", Vector3(240.5, MID_Y, -37.2), Vector3(240.5, MID_Y, -8.8), true, false)
 	_add_split_rail_guard_line(g, "EastRoad_PerimE_S", Vector3(240.5, MID_Y,   8.8), Vector3(240.5, MID_Y, 37.2), false, true)
 	# Invisible 2.2m world-exit collider keeping road sightline open at x = +244.5
@@ -824,12 +874,13 @@ func _build_module3_east_royal_trade_road() -> void:
 	_add_hay_cart(g, "EastRoad_ExtHayCart", Vector3(284.0, MID_Y, -10.5), 16.0)
 	_add_fruit_orchard_crates(g, "EastRoad_ExtCrates", Vector3(252.0, MID_Y, -8.5))
 	for eox: float in [254.0, 272.0, 290.0, 308.0, 326.0, 344.0]:
-		_spawn_roadside_tree(g, "oak", Vector3(eox, MID_Y, -24.5), 1.10, eox * 1.3, Color(1.01, 1.03, 0.89))
-		_spawn_roadside_tree(g, "cypress", Vector3(eox + 3.0, MID_Y, 24.5), 1.08, -eox * 1.1)
+		_spawn_roadside_tree(g, "oak", Vector3(eox, MID_Y, -24.5), 1.08, eox * 1.3, e_ochre)
+		_spawn_roadside_tree(g, "cypress", Vector3(eox + 3.0, MID_Y, 24.5), 1.12, -eox * 1.1, e_cypress)
 	_scatter_wilderness_dressings(g, "EastRoad_WildDressMMI", [
 		[96.0, 222.0, -34.0, -7.2], [96.0, 222.0, 7.2, 34.0],
 		[244.0, 336.0, -34.0, -8.2], [244.0, 336.0, 8.2, 34.0],
 	], MID_Y, 39011)
+	_build_east_horizon_landscape(g)
 	_vignette_count += 6
 
 
@@ -910,27 +961,31 @@ func _build_module4_west_forest_avenue() -> void:
 	_build_wayside_pavilion(g, "WestRoad_ForestPavilion", Vector3(-184.0, MID_Y, -14.5), 180.0, "roof_slate_blue", false)
 
 	# Dense Emerald Pine, Cluster Pine, Cypress & Oak Groves masking horizon borders
+	var w_olive: Color = Color(0.76, 0.84, 0.72)
+	var w_cedar: Color = Color(0.72, 0.80, 0.69)
+	var w_cypress: Color = Color(0.75, 0.83, 0.71)
+	var w_ochre: Color = Color(0.96, 0.89, 0.70)
 	for tx: float in [-106.0, -118.0, -130.0, -144.0, -158.0, -170.0, -182.0, -194.0, -206.0, -218.0]:
-		_spawn_roadside_tree(g, "pine", Vector3(tx, MID_Y, -29.5 - fmod(absf(tx), 5.0)), 1.18 + 0.05 * float(int(absf(tx)) % 3), tx * 1.9)
-		_spawn_roadside_tree(g, "pine_c", Vector3(tx - 6.0, MID_Y, 30.0 + fmod(absf(tx), 4.0)), 1.12 + 0.04 * float(int(absf(tx)) % 3), -tx * 2.3)
+		_spawn_roadside_tree(g, "pine" if int(absf(tx)) % 3 != 0 else "oak", Vector3(tx, MID_Y, -29.5 - fmod(absf(tx), 5.0)), 1.04 + 0.08 * float(int(absf(tx)) % 3), tx * 1.9, w_ochre if int(absf(tx)) % 3 == 0 else w_olive)
+		_spawn_roadside_tree(g, "pine_c", Vector3(tx - 6.0, MID_Y, 30.0 + fmod(absf(tx), 4.0)), 0.96 + 0.08 * float(int(absf(tx)) % 3), -tx * 2.3, w_cedar)
 		if int(absf(tx)) % 24 == 0:
-			_spawn_roadside_tree(g, "cypress", Vector3(tx + 5.0, MID_Y, -15.5 if absf(tx) < 170.0 else 16.5), 1.14, 18.0)
+			_spawn_roadside_tree(g, "cypress", Vector3(tx + 5.0, MID_Y, -15.5 if absf(tx) < 170.0 else 16.5), 1.14, 18.0, w_cypress)
 	for awx: Variant in [
-		["pine", -192.0, 20.0, 1.10], ["cypress", -206.0, -20.0, 1.08],
-		["pine_c", -228.0, -22.0, 1.12], ["pine", -228.0, 22.0, 1.12],
-		["oak", -248.0, -29.5, 1.16], ["pine_c", -262.0, -32.0, 1.24],
-		["cypress", -276.0, -28.0, 1.18], ["pine", -292.0, -32.5, 1.28],
-		["oak", -254.0, 29.0, 1.15], ["pine_c", -270.0, 32.0, 1.22],
+		["pine", -192.0, 20.0, 1.04, w_olive], ["cypress", -206.0, -20.0, 1.08, w_cypress],
+		["pine_c", -228.0, -22.0, 1.02, w_cedar], ["pine", -228.0, 22.0, 1.12, w_olive],
+		["oak", -248.0, -29.5, 1.14, w_ochre], ["pine_c", -262.0, -32.0, 1.10, w_cedar],
+		["cypress", -276.0, -28.0, 1.18, w_cypress], ["pine", -292.0, -32.5, 1.24, w_olive],
+		["oak", -254.0, 29.0, 1.12, w_ochre], ["pine_c", -270.0, 32.0, 1.06, w_cedar],
 	]:
 		var aw: Array = awx as Array
-		_spawn_roadside_tree(g, str(aw[0]), Vector3(float(aw[1]), MID_Y, float(aw[2])), float(aw[3]), float(aw[1]) * 0.9)
+		_spawn_roadside_tree(g, str(aw[0]), Vector3(float(aw[1]), MID_Y, float(aw[2])), float(aw[3]), float(aw[1]) * 0.9, aw[4] as Color)
 
 	# West World Archway at x = -232.0m (facing +X -> rot_y = +90 deg)
 	_build_world_triumphal_gate_node(g, "WestWorld_Archway", Vector3(-232.0, MID_Y, 0.0), 90.0, 11.8, "teal_festival")
 
-	# Continuous Perimeter Guardrails (open West road wings at x = -240.5, 0 duplicate corners!)
-	_add_split_rail_guard_line(g, "WestRoad_PerimN", Vector3(-240.5, MID_Y, -37.2), Vector3(-93.0, MID_Y, -37.2))
-	_add_split_rail_guard_line(g, "WestRoad_PerimS", Vector3(-240.5, MID_Y,  37.2), Vector3(-93.0, MID_Y,  37.2))
+	# Continuous Perimeter Guardrails (extending inside curtain wall x=-82.8, open West road wings at x = -240.5)
+	_add_split_rail_guard_line(g, "WestRoad_PerimN", Vector3(-240.5, MID_Y, -37.2), Vector3(-82.8, MID_Y, -37.2))
+	_add_split_rail_guard_line(g, "WestRoad_PerimS", Vector3(-240.5, MID_Y,  37.2), Vector3(-82.8, MID_Y,  37.2))
 	_add_split_rail_guard_line(g, "WestRoad_PerimW_N", Vector3(-240.5, MID_Y, -37.2), Vector3(-240.5, MID_Y, -8.8), true, false)
 	_add_split_rail_guard_line(g, "WestRoad_PerimW_S", Vector3(-240.5, MID_Y,   8.8), Vector3(-240.5, MID_Y, 37.2), false, true)
 	# Invisible 2.2m world-exit collider keeping road sightline open at x = -244.5
@@ -948,9 +1003,9 @@ func _build_module4_west_forest_avenue() -> void:
 	_add_wayside_bench(g, "WestRoad_ExtBench", Vector3(-252.0, MID_Y, 8.6), 180.0)
 	_add_flower_bed_planter(g, "WestRoad_ExtFlowers", Vector3(-248.0, MID_Y, -8.2), Color(0.84, 1.06, 0.90))
 	for wtx: float in [-252.0, -268.0, -286.0, -304.0, -322.0, -342.0]:
-		_spawn_roadside_tree(g, "pine", Vector3(wtx, MID_Y, -21.5), 1.14, wtx * 1.4)
-		_spawn_roadside_tree(g, "pine_c", Vector3(wtx - 4.0, MID_Y, 22.5), 1.10, -wtx * 1.2)
-		_spawn_roadside_tree(g, "cypress", Vector3(wtx + 4.0, MID_Y, 13.5), 1.06, 15.0)
+		_spawn_roadside_tree(g, "pine", Vector3(wtx, MID_Y, -21.5), 1.08, wtx * 1.4, w_olive)
+		_spawn_roadside_tree(g, "pine_c", Vector3(wtx - 4.0, MID_Y, 22.5), 1.04, -wtx * 1.2, w_cedar)
+		_spawn_roadside_tree(g, "cypress", Vector3(wtx + 4.0, MID_Y, 13.5), 1.10, 15.0, w_cypress)
 	_scatter_wilderness_dressings(g, "WestRoad_WildDressMMI", [
 		[-222.0, -96.0, -34.0, -7.2], [-222.0, -96.0, 7.2, 34.0],
 		[-336.0, -244.0, -34.0, -8.2], [-336.0, -244.0, 8.2, 34.0],
@@ -1304,11 +1359,11 @@ func _scatter_wilderness_dressings(
 					st.set_color(c1); st.set_normal(n11); st.set_uv(Vector2(u1, v1)); st.add_vertex(p11)
 					st.set_color(c0); st.set_normal(n10); st.set_uv(Vector2(u1, v0)); st.add_vertex(p10)
 
-	# Smooth 2-lobe craggy weathered limestone boulders (warm granite + soft base AO)
+	# Smooth 2-lobe craggy weathered limestone boulders (natural Mediterranean stone shading, zero dark mud dots)
 	var st_r: SurfaceTool = SurfaceTool.new()
 	st_r.begin(Mesh.PRIMITIVE_TRIANGLES)
-	add_dome_lobe.call(st_r, Vector3(-0.04, -0.02, 0.0), 0.44, 0.22, 0.36, 4, 8, Color(0.58, 0.60, 0.54), Color(0.98, 0.96, 0.90), 0.24, 0.16, 0.4)
-	add_dome_lobe.call(st_r, Vector3(0.22, -0.03, 0.12), 0.29, 0.16, 0.26, 4, 7, Color(0.56, 0.58, 0.52), Color(0.96, 0.94, 0.88), 0.24, 0.18, 1.9)
+	add_dome_lobe.call(st_r, Vector3(-0.04, -0.02, 0.0), 0.44, 0.22, 0.36, 4, 8, Color(0.76, 0.75, 0.69), Color(0.98, 0.96, 0.90), 0.24, 0.16, 0.4)
+	add_dome_lobe.call(st_r, Vector3(0.22, -0.03, 0.12), 0.29, 0.16, 0.26, 4, 7, Color(0.74, 0.73, 0.67), Color(0.96, 0.94, 0.88), 0.24, 0.18, 1.9)
 	var rock_mesh: ArrayMesh = st_r.commit()
 	var rock_mat: StandardMaterial3D = StandardMaterial3D.new()
 	var rock_src: Material = _mats.get_world_mat("r36_outskirts_cliff_rock", Vector2.ONE, Color.WHITE, false, false)
@@ -1354,8 +1409,8 @@ func _scatter_wilderness_dressings(
 	var shrub_mesh: ArrayMesh = st_s.commit()
 	var shrub_mat: StandardMaterial3D = StandardMaterial3D.new()
 	shrub_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	shrub_mat.albedo_color = Color(0.96, 1.04, 0.86)
-	shrub_mat.roughness = 0.88
+	shrub_mat.albedo_color = Color(0.84, 0.88, 0.74)
+	shrub_mat.roughness = 0.90
 	shrub_mat.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
 	shrub_mat.vertex_color_use_as_albedo = true
 
@@ -1406,19 +1461,19 @@ func _scatter_wilderness_dressings(
 	flower_mat.vertex_color_use_as_albedo = true
 
 	var bush_pal: Array[Color] = [
-		Color(0.76, 0.94, 0.56, 1.0),
-		Color(0.86, 0.98, 0.62, 1.0),
-		Color(0.68, 0.88, 0.52, 1.0),
+		Color(0.68, 0.80, 0.52, 1.0),
+		Color(0.76, 0.84, 0.56, 1.0),
+		Color(0.62, 0.74, 0.48, 1.0),
 	]
 	var flower_pal: Array[Color] = [
-		Color(0.68, 0.84, 0.44, 1.0),
-		Color(0.58, 0.78, 0.38, 1.0),
-		Color(0.74, 0.86, 0.48, 1.0),
+		Color(0.68, 0.80, 0.46, 1.0),
+		Color(0.58, 0.74, 0.40, 1.0),
+		Color(0.76, 0.82, 0.50, 1.0),
 	]
 	var rock_pal: Array[Color] = [
 		Color(0.88, 0.84, 0.76, 1.0),
-		Color(0.78, 0.82, 0.70, 1.0),
-		Color(0.84, 0.80, 0.72, 1.0),
+		Color(0.82, 0.83, 0.74, 1.0),
+		Color(0.85, 0.81, 0.74, 1.0),
 	]
 	var specs: Array[Array] = [
 		[prefix + "_Rocks", rock_mesh, rock_mat, rock_n, 0.44, 0.92, 0.32, 0.62, 82.0, "rock"],
@@ -1464,9 +1519,9 @@ func _add_road_cliff_box(
 	parent: Node3D, node_name: String,
 	x0: float, x1: float, z0: float, z1: float, y_bot: float, y_top: float,
 	tex_key: String, tile_m: float = 3.8, tint: Color = Color.WHITE
-) -> void:
+) -> MeshInstance3D:
 	var cap_bot: float = y_top - 0.50
-	_add_box_slab(parent, node_name + "_Deck", x0, x1, z0, z1, cap_bot, y_top, tex_key, tile_m, tint, LAYER_WALKABLE)
+	var top_mi: MeshInstance3D = _add_box_slab(parent, node_name + "_Deck", x0, x1, z0, z1, cap_bot, y_top, tex_key, tile_m, tint, LAYER_WALKABLE)
 	if cap_bot - y_bot > 0.30:
 		_add_box_slab(
 			parent, node_name + "_CliffUnder",
@@ -1475,6 +1530,7 @@ func _add_road_cliff_box(
 			y_bot, cap_bot - 0.04,
 			"r36_outskirts_cliff_rock", 5.0, Color(0.85, 0.87, 0.84), LAYER_SOLID
 		)
+	return top_mi
 
 
 func _add_circle_to_z_north_filler(
@@ -1597,7 +1653,8 @@ func _add_water_quad(parent: Node3D, wname: String, pos: Vector3, sz: Vector2) -
 
 
 func _build_world_triumphal_gate_node(
-	parent: Node3D, gname: String, pos: Vector3, yaw_deg: float, clear_span_w: float, banner_theme: String
+	parent: Node3D, gname: String, pos: Vector3, yaw_deg: float, clear_span_w: float, banner_theme: String,
+	compact_pillars: bool = false
 ) -> void:
 	var g: Node3D = Node3D.new()
 	g.name = gname
@@ -1607,6 +1664,45 @@ func _build_world_triumphal_gate_node(
 
 	var half_span: float = clear_span_w * 0.5
 	var tower_x: float = half_span + 2.85
+
+	if compact_pillars:
+		# Twin sculpted stone watch-pillars & glowing iron braziers (<= 4.95m tall so 100% fits below cam05 top border!)
+		for sgn: float in [-1.0, 1.0]:
+			var ttag: String = "W" if sgn < 0.0 else "E"
+			var tx: float = sgn * tower_x
+			_mats.add_solid_cylinder(g, "TowerPlinth_%s" % ttag, Vector3(tx, -0.04, 0.0), 2.45, 0.72, "curb_stone", 12, 2.8, Color.WHITE, LAYER_SOLID, true)
+			_mats.add_solid_cylinder(g, "TowerShaft_%s" % ttag, Vector3(tx, 0.68, 0.0), 2.02, 2.90, "stone_foundation", 12, 3.2, Color(0.95, 0.94, 0.90), LAYER_SOLID, true)
+			_mats.add_solid_cylinder(g, "TowerCorbel_%s" % ttag, Vector3(tx, 3.58, 0.0), 2.28, 0.34, "curb_stone", 12, 2.6, Color(0.98, 0.95, 0.90), LAYER_SOLID, true)
+			for mi: int in range(6):
+				var ma: float = float(mi) * TAU / 6.0
+				_mats.add_solid_prop_box(
+					g, "TowerMerlon_%s_%d" % [ttag, mi],
+					Vector3(tx + cos(ma) * 1.92, 4.18, sin(ma) * 1.92),
+					Vector3(0.62, 0.52, 0.42), Vector3(0.0, -rad_to_deg(ma) + 90.0, 0.0),
+					"stone_foundation", 1.8, Color.WHITE, LAYER_SOLID, true
+				)
+			var cb: int = g.get_child_count()
+			BuildingKitR30.add_pennant_banner(g, _mats, "TowerBannerF_%s" % ttag, Vector3(tx, 2.55, 2.12), 0.88, 1.85, 0.0, banner_theme, true)
+			BuildingKitR30.add_pennant_banner(g, _mats, "TowerBannerB_%s" % ttag, Vector3(tx, 2.55, -2.12), 0.88, 1.85, 180.0, banner_theme, true)
+			for ci: int in range(cb, g.get_child_count()):
+				_rename_prefix(g.get_child(ci), "Banner_")
+			var lpos: Vector3 = Vector3(sgn * (half_span + 0.15), 2.65, 1.15)
+			var cl: int = g.get_child_count()
+			Prop3DLibrary.add_3d_lantern(g, _mats, "GateLantern_%s" % ttag, lpos, 0.48, 0.58, 1.65, true)
+			for ci: int in range(cl, g.get_child_count()):
+				_rename_prefix(g.get_child(ci), "Lantern_")
+			var gl: OmniLight3D = OmniLight3D.new()
+			gl.name = "GateLight_%s" % ttag
+			gl.position = lpos + Vector3(0.0, 0.35, 0.0)
+			gl.light_color = Color("#FFD288")
+			gl.light_energy = 1.75
+			gl.omni_range = 14.5
+			gl.shadow_enabled = false
+			g.add_child(gl)
+			_register_light(gl, true, 0.07, sgn * 0.9)
+			_add_stone_brazier_stand(g, "GatePillarBrazier_%s" % ttag, Vector3(sgn * (half_span + 0.25), 0.025, 2.10), 0.5 + sgn * 0.4)
+		_record_audit("world_gate_" + gname.to_lower(), "landmark", pos, Vector3(clear_span_w + 6.0, 4.8, 4.5), pos.y, g)
+		return
 
 	for sgn: float in [-1.0, 1.0]:
 		var ttag: String = "W" if sgn < 0.0 else "E"
@@ -1680,7 +1776,17 @@ func _add_high_road_banner_arch_z(
 		for ci: int in range(cb, g.get_child_count()):
 			_rename_prefix(g.get_child(ci), "Banner_")
 	_mats.add_solid_prop_box(g, "ArchBeam", Vector3(0.0, clear_h + 1.12, 0.0), Vector3(half_span_x * 2.0 + 1.40, 0.52, 0.86), Vector3.ZERO, "timber_beam_dark", 2.8, Color.WHITE, LAYER_SOLID, true)
-	_add_hanging_windbell(g, aname + "_Bell", Vector3(0.0, clear_h + 0.80, 0.0), 1.2, 1.05)
+	# Sculpted wrought-iron & amber glass hanging lantern on iron chain links (replaces crude orange box under beam in cam04)
+	var iron_col := Color(0.24, 0.22, 0.21)
+	_mats.add_solid_prop_box(g, "ArchChainAnchor", Vector3(0.0, clear_h + 0.84, 0.0), Vector3(0.14, 0.08, 0.14), Vector3.ZERO, "timber_beam_dark", 1.0, iron_col, 0, true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for lki: int in range(3):
+		var ly: float = clear_h + 0.72 - float(lki) * 0.14
+		var rot_y: float = 45.0 if (lki % 2 == 1) else 0.0
+		_mats.add_solid_prop_box(g, "ArchChainLink_%d" % lki, Vector3(0.0, ly, 0.0), Vector3(0.055, 0.16, 0.045), Vector3(0.0, rot_y, 0.0), "timber_beam_dark", 1.0, iron_col, 0, true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var cl_c: int = g.get_child_count()
+	Prop3DLibrary.add_3d_lantern(g, _mats, aname + "_Lantern", Vector3(0.0, clear_h - 0.16, 0.0), 0.54, 0.66, 1.45, true)
+	for ci: int in range(cl_c, g.get_child_count()):
+		_rename_prefix(g.get_child(ci), "Lantern_")
 
 
 func _add_hanging_windbell(parent: Node3D, bname: String, pivot_pos: Vector3, phase: float, scale_f: float = 1.0) -> void:
@@ -1691,7 +1797,8 @@ func _add_hanging_windbell(parent: Node3D, bname: String, pivot_pos: Vector3, ph
 	piv.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	parent.add_child(piv)
 	_mats.mark_no_batch(piv)
-	_mats.add_solid_cylinder(piv, "Cord", Vector3(0.0, -0.30, 0.0), 0.025, 0.32, "timber_beam_dark", 6, 1.0, Color.WHITE, 0, false)
+	_mats.add_solid_prop_box(piv, "IronHangRing", Vector3(0.0, 0.02, 0.0), Vector3(0.09, 0.14, 0.09), Vector3.ZERO, "timber_beam_dark", 1.0, Color(0.24, 0.22, 0.20), 0, false).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_mats.add_solid_cylinder(piv, "Cord", Vector3(0.0, -0.22, 0.0), 0.032, 0.44, "timber_beam_dark", 6, 1.0, Color(0.26, 0.24, 0.22), 0, false)
 	_mats.add_solid_cylinder(piv, "BellCap", Vector3(0.0, -0.58, 0.0), 0.24, 0.28, "plaster_warm_ochre", 10, 1.2, Color(0.95, 0.80, 0.42), 0, false)
 	_mats.add_solid_prop_box(piv, "Vane", Vector3(0.0, -0.92, 0.0), Vector3(0.14, 0.26, 0.03), Vector3.ZERO, "plaster_warm_ochre", 1.0, Color(0.80, 0.62, 0.34), 0, false)
 	_windbell_pivots.append({"node": piv, "phase": phase})
@@ -1739,7 +1846,7 @@ func _build_merchant_rest_camp(parent: Node3D, cname: String, pos: Vector3, yaw_
 	for px: float in [0.55, 4.25]:
 		for pz: float in [-1.85, 1.05]:
 			_mats.add_solid_cylinder(g, "TentPole_%.0f_%.0f" % [px * 10.0, pz * 10.0], Vector3(px, -0.02, pz), 0.09, 2.65, "timber_beam_dark", 6, 1.6, Color.WHITE, LAYER_SOLID, true)
-	_add_stone_brazier_stand(g, cname + "_Campfire", Vector3(0.0, 0.0, 2.6), 0.5)
+	_add_stone_brazier_stand(g, cname + "_Campfire", Vector3(2.8, 0.0, 2.1), 0.5)
 	_add_fruit_orchard_crates(g, cname + "_Goods", Vector3(2.6, 0.0, -0.4))
 	_record_audit(cname.to_lower(), "prop", pos, Vector3(9.0, 3.2, 7.0), pos.y, g)
 
@@ -1994,6 +2101,7 @@ func _add_stone_brazier_stand(parent: Node3D, bname: String, pos: Vector3, phase
 	parent.add_child(g)
 	_mats.add_solid_cylinder(g, "BowlBase", Vector3(0.0, -0.02, 0.0), 0.48, 0.78, "r36_ruins_carved_stone", 8, 1.8, Color(0.86, 0.84, 0.80), LAYER_SOLID, true)
 	_mats.add_solid_cylinder(g, "BowlRim", Vector3(0.0, 0.74, 0.0), 0.62, 0.24, "curb_stone", 8, 1.6, Color(0.92, 0.90, 0.85), LAYER_SOLID, true)
+	_mats.add_solid_cylinder(g, "IronFireBowl", Vector3(0.0, 0.92, 0.0), 0.54, 0.14, "timber_beam_dark", 10, 1.2, Color(0.28, 0.26, 0.24), LAYER_SOLID, true)
 	var ember_mat: StandardMaterial3D = StandardMaterial3D.new()
 	ember_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	ember_mat.albedo_color = Color(1.0, 0.42, 0.08)
@@ -2006,31 +2114,41 @@ func _add_stone_brazier_stand(parent: Node3D, bname: String, pos: Vector3, phase
 	emb_mi.name = "EmberBed"
 	emb_mi.mesh = emb_mesh
 	emb_mi.material_override = ember_mat
-	emb_mi.position = Vector3(0.0, 0.96, 0.0)
+	emb_mi.position = Vector3(0.0, 0.98, 0.0)
 	emb_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	g.add_child(emb_mi)
 	_mats.mark_no_batch(emb_mi)
-	var flame_mesh: CylinderMesh = CylinderMesh.new()
-	flame_mesh.top_radius = 0.02
-	flame_mesh.bottom_radius = 0.20
-	flame_mesh.height = 0.34
-	flame_mesh.radial_segments = 8
-	var flame_mat: StandardMaterial3D = StandardMaterial3D.new()
+	var pflame_abs: String = ProjectSettings.globalize_path("res://assets/round42/textures/pixel_campfire_flame.png")
+	var pflame_tex: Texture2D = null
+	if FileAccess.file_exists(pflame_abs):
+		var pfimg := Image.load_from_file(pflame_abs)
+		if pfimg != null and not pfimg.is_empty():
+			pflame_tex = ImageTexture.create_from_image(pfimg)
+	var flame_mat := StandardMaterial3D.new()
 	flame_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	flame_mat.albedo_color = Color(1.0, 0.62, 0.16, 0.80)
-	flame_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	flame_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	flame_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	flame_mat.alpha_scissor_threshold = 0.25
 	flame_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var flame: MeshInstance3D = MeshInstance3D.new()
-	flame.name = "FlamePlume"
-	flame.mesh = flame_mesh
-	flame.material_override = flame_mat
-	flame.position = Vector3(0.0, 1.12, 0.0)
-	flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	g.add_child(flame)
-	_mats.mark_no_batch(flame)
-	_flame_plumes.append({"node": flame, "phase": phase})
-	_add_brazier_gpu_particles(g, Vector3(0.0, 1.02, 0.0), 18, 10)
+	flame_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	if pflame_tex != null:
+		flame_mat.albedo_texture = pflame_tex
+		flame_mat.emission_enabled = true
+		flame_mat.emission = Color(1.0, 0.66, 0.22)
+		flame_mat.emission_energy_multiplier = 2.10
+		flame_mat.emission_texture = pflame_tex
+	var fq := QuadMesh.new(); fq.size = Vector2(0.56, 0.62); fq.material = flame_mat
+	for bfi: int in range(2):
+		var flame := MeshInstance3D.new()
+		flame.name = "FlamePlume_%d" % bfi
+		flame.mesh = fq
+		flame.material_override = flame_mat
+		flame.position = Vector3(0.0, 1.18, 0.0)
+		flame.rotation_degrees.y = float(bfi) * 75.0 + 18.0
+		flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		g.add_child(flame)
+		_mats.mark_no_batch(flame)
+		_flame_plumes.append({"node": flame, "phase": phase + float(bfi) * 0.7})
+	_add_brazier_gpu_particles(g, Vector3(0.0, 1.04, 0.0), 10, 10)
 	var ol: OmniLight3D = OmniLight3D.new()
 	ol.name = "BrazierWarmLight"
 	ol.position = Vector3(0.0, 1.55, 0.0)
@@ -2231,6 +2349,7 @@ func _upgrade_foliage_to_r29_low_sway(root: Node) -> void:
 			st.append(ch)
 		if cur is MeshInstance3D:
 			var mi: MeshInstance3D = cur as MeshInstance3D
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 			mi.visibility_range_end = 130.0
 			mi.visibility_range_end_margin = 8.0
@@ -2252,9 +2371,8 @@ func _upgrade_foliage_to_r29_low_sway(root: Node) -> void:
 							dup.set_shader_parameter(&"wind_speed", 0.85)
 							var atex: Variant = dup.get_shader_parameter(&"albedo_tex")
 							if atex is Texture2D and "pine" in (atex as Texture2D).resource_path:
-								dup.set_shader_parameter(&"tint", Color(0.84, 0.98, 0.64))
 								dup.set_shader_parameter(&"rim_strength", 0.04)
-								dup.set_shader_parameter(&"backlight_strength", 0.22)
+								dup.set_shader_parameter(&"backlight_strength", 0.20)
 								dup.set_shader_parameter(&"roughness_base", 0.90)
 							_foliage_mat_cache[rid_k] = dup
 						mi.set_surface_override_material(si, _foliage_mat_cache[rid_k] as Material)
@@ -2314,3 +2432,215 @@ func _add_brazier_gpu_particles(parent: Node3D, local_pos: Vector3, flame_n: int
 		mat.vertex_color_use_as_albedo = true; mat.albedo_texture = _fire_glow_tex
 		qm.material = mat; gp.draw_pass_1 = qm; gp.process_material = pm
 		parent.add_child(gp); _mats.mark_no_batch(gp)
+
+
+func _get_r42_east_road_cobble_mat() -> ShaderMaterial:
+	var ref_mat: Material = _mats.get_world_mat("r36_outskirts_cobble_road", Vector2.ONE, Color(0.96, 0.94, 0.89), false, false)
+	var alb: Texture2D = null
+	var nrm: Texture2D = null
+	var rgh: Texture2D = null
+	var dirt_ref: Material = _mats.get_world_mat("r36_outskirts_dirt_edge", Vector2.ONE, Color.WHITE, false, false)
+	var dirt_alb: Texture2D = null
+	if ref_mat is ShaderMaterial:
+		var sr: ShaderMaterial = ref_mat as ShaderMaterial
+		alb = sr.get_shader_parameter("albedo_tex") as Texture2D
+		nrm = sr.get_shader_parameter("normal_tex") as Texture2D
+		rgh = sr.get_shader_parameter("rough_tex") as Texture2D
+	if dirt_ref is ShaderMaterial:
+		dirt_alb = (dirt_ref as ShaderMaterial).get_shader_parameter("albedo_tex") as Texture2D
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_back, depth_draw_opaque, diffuse_burley, specular_schlick_ggx;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D rough_tex : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D dirt_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+varying vec3 v_wpos;
+varying vec3 v_wnrm;
+void vertex() {
+	v_wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+void fragment() {
+	vec2 wuv = (abs(v_wnrm.y) > 0.55) ? (v_wpos.xz * 0.28) : UV;
+	float n_rot = sin(v_wpos.x * 0.14 + v_wpos.z * 0.17) * 0.5 + 0.5;
+	vec2 wuv2 = vec2(wuv.x * 0.86 - wuv.y * 0.50, wuv.x * 0.50 + wuv.y * 0.86) * 0.92 + vec2(3.1, 1.7);
+	vec3 cob_a = texture(albedo_tex, wuv).rgb;
+	vec3 cob_b = texture(albedo_tex, wuv2).rgb;
+	vec3 cob = mix(cob_a, cob_b, smoothstep(0.28, 0.72, n_rot) * 0.55) * vec3(0.95, 0.93, 0.88);
+	vec3 sand = texture(dirt_tex, v_wpos.xz * 0.24).rgb * vec3(0.98, 0.89, 0.74);
+	float n1 = sin(v_wpos.x * 0.21 + sin(v_wpos.z * 0.31) * 1.9) * cos(v_wpos.z * 0.19 - v_wpos.x * 0.13);
+	float n2 = cos(v_wpos.x * 0.08 - sin(v_wpos.z * 0.24) * 1.5);
+	float z_warp = abs(v_wpos.z) + n1 * 0.92 + n2 * 0.42;
+	float wheel_rut = (exp(-pow((v_wpos.z - 1.55) / 0.85, 2.0)) + exp(-pow((v_wpos.z + 1.55) / 0.85, 2.0))) * 0.32;
+	float edge_sand = smoothstep(3.15, 5.85, z_warp) * 0.56;
+	float patch_sand = smoothstep(0.26, 0.80, n1 * 0.5 + 0.5) * 0.42;
+	float dirt_mix = clamp(edge_sand + patch_sand + wheel_rut * (0.45 + 0.35 * n2), 0.0, 0.72);
+	vec3 moss = cob * vec3(0.74, 0.82, 0.58);
+	float moss_w = smoothstep(3.85, 5.90, z_warp) * smoothstep(0.32, 0.85, n2 * 0.5 + 0.5) * 0.48;
+	vec3 col = mix(cob, sand, dirt_mix);
+	col = mix(col, moss, moss_w);
+	ALBEDO = col;
+	NORMAL_MAP = texture(normal_tex, wuv).rgb;
+	NORMAL_MAP_DEPTH = mix(0.62, 0.28, dirt_mix);
+	ROUGHNESS = clamp(mix(texture(rough_tex, wuv).r, 0.92, dirt_mix), 0.48, 0.98);
+	SPECULAR = 0.10;
+}
+"""
+	var sm := ShaderMaterial.new()
+	sm.shader = sh
+	if alb != null:
+		sm.set_shader_parameter("albedo_tex", alb)
+	if nrm != null:
+		sm.set_shader_parameter("normal_tex", nrm)
+	if rgh != null:
+		sm.set_shader_parameter("rough_tex", rgh)
+	if dirt_alb != null:
+		sm.set_shader_parameter("dirt_tex", dirt_alb)
+	return sm
+
+
+func _build_east_horizon_landscape(parent: Node3D) -> void:
+	# Soft rolling meadow mounds + dense multi-layered Mediterranean tree groves & hedgerows (ZERO angular rock pyramids!)
+	var h_group := Node3D.new()
+	h_group.name = "EastRoad_HorizonLandscape"
+	parent.add_child(h_group)
+
+	var mound_mat: Material = _get_r41_terrain_mat(Vector4(91.5, 0.0, 355.0, 0.0), 5.4, 0.0)
+	var mound_mesh := SphereMesh.new()
+	mound_mesh.radius = 0.5
+	mound_mesh.height = 1.0
+	mound_mesh.radial_segments = 14
+	mound_mesh.rings = 8
+	for hm: Array in [
+		["EastHorizon_MeadowHill_NW", Vector3(178.0, MID_Y - 1.2, -46.0), Vector3(44.0, 5.2, 26.0), 12.0],
+		["EastHorizon_MeadowHill_N1", Vector3(224.0, MID_Y - 1.1, -50.0), Vector3(52.0, 6.4, 30.0), -10.0],
+		["EastHorizon_MeadowHill_N2", Vector3(278.0, MID_Y - 1.2, -52.0), Vector3(56.0, 7.2, 32.0), 8.0],
+		["EastHorizon_MeadowHill_NE", Vector3(332.0, MID_Y - 1.1, -48.0), Vector3(54.0, 6.8, 30.0), -14.0],
+		["EastHorizon_MeadowHill_SW", Vector3(180.0, MID_Y - 1.2,  46.0), Vector3(44.0, 5.0, 26.0), -14.0],
+		["EastHorizon_MeadowHill_S1", Vector3(230.0, MID_Y - 1.1,  50.0), Vector3(50.0, 6.2, 30.0), 12.0],
+		["EastHorizon_MeadowHill_S2", Vector3(286.0, MID_Y - 1.2,  52.0), Vector3(56.0, 6.8, 32.0), -8.0],
+		["EastHorizon_MeadowHill_SE", Vector3(336.0, MID_Y - 1.1,  46.0), Vector3(52.0, 6.4, 28.0), 16.0],
+		["EastHorizon_MeadowHill_EN", Vector3(362.0, MID_Y - 1.0, -20.0), Vector3(34.0, 6.2, 28.0), 22.0],
+		["EastHorizon_MeadowHill_ES", Vector3(362.0, MID_Y - 1.0,  22.0), Vector3(34.0, 6.0, 28.0), -20.0],
+		["EastHorizon_MeadowHill_VanishN", Vector3(336.0, MID_Y - 1.1, -14.0), Vector3(36.0, 5.8, 28.0), -18.0],
+		["EastHorizon_MeadowHill_VanishC", Vector3(364.0, MID_Y - 0.8,   0.0), Vector3(44.0, 8.4, 58.0),   6.0],
+		["EastHorizon_MeadowHill_VanishS", Vector3(298.0, MID_Y - 1.3,  16.0), Vector3(32.0, 4.2, 24.0),  14.0],
+	]:
+		var m_mi := MeshInstance3D.new()
+		m_mi.name = str(hm[0])
+		m_mi.mesh = mound_mesh
+		m_mi.position = hm[1] as Vector3
+		m_mi.scale = hm[2] as Vector3
+		m_mi.rotation_degrees.y = float(hm[3])
+		m_mi.material_override = mound_mat
+		m_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		m_mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+		m_mi.visibility_range_end = 260.0
+		h_group.add_child(m_mi)
+		_mats.mark_no_batch(m_mi)
+
+	# Dense multi-layered MultiMesh Mediterranean woodland groves & shrub hedgerows framing East Road (<= 5 DCs!)
+	var g_rng := RandomNumberGenerator.new()
+	g_rng.seed = 42305
+	var east_bands: Array[Array] = [
+		[155.0, 354.0, -49.0, -25.0],
+		[155.0, 354.0,  25.0,  49.0],
+		[252.0, 358.0, -25.0, -10.5],
+		[252.0, 358.0,  10.5,  25.0],
+		[292.0, 344.0, -14.0,  -6.2],
+		[292.0, 344.0,   6.2,  14.0],
+		[344.0, 366.0, -14.0,  14.0],
+	]
+	var groove_pal: Array[Color] = [
+		Color(0.76, 0.84, 0.72),
+		Color(0.72, 0.80, 0.69),
+		Color(0.79, 0.86, 0.73),
+		Color(0.94, 0.87, 0.68),
+	]
+	for sp_spec: Array in [
+		["cypress", 30, 0.95, 1.55],
+		["pine",    26, 0.88, 1.44],
+		["pine_c",  22, 0.80, 1.28],
+		["oak",     22, 0.84, 1.32],
+		["shrub",   38, 0.95, 1.65],
+	]:
+		var kind_k: String = str(sp_spec[0])
+		var cnt_k: int = int(sp_spec[1])
+		var xfs: Array[Transform3D] = []
+		var cols: Array[Color] = []
+		for ti: int in range(cnt_k):
+			var b: Array = east_bands[ti % east_bands.size()]
+			var tx: float = g_rng.randf_range(float(b[0]), float(b[1]))
+			var tz: float = g_rng.randf_range(float(b[2]), float(b[3]))
+			if Vector2(tx - 232.0, tz).length() < 11.5:
+				tz += (12.0 if tz >= 0.0 else -12.0)
+			if Vector2(tx - 294.0, tz + 45.5).length() < 6.5:
+				tx -= 8.0
+			var sc: float = g_rng.randf_range(float(sp_spec[2]), float(sp_spec[3]))
+			var bs := Basis(Vector3.UP, g_rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * sc)
+			xfs.append(Transform3D(bs, Vector3(tx, MID_Y - 0.06, tz)))
+			cols.append(groove_pal[3] if (kind_k == "oak" and ti % 2 == 0) else groove_pal[ti % 3])
+		Tree3DLibrary.add_3d_grove_multimesh(h_group, _mats, "EastHorizon_Grove_%s" % kind_k, kind_k, xfs, cols, 210.0, false)
+
+	# Staggered foreground/midground accent trees framing East road & distant farm props
+	var h_olive := Color(0.75, 0.83, 0.71)
+	var h_cedar := Color(0.70, 0.78, 0.68)
+	var h_cypress := Color(0.74, 0.82, 0.70)
+	var h_ochre := Color(0.95, 0.88, 0.69)
+	for ht: Array in [
+		["cypress", 196.0, MID_Y, -41.5, 1.30, h_cypress], ["pine", 214.0, MID_Y, -42.5, 0.92, h_olive],
+		["oak", 236.0, MID_Y, -42.0, 1.24, h_ochre], ["pine_c", 256.0, MID_Y, -43.0, 1.06, h_cedar],
+		["cypress", 278.0, MID_Y, -42.0, 1.38, h_cypress], ["pine", 306.0, MID_Y, -43.5, 1.18, h_olive],
+		["oak", 334.0, MID_Y, -42.5, 1.28, h_ochre], ["pine_c", 352.0, MID_Y, -41.5, 1.12, h_cedar],
+		["pine_c", 202.0, MID_Y, 41.5, 1.04, h_cedar], ["cypress", 224.0, MID_Y, 42.5, 1.34, h_cypress],
+		["pine", 248.0, MID_Y, 42.0, 0.94, h_olive], ["oak", 274.0, MID_Y, 43.0, 1.26, h_ochre],
+		["cypress", 302.0, MID_Y, 42.5, 1.36, h_cypress], ["pine_c", 330.0, MID_Y, 43.5, 1.10, h_cedar],
+		["cypress", 346.0, MID_Y, -14.0, 1.34, h_cypress], ["pine", 350.0, MID_Y, -8.8, 1.28, h_cedar],
+		["oak", 349.0, MID_Y, 9.2, 1.24, h_ochre], ["cypress", 346.0, MID_Y, 16.5, 1.32, h_cypress],
+	]:
+		_spawn_roadside_tree(h_group, str(ht[0]), Vector3(float(ht[1]), float(ht[2]), float(ht[3])), float(ht[4]), float(ht[1]) * 1.4, ht[5] as Color)
+
+	# Rustic distant country haystacks & weathered hilltop stone farm windmill silhouette
+	var straw_mat: Material = _mats.get_world_mat("grass_terrace_wheat", Vector2(1.4, 1.4), Color(1.14, 0.94, 0.56), false, false)
+	for hpos: Vector3 in [Vector3(258.0, MID_Y, -27.5), Vector3(286.0, MID_Y, 27.5)]:
+		var hs_n := Node3D.new()
+		hs_n.name = "EastHorizon_Haystack_%d" % int(absf(hpos.x))
+		hs_n.position = hpos
+		h_group.add_child(hs_n)
+		var base_c := CylinderMesh.new()
+		base_c.top_radius = 1.32; base_c.bottom_radius = 1.44; base_c.height = 1.25; base_c.radial_segments = 10
+		var b_mi := MeshInstance3D.new(); b_mi.mesh = base_c; b_mi.material_override = straw_mat
+		b_mi.position = Vector3(0.0, 0.62, 0.0); b_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		hs_n.add_child(b_mi); _mats.mark_no_batch(b_mi)
+		var top_c := CylinderMesh.new()
+		top_c.top_radius = 0.22; top_c.bottom_radius = 1.42; top_c.height = 1.15; top_c.radial_segments = 10
+		var t_mi := MeshInstance3D.new(); t_mi.mesh = top_c; t_mi.material_override = straw_mat
+		t_mi.position = Vector3(0.0, 1.72, 0.0); t_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		hs_n.add_child(t_mi); _mats.mark_no_batch(t_mi)
+
+	var wm := Node3D.new()
+	wm.name = "EastHorizon_DistantWindmill"
+	wm.position = Vector3(294.0, MID_Y + 1.8, -45.5)
+	wm.rotation_degrees.y = -58.0
+	h_group.add_child(wm)
+	var wm_tower := CylinderMesh.new()
+	wm_tower.top_radius = 1.35; wm_tower.bottom_radius = 1.95; wm_tower.height = 6.2; wm_tower.radial_segments = 10
+	var wm_tmi := MeshInstance3D.new(); wm_tmi.mesh = wm_tower
+	wm_tmi.material_override = _mats.get_world_mat("plaster_warm_ochre", Vector2(2.0, 2.0), Color(0.92, 0.88, 0.78), false, false)
+	wm_tmi.position = Vector3(0.0, 3.1, 0.0); wm_tmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	wm.add_child(wm_tmi); _mats.mark_no_batch(wm_tmi)
+	var wm_roof := CylinderMesh.new()
+	wm_roof.top_radius = 0.12; wm_roof.bottom_radius = 1.65; wm_roof.height = 1.8; wm_roof.radial_segments = 10
+	var wm_rmi := MeshInstance3D.new(); wm_rmi.mesh = wm_roof
+	wm_rmi.material_override = _mats.get_world_mat("roof_terracotta", Vector2(1.5, 1.5), Color(0.94, 0.86, 0.80), false, false)
+	wm_rmi.position = Vector3(0.0, 7.0, 0.0); wm_rmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	wm.add_child(wm_rmi); _mats.mark_no_batch(wm_rmi)
+	for bi: int in range(4):
+		var blade := MeshInstance3D.new()
+		blade.mesh = _mats.make_box_mesh(Vector3(0.55, 3.4, 0.08), "sail_cloth_cream", 1.5, Color(0.94, 0.90, 0.82))
+		blade.position = Vector3(0.0, 5.6, 1.55)
+		blade.rotation_degrees.z = float(bi) * 90.0 + 18.0
+		blade.translate_object_local(Vector3(0.0, 1.8, 0.0))
+		blade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		wm.add_child(blade); _mats.mark_no_batch(blade)

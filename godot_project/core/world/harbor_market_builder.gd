@@ -1389,8 +1389,12 @@ func _build_harbor_guardrail_reinforcements() -> void:
 			)
 
 	for rad_seg: Array in [
-		["LagSideE",  67.48, 97.10, 108.36],
-		["LagSideW", 113.42, 97.10, 108.36],
+		["LagSideE",        67.48,  97.10, 108.36],
+		["LagSideW",       113.42,  97.10, 108.36],
+		["LagSideSE_Open2", 92.15,  97.10, 103.45],
+		["LagSideSE_Outer", 92.15, 107.10, 108.40],
+		["LagSideSW_Open2", 99.85,  97.10, 104.10],
+		["LagSideSW_Outer", 99.85, 107.70, 108.40],
 	]:
 		var r_ang: float = float(rad_seg[1])
 		var p_a: Vector2 = _polar_xz(float(rad_seg[2]), r_ang)
@@ -1428,36 +1432,63 @@ func _build_harbor_guardrail_reinforcements() -> void:
 	for sp: Array in spans:
 		var tag: String = str(sp[0])
 		var pts: Array = sp[1] as Array
-		for si: int in range(pts.size() - 1):
+		var n_pts: int = pts.size()
+		var mit_r: Array[Vector3] = []
+		for i: int in range(n_pts):
+			var d_prev := Vector2.ZERO
+			var d_next := Vector2.ZERO
+			if i > 0:
+				var p_a0 := pts[i - 1] as Vector3
+				var p_a1 := pts[i] as Vector3
+				d_prev = Vector2(p_a1.x - p_a0.x, p_a1.z - p_a0.z).normalized()
+			if i < n_pts - 1:
+				var p_b0 := pts[i] as Vector3
+				var p_b1 := pts[i + 1] as Vector3
+				d_next = Vector2(p_b1.x - p_b0.x, p_b1.z - p_b0.z).normalized()
+			var t_dir: Vector2 = (d_prev + d_next).normalized() if (i > 0 and i < n_pts - 1) else (d_next if i == 0 else d_prev)
+			mit_r.append(Vector3(-t_dir.y, 0.0, t_dir.x).normalized())
+
+		for si: int in range(n_pts - 1):
 			var p0: Vector3 = pts[si] as Vector3
 			var p1: Vector3 = pts[si + 1] as Vector3
+			var r0: Vector3 = mit_r[si]
+			var r1: Vector3 = mit_r[si + 1]
 			var trim0: float = 0.28 if (tag == "BridgeW" and si == 0) else (0.45 if (tag == "BridgeE" and si == 0) else 0.0)
-			var trim1: float = 0.45 if (tag == "BridgeW" and si == pts.size() - 2) else (0.28 if (tag == "BridgeE" and si == pts.size() - 2) else 0.0)
+			var trim1: float = 0.45 if (tag == "BridgeW" and si == n_pts - 2) else (0.28 if (tag == "BridgeE" and si == n_pts - 2) else 0.0)
 			var d_xz: Vector3 = Vector3(p1.x - p0.x, 0.0, p1.z - p0.z)
 			var full_len: float = d_xz.length()
 			if full_len <= trim0 + trim1 + 0.5:
 				continue
-			var dn: Vector3 = d_xz / full_len
-			var a_pt: Vector3 = p0.lerp(p1, trim0 / full_len)
-			var b_pt: Vector3 = p0.lerp(p1, 1.0 - (trim1 / full_len))
-			var rn: Vector3 = Vector3(-dn.z, 0.0, dn.x)
-			var yaw_seg: float = rad_to_deg(atan2(-dn.z, dn.x))
+			var t0_frac: float = trim0 / full_len
+			var t1_frac: float = 1.0 - (trim1 / full_len)
+			var a_pt: Vector3 = p0.lerp(p1, t0_frac)
+			var b_pt: Vector3 = p0.lerp(p1, t1_frac)
+			var ra_pt: Vector3 = r0.lerp(r1, t0_frac).normalized()
+			var rb_pt: Vector3 = r0.lerp(r1, t1_frac).normalized()
 			var sub_n: int = 3
 			for k: int in range(sub_n):
-				var sa: Vector3 = a_pt.lerp(b_pt, float(k) / float(sub_n))
-				var sb: Vector3 = a_pt.lerp(b_pt, float(k + 1) / float(sub_n))
-				var mid_pt: Vector3 = (sa + sb) * 0.5
-				var sub_len: float = Vector2(sb.x - sa.x, sb.z - sa.z).length()
-				var over_stair_prom: bool = (mid_pt.x >= -18.5 and mid_pt.x <= -2.0)
+				var fk0: float = float(k) / float(sub_n)
+				var fk1: float = float(k + 1) / float(sub_n)
+				var sa: Vector3 = a_pt.lerp(b_pt, fk0)
+				var sb: Vector3 = a_pt.lerp(b_pt, fk1)
+				var rsa: Vector3 = ra_pt.lerp(rb_pt, fk0).normalized()
+				var rsb: Vector3 = ra_pt.lerp(rb_pt, fk1).normalized()
+				var over_stair_prom: bool = ((sa.x + sb.x) * 0.5 >= -14.5 and (sa.x + sb.x) * 0.5 <= -7.0)
 				var raw_bot: float = minf(sa.y, sb.y) - 0.12
 				var bot_y: float = maxf(1.68, raw_bot) if over_stair_prom else raw_bot
 				var top_y: float = maxf(sa.y, sb.y) + gh
 				var box_h: float = maxf(1.40, top_y - bot_y)
 				var box_cy: float = bot_y + box_h * 0.5
 				for sgn: float in [-1.0, 1.0]:
-					var wall_pos: Vector3 = Vector3(mid_pt.x, box_cy, mid_pt.z) + rn * (sgn * 2.02)
+					var wa: Vector3 = sa + rsa * (sgn * 2.24)
+					var wb: Vector3 = sb + rsb * (sgn * 2.24)
+					var wall_pos: Vector3 = Vector3((wa.x + wb.x) * 0.5, box_cy, (wa.z + wb.z) * 0.5)
+					var sdx: float = wb.x - wa.x
+					var sdz: float = wb.z - wa.z
+					var slen: float = sqrt(sdx * sdx + sdz * sdz)
+					var yaw_seg: float = rad_to_deg(atan2(-sdz, sdx))
 					_mats.add_world_collider_box(
 						g, "HarborMktGuard_%s_%d_%d_%d" % [tag, si, k, int(sgn)],
-						wall_pos, Vector3(sub_len + 0.40, box_h, 0.60), yaw_seg,
+						wall_pos, Vector3(slen + 0.08, box_h, 0.56), yaw_seg,
 						LAYER_GUARDRAIL, true
 					)

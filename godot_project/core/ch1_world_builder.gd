@@ -44,6 +44,9 @@ var _contract: Dictionary = {}
 var _r29_foliage_sh: Shader = null
 var _foliage_mat_cache: Dictionary = {}
 var _r41_d1_terrain_mat: ShaderMaterial = null
+var _r42_flagstone_mat: ShaderMaterial = null
+var _r42_cliff_ridge_mat: ShaderMaterial = null
+var _r42_tex_cache: Dictionary = {}
 
 var _d1_group: Node3D = null
 var _mod2_group: Node3D = null
@@ -113,6 +116,9 @@ func _clear_state() -> void:
 	_distant_detail_nodes.clear()
 	_foliage_mat_cache.clear()
 	_r41_d1_terrain_mat = null
+	_r42_flagstone_mat = null
+	_r42_cliff_ridge_mat = null
+	_r42_tex_cache.clear()
 	_chests.clear()
 	_chest_by_id.clear()
 	_chest_anim_entries.clear()
@@ -542,24 +548,25 @@ func _build_module1_d1_old_windmill_ruins() -> void:
 	_add_grass_cliff_box(g, "D1_Meadow_Center_S", -322.06, -285.84, 18.04, D1_MAX_Z, SKIRT_BOT_Y, MID_Y, meadow_tint)
 	_add_grass_cliff_box(g, "D1_Meadow_West", D1_MIN_X, -322.10, D1_MIN_Z, D1_MAX_Z, SKIRT_BOT_Y, MID_Y, meadow_tint)
 
-	# 2. Weathered Flagstone Approach Path (Y = 9.025m, x = -285.80..-242.08, z = -5.50..+5.50) matching CircularPlaza
-	_add_road_cliff_box(
+	# 2. Weathered Flagstone Approach Path (Y = 9.025m, x = -285.80..-242.08, z = -5.50..+5.50) matching CircularPlaza via world-XZ UVs
+	var road_mi: MeshInstance3D = _add_road_cliff_box(
 		g, "D1_CobbleApproach_Road",
 		-285.80, D1_MAX_X, -5.50, 5.50,
 		SKIRT_BOT_Y, COBBLE_TOP_Y,
 		"r36_ruins_flagstone_weathered", 4.0, plaza_tint
 	)
+	if road_mi != null:
+		_mats.mark_no_batch(road_mi)
+		road_mi.material_override = _get_r42_d1_world_flagstone_mat()
 
-	# 3. Circular Stone Ruins Plaza (center = (-304.0, 9.028, 0.0), radius = 18.0m) + Spandrel Fillers
+	# 3. Circular Stone Ruins Plaza (center = (-304.0, 9.028, 0.0), radius = 18.0m) + Spandrel Fillers + Ancient Wind-Altar Arena
 	_build_circular_stone_plaza(g, Vector3(PLAZA_CENTER.x, PLAZA_TOP_Y, PLAZA_CENTER.y), PLAZA_RADIUS, 32, plaza_tint)
 	_build_plaza_spandrel_meadow_fillers(g, meadow_tint)
 	_build_cobble_plaza_join_wedges(g, plaza_tint)
 
-	# 4. Weathered Ruin Stone Rim Columns & Fallen Slabs around Plaza Edge (clear of Windmill Door, East Road, Stele & Siphon Pipes)
-	for r_ang: float in [-112.0, -86.0, 146.0, 32.0, -34.0]:
-		var ar: float = deg_to_rad(r_ang)
-		var rp: Vector3 = Vector3(PLAZA_CENTER.x + cos(ar) * 17.5, PLAZA_TOP_Y, PLAZA_CENTER.y + sin(ar) * 17.5)
-		_add_ruined_stone_column(g, "D1_PlazaRuinCol_%d" % int(round(r_ang + 180.0)), rp, -r_ang)
+	# 4. Chapter 1 Ancient Wind-Altar Colonnade, Carved Balustrades, Wind-Seal Mandala & Bronze Turbine Wreckage (cam08)
+	_build_wind_altar_arena_ring(g)
+	_build_d1_distant_pixel_ridges(g)
 
 	# 5. Iconic Ancient Old Windmill Tower at (-322.0, 9.0, -14.0) facing SE toward Ruins Plaza
 	_build_old_windmill_tower(g, Vector3(-322.0, MID_Y, -14.0), 52.0)
@@ -570,9 +577,9 @@ func _build_module1_d1_old_windmill_ruins() -> void:
 	# 7. Inspectable Carved Wind-Rune Five-Pipe Organ Stone Relief Stele at (-284.0, 9.0, -13.5)
 	_build_orph_organ_relief_stele(g, Vector3(-284.0, MID_Y, -13.5), -24.0)
 
-	# 8. Perimeter Roadside Cairns & Asymmetric Caravan Supplies (breaking cam06 twin-plinth symmetry), Forest Trees & Ruins
+	# 8. Perimeter Roadside Cairns & Asymmetric Caravan Supplies (nudge 254_N cleanly into cam06 frame, 0 corner crop)
 	for ac_v: Variant in [
-		[-256.2, -8.60, 0.86,  28.0, true,  "254_N"],
+		[-264.2, -8.10, 0.86,  28.0, true,  "254_N"],
 		[-273.5, -7.80, 0.76, -36.0, false, "272_N"],
 		[-278.5,  8.10, 0.98, 138.0, true,  "280_S"],
 	]:
@@ -596,48 +603,31 @@ func _build_module1_d1_old_windmill_ruins() -> void:
 			mj_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			_mats.mark_no_batch(mj_mi)
 			mj_mi.material_override = _get_r41_d1_terrain_mat()
-	for st_spec: Variant in [
-		[-287.4, -5.0, 1.50, 1.10,  18.0, 0.052], [-286.1, -5.4, 1.45, 1.05, -22.0, 0.056],
-		[-284.7, -5.2, 1.38, 0.96,  14.0, 0.054], [-286.8, -6.5, 1.62, 1.12, -16.0, 0.032],
-		[-285.3, -6.7, 1.48, 1.02,  26.0, 0.036], [-283.8, -6.9, 1.36, 0.94, -28.0, 0.032],
-		[-286.2, -8.0, 1.52, 1.04,  34.0, 0.034], [-284.4, -8.3, 1.42, 0.98, -19.0, 0.030],
-		[-285.5, -9.6, 1.46, 0.96,  22.0, 0.033], [-283.6, -9.8, 1.32, 0.90, -34.0, 0.031],
-		[-284.9, -11.0, 1.50, 0.98, 38.0, 0.034], [-287.5, -7.8, 1.28, 0.88,  42.0, 0.031],
-	]:
-		var ss: Array = st_spec as Array
-		var ap_mi: MeshInstance3D = _mats.add_solid_prop_box(
-			g, "D1_SteleApronStone_%d_%d" % [int(absf(float(ss[0]) * 10.0)), int(absf(float(ss[1]) * 10.0))],
-			Vector3(float(ss[0]), MID_Y + float(ss[5]) - 0.014, float(ss[1])),
-			Vector3(float(ss[2]), 0.028, float(ss[3])),
-			Vector3(0.0, float(ss[4]), 0.0),
-			"r36_ruins_flagstone_weathered", 2.8, Color(0.84, 0.88, 0.79), 0, false
-		)
-		ap_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		ap_mi.visibility_range_end = 76.0
-	_add_d1_stone_cairn(g, "D1_CobbleJoinMossRock_N", Vector3(-287.4, MID_Y - 0.02, -6.35), 0.74, 24.0, false)
-	_add_d1_stone_cairn(g, "D1_CobbleJoinMossRock_S", Vector3(-287.1, MID_Y - 0.03,  6.15), 0.72, -32.0, false)
-
+	var tint_olive: Color = Color(0.76, 0.84, 0.72)
+	var tint_cedar: Color = Color(0.70, 0.78, 0.67)
+	var tint_cypress: Color = Color(0.74, 0.82, 0.70)
+	var tint_ochre: Color = Color(0.96, 0.88, 0.68)
 	var d1_trees: Array = [
-		# North forest fringe (staggered multi-height groves masking horizon wall in cam07)
-		["pine", -252.0, -37.0, 1.28], ["pine_c", -262.0, -32.5, 1.08],
-		["cypress", -270.0, -38.5, 1.32], ["pine", -276.0, -31.0, 1.02],
-		["oak", -282.0, -38.5, 1.24], ["pine_c", -290.0, -33.5, 1.18],
-		["pine", -297.0, -38.0, 1.38], ["cypress", -303.0, -30.5, 1.06],
-		["pine_c", -309.0, -38.5, 1.26], ["pine", -316.0, -32.0, 1.14],
-		["oak", -324.0, -38.0, 1.28], ["pine_c", -331.0, -34.5, 1.32],
-		["oak", -258.0, -27.5, 1.04], ["pine", -294.0, -27.5, 1.12], ["cypress", -313.0, -28.0, 1.10],
+		# Organic multi-species Mediterranean groves with wide scale variance (0.68..1.38) breaking clone rows in cam06/07
+		["pine", -251.5, -36.5, 1.32, tint_olive], ["oak", -259.0, -31.0, 0.86, tint_ochre],
+		["cypress", -267.5, -38.0, 1.36, tint_cypress], ["pine_c", -274.0, -29.5, 0.70, tint_cedar],
+		["oak", -281.5, -37.2, 1.24, tint_ochre], ["cypress", -289.0, -32.8, 0.96, tint_cypress],
+		["pine", -296.5, -38.4, 1.38, tint_olive], ["pine_c", -302.5, -29.8, 0.76, tint_cedar],
+		["oak", -309.5, -37.8, 1.22, tint_ochre], ["pine", -316.0, -31.5, 0.84, tint_olive],
+		["cypress", -324.5, -38.2, 1.34, tint_cypress], ["pine_c", -331.2, -34.0, 1.18, tint_cedar],
+		["oak", -257.2, -26.8, 0.92, tint_ochre], ["pine_c", -293.8, -26.5, 0.72, tint_cedar], ["cypress", -313.5, -27.2, 1.14, tint_cypress],
 		# South forest fringe (z >= +28)
-		["pine_c", -256.0, 35.0, 1.16], ["pine", -266.0, 31.5, 1.08], ["pine", -276.0, 36.0, 1.24],
-		["oak", -292.0, 35.5, 1.14], ["cypress", -302.0, 31.0, 1.16], ["pine_c", -316.0, 36.0, 1.22],
-		["pine", -329.0, 35.0, 1.28], ["cypress", -284.0, 29.5, 1.08], ["pine", -310.0, 29.5, 1.14],
-		# West rim behind Boss & Windmill (closing 41m gap cleanly, clear of Windmill -322,-14 & herb -326,5)
-		["pine", -331.0, -25.0, 1.32], ["cypress", -328.5, -18.5, 1.16],
-		["pine_c", -332.0, -8.5, 1.34], ["pine", -330.0, -1.5, 1.24],
-		["oak", -331.5, 11.5, 1.28], ["pine_c", -330.5, 19.5, 1.22], ["cypress", -330.0, 27.5, 1.14],
+		["pine_c", -255.5, 34.5, 0.88, tint_cedar], ["oak", -265.0, 30.8, 1.06, tint_ochre], ["pine", -275.5, 36.2, 1.32, tint_olive],
+		["oak", -291.0, 35.0, 1.18, tint_ochre], ["cypress", -302.0, 30.6, 1.26, tint_cypress], ["pine_c", -315.5, 35.8, 0.78, tint_cedar],
+		["pine", -329.5, 34.6, 1.34, tint_olive], ["cypress", -283.5, 29.2, 0.92, tint_cypress], ["oak", -309.5, 29.0, 1.12, tint_ochre],
+		# West rim behind Boss & Windmill
+		["pine", -331.2, -24.8, 1.36, tint_olive], ["cypress", -328.2, -18.2, 1.20, tint_cypress],
+		["pine_c", -332.2, -8.2, 0.84, tint_cedar], ["pine", -330.0, -1.2, 1.28, tint_olive],
+		["oak", -331.4, 11.4, 1.24, tint_ochre], ["pine_c", -330.5, 19.6, 0.94, tint_cedar], ["cypress", -329.8, 27.6, 1.22, tint_cypress],
 	]
 	for tspec: Variant in d1_trees:
 		var ta: Array = tspec as Array
-		_spawn_ch1_tree(g, str(ta[0]), Vector3(float(ta[1]), MID_Y, float(ta[2])), float(ta[3]), float(ta[1]) * 1.3)
+		_spawn_ch1_tree(g, str(ta[0]), Vector3(float(ta[1]), MID_Y, float(ta[2])), float(ta[3]), float(ta[1]) * 1.3, ta[4] as Color)
 	for er_v: Variant in [
 		[-320.0, -39.5, 3.2, 0.88, 1.6, 12.0], [-306.0, -39.2, 3.6, 0.96, 1.8, -18.0],
 		[-291.0, -39.6, 3.0, 0.84, 1.5, 22.0], [-275.0, -39.4, 3.4, 0.92, 1.7, -14.0],
@@ -654,10 +644,10 @@ func _build_module1_d1_old_windmill_ruins() -> void:
 		er_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		er_mi.visibility_range_end = 115.0
 
-	# Continuous Perimeter Guardrail & Stone Wall Barriers (x = -335.5, z = +-43.5, and East flank connectors)
+	# Continuous Perimeter Guardrail & Ancient Stone Boundary Walls (x = -335.5 replaced w/ stone wall behind Boss -> zero wooden farm fence in cam08!)
 	_add_split_rail_guard_line(g, "D1_PerimN", Vector3(-335.5, MID_Y, -43.5), Vector3(-242.6, MID_Y, -43.5))
 	_add_split_rail_guard_line(g, "D1_PerimS", Vector3(-335.5, MID_Y,  43.5), Vector3(-242.6, MID_Y,  43.5))
-	_add_split_rail_guard_line(g, "D1_PerimW", Vector3(-335.5, MID_Y, -43.5), Vector3(-335.5, MID_Y,  43.5), true, true)
+	_mats.add_world_collider_box(g, "D1_PerimW_Guard22", Vector3(-335.5, MID_Y + 1.60, 0.0), Vector3(0.55, 3.20, 87.2), 0.0, LAYER_GUARDRAIL, true)
 	# Close gap between R39's WestRoad_PerimW_N/S (z = +-37.2) and D1's z = +-43.5
 	_add_split_rail_guard_line(g, "D1_PerimE_N", Vector3(-242.6, MID_Y, -43.5), Vector3(-242.6, MID_Y, -37.2), true, false)
 	_add_split_rail_guard_line(g, "D1_PerimE_S", Vector3(-242.6, MID_Y,  37.2), Vector3(-242.6, MID_Y,  43.5), false, true)
@@ -666,16 +656,21 @@ func _build_module1_d1_old_windmill_ruins() -> void:
 	_add_split_rail_guard_line(g, "D1_PerimWingS", Vector3(-242.6, MID_Y,  37.2), Vector3(-240.5, MID_Y,  37.2), true, true)
 
 	# Low weathered mossy stone perimeter ruin walls behind West & North-West edges
-	for wx: float in [-322.0, -304.0, -286.0]:
+	for wx: float in [-326.0, -318.0, -310.0, -302.0, -294.0, -286.0]:
 		_add_mossy_ruin_wall(g, "D1_RuinWallN_%.0f" % absf(wx), Vector3(wx, MID_Y, -40.8), 0.0)
-	for wz: float in [-18.0, 0.0, 14.0]:
-		_add_mossy_ruin_wall(g, "D1_RuinWallW_%d" % int(wz + 50.0), Vector3(-333.2, MID_Y, wz), 90.0)
+	for wz: float in [-36.0, -28.0, -20.0, -12.0, -4.0, 4.0, 12.0, 20.0, 28.0, 36.0]:
+		_add_mossy_ruin_wall(g, "D1_RuinWallW_%d" % int(wz + 50.0), Vector3(-333.8, MID_Y, wz), 90.0)
 	for bt: Array in [
-		["pine_c", -332.0, -41.8, 1.38], ["pine", -319.0, -42.0, 1.44], ["cypress", -306.0, -41.6, 1.32],
-		["pine", -293.0, -41.9, 1.46], ["pine_c", -280.0, -41.7, 1.36], ["pine", -268.0, -41.9, 1.42],
-		["cypress", -327.0, -29.0, 1.24], ["pine", -286.0, -30.5, 1.28], ["pine_c", -269.0, -26.5, 1.18],
+		["pine_c", -332.0, -41.8, 0.92, tint_cedar], ["pine", -319.0, -42.0, 1.38, tint_olive], ["cypress", -306.0, -41.6, 1.26, tint_cypress],
+		["pine", -293.0, -41.9, 1.34, tint_olive], ["oak", -280.0, -41.7, 1.10, tint_ochre], ["pine_c", -268.0, -41.9, 0.78, tint_cedar],
+		["cypress", -327.0, -29.0, 1.28, tint_cypress], ["pine", -286.0, -30.5, 0.88, tint_olive], ["oak", -269.0, -26.5, 1.04, tint_ochre],
+		# Staggered silhouette groves screening mountain foothills (cam06/cam07/cam08)
+		["cypress", -341.0, -37.0, 1.36, tint_cypress], ["pine_c", -343.0, -22.5, 0.96, tint_cedar], ["oak", -342.0, -10.5, 1.22, tint_ochre],
+		["pine", -344.0, -1.5, 1.38, tint_olive], ["cypress", -342.5, 9.5, 1.28, tint_cypress], ["pine_c", -343.0, 22.0, 0.88, tint_cedar], ["oak", -341.5, 35.0, 1.24, tint_ochre],
+		["pine", -326.0, -47.5, 1.36, tint_cedar], ["oak", -312.0, -48.5, 1.18, tint_ochre], ["cypress", -298.0, -47.0, 1.34, tint_cypress],
+		["pine_c", -284.0, -48.0, 0.94, tint_olive], ["pine", -270.0, -47.5, 1.32, tint_cedar], ["cypress", -254.0, -48.0, 1.26, tint_cypress],
 	]:
-		_spawn_ch1_tree(g, str(bt[0]), Vector3(float(bt[1]), MID_Y, float(bt[2])), float(bt[3]), float(bt[1]) * 1.9)
+		_spawn_ch1_tree(g, str(bt[0]), Vector3(float(bt[1]), MID_Y, float(bt[2])), float(bt[3]), float(bt[1]) * 1.9, bt[4] as Color)
 
 
 func _build_circular_stone_plaza(
@@ -727,11 +722,12 @@ func _build_circular_stone_plaza(
 	var mi: MeshInstance3D = MeshInstance3D.new()
 	mi.name = "D1_RuinsPlaza_Slab"
 	mi.mesh = mesh
+	mi.material_override = _get_r42_boss_sanctum_slate_mat()
 	mi.position = center_top
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 	parent.add_child(mi)
-	_mats._register_mesh_for_batch(mi, true)
+	_mats.mark_no_batch(mi)
 
 	var sb: StaticBody3D = StaticBody3D.new()
 	sb.name = "D1_RuinsPlaza_Slab_Col"
@@ -749,12 +745,14 @@ func _build_circular_stone_plaza(
 	_mats._register_collider_for_batch(sb, true)
 
 	# Solid cliff foundation underneath circular plaza (0 ZF2)
-	_mats.add_solid_cylinder(
+	var cliff_mi: MeshInstance3D = _mats.add_solid_cylinder(
 		parent, "D1_RuinsPlaza_CliffUnder",
 		Vector3(center_top.x, SKIRT_BOT_Y, center_top.z),
 		radius - 0.08, y_bot - 0.04 - SKIRT_BOT_Y,
 		"r36_outskirts_cliff_rock", 16, 5.0, Color(0.85, 0.87, 0.84), LAYER_SOLID, true
 	)
+	if cliff_mi != null:
+		cliff_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func _add_z_band_quad_prism(
@@ -832,12 +830,16 @@ func _build_plaza_spandrel_meadow_fillers(parent: Node3D, meadow_tint: Color) ->
 func _build_cobble_plaza_join_wedges(parent: Node3D, cobble_tint: Color) -> void:
 	# Bridges the crescent between circular plaza edge and D1_CobbleApproach_Road (x = -285.80)
 	# with zero chord overlap (outer wings >= 2.2m) + sunken threshold sub-slab (disjoint from Plaza rim & decks -> 0 ZF2!)
-	_add_box_slab(
+	var flag_mat: ShaderMaterial = _get_r42_d1_world_flagstone_mat()
+	var sub_mi: MeshInstance3D = _add_box_slab(
 		parent, "D1_PlazaThreshold_SubSlab",
 		-287.20, -285.89, -5.44, 5.44,
 		8.57, 8.975,
 		"r36_ruins_flagstone_weathered", 4.0, cobble_tint, LAYER_WALKABLE
 	)
+	if sub_mi != null:
+		_mats.mark_no_batch(sub_mi)
+		sub_mi.material_override = flag_mat
 	var y_top: float = COBBLE_TOP_Y
 	var y_bot: float = y_top - 0.50
 	var x_e: float = -285.84
@@ -850,12 +852,15 @@ func _build_cobble_plaza_join_wedges(parent: Node3D, cobble_tint: Color) -> void
 		var xb_w: float = PLAZA_CENTER.x + sqrt(maxf(0.0, r_in * r_in - zb * zb))
 		if xa_w >= x_e - 0.04 and xb_w >= x_e - 0.04:
 			continue
-		_add_z_band_quad_prism(
+		var join_mi: MeshInstance3D = _add_z_band_quad_prism(
 			parent, "D1_CobblePlazaJoin_%d_Deck" % bi,
 			za, zb, xa_w, x_e, xb_w, x_e,
 			y_bot, y_top, "r36_ruins_flagstone_weathered", 4.0, cobble_tint, LAYER_WALKABLE
 		)
-	# Smooth curved world-UV weathered flagstone threshold apron tapering cleanly onto the cobble road (cam07)
+		if join_mi != null:
+			_mats.mark_no_batch(join_mi)
+			join_mi.material_override = flag_mat
+	# Smooth curved world-XZ-UV weathered flagstone threshold apron tapering cleanly onto the cobble road (cam07)
 	var apr_st: SurfaceTool = SurfaceTool.new()
 	apr_st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var seg_a_n: int = 14
@@ -873,18 +878,17 @@ func _build_cobble_plaza_join_wedges(parent: Node3D, cobble_tint: Color) -> void
 		var bl: Vector3 = Vector3(x_in_b, PLAZA_TOP_Y + 0.002, z_b)
 		_mats._emit_quad_uv(
 			apr_st, tl, tr, br, bl, Vector3.UP,
-			Vector2((tl.x - PLAZA_CENTER.x) / tile_f, tl.z / tile_f),
-			Vector2((tr.x - PLAZA_CENTER.x) / tile_f, tr.z / tile_f),
-			Vector2((br.x - PLAZA_CENTER.x) / tile_f, br.z / tile_f),
-			Vector2((bl.x - PLAZA_CENTER.x) / tile_f, bl.z / tile_f)
+			Vector2(tl.x / tile_f, tl.z / tile_f),
+			Vector2(tr.x / tile_f, tr.z / tile_f),
+			Vector2(br.x / tile_f, br.z / tile_f),
+			Vector2(bl.x / tile_f, bl.z / tile_f)
 		)
 	apr_st.generate_tangents()
 	var apr_mesh: ArrayMesh = apr_st.commit()
-	if apr_mesh != null and apr_mesh.get_surface_count() > 0:
-		apr_mesh.surface_set_material(0, _mats.get_world_mat("r36_ruins_flagstone_weathered", Vector2.ONE, Color(0.98, 0.97, 0.92), false, false))
 	var apr_mi: MeshInstance3D = MeshInstance3D.new()
 	apr_mi.name = "D1_PlazaCurvedThresholdApron"
 	apr_mi.mesh = apr_mesh
+	apr_mi.material_override = flag_mat
 	apr_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	apr_mi.visibility_range_end = 78.0
 	parent.add_child(apr_mi)
@@ -1011,9 +1015,9 @@ func _build_wind_vein_and_siphon_pipes(parent: Node3D, base_pos: Vector3) -> voi
 	g.add_child(core_mi)
 	_mats.mark_no_batch(core_mi)
 
-	# Snaking Weathered Bronze Pipes + Glowing Cyan Conduit Trench along southern plaza edge (clear of central SiphonPlinth)
+	# Snaking Weathered Bronze Pipes + Glowing Cyan Conduit Trench along southern plaza edge (clear of central SiphonPlinth & SW Colonnade!)
 	var conduit_nodes: Array = [
-		[Vector3(-3.8, 0.0, -2.2), -24.0, 4.4],
+		[Vector3(-1.8, 0.0, -1.7), -28.0, 2.2],
 		[Vector3( 3.8, 0.0,  2.2),  22.0, 4.6],
 		[Vector3( 8.8, 0.0,  3.2),   8.0, 4.8],
 		[Vector3(13.8, 0.0,  2.4), -12.0, 4.6],
@@ -1074,18 +1078,56 @@ func _build_orph_organ_relief_stele(parent: Node3D, pos: Vector3, yaw_deg: float
 
 	# Grounded dark mossy AO apron + glowing cyan wind-rune carved forecourt inlays + stepped stone plinth
 	var ao_mi: MeshInstance3D = _mats.add_solid_prop_box(
-		g, "SteleGroundAO", Vector3(0.0, 0.015, 0.12), Vector3(4.50, 0.04, 2.25), Vector3.ZERO,
+		g, "SteleGroundAO", Vector3(0.0, 0.022, 0.12), Vector3(4.50, 0.04, 2.25), Vector3.ZERO,
 		"r36_ruins_flagstone_weathered", 2.2, Color(0.42, 0.46, 0.36), 0, false
 	)
 	ao_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Multi-octave fBM world-XZ ground transition dissolving z=-5.54 seam & stele clearing seamlessly across cam07/06
+	var pad_sh: Shader = ResourceLoader.load("res://shaders/round42/r42_stele_ground_blend.gdshader") as Shader
+	if pad_sh == null:
+		pad_sh = Shader.new()
+		pad_sh.code = """shader_type spatial;
+render_mode cull_back, depth_draw_never, blend_mix, diffuse_burley, specular_disabled;
+uniform sampler2D dirt_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D moss_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+void fragment() {
+	float r = length(UV - vec2(0.5)) * 2.0;
+	ALBEDO = texture(dirt_tex, UV * 3.0).rgb * 0.9;
+	ALPHA = smoothstep(0.18, 0.36, r) * (1.0 - smoothstep(0.36, 0.92, r)) * 0.65;
+}
+"""
+	var pad_mat := ShaderMaterial.new()
+	pad_mat.shader = pad_sh
+	var d_src: Material = _mats.get_world_mat("r36_outskirts_dirt_edge", Vector2.ONE, Color.WHITE, false, false)
+	if d_src is ShaderMaterial:
+		pad_mat.set_shader_parameter("dirt_tex", (d_src as ShaderMaterial).get_shader_parameter("albedo_tex"))
+	var m_src: Material = _mats.get_world_mat("water_stone_moss", Vector2.ONE, Color.WHITE, false, false)
+	if m_src is ShaderMaterial:
+		pad_mat.set_shader_parameter("moss_tex", (m_src as ShaderMaterial).get_shader_parameter("albedo_tex"))
+	var f_src: Material = _mats.get_world_mat("r36_ruins_flagstone_weathered", Vector2.ONE, Color.WHITE, false, false)
+	if f_src is ShaderMaterial:
+		pad_mat.set_shader_parameter("flagstone_tex", (f_src as ShaderMaterial).get_shader_parameter("albedo_tex"))
+	var g_tex: Texture2D = ResourceLoader.load("res://assets/round36_battle_cinema/textures/r36_outskirts_meadow_grass.png") as Texture2D
+	if g_tex != null:
+		pad_mat.set_shader_parameter("grass_tex", g_tex)
+	var pad_pm := PlaneMesh.new(); pad_pm.size = Vector2(36.0, 16.4)
+	var pad_mi := MeshInstance3D.new()
+	pad_mi.name = "D1_SteleTransitionPad"
+	pad_mi.mesh = pad_pm
+	pad_mi.material_override = pad_mat
+	pad_mi.position = Vector3(-280.0, pos.y + 0.031, -8.8)
+	pad_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pad_mi.visibility_range_end = 90.0
+	parent.add_child(pad_mi)
+	_mats.mark_no_batch(pad_mi)
 	for ri: int in range(3):
 		var rx: float = lerpf(-1.05, 1.05, float(ri) * 0.5)
 		var rz: float = 1.92 + (0.28 if ri == 1 else 0.0)
-		_mats.add_solid_prop_box(g, "SteleRuneSlab_%d" % ri, Vector3(rx, 0.024, rz), Vector3(0.68, 0.028, 0.52), Vector3(0.0, float(ri - 1) * 14.0, 0.0), "r36_ruins_carved_stone", 1.2, Color(0.76, 0.82, 0.78), 0, false)
+		_mats.add_solid_prop_box(g, "SteleRuneSlab_%d" % ri, Vector3(rx, 0.032, rz), Vector3(0.68, 0.028, 0.52), Vector3(0.0, float(ri - 1) * 14.0, 0.0), "r36_ruins_carved_stone", 1.2, Color(0.76, 0.82, 0.78), 0, false)
 		var gr_mi := MeshInstance3D.new()
 		gr_mi.name = "SteleGroundRune_%d" % ri
 		gr_mi.mesh = _mats._build_uv_box_mesh(Vector3(0.38 if ri != 1 else 0.46, 0.008, 0.16), 1.0, 1.0, cyan_rune_mat)
-		gr_mi.position = Vector3(rx, 0.042, rz)
+		gr_mi.position = Vector3(rx, 0.052, rz)
 		gr_mi.rotation_degrees.y = float(ri - 1) * 14.0
 		gr_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		g.add_child(gr_mi)
@@ -1093,20 +1135,39 @@ func _build_orph_organ_relief_stele(parent: Node3D, pos: Vector3, yaw_deg: float
 	_mats.add_solid_prop_box(g, "StelePlinth", Vector3(0.0, 0.24, 0.0), Vector3(3.60, 0.52, 1.55), Vector3.ZERO, "curb_stone", 2.2, Color(0.84, 0.87, 0.82), LAYER_SOLID, true)
 	_mats.add_solid_prop_box(g, "SteleBackWall", Vector3(0.0, 2.02, -0.26), Vector3(2.34, 3.10, 0.48), Vector3.ZERO, "r36_ruins_carved_stone", 2.6, Color(0.82, 0.85, 0.81), LAYER_SOLID, true)
 
-	# Flanking mossy arch pillars + arch lintel
+	# Flanking mossy arch pillars + arch lintel + glowing carved Wind-Vein vertical channels
 	for sgn: float in [-1.0, 1.0]:
 		var tag: String = "L" if sgn < 0.0 else "R"
 		_mats.add_solid_prop_box(g, "ArchPillar_%s" % tag, Vector3(sgn * 1.44, 2.05, 0.10), Vector3(0.46, 3.14, 0.58), Vector3.ZERO, "r36_ruins_carved_stone", 2.0, Color(0.82, 0.87, 0.80), LAYER_SOLID, true)
+		var p_rune := MeshInstance3D.new()
+		p_rune.name = "ArchPillarRune_%s" % tag
+		p_rune.mesh = _mats._build_uv_box_mesh(Vector3(0.08, 2.15, 0.04), 0.5, 2.0, cyan_rune_mat)
+		p_rune.position = Vector3(sgn * 1.44, 2.08, 0.395)
+		p_rune.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		g.add_child(p_rune)
+		_mats.mark_no_batch(p_rune)
 	_mats.add_solid_prop_box(g, "ArchLintel", Vector3(0.0, 3.82, 0.06), Vector3(3.52, 0.48, 0.72), Vector3.ZERO, "curb_stone", 2.4, Color(0.86, 0.88, 0.83), LAYER_SOLID, true)
+	var lintel_rune := MeshInstance3D.new()
+	lintel_rune.name = "ArchLintelRuneTrim"
+	lintel_rune.mesh = _mats._build_uv_box_mesh(Vector3(3.05, 0.07, 0.04), 1.5, 0.5, cyan_rune_mat)
+	lintel_rune.position = Vector3(0.0, 3.60, 0.43)
+	lintel_rune.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	g.add_child(lintel_rune)
+	_mats.mark_no_batch(lintel_rune)
 
-	# 5 Vertical Fluted Weathered Antique-Bronze Organ Pipes (metallic=0.50, roughness=0.44, zero loud yellow gloss)
+	# 5 Vertical Burnished Tarnished-Bronze Organ Pipes with Bright Specular Flutes, Rivets & Verdigris Accents
 	var pipe_mat: StandardMaterial3D = StandardMaterial3D.new()
-	var ochre_src: Material = _mats.get_world_mat("plaster_warm_ochre", Vector2.ONE, Color.WHITE, false, false)
-	if ochre_src is ShaderMaterial:
-		pipe_mat.albedo_texture = (ochre_src as ShaderMaterial).get_shader_parameter("albedo_tex") as Texture2D
-	pipe_mat.albedo_color = Color(0.64, 0.53, 0.34)
-	pipe_mat.metallic = 0.50
-	pipe_mat.roughness = 0.44
+	var pipe_tex: Texture2D = _load_r42_tex("bronze_organ_pipe_pixel.png")
+	if pipe_tex != null:
+		pipe_mat.albedo_texture = pipe_tex
+	else:
+		var ochre_src: Material = _mats.get_world_mat("plaster_warm_ochre", Vector2.ONE, Color.WHITE, false, false)
+		if ochre_src is ShaderMaterial:
+			pipe_mat.albedo_texture = (ochre_src as ShaderMaterial).get_shader_parameter("albedo_tex") as Texture2D
+	pipe_mat.albedo_color = Color(1.0, 0.96, 0.86)
+	pipe_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	pipe_mat.metallic = 0.68
+	pipe_mat.roughness = 0.32
 	var pipe_heights: Array[float] = [2.05, 2.50, 2.95, 2.50, 2.05]
 	for pi: int in range(5):
 		var px: float = lerpf(-0.92, 0.92, float(pi) / 4.0)
@@ -1115,7 +1176,7 @@ func _build_orph_organ_relief_stele(parent: Node3D, pos: Vector3, yaw_deg: float
 		pm.top_radius = 0.155
 		pm.bottom_radius = 0.175
 		pm.height = ph
-		pm.radial_segments = 10
+		pm.radial_segments = 12
 		pm.material = pipe_mat
 		var p_mi := MeshInstance3D.new()
 		p_mi.name = "OrganPipe_%d" % pi
@@ -1166,13 +1227,17 @@ func _build_orph_organ_relief_stele(parent: Node3D, pos: Vector3, yaw_deg: float
 
 	var ol: OmniLight3D = OmniLight3D.new()
 	ol.name = "OrphSteleCyanLight"
-	ol.position = Vector3(0.0, 2.25, 1.15)
-	ol.light_color = Color("#5AE8FF")
-	ol.light_energy = 1.10
-	ol.omni_range = 9.5
+	ol.position = Vector3(0.0, 2.25, 1.05)
+	ol.light_color = Color("#74F0DF")
+	ol.light_energy = 2.40
+	ol.omni_range = 11.5
 	ol.shadow_enabled = false
 	g.add_child(ol)
-	_register_light(ol, true, 0.08, 2.1)
+	_register_light(ol, true, 0.12, 2.1)
+
+	# Luminous cyan-gold swirling Wind-Ribbon arcs wrapping the stele + 20 glowing soft wind-orb motes (cam07)
+	_add_wind_ribbon_arcs(g, "SteleWindRibbons", Vector3(0.0, 0.75, 0.14), 1.85, 3.15, 0.32, 2)
+	_add_wind_motes_particles(g, "SteleWindMotesGP", Vector3(0.0, 0.65, 0.36), Vector3(1.85, 0.55, 0.85), 20, 2.9, Color(0.45, 0.96, 0.94, 0.95), Color(0.98, 0.86, 0.42, 0.95), 0.20)
 
 	var sl: OmniLight3D = OmniLight3D.new()
 	sl.name = "OrphSteleSunFill"
@@ -1209,9 +1274,9 @@ func _add_mossy_ruin_wall(parent: Node3D, wname: String, pos: Vector3, yaw_deg: 
 	g.position = pos
 	g.rotation_degrees.y = yaw_deg
 	parent.add_child(g)
-	_mats.add_solid_prop_box(g, "WallBase", Vector3(0.0, 0.65, 0.0), Vector3(6.80, 1.36, 0.82), Vector3.ZERO, "r36_ruins_carved_stone", 2.8, Color(0.85, 0.89, 0.82), LAYER_SOLID | LAYER_GUARDRAIL, true)
-	_mats.add_solid_prop_box(g, "WallCrestA", Vector3(-1.80, 1.54, 0.0), Vector3(2.20, 0.44, 0.76), Vector3.ZERO, "curb_stone", 2.0, Color(0.88, 0.90, 0.84), LAYER_SOLID | LAYER_GUARDRAIL, true)
-	_mats.add_solid_prop_box(g, "WallCrestB", Vector3( 1.95, 1.62, 0.0), Vector3(1.85, 0.58, 0.76), Vector3.ZERO, "curb_stone", 2.0, Color(0.88, 0.90, 0.84), LAYER_SOLID | LAYER_GUARDRAIL, true)
+	_mats.add_solid_prop_box(g, "WallBase", Vector3(0.0, 0.65, 0.0), Vector3(6.80, 1.36, 0.82), Vector3.ZERO, "r36_ruins_carved_stone", 2.8, Color(0.85, 0.89, 0.82), LAYER_SOLID | LAYER_GUARDRAIL, true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_mats.add_solid_prop_box(g, "WallCrestA", Vector3(-1.80, 1.54, 0.0), Vector3(2.20, 0.44, 0.76), Vector3.ZERO, "curb_stone", 2.0, Color(0.88, 0.90, 0.84), LAYER_SOLID | LAYER_GUARDRAIL, true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_mats.add_solid_prop_box(g, "WallCrestB", Vector3( 1.95, 1.62, 0.0), Vector3(1.85, 0.58, 0.76), Vector3.ZERO, "curb_stone", 2.0, Color(0.88, 0.90, 0.84), LAYER_SOLID | LAYER_GUARDRAIL, true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_distant_detail_nodes.append(g)
 	_record_audit(wname.to_lower(), "prop", pos, Vector3(6.8, 1.9, 0.9), pos.y, g)
 
@@ -1232,7 +1297,7 @@ func _build_module2_ch1_interactive_rpg_content() -> void:
 		},
 		{
 			"id": "r40_east_chest_02", "name_zh": "东境驿坡秘宝箱",
-			"pos": Vector3(166.0, MID_Y, 16.0), "yaw": 155.0,
+			"pos": Vector3(174.8, MID_Y, 14.4), "yaw": 158.0,
 			"gold": 340, "item_id": "item_wind_tonic", "item_name": "疾风舒缓药剂",
 		},
 		{
@@ -1257,7 +1322,7 @@ func _build_module2_ch1_interactive_rpg_content() -> void:
 		},
 		{
 			"id": "r40_west_chest_03", "name_zh": "磨坊前坪遗物箱",
-			"pos": Vector3(-268.0, MID_Y, 19.5), "yaw": 150.0,
+			"pos": Vector3(-269.0, MID_Y, 13.8), "yaw": 152.0,
 			"gold": 450, "item_id": "item_mat_sky_amber", "item_name": "天穹琥珀矿",
 		},
 		{
@@ -1423,14 +1488,31 @@ func _build_field_campfire(parent: Node3D, cname: String, pos: Vector3, phase: f
 	cf.position = pos
 	parent.add_child(cf)
 
+	var ember_rock_mat := StandardMaterial3D.new()
+	ember_rock_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ember_rock_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	ember_rock_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	ember_rock_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	ember_rock_mat.albedo_color = Color(1.0, 0.48, 0.14, 0.45)
+
 	for si: int in range(8):
 		var ang: float = float(si) * TAU / 8.0
 		var sp: Vector3 = Vector3(cos(ang) * 0.82, 0.16, sin(ang) * 0.82)
 		_mats.add_solid_prop_box(
 			cf, "CampStone_%d" % si, sp, Vector3(0.40, 0.34, 0.34),
 			Vector3(0.0, -rad_to_deg(ang), 0.0), "r36_ruins_carved_stone", 1.4,
-			Color(0.86, 0.84, 0.78), LAYER_SOLID, true
+			Color(1.04, 0.84, 0.62), LAYER_SOLID, true
 		)
+		var rim_mi := MeshInstance3D.new()
+		rim_mi.name = "CampStoneEmberFace_%d" % si
+		var rqm := QuadMesh.new(); rqm.size = Vector2(0.32, 0.24)
+		rim_mi.mesh = rqm
+		rim_mi.material_override = ember_rock_mat
+		rim_mi.position = Vector3(cos(ang) * 0.64, 0.17, sin(ang) * 0.64)
+		rim_mi.rotation_degrees.y = rad_to_deg(atan2(cos(ang), sin(ang))) + 180.0
+		rim_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		cf.add_child(rim_mi)
+		_mats.mark_no_batch(rim_mi)
 
 	for li: int in range(3):
 		var la: float = float(li) * 60.0 + 18.0
@@ -1440,17 +1522,29 @@ func _build_field_campfire(parent: Node3D, cname: String, pos: Vector3, phase: f
 			Color(0.56, 0.42, 0.34), LAYER_SOLID, true
 		)
 
+	var char_mat: StandardMaterial3D = StandardMaterial3D.new()
+	char_mat.albedo_color = Color(0.14, 0.11, 0.09, 1.0)
+	char_mat.roughness = 0.96
+	char_mat.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+	var char_mi := MeshInstance3D.new()
+	char_mi.name = "CampfireCharPad"
+	char_mi.mesh = _build_disc_mesh(0.76, 0.032, 14, char_mat)
+	char_mi.material_override = char_mat
+	char_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	cf.add_child(char_mi)
+	_mats.mark_no_batch(char_mi)
+
 	var ember_mat: StandardMaterial3D = StandardMaterial3D.new()
 	ember_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	ember_mat.albedo_color = Color(1.0, 0.42, 0.08)
+	ember_mat.albedo_color = Color(1.0, 0.44, 0.09)
 	ember_mat.emission_enabled = true
-	ember_mat.emission = Color(1.0, 0.36, 0.05)
-	ember_mat.emission_energy_multiplier = 2.60
+	ember_mat.emission = Color(1.0, 0.36, 0.06)
+	ember_mat.emission_energy_multiplier = 2.40
 	var emb_mi: MeshInstance3D = MeshInstance3D.new()
 	emb_mi.name = "CampfireEmberGlow"
-	emb_mi.mesh = _build_disc_mesh(0.56, 0.14, 10, ember_mat)
+	emb_mi.mesh = _build_disc_mesh(0.52, 0.14, 10, ember_mat)
 	emb_mi.material_override = ember_mat
-	emb_mi.position = Vector3(0.0, 0.18, 0.0)
+	emb_mi.position = Vector3(0.0, 0.16, 0.0)
 	emb_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	emb_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	cf.add_child(emb_mi)
@@ -1462,27 +1556,41 @@ func _build_field_campfire(parent: Node3D, cname: String, pos: Vector3, phase: f
 		coal_mi.name = "CampEmberCoal_%d" % ei
 		coal_mi.mesh = _build_disc_mesh(0.14, 0.10, 6, ember_mat)
 		coal_mi.material_override = ember_mat
-		coal_mi.position = Vector3(cos(ea) * er_d, 0.27, sin(ea) * er_d)
+		coal_mi.position = Vector3(cos(ea) * er_d, 0.24, sin(ea) * er_d)
 		coal_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		cf.add_child(coal_mi)
 		_mats.mark_no_batch(coal_mi)
 
-	var core_mat: StandardMaterial3D = _make_flame_mat(
-		Color(1.0, 0.72, 0.22, 0.78),
-		Color(1.0, 0.56, 0.14),
-		2.2, true
-	)
-	var fl_inner: MeshInstance3D = MeshInstance3D.new()
-	fl_inner.name = "CampfireFlameInner"
-	fl_inner.mesh = _build_flame_cone_mesh(0.20, 0.44, core_mat)
-	fl_inner.material_override = core_mat
-	fl_inner.position = Vector3(0.0, 0.20, 0.0)
-	fl_inner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	fl_inner.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	cf.add_child(fl_inner)
-	_mats.mark_no_batch(fl_inner)
-	_flame_plumes.append({"node": fl_inner, "phase": phase + 1.15})
-	_add_fire_gpu_particles(cf, Vector3(0.0, 0.30, 0.0), 1.0, 24, 16)
+	# Multi-crossed crisp HD-2D pixel-art flame quads (yellow-gold core + orange tongues, zero blurry blob)
+	var flame_tex: Texture2D = _load_r42_tex("pixel_campfire_flame.png")
+	var flame_quad_mat := StandardMaterial3D.new()
+	flame_quad_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	flame_quad_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	flame_quad_mat.alpha_scissor_threshold = 0.25
+	flame_quad_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	flame_quad_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	if flame_tex != null:
+		flame_quad_mat.albedo_texture = flame_tex
+		flame_quad_mat.emission_enabled = true
+		flame_quad_mat.emission = Color(1.0, 0.68, 0.24)
+		flame_quad_mat.emission_energy_multiplier = 2.35
+		flame_quad_mat.emission_texture = flame_tex
+	var fq_mesh := QuadMesh.new()
+	fq_mesh.size = Vector2(0.84, 0.96)
+	fq_mesh.material = flame_quad_mat
+	for fqi: int in range(3):
+		var fl_q := MeshInstance3D.new()
+		fl_q.name = "CampfirePixelFlame_%d" % fqi
+		fl_q.mesh = fq_mesh
+		fl_q.material_override = flame_quad_mat
+		fl_q.position = Vector3(0.0, 0.62, 0.0)
+		fl_q.rotation_degrees.y = float(fqi) * 60.0 + 14.0
+		fl_q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		fl_q.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		cf.add_child(fl_q)
+		_mats.mark_no_batch(fl_q)
+		_flame_plumes.append({"node": fl_q, "phase": phase + float(fqi) * 0.9})
+	_add_fire_gpu_particles(cf, Vector3(0.0, 0.34, 0.0), 1.0, 14, 18)
 
 	for bi_rk: int in range(3):
 		var ba_r: float = float(bi_rk) * 2.1 + 0.65
@@ -1497,16 +1605,54 @@ func _build_field_campfire(parent: Node3D, cname: String, pos: Vector3, phase: f
 
 	var ol: OmniLight3D = OmniLight3D.new()
 	ol.name = "CampfireWarmLight"
-	ol.position = Vector3(0.0, 0.95, 0.0)
-	ol.light_color = Color("#FF9A3C")
-	ol.light_energy = 7.80
-	ol.omni_range = 14.50
-	ol.omni_attenuation = 0.80
+	ol.position = Vector3(0.0, 0.78, 0.0)
+	ol.light_color = Color("#FF7D1E")
+	ol.light_energy = 14.00
+	ol.omni_range = 12.00
+	ol.omni_attenuation = 0.42
 	ol.shadow_enabled = false
 	cf.add_child(ol)
-	_register_light(ol, true, 0.16, phase)
+	_register_light(ol, true, 0.14, phase)
 
-	# 2 cozy cylindrical peeled-log sit benches on low stone saddle chocks flanking fire pit (kept within <= 2.2m radius)
+	# 2 grounded pixel-bark sit logs (sunk 0.05m into earth + strong elliptical contact shadow ovals under logs & stones)
+	var bark_mat := StandardMaterial3D.new()
+	var bark_tex: Texture2D = _load_r42_tex("pixel_log_bark.png")
+	if bark_tex != null:
+		bark_mat.albedo_texture = bark_tex
+	bark_mat.albedo_color = Color(0.90, 0.84, 0.76)
+	bark_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	bark_mat.roughness = 0.90
+	bark_mat.uv1_scale = Vector3(2.2, 1.4, 1.0)
+
+	var endgrain_mat := StandardMaterial3D.new()
+	var endgrain_tex: Texture2D = _load_r42_tex("pixel_log_endgrain.png")
+	if endgrain_tex != null:
+		endgrain_mat.albedo_texture = endgrain_tex
+	endgrain_mat.albedo_color = Color(0.95, 0.90, 0.82)
+	endgrain_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	endgrain_mat.roughness = 0.88
+
+	var log_shadow_mat := StandardMaterial3D.new()
+	log_shadow_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	log_shadow_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	log_shadow_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	log_shadow_mat.albedo_texture = _load_r42_tex("pixel_ground_shadow_oval.png")
+	log_shadow_mat.albedo_color = Color(1.0, 1.0, 1.0, 0.94)
+	log_shadow_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	log_shadow_mat.render_priority = 2
+
+	for si_st: int in range(8):
+		var ang_st: float = float(si_st) * TAU / 8.0
+		var st_sh := MeshInstance3D.new()
+		st_sh.name = "CampStoneShadow_%d" % si_st
+		var st_pm := PlaneMesh.new(); st_pm.size = Vector2(0.68, 0.64)
+		st_sh.mesh = st_pm
+		st_sh.material_override = log_shadow_mat
+		st_sh.position = Vector3(cos(ang_st) * 0.84 + 0.04, 0.028, sin(ang_st) * 0.84 - 0.04)
+		st_sh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		cf.add_child(st_sh)
+		_mats.mark_no_batch(st_sh)
+
 	for sl_spec: Array in [
 		["SitLog_E", Vector3(1.95, 0.0, 0.0), 8.0],
 		["SitLog_S", Vector3(-0.10, 0.0, 2.00), 82.0],
@@ -1518,58 +1664,70 @@ func _build_field_campfire(parent: Node3D, cname: String, pos: Vector3, phase: f
 		cf.add_child(lg)
 		for sz_ch: float in [-0.58, 0.58]:
 			_mats.add_solid_prop_box(
-				lg, "Saddle_%.0f" % (sz_ch * 100.0), Vector3(0.0, 0.09, sz_ch), Vector3(0.46, 0.18, 0.22),
-				Vector3(0.0, 4.0 * signf(sz_ch), 0.0), "curb_stone", 1.2, Color(0.88, 0.85, 0.78), LAYER_SOLID, true
+				lg, "Saddle_%.0f" % (sz_ch * 100.0), Vector3(0.0, 0.045, sz_ch), Vector3(0.42, 0.12, 0.20),
+				Vector3(0.0, 4.0 * signf(sz_ch), 0.0), "curb_stone", 1.2, Color(0.66, 0.64, 0.58), LAYER_SOLID, true
 			)
+		var sh_plane := PlaneMesh.new()
+		sh_plane.size = Vector2(0.94, 2.22)
+		var sh_mi := MeshInstance3D.new()
+		sh_mi.name = "LogContactShadow"
+		sh_mi.mesh = sh_plane
+		sh_mi.material_override = log_shadow_mat
+		sh_mi.position = Vector3(0.06, 0.036, 0.0)
+		sh_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		sh_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		lg.add_child(sh_mi)
+		_mats.mark_no_batch(sh_mi)
+
 		var log_mesh := CylinderMesh.new()
 		log_mesh.top_radius = 0.205
-		log_mesh.bottom_radius = 0.220
+		log_mesh.bottom_radius = 0.215
 		log_mesh.height = 1.82
 		log_mesh.radial_segments = 12
 		log_mesh.rings = 1
 		var log_mi := MeshInstance3D.new()
 		log_mi.name = "PeeledLogBark"
 		log_mi.mesh = log_mesh
-		log_mi.material_override = _mats.get_world_mat("wood_oak_furniture", Vector2(2.2, 1.4), Color(0.92, 0.80, 0.64), false, false)
-		log_mi.position = Vector3(0.0, 0.29, 0.0)
+		log_mi.material_override = bark_mat
+		log_mi.position = Vector3(0.0, 0.150, 0.0)
 		log_mi.rotation_degrees = Vector3(90.0, 0.0, 0.0)
 		log_mi.visibility_range_end = 74.0
 		lg.add_child(log_mi)
 		_mats.mark_no_batch(log_mi)
-		var core_mesh := CylinderMesh.new()
-		core_mesh.top_radius = 0.175
-		core_mesh.bottom_radius = 0.175
-		core_mesh.height = 1.835
-		core_mesh.radial_segments = 12
-		core_mesh.rings = 1
-		var core_mi := MeshInstance3D.new()
-		core_mi.name = "LogCutEnds"
-		core_mi.mesh = core_mesh
-		core_mi.material_override = _mats.get_world_mat("timber_beam_dark", Vector2(1.0, 1.0), Color(1.08, 0.94, 0.74), false, false)
-		core_mi.position = Vector3(0.0, 0.29, 0.0)
-		core_mi.rotation_degrees = Vector3(90.0, 0.0, 0.0)
-		core_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		core_mi.visibility_range_end = 74.0
-		lg.add_child(core_mi)
-		_mats.mark_no_batch(core_mi)
-		_mats.add_world_collider_box(lg, "Col", Vector3(0.0, 0.26, 0.0), Vector3(0.46, 0.52, 1.84), 0.0, LAYER_SOLID, true)
 
-	# Warm orange radial ground firelight glow halo (r = 3.6m, y = +0.045m, premultiplied falloff for soft additive edge)
-	var fg_img := Image.create(32, 32, false, Image.FORMAT_RGBA8)
-	for py: int in range(32):
-		for px: int in range(32):
-			var fd: float = clampf(Vector2(float(px) - 15.5, float(py) - 15.5).length() / 15.0, 0.0, 1.0)
-			var fw: float = pow(1.0 - fd, 1.80) * 0.58
-			fg_img.set_pixel(px, py, Color(fw, 0.56 * fw, 0.16 * fw, fw))
-	var fg_tex := ImageTexture.create_from_image(fg_img)
-	var fg_mat := _make_flame_mat(Color(1.0, 0.56, 0.16, 0.58), Color(1.0, 0.48, 0.12), 2.35, true)
-	fg_mat.albedo_texture = fg_tex
-	fg_mat.emission_texture = fg_tex
-	fg_mat.render_priority = 2
+		for end_idx: int in [0, 1]:
+			var z_sign: float = 1.0 if end_idx == 0 else -1.0
+			var cap_r: float = 0.202 if end_idx == 0 else 0.194
+			var cap_mi := MeshInstance3D.new()
+			cap_mi.name = "LogCutEnd_%d" % end_idx
+			cap_mi.mesh = _build_disc_mesh(cap_r, 0.0, 12, endgrain_mat)
+			cap_mi.material_override = endgrain_mat
+			cap_mi.position = Vector3(0.0, 0.150, z_sign * 0.914)
+			cap_mi.rotation_degrees = Vector3(90.0 * z_sign, 0.0, 0.0)
+			cap_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			cap_mi.visibility_range_end = 74.0
+			lg.add_child(cap_mi)
+			_mats.mark_no_batch(cap_mi)
+		_mats.add_world_collider_box(lg, "Col", Vector3(0.0, 0.20, 0.0), Vector3(0.46, 0.44, 1.84), 0.0, LAYER_SOLID, true)
+
+	# Dedicated additive radial warm-amber firelight glow pool strictly above CampfireCharPad (visible in bright daylight)
+	var fg_sh: Shader = ResourceLoader.load("res://shaders/round42/r42_campfire_ground_glow.gdshader") as Shader
+	var fg_mat := ShaderMaterial.new()
+	if fg_sh != null:
+		fg_mat.shader = fg_sh
+		fg_mat.set_shader_parameter("ember_core", Color(1.00, 0.50, 0.14))
+		fg_mat.set_shader_parameter("warm_halo", Color(0.96, 0.34, 0.06))
+		fg_mat.set_shader_parameter("intensity", 1.15)
+	fg_mat.render_priority = 4
+	var fg_pm := PlaneMesh.new()
+	fg_pm.size = Vector2(8.4, 8.4)
 	var fg_mi := MeshInstance3D.new()
 	fg_mi.name = cname + "_FireGroundGlow"
-	fg_mi.mesh = _build_disc_mesh(3.6, 0.045, 24, fg_mat)
+	fg_mi.mesh = fg_pm
+	fg_mi.material_override = fg_mat
+	fg_mi.position = Vector3(0.0, 0.044, 0.0)
 	fg_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fg_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	cf.add_child(fg_mi)
 	_mats.mark_no_batch(fg_mi)
 
@@ -1839,16 +1997,19 @@ func _add_grass_cliff_box(
 	var cap_bot: float = y_top - 0.50
 	var top_mi: MeshInstance3D = _add_box_slab(parent, node_name + "_Deck", x0, x1, z0, z1, cap_bot, y_top, "grass_terrace_wheat", 4.8, grass_tint, LAYER_WALKABLE)
 	if top_mi != null:
+		top_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_mats.mark_no_batch(top_mi)
 		top_mi.material_override = _get_r41_d1_terrain_mat()
 	if cap_bot - y_bot > 0.30:
-		_add_box_slab(
+		var under_mi: MeshInstance3D = _add_box_slab(
 			parent, node_name + "_CliffUnder",
 			minf(x0, x1) + 0.04, maxf(x0, x1) - 0.04,
 			minf(z0, z1) + 0.04, maxf(z0, z1) - 0.04,
 			y_bot, cap_bot - 0.04,
 			"r36_outskirts_cliff_rock", 5.0, Color(0.86, 0.88, 0.85), LAYER_SOLID
 		)
+		if under_mi != null:
+			under_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func _get_r41_d1_terrain_mat() -> Material:
@@ -1871,9 +2032,9 @@ func _get_r41_d1_terrain_mat() -> Material:
 	sm.set_shader_parameter("specular_strength", 0.07)
 	sm.set_shader_parameter("road_segment_a", Vector4(-242.0, 0.0, -304.0, 0.0))
 	sm.set_shader_parameter("road_segment_b", Vector4(-286.0, -4.5, -284.0, -11.5))
-	sm.set_shader_parameter("road_half_width", 4.2)
-	sm.set_shader_parameter("road_shoulder_width", 2.4)
-	sm.set_shader_parameter("road_noise_warp", 2.60)
+	sm.set_shader_parameter("road_half_width", 4.0)
+	sm.set_shader_parameter("road_shoulder_width", 4.2)
+	sm.set_shader_parameter("road_noise_warp", 3.40)
 	sm.set_shader_parameter("road_blend_enabled", 1.0)
 	_r41_d1_terrain_mat = sm
 	return sm
@@ -1939,11 +2100,11 @@ func _scatter_d1_wilderness_dressings(parent: Node3D) -> void:
 					st.set_color(c1); st.set_normal(n11); st.set_uv(Vector2(u1, v1)); st.add_vertex(p11)
 					st.set_color(c0); st.set_normal(n10); st.set_uv(Vector2(u1, v0)); st.add_vertex(p10)
 
-	# Smooth 2-lobe craggy weathered limestone boulders (warm granite + soft base AO)
+	# Smooth 2-lobe craggy weathered limestone boulders (natural Mediterranean stone shading, zero mud blobs)
 	var st_r: SurfaceTool = SurfaceTool.new()
 	st_r.begin(Mesh.PRIMITIVE_TRIANGLES)
-	add_dome_lobe.call(st_r, Vector3(-0.04, -0.02, 0.0), 0.44, 0.22, 0.36, 4, 8, Color(0.58, 0.60, 0.54), Color(0.98, 0.96, 0.90), 0.24, 0.16, 0.4)
-	add_dome_lobe.call(st_r, Vector3(0.22, -0.03, 0.12), 0.29, 0.16, 0.26, 4, 7, Color(0.56, 0.58, 0.52), Color(0.96, 0.94, 0.88), 0.24, 0.18, 1.9)
+	add_dome_lobe.call(st_r, Vector3(-0.04, -0.02, 0.0), 0.44, 0.22, 0.36, 4, 8, Color(0.84, 0.83, 0.77), Color(1.0, 0.98, 0.92), 0.24, 0.16, 0.4)
+	add_dome_lobe.call(st_r, Vector3(0.22, -0.03, 0.12), 0.29, 0.16, 0.26, 4, 7, Color(0.82, 0.81, 0.75), Color(0.98, 0.96, 0.90), 0.24, 0.18, 1.9)
 	var rock_mesh: ArrayMesh = st_r.commit()
 	var rock_mat: StandardMaterial3D = StandardMaterial3D.new()
 	var rock_src: Material = _mats.get_world_mat("r36_outskirts_cliff_rock", Vector2.ONE, Color.WHITE, false, false)
@@ -1989,8 +2150,8 @@ func _scatter_d1_wilderness_dressings(parent: Node3D) -> void:
 	var shrub_mesh: ArrayMesh = st_s.commit()
 	var shrub_mat: StandardMaterial3D = StandardMaterial3D.new()
 	shrub_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	shrub_mat.albedo_color = Color(0.96, 1.04, 0.86)
-	shrub_mat.roughness = 0.88
+	shrub_mat.albedo_color = Color(0.84, 0.88, 0.74)
+	shrub_mat.roughness = 0.90
 	shrub_mat.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
 	shrub_mat.vertex_color_use_as_albedo = true
 
@@ -2050,16 +2211,16 @@ func _scatter_d1_wilderness_dressings(parent: Node3D) -> void:
 		[-292.0, -283.5,   6.4,  9.6],
 	]
 	var bush_pal: Array[Color] = [
-		Color(0.76, 0.94, 0.56, 1.0),
-		Color(0.86, 0.98, 0.62, 1.0),
-		Color(0.68, 0.88, 0.52, 1.0),
+		Color(0.68, 0.80, 0.52, 1.0),
+		Color(0.76, 0.84, 0.56, 1.0),
+		Color(0.62, 0.74, 0.48, 1.0),
 	]
-	var flower_pal: Array[Color] = [Color(0.68, 0.84, 0.44, 1.0), Color(0.58, 0.78, 0.38, 1.0), Color(0.74, 0.86, 0.48, 1.0)]
-	var rock_pal: Array[Color] = [Color(0.88, 0.84, 0.76, 1.0), Color(0.78, 0.82, 0.70, 1.0), Color(0.84, 0.80, 0.72, 1.0)]
+	var flower_pal: Array[Color] = [Color(0.68, 0.80, 0.46, 1.0), Color(0.58, 0.74, 0.40, 1.0), Color(0.76, 0.82, 0.50, 1.0)]
+	var rock_pal: Array[Color] = [Color(0.88, 0.84, 0.76, 1.0), Color(0.82, 0.83, 0.74, 1.0), Color(0.85, 0.81, 0.74, 1.0)]
 	var specs: Array[Array] = [
-		["D1_WildernessRocks_MMI", rock_mesh, rock_mat, 140, 0.44, 0.92, 0.32, 0.62, 82.0, "rock"],
-		["D1_WildernessShrubs_MMI", shrub_mesh, shrub_mat, 240, 0.76, 1.18, 0.62, 1.02, 86.0, "bush"],
-		["D1_WildernessFlowers_MMI", flower_mesh, flower_mat, 180, 0.68, 1.14, 0.62, 1.08, 80.0, "flower"],
+		["D1_WildernessRocks_MMI", rock_mesh, rock_mat, 100, 0.44, 0.92, 0.32, 0.62, 74.0, "rock"],
+		["D1_WildernessShrubs_MMI", shrub_mesh, shrub_mat, 155, 0.76, 1.18, 0.62, 1.02, 76.0, "bush"],
+		["D1_WildernessFlowers_MMI", flower_mesh, flower_mat, 115, 0.68, 1.14, 0.62, 1.08, 70.0, "flower"],
 	]
 	for sp: Array in specs:
 		var count_n: int = int(sp[3])
@@ -2076,7 +2237,7 @@ func _scatter_d1_wilderness_dressings(parent: Node3D) -> void:
 			var rz: float = rng.randf_range(float(rc[2]), float(rc[3]))
 			for _attempt: int in range(10):
 				var bad_plaza: bool = Vector2(rx - PLAZA_CENTER.x, rz - PLAZA_CENTER.y).length() < min_plaza_r
-				var bad_stele: bool = Vector2(rx - (-284.0), rz - (-13.5)).length() < 4.8 or Vector2(rx - (-285.0), rz - (-9.0)).length() < 2.6 or Vector2(rx - (-284.0), rz - (-6.5)).length() < 2.6 or (rx >= -287.6 and rx <= -280.8 and rz >= -15.2 and rz <= -5.4)
+				var bad_stele: bool = Vector2(rx - (-284.0), rz - (-13.5)).length() < 5.6 or Vector2(rx - (-285.0), rz - (-9.0)).length() < 2.8 or Vector2(rx - (-284.0), rz - (-6.5)).length() < 2.8 or (rx >= -288.4 and rx <= -279.6 and rz >= -16.4 and rz <= -5.2)
 				var bad_mill: bool = Vector2(rx - (-322.0), rz - (-14.0)).length() < 5.6
 				var bad_siphon: bool = Vector2(rx - (-312.0), rz - 13.0).length() < 4.4
 				if not bad_plaza and not bad_stele and not bad_mill and not bad_siphon:
@@ -2084,7 +2245,7 @@ func _scatter_d1_wilderness_dressings(parent: Node3D) -> void:
 				rc = rects[(ii + _attempt) % rects.size()]
 				rx = rng.randf_range(float(rc[0]), float(rc[1]))
 				rz = rng.randf_range(float(rc[2]), float(rc[3]))
-			if Vector2(rx - PLAZA_CENTER.x, rz - PLAZA_CENTER.y).length() < min_plaza_r or (rx >= -287.6 and rx <= -280.8 and rz >= -15.2 and rz <= -5.4):
+			if Vector2(rx - PLAZA_CENTER.x, rz - PLAZA_CENTER.y).length() < min_plaza_r or Vector2(rx - (-284.0), rz - (-13.5)).length() < 5.6 or (rx >= -288.4 and rx <= -279.6 and rz >= -16.4 and rz <= -5.2):
 				rx = rng.randf_range(-280.0, -248.0)
 				rz = rng.randf_range(8.5, 36.0) if (ii % 2 == 0) else rng.randf_range(-36.0, -8.5)
 			var bs: Basis = Basis(Vector3.UP, rng.randf_range(0.0, TAU))
@@ -2116,18 +2277,18 @@ func _scatter_d1_wilderness_dressings(parent: Node3D) -> void:
 	var seam_mm: MultiMesh = MultiMesh.new()
 	seam_mm.transform_format = MultiMesh.TRANSFORM_3D
 	seam_mm.use_colors = true
-	seam_mm.instance_count = 160
+	seam_mm.instance_count = 104
 	seam_mm.mesh = shrub_mesh
-	for si_c: int in range(160):
+	for si_c: int in range(104):
 		var src_r: Array = cam07_rects[si_c % cam07_rects.size()]
 		var srx: float = rng.randf_range(float(src_r[0]), float(src_r[1]))
 		var srz: float = rng.randf_range(float(src_r[2]), float(src_r[3]))
 		var s_plaza_d: float = Vector2(srx - PLAZA_CENTER.x, srz - PLAZA_CENTER.y).length()
 		var s_boot_d: float = minf(Vector2(srx - (-285.0), srz - (-9.0)).length(), Vector2(srx - (-284.0), srz - (-6.5)).length())
-		var s_in_stele: bool = srx >= -287.6 and srx <= -280.8 and srz >= -15.2 and srz <= -5.2
-		if (s_plaza_d < PLAZA_RADIUS + 0.35 and srz > -5.5 and srz < 5.5) or s_boot_d < 2.6 or s_in_stele:
-			srx = rng.randf_range(-280.4, -254.0)
-			srz = rng.randf_range(-5.85, -5.15) if (si_c % 2 == 0) else rng.randf_range(5.15, 5.85)
+		var s_in_stele: bool = Vector2(srx - (-284.0), srz - (-13.5)).length() < 5.6 or (srx >= -288.4 and srx <= -279.6 and srz >= -16.4 and srz <= -5.2)
+		if (s_plaza_d < PLAZA_RADIUS + 0.55 and srz > -6.5 and srz < 6.5) or s_boot_d < 2.8 or s_in_stele:
+			srx = rng.randf_range(-278.5, -254.0)
+			srz = rng.randf_range(-5.85, -5.20) if (si_c % 2 == 0) else rng.randf_range(5.20, 5.85)
 		var s_bs: Basis = Basis(Vector3.UP, rng.randf_range(0.0, TAU))
 		var s_xz: float = rng.randf_range(0.46, 0.76)
 		var s_y: float = rng.randf_range(0.38, 0.64)
@@ -2151,17 +2312,22 @@ func _add_road_cliff_box(
 	parent: Node3D, node_name: String,
 	x0: float, x1: float, z0: float, z1: float, y_bot: float, y_top: float,
 	tex_key: String, tile_m: float = 3.8, tint: Color = Color.WHITE
-) -> void:
+) -> MeshInstance3D:
 	var cap_bot: float = y_top - 0.50
-	_add_box_slab(parent, node_name + "_Deck", x0, x1, z0, z1, cap_bot, y_top, tex_key, tile_m, tint, LAYER_WALKABLE)
+	var top_mi: MeshInstance3D = _add_box_slab(parent, node_name + "_Deck", x0, x1, z0, z1, cap_bot, y_top, tex_key, tile_m, tint, LAYER_WALKABLE)
+	if top_mi != null:
+		top_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if cap_bot - y_bot > 0.30:
-		_add_box_slab(
+		var under_mi: MeshInstance3D = _add_box_slab(
 			parent, node_name + "_CliffUnder",
 			minf(x0, x1) + 0.04, maxf(x0, x1) - 0.04,
 			minf(z0, z1) + 0.04, maxf(z0, z1) - 0.04,
 			y_bot, cap_bot - 0.04,
 			"r36_outskirts_cliff_rock", 5.0, Color(0.85, 0.87, 0.84), LAYER_SOLID
 		)
+		if under_mi != null:
+			under_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return top_mi
 
 
 func _build_convex_prism(
@@ -2225,7 +2391,7 @@ func _build_convex_prism(
 	mi.name = node_name
 	mi.mesh = mesh
 	mi.position = center
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 	parent.add_child(mi)
 	_mats._register_mesh_for_batch(mi, true)
@@ -2345,6 +2511,7 @@ func _upgrade_foliage_to_r29_low_sway(root: Node) -> void:
 			st.append(ch)
 		if cur is MeshInstance3D:
 			var mi: MeshInstance3D = cur as MeshInstance3D
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 			mi.visibility_range_end = 130.0
 			mi.visibility_range_end_margin = 8.0
@@ -2366,9 +2533,8 @@ func _upgrade_foliage_to_r29_low_sway(root: Node) -> void:
 							dup.set_shader_parameter(&"wind_speed", 0.85)
 							var atex: Variant = dup.get_shader_parameter(&"albedo_tex")
 							if atex is Texture2D and "pine" in (atex as Texture2D).resource_path:
-								dup.set_shader_parameter(&"tint", Color(0.84, 0.98, 0.64))
 								dup.set_shader_parameter(&"rim_strength", 0.04)
-								dup.set_shader_parameter(&"backlight_strength", 0.22)
+								dup.set_shader_parameter(&"backlight_strength", 0.20)
 								dup.set_shader_parameter(&"roughness_base", 0.90)
 							_foliage_mat_cache[rid_k] = dup
 						mi.set_surface_override_material(si, _foliage_mat_cache[rid_k] as Material)
@@ -2450,23 +2616,27 @@ func _rename_prefix(node: Node, prefix: String) -> void:
 
 func _add_fire_gpu_particles(parent: Node3D, local_pos: Vector3, scale_f: float, flame_n: int, spark_n: int) -> void:
 	if _fire_glow_tex == null:
-		var img := Image.create(32, 32, false, Image.FORMAT_RGBA8)
-		for py: int in range(32):
-			for px: int in range(32):
-				var d: float = Vector2(float(px) - 15.5, float(py) - 15.5).length() / 15.0
-				img.set_pixel(px, py, Color(1.0, 1.0, 1.0, pow(clampf(1.0 - d, 0.0, 1.0), 1.8)))
+		var img := Image.create(8, 8, false, Image.FORMAT_RGBA8)
+		for py: int in range(8):
+			for px: int in range(8):
+				var in_core: bool = px >= 2 and px <= 5 and py >= 2 and py <= 5
+				img.set_pixel(px, py, Color(1.0, 1.0, 1.0, 1.0 if in_core else 0.0))
 		_fire_glow_tex = ImageTexture.create_from_image(img)
+	var px_flame_tex: Texture2D = _load_r42_tex("pixel_campfire_flame.png")
 	var crv := Curve.new()
-	crv.add_point(Vector2(0.0, 0.55)); crv.add_point(Vector2(0.24, 1.0)); crv.add_point(Vector2(1.0, 0.0))
+	crv.add_point(Vector2(0.0, 0.65)); crv.add_point(Vector2(0.28, 1.0)); crv.add_point(Vector2(1.0, 0.0))
 	var crv_tex := CurveTexture.new(); crv_tex.curve = crv
 	var grad := Gradient.new()
-	grad.colors = PackedColorArray([Color(1.0, 0.94, 0.55, 0.0), Color(1.0, 0.78, 0.22, 0.92), Color(1.0, 0.42, 0.06, 0.68), Color(0.50, 0.12, 0.02, 0.0)])
-	grad.offsets = PackedFloat32Array([0.0, 0.15, 0.58, 1.0])
+	grad.colors = PackedColorArray([Color(1.0, 0.94, 0.55, 0.0), Color(1.0, 0.78, 0.22, 0.95), Color(1.0, 0.42, 0.06, 0.78), Color(0.50, 0.12, 0.02, 0.0)])
+	grad.offsets = PackedFloat32Array([0.0, 0.14, 0.62, 1.0])
 	var grad_tex := GradientTexture1D.new(); grad_tex.gradient = grad
-	for spec: Array in [[flame_n, 0.74, 0.19, 16.0, 0.95, 1.65, Vector2(0.54, 0.66) * scale_f, "CampfireFlameGP"], [spark_n, 1.35, 0.24, 28.0, 1.25, 2.35, Vector2(0.075, 0.075) * scale_f, "CampfireEmberGP"]]:
+	for spec: Array in [
+		[flame_n, 0.62, 0.16, 12.0, 0.75, 1.25, Vector2(0.32, 0.36) * scale_f, "CampfireFlameGP", px_flame_tex if px_flame_tex != null else _fire_glow_tex, false],
+		[spark_n, 1.45, 0.26, 26.0, 1.25, 2.30, Vector2(0.065, 0.065) * scale_f, "CampfireEmberGP", _fire_glow_tex, true]
+	]:
 		var gp := GPUParticles3D.new()
 		gp.name = str(spec[7]); gp.position = local_pos
-		gp.amount = int(spec[0]); gp.lifetime = float(spec[1]); gp.preprocess = 1.4
+		gp.amount = int(spec[0]); gp.lifetime = float(spec[1]); gp.preprocess = 1.6
 		gp.emitting = true; gp.one_shot = false; gp.local_coords = true
 		gp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		gp.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
@@ -2476,15 +2646,536 @@ func _add_fire_gpu_particles(parent: Node3D, local_pos: Vector3, scale_f: float,
 		pm.emission_sphere_radius = float(spec[2]) * scale_f
 		pm.direction = Vector3.UP; pm.spread = float(spec[3])
 		pm.initial_velocity_min = float(spec[4]); pm.initial_velocity_max = float(spec[5])
-		pm.gravity = Vector3(0.0, 0.42, 0.0)
+		pm.gravity = Vector3(0.0, 0.38, 0.0)
 		pm.scale_curve = crv_tex; pm.color_ramp = grad_tex
 		var qm := QuadMesh.new(); qm.size = spec[6] as Vector2
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if bool(spec[9]) else BaseMaterial3D.BLEND_MODE_MIX
 		mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 		mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-		mat.vertex_color_use_as_albedo = true; mat.albedo_texture = _fire_glow_tex
+		mat.vertex_color_use_as_albedo = true
+		mat.albedo_texture = spec[8] as Texture2D
 		qm.material = mat; gp.draw_pass_1 = qm; gp.process_material = pm
 		parent.add_child(gp); _mats.mark_no_batch(gp)
+
+
+func _load_r42_tex(fname: String) -> Texture2D:
+	if _r42_tex_cache.has(fname):
+		return _r42_tex_cache[fname] as Texture2D
+	var res_p: String = "res://assets/round42/textures/" + fname
+	var abs_p: String = ProjectSettings.globalize_path(res_p)
+	var tex: Texture2D = null
+	if FileAccess.file_exists(abs_p):
+		var img: Image = Image.load_from_file(abs_p)
+		if img != null and not img.is_empty():
+			tex = ImageTexture.create_from_image(img)
+	if tex == null and ResourceLoader.exists(res_p):
+		tex = ResourceLoader.load(res_p) as Texture2D
+	_r42_tex_cache[fname] = tex
+	return tex
+
+
+func _get_r42_d1_world_flagstone_mat() -> ShaderMaterial:
+	if _r42_flagstone_mat != null:
+		return _r42_flagstone_mat
+	var ref_mat: Material = _mats.get_world_mat("r36_ruins_flagstone_weathered", Vector2.ONE, Color(0.98, 0.97, 0.92), false, false)
+	var alb: Texture2D = null
+	var nrm: Texture2D = null
+	var rgh: Texture2D = null
+	if ref_mat is ShaderMaterial:
+		var sm_ref: ShaderMaterial = ref_mat as ShaderMaterial
+		alb = sm_ref.get_shader_parameter("albedo_tex") as Texture2D
+		nrm = sm_ref.get_shader_parameter("normal_tex") as Texture2D
+		rgh = sm_ref.get_shader_parameter("rough_tex") as Texture2D
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_back, depth_draw_opaque, diffuse_burley, specular_schlick_ggx;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D rough_tex : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec3 tint : source_color = vec3(0.98, 0.97, 0.92);
+varying vec3 v_world_pos;
+varying vec3 v_world_normal;
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+void fragment() {
+	vec2 wuv = (abs(v_world_normal.y) > 0.55) ? (v_world_pos.xz * 0.25) : UV;
+	vec3 col = texture(albedo_tex, wuv).rgb * tint;
+	float wave = sin(v_world_pos.x * 0.13 + sin(v_world_pos.z * 0.11) * 1.4) * 0.5 + 0.5;
+	col *= mix(vec3(0.95, 0.96, 0.93), vec3(1.03, 1.01, 0.97), wave);
+	ALBEDO = col;
+	NORMAL_MAP = texture(normal_tex, wuv).rgb;
+	NORMAL_MAP_DEPTH = 0.65;
+	ROUGHNESS = clamp(texture(rough_tex, wuv).r * 0.94, 0.42, 0.98);
+	SPECULAR = 0.14;
+}
+"""
+	var sm := ShaderMaterial.new()
+	sm.shader = sh
+	if alb != null:
+		sm.set_shader_parameter("albedo_tex", alb)
+	if nrm != null:
+		sm.set_shader_parameter("normal_tex", nrm)
+	if rgh != null:
+		sm.set_shader_parameter("rough_tex", rgh)
+	_r42_flagstone_mat = sm
+	return sm
+
+
+func _get_r42_boss_sanctum_slate_mat() -> ShaderMaterial:
+	var ref_mat: Material = _mats.get_world_mat("r36_ruins_flagstone_weathered", Vector2.ONE, Color(0.58, 0.63, 0.68), false, false)
+	var alb: Texture2D = null
+	var nrm: Texture2D = null
+	var rgh: Texture2D = null
+	if ref_mat is ShaderMaterial:
+		var sm_ref: ShaderMaterial = ref_mat as ShaderMaterial
+		alb = sm_ref.get_shader_parameter("albedo_tex") as Texture2D
+		nrm = sm_ref.get_shader_parameter("normal_tex") as Texture2D
+		rgh = sm_ref.get_shader_parameter("rough_tex") as Texture2D
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode cull_back, depth_draw_opaque, diffuse_burley, specular_schlick_ggx;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D rough_tex : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+varying vec3 v_world_pos;
+varying vec3 v_world_normal;
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+void fragment() {
+	vec2 wuv = (abs(v_world_normal.y) > 0.55) ? (v_world_pos.xz * 0.25) : UV;
+	vec3 raw = texture(albedo_tex, wuv).rgb;
+	float luma = dot(raw, vec3(0.299, 0.587, 0.114));
+	vec3 cool_slate = mix(vec3(luma), raw, 0.36) * vec3(0.52, 0.58, 0.66);
+	float wave = sin(v_world_pos.x * 0.16 + cos(v_world_pos.z * 0.14) * 1.5) * 0.5 + 0.5;
+	cool_slate *= mix(0.92, 1.06, wave);
+	float ctr_d = length(v_world_pos.xz - vec2(-304.0, 0.0));
+	float sanctum_vignette = mix(0.84, 1.0, smoothstep(4.0, 14.0, ctr_d));
+	cool_slate *= sanctum_vignette;
+	vec3 warm_flag = raw * vec3(0.98, 0.97, 0.92);
+	float warm_wave = sin(v_world_pos.x * 0.13 + sin(v_world_pos.z * 0.11) * 1.4) * 0.5 + 0.5;
+	warm_flag *= mix(vec3(0.95, 0.96, 0.93), vec3(1.03, 1.01, 0.97), warm_wave);
+	float d_altar = length(v_world_pos.xz - vec2(-307.0, 0.0));
+	float edge_warp = sin(v_world_pos.x * 0.43 + v_world_pos.z * 0.37) * 0.85 + cos(v_world_pos.x * 0.71 - v_world_pos.z * 0.63) * 0.45;
+	float slate_w = 1.0 - smoothstep(10.8, 16.4, d_altar + edge_warp);
+	ALBEDO = mix(warm_flag, cool_slate, slate_w);
+	NORMAL_MAP = texture(normal_tex, wuv).rgb;
+	NORMAL_MAP_DEPTH = mix(0.65, 0.70, slate_w);
+	float r_base = texture(rough_tex, wuv).r;
+	ROUGHNESS = clamp(mix(r_base * 0.94, r_base * 0.92, slate_w), 0.42, 0.98);
+	SPECULAR = mix(0.14, 0.18, slate_w);
+}
+"""
+	var sm := ShaderMaterial.new()
+	sm.shader = sh
+	if alb != null:
+		sm.set_shader_parameter("albedo_tex", alb)
+	if nrm != null:
+		sm.set_shader_parameter("normal_tex", nrm)
+	if rgh != null:
+		sm.set_shader_parameter("rough_tex", rgh)
+	return sm
+
+
+func _add_wind_motes_particles(
+	parent: Node3D, node_name: String, local_pos: Vector3, extents: Vector3,
+	amount: int, lifetime_s: float, col_a: Color, col_b: Color, orb_size: float = 0.18
+) -> void:
+	var orb_tex: Texture2D = _load_r42_tex("soft_wind_orb.png")
+	if orb_tex == null:
+		var mote_img := Image.create(8, 8, false, Image.FORMAT_RGBA8)
+		mote_img.fill(Color(1.0, 1.0, 1.0, 1.0))
+		orb_tex = ImageTexture.create_from_image(mote_img)
+	var grad := Gradient.new()
+	grad.colors = PackedColorArray([
+		Color(col_a.r, col_a.g, col_a.b, 0.0),
+		col_a,
+		col_b,
+		Color(col_b.r, col_b.g, col_b.b, 0.0),
+	])
+	grad.offsets = PackedFloat32Array([0.0, 0.18, 0.72, 1.0])
+	var grad_tex := GradientTexture1D.new(); grad_tex.gradient = grad
+	var gp := GPUParticles3D.new()
+	gp.name = node_name
+	gp.position = local_pos
+	gp.amount = amount
+	gp.lifetime = lifetime_s
+	gp.preprocess = 2.4
+	gp.emitting = true
+	gp.one_shot = false
+	gp.local_coords = true
+	gp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	gp.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	gp.visibility_aabb = AABB(-extents - Vector3(1.0, 1.0, 1.0), extents * 2.0 + Vector3(2.0, 5.0, 2.0))
+	var pm := ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = extents
+	pm.direction = Vector3(0.22, 1.0, -0.12).normalized()
+	pm.spread = 28.0
+	pm.initial_velocity_min = 0.50
+	pm.initial_velocity_max = 1.10
+	pm.gravity = Vector3(0.0, 0.16, 0.0)
+	pm.color_ramp = grad_tex
+	var qm := QuadMesh.new()
+	qm.size = Vector2(orb_size, orb_size)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	mat.vertex_color_use_as_albedo = true
+	mat.albedo_texture = orb_tex
+	qm.material = mat
+	gp.draw_pass_1 = qm
+	gp.process_material = pm
+	parent.add_child(gp)
+	_mats.mark_no_batch(gp)
+
+
+func _add_wind_ribbon_arcs(
+	parent: Node3D, node_name: String, center_pos: Vector3, radius_m: float,
+	height_span: float, width_m: float, count: int = 2
+) -> void:
+	var rib_tex: Texture2D = _load_r42_tex("wind_ribbon_arc.png")
+	if rib_tex == null:
+		return
+	var r_mat := StandardMaterial3D.new()
+	r_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	r_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	r_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	r_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	r_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	r_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	r_mat.albedo_texture = rib_tex
+	r_mat.albedo_color = Color(0.88, 0.98, 1.0, 0.86)
+	r_mat.emission_enabled = true
+	r_mat.emission = Color(0.45, 0.92, 0.90)
+	r_mat.emission_energy_multiplier = 1.45
+	r_mat.emission_texture = rib_tex
+
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var segs: int = 24
+	for ri: int in range(count):
+		var a_start: float = float(ri) * (TAU / float(count)) - 0.55
+		var a_end: float = a_start + PI * 1.15
+		var r_cur: float = radius_m + (0.22 if ri % 2 == 1 else 0.0)
+		for si: int in range(segs):
+			var u0: float = float(si) / float(segs)
+			var u1: float = float(si + 1) / float(segs)
+			var a0: float = lerpf(a_start, a_end, u0)
+			var a1: float = lerpf(a_start, a_end, u1)
+			var y0: float = height_span * (0.12 + 0.85 * u0 + 0.08 * sin(u0 * PI * 2.0))
+			var y1: float = height_span * (0.12 + 0.85 * u1 + 0.08 * sin(u1 * PI * 2.0))
+			var b0 := Vector3(cos(a0) * r_cur, y0 - width_m * 0.5, sin(a0) * r_cur)
+			var t0 := Vector3(cos(a0) * r_cur, y0 + width_m * 0.5, sin(a0) * r_cur)
+			var b1 := Vector3(cos(a1) * r_cur, y1 - width_m * 0.5, sin(a1) * r_cur)
+			var t1 := Vector3(cos(a1) * r_cur, y1 + width_m * 0.5, sin(a1) * r_cur)
+			var n_mid := Vector3(cos((a0 + a1) * 0.5), 0.0, sin((a0 + a1) * 0.5)).normalized()
+			_mats._emit_quad_uv(st, b0, t0, t1, b1, n_mid, Vector2(u0, 1.0), Vector2(u0, 0.0), Vector2(u1, 0.0), Vector2(u1, 1.0))
+	var mesh: ArrayMesh = st.commit()
+	var mi := MeshInstance3D.new()
+	mi.name = node_name
+	mi.mesh = mesh
+	mi.material_override = r_mat
+	mi.position = center_pos
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	parent.add_child(mi)
+	_mats.mark_no_batch(mi)
+
+
+func _build_wind_altar_arena_ring(parent: Node3D) -> void:
+	# 1. Analytical GLSL Wind-Seal Altar Floor Mandala (infinite sharpness smoothstep rings, zero pixelation!)
+	var m_sh: Shader = ResourceLoader.load("res://shaders/round42/r42_wind_mandala.gdshader") as Shader
+	var m_mat := ShaderMaterial.new()
+	if m_sh != null:
+		m_mat.shader = m_sh
+		m_mat.set_shader_parameter("cyan_glow", Color(0.36, 0.94, 0.96))
+		m_mat.set_shader_parameter("bronze_inlay", Color(0.92, 0.76, 0.38))
+		m_mat.set_shader_parameter("slate_aura", Color(0.10, 0.34, 0.42))
+		m_mat.set_shader_parameter("anim_speed", 0.22)
+		m_mat.set_shader_parameter("overall_alpha", 0.92)
+	m_mat.render_priority = 1
+	var m_plane := PlaneMesh.new()
+	m_plane.size = Vector2(15.8, 15.8)
+	var m_mi := MeshInstance3D.new()
+	m_mi.name = "D1_WindAltarMandala"
+	m_mi.mesh = m_plane
+	m_mi.material_override = m_mat
+	m_mi.position = Vector3(PLAZA_CENTER.x, PLAZA_TOP_Y + 0.015, PLAZA_CENTER.y)
+	m_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	m_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	m_mi.visibility_range_end = 95.0
+	parent.add_child(m_mi)
+	_mats.mark_no_batch(m_mi)
+
+	# 2. Towering Ancient Weathered Slate Colonnade Pillars & Rear Sanctuary Walls around r = 17.55m (screens farm & cottage behind Boss!)
+	var rune_mat: ShaderMaterial = _mats.get_world_mat(
+		"window_warm_leaded", Vector2.ONE, Color(0.38, 0.90, 0.92),
+		false, false, 0.62, Color(0.28, 0.78, 0.82)
+	)
+	_siphon_glow_nodes.append({"mat": rune_mat, "phase": 1.1, "base": 0.56, "amp": 0.14})
+	var pillar_specs: Array[Array] = [
+		[-44.0,  true,  3.25],
+		[-70.0,  false, 2.05],
+		[-98.0,  true,  3.60],
+		[-124.0, true,  4.45],
+		[-148.0, true,  4.65],
+		[-168.0, true,  4.85],
+		[162.0,  true,  4.60],
+		[136.0,  true,  4.25],
+		[112.0,  false, 2.55],
+		[92.0,   true,  3.35],
+		[66.0,   false, 2.00],
+		[40.0,   true,  3.25],
+	]
+	var slate_stone_tint := Color(0.66, 0.71, 0.76)
+	var slate_cap_tint := Color(0.72, 0.76, 0.80)
+	var r_rim: float = 17.55
+	for pi: int in range(pillar_specs.size()):
+		var ps: Array = pillar_specs[pi]
+		var ang_deg: float = float(ps[0])
+		var tall: bool = bool(ps[1])
+		var h_sh: float = float(ps[2])
+		var ar: float = deg_to_rad(ang_deg)
+		var rp: Vector3 = Vector3(PLAZA_CENTER.x + cos(ar) * r_rim, PLAZA_TOP_Y, PLAZA_CENTER.y + sin(ar) * r_rim)
+		var col_n: Node3D = Node3D.new()
+		col_n.name = "D1_ArenaColonnade_%d" % pi
+		col_n.position = rp
+		col_n.rotation_degrees.y = -ang_deg
+		parent.add_child(col_n)
+		_mats.add_solid_cylinder(col_n, "Plinth", Vector3(0.0, -0.02, 0.0), 0.78, 0.44, "curb_stone", 8, 1.8, slate_cap_tint, LAYER_SOLID, true)
+		_mats.add_solid_cylinder(col_n, "Shaft", Vector3(0.0, 0.42, 0.0), 0.48, h_sh, "r36_ruins_carved_stone", 10, 2.0, slate_stone_tint, LAYER_SOLID, true)
+		var band_mi := MeshInstance3D.new()
+		band_mi.name = "RuneCollar"
+		band_mi.mesh = _mats._build_uv_box_mesh(Vector3(1.02, 0.12, 1.02), 1.0, 1.0, rune_mat)
+		band_mi.position = Vector3(0.0, 0.42 + h_sh * 0.56, 0.0)
+		band_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		col_n.add_child(band_mi)
+		_mats.mark_no_batch(band_mi)
+		if tall:
+			_mats.add_solid_cylinder(col_n, "Capital", Vector3(0.0, 0.42 + h_sh, 0.0), 0.68, 0.30, "curb_stone", 8, 1.8, slate_cap_tint, LAYER_SOLID, true)
+			_mats.add_solid_prop_box(col_n, "ArchitraveStub", Vector3(0.0, 0.42 + h_sh + 0.42, 0.0), Vector3(1.24, 0.38, 1.95), Vector3.ZERO, "r36_ruins_carved_stone", 2.0, slate_stone_tint, 0, true)
+		else:
+			_mats.add_solid_prop_box(col_n, "BrokenMossCrown", Vector3(0.08, 0.42 + h_sh + 0.12, -0.06), Vector3(0.74, 0.24, 0.68), Vector3(5.0, 22.0, -7.0), "water_stone_moss", 1.6, Color(0.62, 0.72, 0.64), 0, true)
+
+	# Carved stone balustrades & taller rear sanctuary colonnade wall panels (keeps east & side passages wide open!)
+	for seg_spec: Array in [
+		[-44.0, -70.0, 0.68], [-70.0, -98.0, 0.68],
+		[92.0, 66.0, 0.68], [66.0, 40.0, 0.68],
+		[-124.0, -148.0, 2.45], [-148.0, -168.0, 2.75], [-168.0, 162.0, 2.85], [162.0, 136.0, 2.55], [136.0, 112.0, 1.65],
+	]:
+		var a0: float = deg_to_rad(float(seg_spec[0]))
+		var a1: float = deg_to_rad(float(seg_spec[1]))
+		var wall_h: float = float(seg_spec[2])
+		var p0: Vector3 = Vector3(PLAZA_CENTER.x + cos(a0) * r_rim, PLAZA_TOP_Y, PLAZA_CENTER.y + sin(a0) * r_rim)
+		var p1: Vector3 = Vector3(PLAZA_CENTER.x + cos(a1) * r_rim, PLAZA_TOP_Y, PLAZA_CENTER.y + sin(a1) * r_rim)
+		var dvec: Vector3 = p1 - p0
+		var span: float = Vector2(dvec.x, dvec.z).length()
+		var mid: Vector3 = (p0 + p1) * 0.5
+		var byaw: float = rad_to_deg(atan2(-dvec.z, dvec.x))
+		_mats.add_solid_prop_box(parent, "D1_ArenaBalustrade_%d" % int(absf(float(seg_spec[0]))), mid + Vector3(0.0, wall_h * 0.5, 0.0), Vector3(maxf(0.8, span - 1.25), wall_h, 0.54), Vector3(0.0, byaw, 0.0), "r36_ruins_carved_stone", 2.4, slate_stone_tint, LAYER_SOLID, true)
+		_mats.add_solid_prop_box(parent, "D1_ArenaBalustradeCap_%d" % int(absf(float(seg_spec[0]))), mid + Vector3(0.0, wall_h + 0.11, 0.0), Vector3(maxf(0.9, span - 1.10), 0.22, 0.68), Vector3(0.0, byaw, 0.0), "curb_stone", 2.0, slate_cap_tint, 0, true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	# Dense dark cypress screen strictly outside r >= 19.6m colonnade wall (blocks cottage wall behind Boss while keeping Mill loft/sails visible in cam06!)
+	var screen_xfs: Array[Transform3D] = []
+	var screen_cols: Array[Color] = []
+	for scr_pt: Array in [
+		[Vector3(-321.4, MID_Y, -9.2), 1.24], [Vector3(-322.8, MID_Y, -5.6), 1.34],
+		[Vector3(-324.0, MID_Y, -1.8), 1.44], [Vector3(-323.8, MID_Y,  2.8), 1.38],
+		[Vector3(-322.2, MID_Y,  7.4), 1.28], [Vector3(-326.8, MID_Y, -7.8), 1.46],
+		[Vector3(-327.6, MID_Y, -3.2), 1.52], [Vector3(-327.6, MID_Y,  1.6), 1.54],
+		[Vector3(-326.4, MID_Y,  6.2), 1.42], [Vector3(-315.8, MID_Y, -17.2), 1.18],
+	]:
+		var bs := Basis(Vector3.UP, (scr_pt[0] as Vector3).z * 0.9).scaled(Vector3.ONE * float(scr_pt[1]))
+		screen_xfs.append(Transform3D(bs, scr_pt[0] as Vector3))
+		screen_cols.append(Color(0.58, 0.68, 0.58))
+	Tree3DLibrary.add_3d_grove_multimesh(parent, _mats, "D1_SanctumCypressScreen_MMI", "cypress", screen_xfs, screen_cols, 110.0, false)
+
+	# 3. Overturned Ancient Bronze Turbine & Gear Wreckage raised onto weathered slate plinth bases (cam08)
+	var bronze_tex: Texture2D = _load_r42_tex("bronze_organ_pipe_pixel.png")
+	var bronze_mat := StandardMaterial3D.new()
+	if bronze_tex != null:
+		bronze_mat.albedo_texture = bronze_tex
+	bronze_mat.albedo_color = Color(0.96, 0.92, 0.82)
+	bronze_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	bronze_mat.metallic = 0.65
+	bronze_mat.roughness = 0.34
+	for w_spec: Array in [
+		["D1_TurbineWreck_NW", Vector3(-316.2, PLAZA_TOP_Y, -9.6), Vector3(14.0, 32.0, -24.0), 1.15],
+		["D1_TurbineWreck_SW", Vector3(-313.0, PLAZA_TOP_Y,  8.1), Vector3(-16.0, -44.0, 18.0), 0.95],
+	]:
+		var base_p: Vector3 = w_spec[1] as Vector3
+		var sc_w: float = float(w_spec[3])
+		_mats.add_solid_prop_box(
+			parent, str(w_spec[0]) + "_StonePlinth",
+			base_p + Vector3(0.0, 0.14, 0.0), Vector3(2.45 * sc_w, 0.30, 2.45 * sc_w),
+			Vector3(0.0, float((w_spec[2] as Vector3).y) * 0.5, 0.0), "curb_stone", 1.8,
+			slate_cap_tint, LAYER_SOLID, true
+		)
+		var wn := Node3D.new()
+		wn.name = str(w_spec[0])
+		wn.position = base_p + Vector3(0.0, 0.44, 0.0)
+		wn.rotation_degrees = w_spec[2] as Vector3
+		parent.add_child(wn)
+		var gear_mesh := CylinderMesh.new()
+		gear_mesh.top_radius = 1.08 * sc_w
+		gear_mesh.bottom_radius = 1.16 * sc_w
+		gear_mesh.height = 0.34 * sc_w
+		gear_mesh.radial_segments = 12
+		var gear_mi := MeshInstance3D.new()
+		gear_mi.name = "BronzeGearRim"
+		gear_mi.mesh = gear_mesh
+		gear_mi.material_override = bronze_mat
+		gear_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		wn.add_child(gear_mi)
+		_mats.mark_no_batch(gear_mi)
+		var hub_mesh := CylinderMesh.new()
+		hub_mesh.top_radius = 0.36 * sc_w
+		hub_mesh.bottom_radius = 0.42 * sc_w
+		hub_mesh.height = 1.25 * sc_w
+		hub_mesh.radial_segments = 10
+		var hub_mi := MeshInstance3D.new()
+		hub_mi.name = "BrokenTurbineAxle"
+		hub_mi.mesh = hub_mesh
+		hub_mi.material_override = bronze_mat
+		hub_mi.position = Vector3(0.0, 0.35 * sc_w, 0.0)
+		wn.add_child(hub_mi)
+		_mats.mark_no_batch(hub_mi)
+		_mats.add_world_collider_box(wn, "Col", Vector3(0.0, 0.30, 0.0), Vector3(2.2 * sc_w, 0.85, 2.2 * sc_w), 0.0, LAYER_SOLID, true)
+
+	# 4. Dramatic Altar Rim Lighting + Descending Cyan-Gold Wind-Vein Vertical Light Shaft + Swirling Wind Ribbons
+	for al_spec: Array in [
+		["ArenaRimLight_Cyan", Vector3(PLAZA_CENTER.x - 6.8, PLAZA_TOP_Y + 3.2, -4.4), Color("#46ECEC"), 4.20, 15.0],
+		["ArenaRimLight_Gold", Vector3(PLAZA_CENTER.x - 6.4, PLAZA_TOP_Y + 3.6,  4.4), Color("#FFB048"), 4.40, 15.0],
+	]:
+		var al := OmniLight3D.new()
+		al.name = str(al_spec[0])
+		al.position = al_spec[1] as Vector3
+		al.light_color = al_spec[2] as Color
+		al.light_energy = float(al_spec[3])
+		al.omni_range = float(al_spec[4])
+		al.omni_attenuation = 1.05
+		al.shadow_enabled = false
+		parent.add_child(al)
+		_register_light(al, true, 0.10, (al_spec[1] as Vector3).z)
+	var sh_beam: Shader = ResourceLoader.load("res://shaders/round41/r41_sunbeam_shaft.gdshader") as Shader
+	if sh_beam != null:
+		for sb_spec: Array in [
+			["ArenaWindVeinShaft_Backlight", 1.55, 4.60, 13.5, Color(0.54, 0.94, 0.92), 0.09, Vector3(PLAZA_CENTER.x - 5.8, PLAZA_TOP_Y + 6.6, 0.0)],
+		]:
+			var sb_mat := ShaderMaterial.new()
+			sb_mat.shader = sh_beam
+			sb_mat.set_shader_parameter("ray_color", sb_spec[4] as Color)
+			sb_mat.set_shader_parameter("intensity", float(sb_spec[5]))
+			sb_mat.set_shader_parameter("dust_shimmer", 0.42)
+			sb_mat.set_shader_parameter("near_fade_start", 1.5)
+			sb_mat.set_shader_parameter("near_fade_end", 4.5)
+			var sb_cyl := CylinderMesh.new()
+			sb_cyl.top_radius = float(sb_spec[1])
+			sb_cyl.bottom_radius = float(sb_spec[2])
+			sb_cyl.height = float(sb_spec[3])
+			sb_cyl.radial_segments = 18
+			sb_cyl.cap_top = false
+			sb_cyl.cap_bottom = false
+			var sb_mi := MeshInstance3D.new()
+			sb_mi.name = str(sb_spec[0])
+			sb_mi.mesh = sb_cyl
+			sb_mi.material_override = sb_mat
+			sb_mi.position = sb_spec[6] as Vector3
+			sb_mi.rotation_degrees = Vector3(0.0, 0.0, -7.5)
+			sb_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			sb_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+			sb_mi.visibility_range_end = 110.0
+			parent.add_child(sb_mi)
+			_mats.mark_no_batch(sb_mi)
+	_add_wind_ribbon_arcs(parent, "ArenaWindRibbons", Vector3(PLAZA_CENTER.x, PLAZA_TOP_Y + 0.45, PLAZA_CENTER.y), 8.6, 4.4, 0.52, 3)
+	_add_wind_motes_particles(parent, "ArenaWindDustGP", Vector3(PLAZA_CENTER.x, PLAZA_TOP_Y + 1.0, PLAZA_CENTER.y), Vector3(11.5, 0.9, 11.0), 22, 3.6, Color(0.56, 0.96, 0.95, 0.82), Color(0.98, 0.86, 0.44, 0.86), 0.22)
+
+
+func _build_d1_distant_pixel_ridges(parent: Node3D) -> void:
+	# Soft low rolling meadow mounds + dense multi-layered Mediterranean tree groves & hedgerows (ZERO angular pyramid cones!)
+	var mound_mat: Material = _get_r41_d1_terrain_mat()
+	var mound_mesh := SphereMesh.new()
+	mound_mesh.radius = 0.5
+	mound_mesh.height = 1.0
+	mound_mesh.radial_segments = 14
+	mound_mesh.rings = 8
+	for hm: Array in [
+		["D1_RollingMeadowHill_SW1", Vector3(-268.0, MID_Y - 1.2,  52.0), Vector3(38.0, 4.8, 24.0), -12.0],
+		["D1_RollingMeadowHill_SW2", Vector3(-308.0, MID_Y - 1.1,  54.0), Vector3(44.0, 5.6, 28.0),  10.0],
+		["D1_RollingMeadowHill_SW3", Vector3(-344.0, MID_Y - 1.1,  48.0), Vector3(40.0, 5.4, 28.0), -16.0],
+		["D1_RollingMeadowHill_NW1", Vector3(-262.0, MID_Y - 1.2, -52.0), Vector3(38.0, 4.6, 24.0),  14.0],
+		["D1_RollingMeadowHill_NW2", Vector3(-302.0, MID_Y - 1.1, -55.0), Vector3(46.0, 5.8, 28.0),  -8.0],
+		["D1_RollingMeadowHill_NW3", Vector3(-342.0, MID_Y - 1.1, -50.0), Vector3(42.0, 5.4, 26.0),  18.0],
+		["D1_RollingMeadowHill_W1",  Vector3(-350.0, MID_Y - 1.0, -20.0), Vector3(28.0, 5.2, 32.0),   6.0],
+		["D1_RollingMeadowHill_W2",  Vector3(-350.0, MID_Y - 1.0,  18.0), Vector3(28.0, 5.0, 32.0),  -8.0],
+	]:
+		var hm_mi := MeshInstance3D.new()
+		hm_mi.name = str(hm[0])
+		hm_mi.mesh = mound_mesh
+		hm_mi.position = hm[1] as Vector3
+		hm_mi.scale = hm[2] as Vector3
+		hm_mi.rotation_degrees.y = float(hm[3])
+		hm_mi.material_override = mound_mat
+		hm_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		hm_mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+		hm_mi.visibility_range_end = 240.0
+		parent.add_child(hm_mi)
+		_mats.mark_no_batch(hm_mi)
+
+	# Dense batched MultiMesh Mediterranean groves & shrub hedgerows closing cam06 left-fence void + cam07/cam08 horizons!
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 42608
+	var forest_bands: Array[Array] = [
+		# South-West & South outside fence (closes empty flat grass void at cam06 x=0..380, y=280..380!)
+		[-354.0, -252.0,  28.0,  56.0],
+		[-348.0, -276.0,  22.0,  36.0],
+		# North outside fence behind Stele & Mill (cam06 right + cam07 background)
+		[-354.0, -248.0, -58.0, -34.0],
+		# Upper-right meadow slope behind Organ Stele (fills bare green cam07 top-right slope)
+		[-276.0, -248.0, -44.0, -27.5],
+		# West horizon forest screen behind Boss clearing (cam08)
+		[-356.0, -335.0, -44.0,  44.0],
+	]
+	var pal: Array[Color] = [
+		Color(0.74, 0.82, 0.70),
+		Color(0.69, 0.78, 0.67),
+		Color(0.77, 0.85, 0.72),
+		Color(0.94, 0.87, 0.68),
+	]
+	for sp_spec: Array in [
+		["cypress", 30, 0.96, 1.56],
+		["pine",    26, 0.88, 1.44],
+		["pine_c",  22, 0.78, 1.28],
+		["oak",     22, 0.84, 1.32],
+		["shrub",   38, 0.95, 1.65],
+	]:
+		var kind_k: String = str(sp_spec[0])
+		var cnt_k: int = int(sp_spec[1])
+		var xfs: Array[Transform3D] = []
+		var cols: Array[Color] = []
+		for ti: int in range(cnt_k):
+			var b: Array = forest_bands[ti % forest_bands.size()]
+			var tx: float = rng.randf_range(float(b[0]), float(b[1]))
+			var tz: float = rng.randf_range(float(b[2]), float(b[3]))
+			# Keep inner Siphon, Chest_03/04, and circular plaza clear
+			if Vector2(tx - PLAZA_CENTER.x, tz - PLAZA_CENTER.y).length() < 20.5:
+				tz += (16.0 if tz >= 0.0 else -16.0)
+			if Vector2(tx - (-312.0), tz - 13.0).length() < 9.5 or Vector2(tx - (-318.0), tz - 17.5).length() < 6.5:
+				tz = rng.randf_range(29.0, 52.0)
+			var sc: float = rng.randf_range(float(sp_spec[2]), float(sp_spec[3]))
+			var bs := Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * sc)
+			xfs.append(Transform3D(bs, Vector3(tx, MID_Y - 0.06, tz)))
+			cols.append(pal[3] if (kind_k == "oak" and ti % 2 == 0) else pal[ti % 3])
+		Tree3DLibrary.add_3d_grove_multimesh(parent, _mats, "D1_Grove_%s_MMI" % kind_k, kind_k, xfs, cols, 145.0, false)

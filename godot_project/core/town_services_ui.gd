@@ -1,7 +1,7 @@
 extends CanvasLayer
 class_name TownServicesUI
 
-## Flattened Bright Sunlit B+ ("晴空海风琉璃 · 明亮版") Unified Town & World-Road Services UI.
+## Flattened Proposal A Lightened ("风铃金箔手札 · 晴日浅光版") Unified Town & World-Road Services UI.
 ## Consolidates forge, shop, appraisal, inn, and alchemy services with zero legacy inheritance.
 ## Delegates service panels to `core/town_services_panels.gd`.
 
@@ -17,53 +17,63 @@ const FONT_NUM_PATH: String = "res://assets/fonts/round5_ui/Bitter-Bold.ttf"
 const SERVICE_META: Dictionary = {
 	"weapon_shop": {
 		"title": "霍克锻造工坊",
-		"subtitle": "选购晨风守望与古碑重装，使用精铁矿与风鸣原石锻造强化 (+0 → +5)，亦可回收闲置装备",
+		"subtitle": "选购晨风守望与古碑重装，以精铁矿与风鸣原石千锤百炼，亦可折价回收闲置武装",
 		"icon": "hammer_windbell",
+		"footer_tip": "点击右侧按钮即可购入武装、立即穿戴，或切换至锻造强化与回收",
 	},
 	"item_shop": {
 		"title": "星露道具与炼金馆",
-		"subtitle": "购置草药与战备炼金弹药、调和 16 种炼金配方，或出售多余物资",
+		"subtitle": "购置草药与战备炼金弹药，调和秘传配方，或出售多余行囊物资",
 		"icon": "item_hipotion",
+		"footer_tip": "点击右侧按钮即可购入补给、炼金合成，或切换出售回收",
 	},
 	"alchemy": {
 		"title": "星露炼金合成台",
-		"subtitle": "消耗野外采集的草药、矿石、作物与海味素材，调和实用补给、干粮与高阶晶石",
+		"subtitle": "以旅途采集的草药、矿石、作物与海味素材，调和实用补给、干粮与高阶晶石",
 		"icon": "item_elixir",
+		"footer_tip": "点击配方右侧按钮即可消耗素材进行炼金调和",
 	},
 	"bakery": {
 		"title": "米娅海风面包坊",
 		"subtitle": "新鲜出炉的肉桂蜂蜜卷与番红花面包，放入干粮盒可持续强化全队战力",
 		"icon": "item_bread",
+		"footer_tip": "点击右侧按钮即可购入烘焙点心，或切换出售回收",
 	},
 	"harbor_market": {
 		"title": "海港拱廊大市集",
-		"subtitle": "汇聚商旅轻甲、游侠弓匕、晶石与港湾美食的 0m 阳光商廊，支持即时穿戴与回收",
+		"subtitle": "海风轻拂的阳光拱廊市集，汇集旅人精工装备、晶石与远航补给",
 		"icon": "acc_compass",
+		"footer_tip": "点击右侧按钮即可购买、立即穿戴或切换出售回收",
 	},
 	"caravan_trader": {
 		"title": "北郊商队行脚商",
 		"subtitle": "扎营在北境官道驿站的远行商队，供应行旅补给、战备投掷物与随身装备",
 		"icon": "acc_compass",
+		"footer_tip": "点击右侧按钮即可购买行旅补给与装备，或切换出售回收",
 	},
 	"south_bay_stall": {
 		"title": "南湾渔村海货珍品摊",
 		"subtitle": "南湾海滨的新鲜海味浓汤、珍珠茶点与海岸秘宝装备摊位，高价回收战利品",
 		"icon": "item_skewer",
+		"footer_tip": "点击右侧按钮即可选购海味珍品与装备，或切换出售回收",
 	},
 	"inn_rest": {
 		"title": "晨风旅馆 · 玛尔塔客栈",
 		"subtitle": "30G 享热腾腾麦酒与软床全队满恢复，亦可在此结算宿营奖励经验立即升级",
 		"icon": "ui_windbell",
+		"footer_tip": "点击右侧按钮即可住宿恢复全队，或结算宿营奖励经验立即升级",
 	},
 	"cathedral_bless": {
 		"title": "晨风大圣堂 · 光之祈福",
 		"subtitle": "风铃圣像免费庇护旅人恢复生命，并可免费重置已分配的潜能点数",
 		"icon": "art_heal",
+		"footer_tip": "点击右侧按钮即可免费恢复全队状态，或重置同伴潜能点数",
 	},
 	"guild_bounties": {
 		"title": "冒险者总行会 · 任务委托板",
 		"subtitle": "承接并追踪主线与各地支线委托，达标后可在此或对应委托人处交付领赏",
 		"icon": "ui_shield_role",
+		"footer_tip": "点击右侧按钮即可承接悬赏委托，达标后在此交付领赏",
 	},
 }
 const R39_SERVICE_META: Dictionary = SERVICE_META
@@ -173,41 +183,46 @@ const R40_NPC_NAMES_ZH: Dictionary = {
 
 const INN_REST_COST_GOLD: int = 30
 
-# Bright Sunlit B+ Palette
-const COL_BACKDROP: Color = Color(0.05, 0.13, 0.22, 0.72)
-const COL_PANEL_BG: Color = Color(0.949, 0.973, 0.992, 0.97)
-const COL_CARD_BG: Color = Color(1.0, 1.0, 1.0, 0.97)
-const COL_SUBCARD_BG: Color = Color(0.894, 0.941, 0.973, 0.96)
-const COL_SKY_STRIP: Color = Color(0.847, 0.918, 0.965, 0.96)
-const COL_BORDER_SKY: Color = Color(0.541, 0.714, 0.839, 0.92)
-const COL_BORDER_GOLD: Color = Color(0.875, 0.639, 0.227, 0.95)
-const COL_INK: Color = Color(0.078, 0.180, 0.275, 1.0)
-const COL_INK_SEC: Color = Color(0.173, 0.306, 0.427, 1.0)
-const COL_MUTED: Color = Color(0.286, 0.416, 0.522, 1.0)
-const COL_ACCENT_SKY: Color = Color(0.153, 0.522, 0.741, 1.0)
-const COL_ACCENT_GOLD: Color = Color(0.847, 0.600, 0.180, 1.0)
-const COL_GOLD_TEXT: Color = Color(0.686, 0.439, 0.075, 1.0)
-const COL_HP_GREEN: Color = Color(0.145, 0.659, 0.455, 1.0)
-const COL_POS_GREEN: Color = Color(0.098, 0.529, 0.345, 1.0)
-const COL_NEG_CORAL: Color = Color(0.769, 0.235, 0.180, 1.0)
-const COL_TEAL: Color = Color(0.122, 0.651, 0.788, 1.0)
-const COL_TRACK_BG: Color = Color(0.820, 0.890, 0.941, 1.0)
+# Proposal A Lightened ("风铃金箔手札 · 晴日浅光版") Palette
+const COL_BACKDROP: Color = Color(0.14, 0.10, 0.06, 0.64)
+const COL_PANEL_BG: Color = Color(0.988, 0.973, 0.933, 0.97)     # #FCF8EE
+const COL_CARD_BG: Color = Color(1.0, 0.992, 0.973, 0.98)        # #FFFDF8
+const COL_SUBCARD_BG: Color = Color(0.961, 0.933, 0.875, 0.96)   # #F5EEDF
+const COL_SKY_STRIP: Color = Color(0.969, 0.945, 0.890, 0.96)    # #F7F1E3 warm vellum strip
+const COL_BORDER_SKY: Color = Color(0.761, 0.651, 0.451, 0.88)   # #C2A673 champagne gold hairline
+const COL_BORDER_GOLD: Color = Color(0.847, 0.678, 0.353, 1.0)   # #D8AD5A luminous warm gold
+const COL_INK: Color = Color(0.227, 0.169, 0.122, 1.0)           # #3A2B1F warm walnut
+const COL_INK_SEC: Color = Color(0.420, 0.325, 0.239, 1.0)       # #6B533D
+const COL_MUTED: Color = Color(0.561, 0.459, 0.365, 1.0)         # #8F755D
+const COL_ACCENT_SKY: Color = Color(0.247, 0.616, 0.671, 1.0)    # #3F9DAB sea-celadon
+const COL_ACCENT_GOLD: Color = Color(0.769, 0.565, 0.235, 1.0)   # #C4903C
+const COL_GOLD_TEXT: Color = Color(0.620, 0.412, 0.114, 1.0)     # #9E691D
+const COL_HP_GREEN: Color = Color(0.220, 0.635, 0.447, 1.0)      # #38A272
+const COL_POS_GREEN: Color = Color(0.145, 0.525, 0.345, 1.0)     # #258658
+const COL_NEG_CORAL: Color = Color(0.769, 0.278, 0.251, 1.0)     # #C44740
+const COL_TEAL: Color = Color(0.106, 0.290, 0.329, 1.0)          # #1B4A54
+const COL_TRACK_BG: Color = Color(0.882, 0.843, 0.765, 0.94)     # #E1D7C3
 
-const COL_R40_CARD_PEARL: Color = Color("#FCFEFF")
-const COL_R40_CARD_BORDER: Color = Color("#B5CFE4")
-const COL_R40_TITLE_INK: Color = Color("#0F263B")
-const COL_R40_DESC_INK: Color = Color("#203C54")
-const COL_R40_SUBTITLE_INK: Color = Color("#234560")
-const COL_R40_GOLD_PRICE: Color = Color("#B06A08")
-const COL_R40_GOLD_HEADER: Color = Color("#A86206")
-const COL_R40_SOURCE_INK: Color = Color("#2A6992")
+const COL_CELADON_BG: Color = Color(0.867, 0.949, 0.957, 0.96)     # #DDF2F4
+const COL_CELADON_BORDER: Color = Color(0.369, 0.667, 0.714, 0.95) # #5EAAB6
+const COL_CELADON_INK: Color = Color(0.106, 0.290, 0.329, 1.0)     # #1B4A54
+const COL_HONEY_SEL: Color = Color(1.0, 0.969, 0.875, 0.98)        # #FFF7DF
+
+const COL_R40_CARD_PEARL: Color = Color("#FFFDF8")
+const COL_R40_CARD_BORDER: Color = Color("#C2A673")
+const COL_R40_TITLE_INK: Color = Color("#3A2B1F")
+const COL_R40_DESC_INK: Color = Color("#5C4633")
+const COL_R40_SUBTITLE_INK: Color = Color("#6B533D")
+const COL_R40_GOLD_PRICE: Color = Color("#9E691D")
+const COL_R40_GOLD_HEADER: Color = Color("#9E691D")
+const COL_R40_SOURCE_INK: Color = Color("#2C6E79")
 
 const R40_RARITY_ACCENT: Dictionary = {
-	"common": Color("#7C9BB3"),
-	"uncommon": Color("#239B6C"),
-	"rare": Color("#1E7CC2"),
-	"epic": Color("#884CC4"),
-	"legendary": Color("#D98A16"),
+	"common": Color("#A79374"),
+	"uncommon": Color("#38A272"),
+	"rare": Color("#3F9DAB"),
+	"epic": Color("#8C5AB8"),
+	"legendary": Color("#D88A22"),
 }
 
 var _rpg: RPGState = null
@@ -231,6 +246,8 @@ var _subtab_bar: HBoxContainer = null
 var _hero_bar: HBoxContainer = null
 var _content_scroll: ScrollContainer = null
 var _content_vbox: VBoxContainer = null
+var _scroll_hint_bar: HBoxContainer = null
+var _scroll_hint_lbl: Label = null
 var _feedback_lbl: Label = null
 
 var _service_open: bool = false
@@ -239,7 +256,7 @@ var _custom_title_zh: String = ""
 var _subtab_id: String = "buy"
 var _selected_hero_id: String = "aren"
 var _sell_filter_cat: String = "all"
-var _last_feedback: String = "点击右侧按钮即可购买、锻造、合成或结算宿营奖励经验"
+var _last_feedback: String = "点击右侧按钮即可进行购入、穿戴或回收操作"
 var _last_feedback_ok: bool = true
 var _rebuilding: bool = false
 
@@ -295,6 +312,11 @@ func setup(rpg_state: RPGState, ui_theme: UITheme) -> void:
 		_rebuild_service_content()
 
 
+func _get_default_footer_tip(service_id: String) -> String:
+	var meta: Dictionary = SERVICE_META.get(service_id, SERVICE_META.get("item_shop", {})) as Dictionary
+	return str(meta.get("footer_tip", "点击右侧按钮即可进行购入、穿戴或回收操作"))
+
+
 func open_service(service_id: String, title_zh: String = "") -> void:
 	_ensure_ui_theme()
 	var norm: String = _normalize_service_id(service_id)
@@ -305,6 +327,8 @@ func open_service(service_id: String, title_zh: String = "") -> void:
 	if _root != null:
 		_root.visible = true
 	_sell_filter_cat = "all"
+	_last_feedback = _get_default_footer_tip(norm)
+	_last_feedback_ok = true
 
 	match norm:
 		"weapon_shop", "bakery", "caravan_trader", "south_bay_stall":
@@ -537,8 +561,8 @@ func _build_shell() -> void:
 
 	_main_panel = PanelContainer.new()
 	_main_panel.name = "TownServiceMainPanel"
-	var panel_sb: StyleBoxFlat = _make_panel_box(COL_PANEL_BG, COL_BORDER_SKY, 2, 16, 20, 16)
-	panel_sb.shadow_color = Color(0.08, 0.20, 0.32, 0.22)
+	var panel_sb: StyleBoxFlat = _make_panel_box(COL_PANEL_BG, COL_BORDER_GOLD, 2, 16, 20, 16)
+	panel_sb.shadow_color = Color(0.22, 0.16, 0.10, 0.20)
 	panel_sb.shadow_size = 14
 	panel_sb.shadow_offset = Vector2(0, 6)
 	_main_panel.add_theme_stylebox_override("panel", panel_sb)
@@ -585,7 +609,7 @@ func _build_shell() -> void:
 		_gold_lbl.add_theme_font_override("font", _font_num_cjk)
 	econ_v.add_child(_gold_lbl)
 
-	_bonus_lbl = _make_label("宿营经验池 160 EXP", 15, COL_ACCENT_SKY, true, false)
+	_bonus_lbl = _make_label("宿营经验池 160 EXP", 15, COL_CELADON_INK, true, false)
 	_bonus_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	econ_v.add_child(_bonus_lbl)
 
@@ -612,15 +636,30 @@ func _build_shell() -> void:
 	body_panel.add_theme_stylebox_override("panel", _make_panel_box(COL_CARD_BG, COL_BORDER_SKY, 1, 12, 12, 12))
 	vbox.add_child(body_panel)
 
+	var body_wrap: VBoxContainer = VBoxContainer.new()
+	body_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body_wrap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body_wrap.add_theme_constant_override("separation", 6)
+	body_panel.add_child(body_wrap)
+
 	_content_scroll = _make_scroll_container()
 	_content_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_content_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body_panel.add_child(_content_scroll)
+	_content_scroll.resized.connect(_sync_scroll_state)
+	body_wrap.add_child(_content_scroll)
 
 	_content_vbox = VBoxContainer.new()
 	_content_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_content_vbox.add_theme_constant_override("separation", 10)
 	_content_scroll.add_child(_content_vbox)
+
+	_scroll_hint_bar = HBoxContainer.new()
+	_scroll_hint_bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	_scroll_hint_bar.visible = false
+	body_wrap.add_child(_scroll_hint_bar)
+
+	_scroll_hint_lbl = _make_label("▼ 向下滚动查看更多商品", 14, COL_GOLD_TEXT, true, false)
+	_scroll_hint_bar.add_child(_scroll_hint_lbl)
 
 	# Bottom Feedback Bar
 	var foot_panel: PanelContainer = PanelContainer.new()
@@ -684,6 +723,7 @@ func _rebuild_service_content() -> void:
 	_clear_children(_subtab_bar)
 	_clear_children(_hero_bar)
 	_clear_children(_content_vbox)
+	set_scroll_hint(false)
 
 	if _rpg == null:
 		_content_vbox.add_child(_make_label("正在初始化商铺与养成系统...", 16, COL_MUTED, true, false))
@@ -739,7 +779,40 @@ func _rebuild_service_content() -> void:
 
 	if _main_panel != null and is_instance_valid(_main_panel):
 		_enforce_r40_font_floor(_main_panel)
+	call_deferred("_sync_scroll_state")
 	_rebuilding = false
+
+
+func set_scroll_hint(visible_hint: bool, hint_text: String = "▼ 向下滚动查看更多商品") -> void:
+	if _scroll_hint_bar != null and is_instance_valid(_scroll_hint_bar):
+		_scroll_hint_bar.visible = visible_hint
+	if _scroll_hint_lbl != null and is_instance_valid(_scroll_hint_lbl):
+		_scroll_hint_lbl.text = hint_text
+	if _content_scroll != null and is_instance_valid(_content_scroll):
+		_content_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS if visible_hint else ScrollContainer.SCROLL_MODE_AUTO
+
+
+func _sync_scroll_state() -> void:
+	if _content_scroll == null or not is_instance_valid(_content_scroll) or _content_vbox == null or not is_instance_valid(_content_vbox):
+		return
+	var scroll_h: float = _content_scroll.size.y
+	if scroll_h <= 20.0:
+		return
+	for ch: Node in _content_vbox.get_children():
+		if ch is GridContainer:
+			var grid: GridContainer = ch as GridContainer
+			var child_cnt: int = grid.get_child_count()
+			if child_cnt > 6 and grid.columns == 2:
+				var vsep: float = float(grid.get_theme_constant("v_separation"))
+				var row_h: float = floorf((scroll_h - vsep * 2.0 - 10.0) / 3.0)
+				row_h = clampf(row_h, 192.0, 224.0)
+				for card_n: Node in grid.get_children():
+					if card_n is Control:
+						(card_n as Control).custom_minimum_size.y = row_h
+				set_scroll_hint(true)
+				return
+	var content_h: float = _content_vbox.get_combined_minimum_size().y
+	set_scroll_hint(content_h > scroll_h + 6.0)
 
 
 func _populate_subtabs() -> void:
@@ -781,32 +854,33 @@ func _populate_subtabs() -> void:
 			]
 
 	_subtab_bar.visible = not tabs.is_empty()
+	_subtab_bar.alignment = BoxContainer.ALIGNMENT_BEGIN
+	_subtab_bar.add_theme_constant_override("separation", 10)
 	for t: Dictionary in tabs:
 		var tid: String = str(t["id"])
 		var is_active: bool = (_subtab_id == tid)
-		var btn: Button = _make_action_button(str(t["label"]), is_active, Vector2(186.0, 42.0), 16)
-		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var btn: Button = _make_action_button(str(t["label"]), false, Vector2(158.0, 42.0), 16)
 		if is_active:
-			var act_sb: StyleBoxFlat = _make_panel_box(Color("#1A70A8"), Color("#EBC36B"), 2, 10, 14, 8)
-			act_sb.shadow_color = Color(0.922, 0.765, 0.420, 0.38)
-			act_sb.shadow_size = 7
+			var act_sb: StyleBoxFlat = _make_panel_box(Color("#FFF9E8"), COL_BORDER_GOLD, 2, 10, 22, 8)
+			act_sb.border_width_bottom = 3
+			act_sb.shadow_color = Color(0.847, 0.678, 0.353, 0.24)
+			act_sb.shadow_size = 5
 			act_sb.shadow_offset = Vector2(0, 2)
-			var act_hov: StyleBoxFlat = _make_panel_box(Color("#217FB8"), Color("#F5D37E"), 2, 10, 14, 8)
-			act_hov.shadow_color = Color(0.922, 0.765, 0.420, 0.45)
-			act_hov.shadow_size = 8
+			var act_hov: StyleBoxFlat = _make_panel_box(Color("#FFF5D6"), Color("#E2BB6B"), 2, 10, 22, 8)
+			act_hov.border_width_bottom = 3
 			btn.add_theme_stylebox_override("normal", act_sb)
 			btn.add_theme_stylebox_override("hover", act_hov)
 			btn.add_theme_stylebox_override("pressed", act_sb)
-			btn.add_theme_color_override("font_color", Color.WHITE)
-			btn.add_theme_color_override("font_hover_color", Color.WHITE)
-			btn.add_theme_color_override("font_pressed_color", Color.WHITE)
+			btn.add_theme_color_override("font_color", COL_INK)
+			btn.add_theme_color_override("font_hover_color", COL_INK)
+			btn.add_theme_color_override("font_pressed_color", COL_INK)
 		else:
-			var idle_sb: StyleBoxFlat = _make_panel_box(Color("#F6FAFE"), Color("#9EC1DC"), 1, 10, 14, 8)
-			var idle_hov: StyleBoxFlat = _make_panel_box(Color("#E6F2FA"), Color("#DFA33A"), 1, 10, 14, 8)
+			var idle_sb: StyleBoxFlat = _make_panel_box(COL_CARD_BG, COL_BORDER_SKY, 1, 10, 22, 8)
+			var idle_hov: StyleBoxFlat = _make_panel_box(Color("#FBF0D9"), COL_BORDER_GOLD, 1, 10, 22, 8)
 			btn.add_theme_stylebox_override("normal", idle_sb)
 			btn.add_theme_stylebox_override("hover", idle_hov)
 			btn.add_theme_stylebox_override("pressed", idle_hov)
-			btn.add_theme_color_override("font_color", COL_INK)
+			btn.add_theme_color_override("font_color", COL_INK_SEC)
 			btn.add_theme_color_override("font_hover_color", COL_INK)
 			btn.add_theme_color_override("font_pressed_color", COL_INK)
 		btn.pressed.connect(func() -> void:
@@ -828,27 +902,79 @@ func _populate_hero_bar() -> void:
 	if not need_hero_bar:
 		return
 
-	var lbl: Label = _make_label("属性对比与穿戴目标：", 15, COL_R40_SUBTITLE_INK, true, false)
+	_hero_bar.alignment = BoxContainer.ALIGNMENT_BEGIN
+	_hero_bar.add_theme_constant_override("separation", 10)
+
+	var lbl: Label = _make_label("对比目标：", 15, COL_R40_TITLE_INK, true, false)
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_hero_bar.add_child(lbl)
 
+	var th: UITheme = _ensure_ui_theme()
 	for hid: String in _rpg.get_hero_order():
 		var st: Dictionary = _rpg.get_hero_stats(hid)
 		var is_sel: bool = (hid == _selected_hero_id)
-		var btn: Button = _make_action_button("%s Lv.%d (攻%d/魔%d/防%d)" % [
-			str(st.get("name_zh", hid)),
-			int(st.get("level", 1)),
-			int(st.get("atk", 0)),
-			int(st.get("mag", 0)),
-			int(st.get("def", 0)),
-		], is_sel, Vector2(0.0, 40.0), 15)
-		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var pill_panel: PanelContainer = PanelContainer.new()
+		pill_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var p_bg: Color = COL_CELADON_BG if is_sel else COL_CARD_BG
+		var p_bd: Color = COL_CELADON_BORDER if is_sel else COL_BORDER_SKY
+		pill_panel.add_theme_stylebox_override("panel", _make_panel_box(p_bg, p_bd, 2 if is_sel else 1, 10, 10, 5))
+		_hero_bar.add_child(pill_panel)
+
+		var p_row: HBoxContainer = HBoxContainer.new()
+		p_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		p_row.add_theme_constant_override("separation", 8)
+		pill_panel.add_child(p_row)
+
+		var port_ic: TextureRect = _make_icon_rect(th.resolve_portrait(hid), 30)
+		port_ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		p_row.add_child(port_ic)
+
+		var h_lbl: Label = _make_label("%s  Lv.%d" % [str(st.get("name_zh", hid)), int(st.get("level", 1))], 15, COL_CELADON_INK if is_sel else COL_INK, true, false)
+		h_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		p_row.add_child(h_lbl)
+
 		var cap_hid: String = hid
-		btn.pressed.connect(func() -> void:
+		var click_btn: Button = Button.new()
+		click_btn.text = ""
+		click_btn.focus_mode = Control.FOCUS_NONE
+		click_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		click_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		click_btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		var empty_sb: StyleBoxFlat = StyleBoxFlat.new()
+		empty_sb.bg_color = Color(0.0, 0.0, 0.0, 0.0)
+		var hov_sb: StyleBoxFlat = StyleBoxFlat.new()
+		hov_sb.bg_color = Color(0.847, 0.678, 0.353, 0.12)
+		hov_sb.set_corner_radius_all(10)
+		click_btn.add_theme_stylebox_override("normal", empty_sb)
+		click_btn.add_theme_stylebox_override("hover", hov_sb)
+		click_btn.add_theme_stylebox_override("pressed", hov_sb)
+		click_btn.add_theme_stylebox_override("focus", empty_sb)
+		click_btn.pressed.connect(func() -> void:
 			_selected_hero_id = cap_hid
 			_rebuild_service_content()
 		)
-		_hero_bar.add_child(btn)
+		pill_panel.add_child(click_btn)
+		p_row.move_to_front()
+
+	var spacer: Control = Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_hero_bar.add_child(spacer)
+
+	var cur_st: Dictionary = _rpg.get_hero_stats(_selected_hero_id)
+	var stat_pill: PanelContainer = _make_r40_pill(
+		"%s当前：攻 %d · 魔 %d · 防 %d" % [
+			str(cur_st.get("name_zh", _selected_hero_id)),
+			int(cur_st.get("atk", 0)),
+			int(cur_st.get("mag", 0)),
+			int(cur_st.get("def", 0)),
+		],
+		COL_SKY_STRIP,
+		COL_BORDER_SKY,
+		COL_INK_SEC,
+		14
+	)
+	_hero_bar.add_child(stat_pill)
 
 
 # ============================================================================
@@ -897,7 +1023,7 @@ func _make_r40_card_shell(parent: Control, accent_col: Color, icon_tex: Texture2
 	card.clip_contents = true
 	var bd_col: Color = COL_BORDER_GOLD if highlight_gold else COL_R40_CARD_BORDER
 	var sb: StyleBoxFlat = _make_panel_box(card_bg, bd_col, 2 if highlight_gold else 1, 12, 0, 0)
-	sb.shadow_color = Color(0.10, 0.24, 0.36, 0.08)
+	sb.shadow_color = Color(0.22, 0.16, 0.10, 0.09)
 	sb.shadow_size = 5
 	sb.shadow_offset = Vector2(0, 2)
 	card.add_theme_stylebox_override("panel", sb)
@@ -926,6 +1052,7 @@ func _make_r40_card_shell(parent: Control, accent_col: Color, icon_tex: Texture2
 
 	var row: HBoxContainer = HBoxContainer.new()
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_theme_constant_override("separation", 14)
 	pad_m.add_child(row)
 
@@ -934,7 +1061,7 @@ func _make_r40_card_shell(parent: Control, accent_col: Color, icon_tex: Texture2
 	icon_box.custom_minimum_size = Vector2(70.0, 70.0)
 	icon_box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	icon_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	icon_box.add_theme_stylebox_override("panel", _make_panel_box(Color("#F7FBFE"), accent_col, 2, 12, 5, 5))
+	icon_box.add_theme_stylebox_override("panel", _make_panel_box(COL_SUBCARD_BG, accent_col, 2, 12, 5, 5))
 	row.add_child(icon_box)
 
 	var icon_rect: TextureRect = _make_icon_rect(icon_tex, 60)
@@ -944,6 +1071,7 @@ func _make_r40_card_shell(parent: Control, accent_col: Color, icon_tex: Texture2
 
 	var info_v: VBoxContainer = VBoxContainer.new()
 	info_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info_v.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	info_v.add_theme_constant_override("separation", 7)
 	row.add_child(info_v)
 
@@ -960,7 +1088,7 @@ func _make_r40_action_bar(info_v: VBoxContainer) -> HBoxContainer:
 	var act_h: HBoxContainer = HBoxContainer.new()
 	act_h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	act_h.alignment = BoxContainer.ALIGNMENT_END
-	act_h.add_theme_constant_override("separation", 8)
+	act_h.add_theme_constant_override("separation", 10)
 	info_v.add_child(act_h)
 	return act_h
 
@@ -974,21 +1102,22 @@ func _append_r40_equip_comparison(
 	req_lv: int,
 	eq_slot: String
 ) -> void:
-	var flow: HFlowContainer = HFlowContainer.new()
-	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	flow.add_theme_constant_override("h_separation", 8)
-	flow.add_theme_constant_override("v_separation", 6)
-	info_v.add_child(flow)
+	# Decluttered single horizontal colored delta line (zero stacked mini-pills)
+	var line_h: HFlowContainer = HFlowContainer.new()
+	line_h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line_h.add_theme_constant_override("h_separation", 12)
+	line_h.add_theme_constant_override("v_separation", 4)
+	info_v.add_child(line_h)
 
 	if can_use:
-		var cmp_lbl: Label = _make_label("对比 %s" % target_name, 15, COL_R40_TITLE_INK, true, false)
+		var cmp_lbl: Label = _make_label("对比 %s：" % target_name, 14, COL_R40_TITLE_INK, true, false)
 		cmp_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		flow.add_child(cmp_lbl)
+		line_h.add_child(cmp_lbl)
 
 		var eid: String = str(entry.get("id", ""))
 		var delta: Dictionary = _rpg.preview_equip_delta(_selected_hero_id, eq_slot, eid)
 		var labels: Dictionary = {"max_hp": "生", "atk": "攻", "mag": "魔", "def": "防", "agi": "敏", "crit": "暴"}
-		var has_any_chip: bool = false
+		var has_any_delta: bool = false
 
 		for k: String in ["max_hp", "atk", "mag", "def", "agi", "crit"]:
 			var dv: float = float(delta.get(k, 0.0))
@@ -1004,25 +1133,25 @@ func _append_r40_equip_comparison(
 					chip_txt = "%s%+d" % [str(labels[k]), di]
 					is_pos = di > 0
 			if not chip_txt.is_empty():
-				has_any_chip = true
-				var bg: Color = Color("#E7F7EF") if is_pos else Color("#FDEEEC")
-				var bd: Color = Color("#239B6C") if is_pos else Color("#D94B43")
-				var ink: Color = Color("#0F6E47") if is_pos else Color("#B63028")
-				flow.add_child(_make_r40_pill(chip_txt, bg, bd, ink, 14))
+				has_any_delta = true
+				var d_lbl: Label = _make_label(chip_txt, 14, COL_POS_GREEN if is_pos else COL_NEG_CORAL, true, false)
+				if _font_num_cjk != null:
+					d_lbl.add_theme_font_override("font", _font_num_cjk)
+				line_h.add_child(d_lbl)
 
-		if not has_any_chip:
-			flow.add_child(_make_r40_pill("属性持平", Color("#EEF5FA"), Color("#9BBCD6"), Color("#3C5E7A"), 14))
+		if not has_any_delta:
+			line_h.add_child(_make_label("属性持平", 14, COL_MUTED, false, false))
 	else:
 		var usable: Array = entry.get("usable_by", []) as Array
-		var use_lbl: Label = _make_label("适用：%s" % _format_usable_heroes(usable), 15, COL_R40_DESC_INK, true, false)
+		var use_lbl: Label = _make_label("适用：%s" % _format_usable_heroes(usable), 14, COL_R40_DESC_INK, true, false)
 		use_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		flow.add_child(use_lbl)
+		line_h.add_child(use_lbl)
 
 	var lv_bad: bool = (target_lv < req_lv)
-	var lv_bg: Color = Color("#FFF0EA") if lv_bad else Color("#EDF5FC")
-	var lv_bd: Color = Color("#D94B43") if lv_bad else Color("#8EB8D8")
-	var lv_ink: Color = Color("#C22F27") if lv_bad else Color("#245278")
-	flow.add_child(_make_r40_pill("需 Lv.%d" % req_lv, lv_bg, lv_bd, lv_ink, 14))
+	var lv_lbl: Label = _make_label("需 Lv.%d" % req_lv, 14, COL_NEG_CORAL if lv_bad else COL_MUTED, lv_bad, false)
+	if _font_num_cjk != null:
+		lv_lbl.add_theme_font_override("font", _font_num_cjk)
+	line_h.add_child(lv_lbl)
 
 
 func _execute_sell(etype: String, eid: String, ename: String, qty: int) -> void:
@@ -1340,14 +1469,15 @@ func _make_action_button(txt: String, primary: bool, min_sz: Vector2, fsize: int
 		btn.add_theme_stylebox_override("hover", _ui_theme.make_button_style(primary, true, false))
 		btn.add_theme_stylebox_override("pressed", _ui_theme.make_button_style(primary, false, true))
 	else:
-		btn.add_theme_stylebox_override("normal", _make_panel_box(COL_ACCENT_SKY if primary else COL_CARD_BG, COL_BORDER_GOLD if primary else COL_BORDER_SKY, 1, 9, 10, 6))
-		btn.add_theme_stylebox_override("hover", _make_panel_box(Color(0.20, 0.58, 0.80, 1.0) if primary else COL_SKY_STRIP, COL_BORDER_GOLD, 1, 9, 10, 6))
-		btn.add_theme_stylebox_override("pressed", _make_panel_box(Color(0.12, 0.44, 0.65, 1.0) if primary else COL_SUBCARD_BG, COL_BORDER_GOLD, 1, 9, 10, 6))
-	var dis_sb: StyleBoxFlat = _make_panel_box(Color(0.88, 0.92, 0.95, 0.65), Color(0.70, 0.78, 0.85, 0.70), 1, 9, 10, 6)
+		btn.add_theme_stylebox_override("normal", _make_panel_box(COL_CELADON_BG if primary else COL_CARD_BG, COL_CELADON_BORDER if primary else COL_BORDER_SKY, 1, 9, 10, 6))
+		btn.add_theme_stylebox_override("hover", _make_panel_box(Color("#CBEAEF") if primary else Color("#FBF0D9"), COL_BORDER_GOLD, 1, 9, 10, 6))
+		btn.add_theme_stylebox_override("pressed", _make_panel_box(Color("#B6E0E7") if primary else COL_SUBCARD_BG, COL_BORDER_GOLD, 1, 9, 10, 6))
+	var dis_sb: StyleBoxFlat = _make_panel_box(Color(0.933, 0.902, 0.835, 0.65), Color(0.761, 0.651, 0.451, 0.45), 1, 9, 10, 6)
 	btn.add_theme_stylebox_override("disabled", dis_sb)
-	btn.add_theme_color_override("font_color", Color.WHITE if primary else COL_INK)
-	btn.add_theme_color_override("font_hover_color", Color.WHITE if primary else COL_INK)
-	btn.add_theme_color_override("font_pressed_color", Color.WHITE if primary else COL_INK)
+	var ink_col: Color = COL_CELADON_INK if primary else COL_INK
+	btn.add_theme_color_override("font_color", ink_col)
+	btn.add_theme_color_override("font_hover_color", ink_col)
+	btn.add_theme_color_override("font_pressed_color", ink_col)
 	btn.add_theme_color_override("font_disabled_color", COL_MUTED)
 	return btn
 
@@ -1359,12 +1489,13 @@ func _make_scroll_container() -> ScrollContainer:
 	sc.clip_contents = true
 	var vbar: VScrollBar = sc.get_v_scroll_bar()
 	if vbar != null:
+		vbar.custom_minimum_size = Vector2(10.0, 0.0)
 		var track_sb: StyleBoxFlat = StyleBoxFlat.new()
-		track_sb.bg_color = Color(0.86, 0.92, 0.96, 0.70)
-		track_sb.set_corner_radius_all(4)
+		track_sb.bg_color = Color(0.933, 0.898, 0.824, 0.80)
+		track_sb.set_corner_radius_all(5)
 		var grab_sb: StyleBoxFlat = StyleBoxFlat.new()
-		grab_sb.bg_color = Color(0.45, 0.67, 0.82, 0.85)
-		grab_sb.set_corner_radius_all(4)
+		grab_sb.bg_color = Color(0.761, 0.651, 0.451, 0.92)
+		grab_sb.set_corner_radius_all(5)
 		vbar.add_theme_stylebox_override("scroll", track_sb)
 		vbar.add_theme_stylebox_override("grabber", grab_sb)
 		vbar.add_theme_stylebox_override("grabber_highlight", grab_sb)

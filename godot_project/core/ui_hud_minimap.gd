@@ -61,6 +61,8 @@ class _StaticViewportCanvas extends Control:
 
 var hud: UIHud = null
 var _domain_vps: Dictionary = {}
+var _compass_north_pill: PanelContainer = null
+var _compass_north_lbl: Label = null
 
 
 func _init(owner_hud: UIHud = null) -> void:
@@ -236,7 +238,8 @@ func build_minimap() -> void:
 	var canvas: _MinimapDrawControl = _MinimapDrawControl.new()
 	canvas.name = "MinimapLiveCanvas"
 	canvas.mod = self
-	canvas.set_anchors_preset(Control.PRESET_FULL_RECT)
+	canvas.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	canvas.position = Vector2.ZERO
 	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud._minimap_wrap.add_child(canvas)
 	hud._minimap_canvas = canvas
@@ -244,7 +247,8 @@ func build_minimap() -> void:
 	var arrow: _MinimapArrowOverlay = _MinimapArrowOverlay.new()
 	arrow.name = "MinimapPlayerArrowOverlay"
 	arrow.mod = self
-	arrow.set_anchors_preset(Control.PRESET_FULL_RECT)
+	arrow.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	arrow.position = Vector2.ZERO
 	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud._minimap_wrap.add_child(arrow)
 	hud._minimap_arrow_overlay = arrow
@@ -257,6 +261,19 @@ func build_minimap() -> void:
 	hud._minimap_bezel.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	hud._minimap_bezel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud._minimap_wrap.add_child(hud._minimap_bezel)
+
+	_compass_north_pill = PanelContainer.new()
+	_compass_north_pill.name = "MinimapCompassNorthBadge"
+	_compass_north_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_compass_north_pill.add_theme_stylebox_override("panel", UIHud._make_flat_box(Color(0.992, 0.953, 0.855, 0.96), UIHud.COL_BORDER_GOLD, 1, 7, 6.0, 1.0))
+	hud._minimap_wrap.add_child(_compass_north_pill)
+
+	_compass_north_lbl = Label.new()
+	_compass_north_lbl.text = "北"
+	_compass_north_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_compass_north_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_compass_north_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_compass_north_pill.add_child(_compass_north_lbl)
 
 	ensure_arrow_overlay_order()
 
@@ -271,6 +288,16 @@ func build_minimap() -> void:
 	]
 	for vd: Array in vp_defs:
 		_create_domain_static_vp(int(vd[0]), str(vd[1]), str(vd[2]))
+
+
+func layout_compass_badge(map_d: float, s: float) -> void:
+	if _compass_north_pill == null or _compass_north_lbl == null:
+		return
+	hud._apply_lbl(_compass_north_lbl, hud._font_ui, roundi(11.5 * s), UIHud.COL_INK_WALNUT, false)
+	_compass_north_pill.reset_size()
+	var nsz: Vector2 = _compass_north_pill.get_combined_minimum_size()
+	_compass_north_pill.size = nsz
+	_compass_north_pill.position = Vector2(roundf((map_d - nsz.x) * 0.5), roundf(-4.0 * s))
 
 
 func _create_domain_static_vp(dom_id: int, vp_name: String, canvas_name: String) -> void:
@@ -657,7 +684,7 @@ func set_area_by_position(
 	hud._interior_title = ""
 	if pill_space.is_empty() and pill_floor.is_empty():
 		pill_space = "室外"
-		pill_floor = "+24m 顶冠圣堂与风车" if world_pos.y >= 21.5 else ("+18m 中央风铃喷泉大广场" if world_pos.y >= 13.0 else ("+9m 环山商业拱廊大道" if world_pos.y >= 4.2 else "0m 半月翡翠海湾商港"))
+		pill_floor = "顶冠圣堂与风车" if world_pos.y >= 21.5 else ("中央风铃喷泉大广场" if world_pos.y >= 13.0 else ("环山商业拱廊大道" if world_pos.y >= 4.2 else "半月翡翠海湾商港"))
 	_commit_zone_banner_and_ribbons(key, display, pill_space, pill_floor, true)
 
 
@@ -693,48 +720,48 @@ func _commit_zone_banner_and_ribbons(
 func _resolve_exterior_zone_info(pos: Vector3) -> Array:
 	# R40 Ch1 Old Windmill Ruins
 	if pos.x <= R40_OLD_MILL_SWITCH_X and absf(pos.z) <= 52.0:
-		return ["r40_west_old_mill", "西境古磨坊遗迹 · +9m 风脉深井遗构", "西境遗迹", "+9m 古磨坊风脉"]
+		return ["r40_west_old_mill", "西境古磨坊遗迹 · 风脉深井遗构", "西境遗迹", "古磨坊风脉"]
 
 	# R39 World Roads & World Gates
 	if pos.z <= -490.0:
-		return ["r39_north_world_road", "北境通世官道 · +26m 北境王都官道", "北境官道", "+26m 北境官道"]
+		return ["r39_north_world_road", "北境通世官道 · 北境王都官道", "北境官道", "北境官道"]
 	if pos.z <= -454.0:
-		return ["r39_north_world_gate", "北境通世官道 · +26m 北境通世凯旋界门", "北境官道", "+26m 凯旋界门"]
+		return ["r39_north_world_gate", "北境通世官道 · 北境通世凯旋界门", "北境官道", "凯旋界门"]
 	if pos.x >= R39_EAST_ROAD_SWITCH_X and absf(pos.z) <= 52.0:
 		if pos.x >= 218.0:
-			return ["r39_east_world_gate", "东境商旅王道 · +9m 东境通世关楼", "东境王道", "+9m 东境界门"]
-		return ["r39_east_royal_road", "东境商旅王道 · +9m 东境皇家商道", "东境王道", "+9m 东境商道"]
+			return ["r39_east_world_gate", "东境商旅王道 · 东境通世关楼", "东境王道", "东境界门"]
+		return ["r39_east_royal_road", "东境商旅王道 · 东境皇家商道", "东境王道", "东境商道"]
 	if pos.x <= R39_WEST_ROAD_SWITCH_X and absf(pos.z) <= 52.0:
 		if pos.x <= -218.0:
-			return ["r39_west_world_gate", "西境翡翠林道 · +9m 西境巡林界门", "西境林道", "+9m 西境界门"]
-		return ["r39_west_forest_avenue", "西境翡翠林道 · +9m 西境翡翠林荫大道", "西境林道", "+9m 翡翠林道"]
+			return ["r39_west_world_gate", "西境翡翠林道 · 西境巡林界门", "西境林道", "西境界门"]
+		return ["r39_west_forest_avenue", "西境翡翠林道 · 西境翡翠林荫大道", "西境林道", "翡翠林道"]
 	if pos.z >= -154.0 and pos.z <= -91.0 and absf(pos.x) <= 88.0:
-		return ["r39_north_mainland_promenade", "晨风北境官道 · +9m 北门通世石拱大道", "晨风北境官道", "+9m 北门通世石拱大道"]
+		return ["r39_north_mainland_promenade", "晨风北境官道 · 北门通世石拱大道", "晨风北境官道", "北门通世石拱大道"]
 	if pos.y >= 4.2 and pos.y < 13.5 and absf(pos.z) <= 10.0:
 		if pos.x >= 78.0 and pos.x < R39_EAST_ROAD_SWITCH_X:
-			return ["r39_mid_open_east_gate", "晨风镇 · +9m 敞开东城门", "室外", "+9m 敞开东城门"]
+			return ["r39_mid_open_east_gate", "晨风镇 · 敞开东城门", "室外", "敞开东城门"]
 		if pos.x <= -78.0 and pos.x > R39_WEST_ROAD_SWITCH_X:
-			return ["r39_mid_open_west_gate", "晨风镇 · +9m 敞开西城门", "室外", "+9m 敞开西城门"]
+			return ["r39_mid_open_west_gate", "晨风镇 · 敞开西城门", "室外", "敞开西城门"]
 
 	# R38 South Bay
 	if pos.z >= R38_SOUTH_BAY_SWITCH_Z:
 		if pos.z >= 254.0 and absf(pos.x) <= 40.0:
-			return ["r38_south_sanctum", "南湾群岛 · 深礁潮汐圣殿环", "南湾群岛", "+2.4m 深礁潮汐圣殿"]
+			return ["r38_south_sanctum", "南湾群岛 · 深礁潮汐圣殿环", "南湾群岛", "深礁潮汐圣殿"]
 		if pos.x <= -38.0 and pos.z >= 192.0:
 			return ["r38_south_village", "南湾群岛 · 翠屿渔村与观海栈台", "南湾群岛", "翠屿渔村观海台"]
 		if pos.x >= 38.0 and pos.z >= 192.0:
-			return ["r38_south_lighthouse", "南湾群岛 · 珊瑚礁崖与海神灯塔堡", "南湾群岛", "+12m 海神灯塔堡"]
+			return ["r38_south_lighthouse", "南湾群岛 · 珊瑚礁崖与海神灯塔堡", "南湾群岛", "海神灯塔堡"]
 		return ["r38_south_cove", "南湾群岛 · 潮汐白沙湾与沉船浅滩", "南湾群岛", "潮汐白沙沉船湾"]
 
 	# R37 Emerald Highlands
 	if pos.z <= R37_HIGHLANDS_SWITCH_Z:
 		if pos.z <= -396.0 or (pos.z <= -382.0 and absf(pos.x) <= 22.0):
-			return ["r37_cloudcliff_altar", "翡翠高地 · +26m 云崖风神巨铃祭坛", "翡翠高地", "+26m 云崖风神祭坛"]
+			return ["r37_cloudcliff_altar", "翡翠高地 · 云崖风神巨铃祭坛", "翡翠高地", "云崖风神祭坛"]
 		if pos.x <= -18.0 and pos.z <= -328.0:
-			return ["r37_amber_terraces", "翡翠高地 · +21m 落日琥珀花田与风车", "翡翠高地", "+21m 落日琥珀花田"]
+			return ["r37_amber_terraces", "翡翠高地 · 落日琥珀花田与风车", "翡翠高地", "落日琥珀花田"]
 		if pos.x >= 20.0 and pos.z <= -328.0:
-			return ["r37_emerald_cascade", "翡翠高地 · +12m 翡翠溪瀑与沉水石亭", "翡翠高地", "+12m 翡翠溪瀑水亭"]
-		return ["r37_windchime_canyon", "翡翠高地 · +14m 风鸣双峡与哨站篝火", "翡翠高地", "+14m 风鸣双峡哨站"]
+			return ["r37_emerald_cascade", "翡翠高地 · 翡翠溪瀑与沉水石亭", "翡翠高地", "翡翠溪瀑水亭"]
+		return ["r37_windchime_canyon", "翡翠高地 · 风鸣双峡与哨站篝火", "翡翠高地", "风鸣双峡哨站"]
 
 	# R34 North Outskirts & Harbor Market
 	if pos.z <= -274.0:
@@ -750,48 +777,48 @@ func _resolve_exterior_zone_info(pos: Vector3) -> Array:
 	if pos.z <= -153.5:
 		return ["r34_outskirts_caravan", "晨风北郊 · 商队驿站", "晨风北郊", "商队驿站"]
 	if pos.z < -91.2:
-		return ["r34_north_sea_bridge", "晨风镇 · 北门跨海四拱石桥", "室外", "+9m 北门跨海四拱石桥"]
+		return ["r34_north_sea_bridge", "晨风镇 · 北门跨海四拱石桥", "室外", "北门跨海四拱石桥"]
 	if pos.y >= 4.2 and pos.y < 13.0 and absf(pos.x) <= 14.0 and pos.z <= -72.0:
-		return ["r34_mid_open_north_gate", "晨风镇 · +9m 敞开北城门", "室外", "+9m 敞开北城门"]
+		return ["r34_mid_open_north_gate", "晨风镇 · 敞开北城门", "室外", "敞开北城门"]
 	if pos.y < 4.2:
 		var p_xz: Vector2 = Vector2(pos.x, pos.z)
 		var r_xz: float = p_xz.length()
 		var ang_deg: float = rad_to_deg(atan2(pos.z, pos.x))
 		if (r_xz >= 110.2 and ang_deg >= 70.0 and ang_deg <= 120.0) or p_xz.distance_to(hud._r34_sea_voyage_xz) <= 15.0:
-			return ["r34_harbor_sea_voyage_pier", "晨风镇 · 0m 远航栈桥码头", "室外", "0m 远航栈桥码头"]
+			return ["r34_harbor_sea_voyage_pier", "晨风镇 · 远航栈桥码头", "室外", "远航栈桥码头"]
 		if ang_deg >= 47.0 and ang_deg <= 129.0 and r_xz >= 90.5 and r_xz < 110.2 and p_xz.distance_to(hud._r30_waterwheel_xz) >= 6.0 and p_xz.distance_to(hud._r30_lighthouse_xz) >= 12.0:
-			return ["r34_harbor_arcade_bazaar", "晨风镇 · 0m 海港拱廊大市集", "室外", "0m 海港拱廊大市集"]
+			return ["r34_harbor_arcade_bazaar", "晨风镇 · 海港拱廊大市集", "室外", "海港拱廊大市集"]
 
 	# R30 4-Tier Concentric Circular Town Fallback
 	if pos.y >= 21.5:
 		if pos.x > 10.0 and pos.z < 2.0:
-			return ["r30_crown_windmill", "晨风镇 · +24m 顶冠圣堂与风车 · 巨风车露台", "", ""]
-		return ["r30_crown", "晨风镇 · +24m 顶冠圣堂与风车", "", ""]
+			return ["r30_crown_windmill", "晨风镇 · 顶冠圣堂与风车 · 巨风车露台", "", ""]
+		return ["r30_crown", "晨风镇 · 顶冠圣堂与风车", "", ""]
 	if pos.y >= 13.0:
 		if pos.x > 22.0:
-			return ["r30_upper_guild", "晨风镇 · +18m 喷泉大广场与上城环 · 冒险者总行会", "", ""]
+			return ["r30_upper_guild", "晨风镇 · 喷泉大广场与上城环 · 冒险者总行会", "", ""]
 		if pos.x < -22.0 and pos.z < 26.0:
-			return ["r30_upper_manor", "晨风镇 · +18m 喷泉大广场与上城环 · 镇长议事官邸", "", ""]
-		return ["r30_upper_plaza", "晨风镇 · +18m 喷泉大广场与上城环", "", ""]
+			return ["r30_upper_manor", "晨风镇 · 喷泉大广场与上城环 · 镇长议事官邸", "", ""]
+		return ["r30_upper_plaza", "晨风镇 · 喷泉大广场与上城环", "", ""]
 	if pos.y >= 4.2:
 		if absf(pos.x) <= 14.0 and pos.z <= -72.0:
-			return ["r30_mid_gate", "晨风镇 · +9m 环山商业拱廊大道 · 北双塔城门", "", ""]
+			return ["r30_mid_gate", "晨风镇 · 环山商业拱廊大道 · 北双塔城门", "", ""]
 		if pos.x > 52.0 and pos.z < -4.0:
-			return ["r30_mid_arena", "晨风镇 · +9m 环山商业拱廊大道 · 东演武场与花市", "", ""]
+			return ["r30_mid_arena", "晨风镇 · 环山商业拱廊大道 · 东演武场与花市", "", ""]
 		if pos.x < -46.0 and pos.z > 12.0:
-			return ["r30_mid_tavern", "晨风镇 · +9m 环山商业拱廊大道 · 晨风双层大酒馆", "", ""]
+			return ["r30_mid_tavern", "晨风镇 · 环山商业拱廊大道 · 晨风双层大酒馆", "", ""]
 		if pos.x < -48.0 and pos.z <= 0.0:
-			return ["r30_mid_smithy", "晨风镇 · +9m 环山商业拱廊大道 · 霍克重型锻造厂", "", ""]
+			return ["r30_mid_smithy", "晨风镇 · 环山商业拱廊大道 · 霍克重型锻造厂", "", ""]
 		if pos.x > 52.0 and pos.z >= -4.0:
-			return ["r30_mid_alchemy", "晨风镇 · +9m 环山商业拱廊大道 · 星露炼金奇珍馆", "", ""]
+			return ["r30_mid_alchemy", "晨风镇 · 环山商业拱廊大道 · 星露炼金奇珍馆", "", ""]
 		if absf(pos.x - 12.0) <= 22.0 and pos.z >= 58.0:
-			return ["r30_mid_bakery", "晨风镇 · +9m 环山商业拱廊大道 · 米娅蜂蜜面包工坊", "", ""]
-		return ["r30_mid_ring", "晨风镇 · +9m 环山商业拱廊大道", "", ""]
+			return ["r30_mid_bakery", "晨风镇 · 环山商业拱廊大道 · 米娅蜂蜜面包工坊", "", ""]
+		return ["r30_mid_ring", "晨风镇 · 环山商业拱廊大道", "", ""]
 	if pos.x < -30.0 and pos.z >= 62.0:
-		return ["r30_harbor_lighthouse", "晨风镇 · 0m 半月翡翠海湾商港 · 瀑布与灯塔", "", ""]
+		return ["r30_harbor_lighthouse", "晨风镇 · 半月翡翠海湾商港 · 瀑布与灯塔", "", ""]
 	if pos.x > 26.0 and pos.z >= 68.0:
-		return ["r30_harbor_waterwheel", "晨风镇 · 0m 半月翡翠海湾商港 · 水车鱼市", "", ""]
-	return ["r30_harbor_bay", "晨风镇 · 0m 半月翡翠海湾商港", "", ""]
+		return ["r30_harbor_waterwheel", "晨风镇 · 半月翡翠海湾商港 · 水车鱼市", "", ""]
+	return ["r30_harbor_bay", "晨风镇 · 半月翡翠海湾商港", "", ""]
 
 
 # ---------------------------------------------------------------------------
@@ -1202,14 +1229,14 @@ func _draw_town_static_base(canvas: Control) -> void:
 	var px_per_m: float = r_inner / view_radius_m
 	var map_wc: Vector2 = Vector2.ZERO
 
-	canvas.draw_circle(center, r_inner + 1.0, Color("#6DA85C"))
+	canvas.draw_circle(center, r_inner + 1.0, Color("#96B778"))
 	for m_ang: float in [-165.0, -128.0, -90.0, -52.0, -15.0, 195.0]:
 		var ma: float = deg_to_rad(m_ang)
 		var mpt: Vector2 = center + Vector2(cos(ma), sin(ma)) * (106.0 * px_per_m)
 		if mpt.distance_to(center) <= r_inner:
-			canvas.draw_circle(mpt, 11.5 * px_per_m, Color(0.49, 0.72, 0.41, 0.50))
+			canvas.draw_circle(mpt, 11.5 * px_per_m, Color(0.55, 0.72, 0.45, 0.48))
 
-	_draw_clipped_poly(canvas, _annulus_sector_poly(center, hud._r30_mid_r1, view_radius_m + 3.0, 32.0, 148.0, 36, px_per_m), center, r_inner + 0.5, Color("#3F88B8"))
+	_draw_clipped_poly(canvas, _annulus_sector_poly(center, hud._r30_mid_r1, view_radius_m + 3.0, 32.0, 148.0, 36, px_per_m), center, r_inner + 0.5, Color("#4D95B5"))
 	_draw_clipped_poly(canvas, _annulus_sector_poly(center, 108.0, 118.0, 38.0, 142.0, 28, px_per_m), center, r_inner + 0.2, Color("#5AA4CE", 0.42))
 
 	_draw_clipped_poly(canvas, _annulus_sector_poly(center, hud._r30_mid_r1, hud._r30_harbor_r1, 32.0, 148.0, 28, px_per_m), center, r_inner - 0.6, Color("#D6BE95"), Color("#6F5538"), 1.2)
@@ -1335,7 +1362,7 @@ func _draw_outskirts_static_base(canvas: Control) -> void:
 	var map_wc: Vector2 = R34_OUTSKIRTS_VIEW_CENTER
 	var px_per_m: float = r_inner / R34_OUTSKIRTS_VIEW_RADIUS_M
 
-	canvas.draw_circle(center, r_inner + 1.0, Color("#6DA85C"))
+	canvas.draw_circle(center, r_inner + 1.0, Color("#96B778"))
 	_draw_clipped_poly(canvas, _rect_xz_to_screen_poly(-105.0, 105.0, -156.0, -86.0, map_wc, center, px_per_m), center, r_inner + 0.2, Color("#7AB567"))
 
 	var city_rim_pts: PackedVector2Array = PackedVector2Array()
@@ -1394,7 +1421,7 @@ func _draw_highlands_static_base(canvas: Control) -> void:
 	var map_wc: Vector2 = R37_HIGHLANDS_VIEW_CENTER
 	var px_per_m: float = r_inner / R37_HIGHLANDS_VIEW_RADIUS_M
 
-	canvas.draw_circle(center, r_inner + 1.0, Color("#6DA85C"))
+	canvas.draw_circle(center, r_inner + 1.0, Color("#96B778"))
 	_draw_clipped_poly(canvas, _rect_xz_to_screen_poly(-86.0, 86.0, -456.0, -294.0, map_wc, center, px_per_m), center, r_inner - 0.8, Color("#82BC6D"), Color("#527B43"), 1.1)
 	_draw_clipped_poly(canvas, _rect_xz_to_screen_poly(-14.0, 14.0, -296.0, -276.0, map_wc, center, px_per_m), center, r_inner + 0.2, Color("#E3D3B2"), Color("#6C5135"), 1.0)
 	_draw_clipped_poly(canvas, _rect_xz_to_screen_poly(28.0, 78.0, -394.0, -340.0, map_wc, center, px_per_m), center, r_inner - 1.2, Color("#3F88B8"), Color("#22567A"), 1.1)
@@ -1489,7 +1516,7 @@ func _draw_east_road_static_base(canvas: Control) -> void:
 	var map_wc: Vector2 = R39_EAST_ROAD_VIEW_CENTER
 	var px_per_m: float = r_inner / R39_EAST_ROAD_VIEW_RADIUS_M
 
-	canvas.draw_circle(center, r_inner + 1.0, Color("#6DA85C"))
+	canvas.draw_circle(center, r_inner + 1.0, Color("#96B778"))
 	_draw_clipped_poly(canvas, _rect_xz_to_screen_poly(70.0, 265.0, -42.0, 42.0, map_wc, center, px_per_m), center, r_inner + 0.2, Color("#80BA6C"), Color("#527B43"), 1.0)
 	for oa: Array in [[112.0, 168.0, -32.0, -10.0], [116.0, 174.0, 10.0, 32.0]]:
 		_draw_clipped_poly(canvas, _rect_xz_to_screen_poly(float(oa[0]), float(oa[1]), float(oa[2]), float(oa[3]), map_wc, center, px_per_m), center, r_inner - 1.2, Color("#579846"), Color("#3B692D"), 1.0)
@@ -1525,7 +1552,7 @@ func _draw_west_road_static_base(canvas: Control) -> void:
 	var map_wc: Vector2 = R40_WEST_ROAD_VIEW_CENTER
 	var px_per_m: float = r_inner / R40_WEST_ROAD_VIEW_RADIUS_M
 
-	canvas.draw_circle(center, r_inner + 1.0, Color("#6DA85C"))
+	canvas.draw_circle(center, r_inner + 1.0, Color("#96B778"))
 	_draw_clipped_poly(canvas, _rect_xz_to_screen_poly(-342.0, -70.0, -45.0, 45.0, map_wc, center, px_per_m), center, r_inner + 0.2, Color("#7EB86A"), Color("#4E7740"), 1.0)
 
 	for gv: Array in [
@@ -1586,7 +1613,7 @@ func _draw_north_world_static_base(canvas: Control) -> void:
 	var map_wc: Vector2 = R39_NORTH_WORLD_VIEW_CENTER
 	var px_per_m: float = r_inner / R39_NORTH_WORLD_VIEW_RADIUS_M
 
-	canvas.draw_circle(center, r_inner + 1.0, Color("#6DA85C"))
+	canvas.draw_circle(center, r_inner + 1.0, Color("#96B778"))
 	_draw_clipped_poly(canvas, _rect_xz_to_screen_poly(-38.0, 38.0, -572.0, -400.0, map_wc, center, px_per_m), center, r_inner + 0.2, Color("#80BA6C"), Color("#527B43"), 1.0)
 
 	var arena_c: Vector2 = center + (Vector2(0.0, -430.0) - map_wc) * px_per_m

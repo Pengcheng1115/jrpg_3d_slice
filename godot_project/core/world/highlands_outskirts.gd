@@ -192,27 +192,28 @@ func _build_cross_sea_bridge() -> void:
 					pts, "curb_stone", 2.4, Color(0.95, 0.92, 0.87), _h.LAYER_SOLID, true
 				)
 
-	# 4. Bridgehead Stone Guardhouse Gateposts at z = -154.5m (grounded cleanly on mainland)
+	# 4. Bridgehead Stone Guardhouse Gateposts at z = -154.5m (bookending NorthPromBannerArch_152 cleanly in cam04 sky)
 	for sgn_g: float in [-1.0, 1.0]:
 		var gtag: String = "W" if sgn_g < 0.0 else "E"
-		var gx: float = sgn_g * 4.95
+		var gx: float = sgn_g * 5.45
 		var gz: float = -154.50
-		_h._mats.add_solid_prop_box(g, "BridgeheadPlinth_%s" % gtag, Vector3(gx, _h.BASE_Y + 0.24, gz), Vector3(1.66, 0.56, 1.66), Vector3.ZERO, "curb_stone", 2.4, Color.WHITE, _h.LAYER_SOLID, true)
-		_h._mats.add_solid_prop_box(g, "BridgeheadPillar_%s" % gtag, Vector3(gx, _h.BASE_Y + 2.35, gz), Vector3(1.42, 3.68, 1.42), Vector3.ZERO, "stone_foundation", 3.0, Color.WHITE, _h.LAYER_SOLID, true)
-		_h._mats.add_solid_prop_box(g, "BridgeheadCornice_%s" % gtag, Vector3(gx, _h.BASE_Y + 4.30, gz), Vector3(1.68, 0.28, 1.68), Vector3.ZERO, "curb_stone", 2.4, Color(0.98, 0.95, 0.90), _h.LAYER_SOLID, true)
+		_h._mats.add_solid_prop_box(g, "BridgeheadPlinth_%s" % gtag, Vector3(gx, _h.BASE_Y + 0.22, gz), Vector3(1.62, 0.52, 1.62), Vector3.ZERO, "curb_stone", 2.4, Color.WHITE, _h.LAYER_SOLID, true)
+		_h._mats.add_solid_prop_box(g, "BridgeheadPillar_%s" % gtag, Vector3(gx, _h.BASE_Y + 2.02, gz), Vector3(1.36, 3.12, 1.36), Vector3.ZERO, "stone_foundation", 3.0, Color.WHITE, _h.LAYER_SOLID, true)
+		_h._mats.add_solid_prop_box(g, "BridgeheadCornice_%s" % gtag, Vector3(gx, _h.BASE_Y + 3.70, gz), Vector3(1.62, 0.26, 1.62), Vector3.ZERO, "curb_stone", 2.4, Color(0.98, 0.95, 0.90), _h.LAYER_SOLID, true)
 		var c_t: int = g.get_child_count()
-		_Props3D.add_3d_conical_turret(g, _h._mats, "BridgeheadCap_%s" % gtag, Vector3(gx, _h.BASE_Y + 4.44, gz), Vector3(0.68, 0.55, 0.68), 22.5, "roof_terracotta", Color(1.0, 0.94, 0.88))
+		_Props3D.add_3d_conical_turret(g, _h._mats, "BridgeheadCap_%s" % gtag, Vector3(gx, _h.BASE_Y + 3.83, gz), Vector3(0.66, 0.52, 0.66), 22.5, "roof_terracotta", Color(1.0, 0.94, 0.88))
 		for ci in range(c_t, g.get_child_count()):
 			_h._rename_child_meshes_prefix(g.get_child(ci), "Roof_")
 		var c_l2: int = g.get_child_count()
-		_Props3D.add_3d_lantern(g, _h._mats, "BridgeheadLantern_%s" % gtag, Vector3(gx - sgn_g * 0.92, _h.BASE_Y + 3.15, gz), 0.44, 0.54, 1.55, true)
+		_Props3D.add_3d_lantern(g, _h._mats, "BridgeheadLantern_%s" % gtag, Vector3(gx - sgn_g * 0.84, _h.BASE_Y + 2.75, gz), 0.44, 0.54, 1.55, true)
+		_h._mats.add_solid_prop_box(g, "BridgeheadLanternBracket_%s" % gtag, Vector3(gx - sgn_g * 0.72, _h.BASE_Y + 3.04, gz), Vector3(0.32, 0.08, 0.09), Vector3.ZERO, "timber_beam_dark", 1.2, Color(0.24, 0.22, 0.20), 0, true).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for ci in range(c_l2, g.get_child_count()):
 			_h._rename_child_meshes_prefix(g.get_child(ci), "Lantern_")
 		var c_b2: int = g.get_child_count()
-		_Kit30.add_pennant_banner(g, _h._mats, "BridgeheadBanner_%s" % gtag, Vector3(gx, _h.BASE_Y + 2.35, gz + 0.82), 0.72, 1.50, 0.0, "crimson_gold", true)
+		_Kit30.add_pennant_banner(g, _h._mats, "BridgeheadBanner_%s" % gtag, Vector3(gx, _h.BASE_Y + 2.02, gz + 0.78), 0.70, 1.35, 0.0, "crimson_gold", true)
 		for ci in range(c_b2, g.get_child_count()):
 			_h._rename_child_meshes_prefix(g.get_child(ci), "Banner_")
-		_h._record_audit("bridgehead_post_" + gtag.to_lower(), "prop", Vector3(gx, _h.BASE_Y, gz), Vector3(1.66, 4.6, 1.66), _h.BASE_Y, g)
+		_h._record_audit("bridgehead_post_" + gtag.to_lower(), "prop", Vector3(gx, _h.BASE_Y, gz), Vector3(1.62, 4.1, 1.62), _h.BASE_Y, g)
 
 	var mid_br_y: float = _h._bridge_deck_y(-123.50)
 	_h._record_audit("bridge_north_sea_grand", "landmark", Vector3(0.0, mid_br_y, -123.50), Vector3(_h.BRIDGE_WIDTH, 1.6, total_len), mid_br_y, g)
@@ -238,9 +239,16 @@ func _build_mainland_plateaus_and_coast() -> void:
 		_h._add_grounded_box(g, "BridgeNorthWingCope_%s" % wtag, wx0, wx1, -153.46, -152.46, 8.92, 9.08, "curb_stone", 2.8, Color(0.98, 0.95, 0.90), _h.LAYER_SOLID)
 	_h._add_grounded_box(g, "Outskirts_RuinsFootApron_Plaza", -12.00, 12.00, -235.96, -223.84, _h.SEABED_Y, _h.BASE_Y + 0.025, "plaza_flagstone", 3.8, Color(1.03, 1.00, 0.95), _h.LAYER_WALKABLE)
 
-	# 2. West Base Meadow & Trail to Ruins (Y = 9.000m, clear of Wheat T1 x <= -37.0)
-	_h._add_grounded_box(g, "Outskirts_WestBase_Ground", -88.00, -3.24, -183.96, -153.50, _h.SEABED_Y, _h.BASE_Y, "grass_terrace_wheat", 4.4, Color(0.98, 1.02, 0.94), _h.LAYER_WALKABLE)
-	_h._add_grounded_box(g, "Outskirts_WestTrailN_Ground", -36.96, -3.24, -223.80, -184.00, _h.SEABED_Y, _h.BASE_Y, "grass_terrace_wheat", 4.4, Color(0.98, 1.02, 0.94), _h.LAYER_WALKABLE)
+	# 2. West Base Meadow & Trail to Ruins (Y = 9.000m, clear of Wheat T1 x <= -37.0) with organic road-shoulder blend
+	var road_blend_mat: Material = _h._get_r41_terrain_mat(Vector4(0.0, -153.5, 0.0, -224.0), 3.30, 1.0)
+	var wb_mi: MeshInstance3D = _h._add_grounded_box(g, "Outskirts_WestBase_Ground", -88.00, -3.24, -183.96, -153.50, _h.SEABED_Y, _h.BASE_Y, "grass_terrace_wheat", 4.4, Color(0.98, 1.02, 0.94), _h.LAYER_WALKABLE)
+	if wb_mi != null and road_blend_mat != null:
+		_h._mats.mark_no_batch(wb_mi)
+		wb_mi.material_override = road_blend_mat
+	var wt_mi: MeshInstance3D = _h._add_grounded_box(g, "Outskirts_WestTrailN_Ground", -36.96, -3.24, -223.80, -184.00, _h.SEABED_Y, _h.BASE_Y, "grass_terrace_wheat", 4.4, Color(0.98, 1.02, 0.94), _h.LAYER_WALKABLE)
+	if wt_mi != null and road_blend_mat != null:
+		_h._mats.mark_no_batch(wt_mi)
+		wt_mi.material_override = road_blend_mat
 	_h._add_grounded_box(g, "Outskirts_WestTrailRuin_Ground", -36.96, -12.04, -235.96, -223.84, _h.SEABED_Y, _h.BASE_Y, "grass_terrace_wheat", 4.4, Color(0.98, 1.02, 0.94), _h.LAYER_WALKABLE)
 
 	# 3. Tier 1 & Tier 2 Wheat Terraces + Western Shoulder + Lush NW Ridge
@@ -316,8 +324,25 @@ func _build_mainland_plateaus_and_coast() -> void:
 			sb_d[2] as Vector3, float(sb_d[3]), bool(sb_d[4]), _h.WATER_Y + 0.8, _h.WATER_Y
 		)
 
-	# 9. Highway Milestone Signpost & Roadside Curbs/Lanterns
+	# 9. Highway Milestone Signpost & Roadside Curbs/Lanterns + Low North Meadow Grassy Mounds (cam04)
 	_build_highway_details(g)
+	for m_spec: Array in [
+		["Outskirts_MeadowMound_W1", Vector3(-16.5, _h.BASE_Y - 0.14, -157.8), Vector3(4.6, 0.44, 3.4), 18.0],
+		["Outskirts_MeadowMound_W2", Vector3(-23.8, _h.BASE_Y - 0.16, -163.5), Vector3(5.4, 0.52, 4.2), -24.0],
+		["Outskirts_MeadowMound_E1", Vector3( 15.8, _h.BASE_Y - 0.14, -157.4), Vector3(4.4, 0.42, 3.6), -16.0],
+		["Outskirts_MeadowMound_E2", Vector3( 23.5, _h.BASE_Y - 0.16, -163.0), Vector3(5.2, 0.48, 4.0),  28.0],
+	]:
+		var mm := MeshInstance3D.new()
+		mm.name = str(m_spec[0])
+		var sm := SphereMesh.new(); sm.radius = 0.5; sm.height = 1.0; sm.radial_segments = 12; sm.rings = 6
+		mm.mesh = sm
+		mm.position = m_spec[1] as Vector3
+		mm.scale = m_spec[2] as Vector3
+		mm.rotation_degrees.y = float(m_spec[3])
+		mm.material_override = _h._get_r41_terrain_mat(Vector4(0.0, -153.5, 0.0, -290.0), 3.6, 0.0)
+		mm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		g.add_child(mm)
+		_h._mats.mark_no_batch(mm)
 
 
 func _build_east_brook_and_bank_slabs(parent: Node3D) -> void:
@@ -345,14 +370,17 @@ func _build_east_brook_and_bank_slabs(parent: Node3D) -> void:
 		var wb_x1_s: float = cx_s - 2.30
 		var wb_x1_n: float = cx_n - 2.30
 
-		# West Bank slab
+		# West Bank slab (blends organically with north cobble highway shoulder)
 		var wb_pts: Array[Vector3] = [
 			Vector3(x_min_w, _h.SEABED_Y, z_n), Vector3(wb_x1_n, _h.SEABED_Y, z_n),
 			Vector3(wb_x1_n, _h.BASE_Y, z_n), Vector3(x_min_w, _h.BASE_Y, z_n),
 			Vector3(x_min_w, _h.SEABED_Y, z_s), Vector3(wb_x1_s, _h.SEABED_Y, z_s),
 			Vector3(wb_x1_s, _h.BASE_Y, z_s), Vector3(x_min_w, _h.BASE_Y, z_s),
 		]
-		_h._build_convex_8pt_prism(parent, "Outskirts_EastWestBank_Ground_%d" % si, wb_pts, "grass_terrace_wheat", 4.4, Color(0.98, 1.02, 0.94), _h.LAYER_WALKABLE, true)
+		var ewb_mi: MeshInstance3D = _h._build_convex_8pt_prism(parent, "Outskirts_EastWestBank_Ground_%d" % si, wb_pts, "grass_terrace_wheat", 4.4, Color(0.98, 1.02, 0.94), _h.LAYER_WALKABLE, true)
+		if ewb_mi != null and si <= 5:
+			_h._mats.mark_no_batch(ewb_mi)
+			ewb_mi.material_override = _h._get_r41_terrain_mat(Vector4(0.0, -153.5, 0.0, -224.0), 3.30, 1.0)
 
 		# Brook Bed slab (bottom -4.15m != -4.25m and 0.04m XZ gap -> 0 ZF2)
 		var bb_pts: Array[Vector3] = [
@@ -380,25 +408,53 @@ func _build_east_brook_and_bank_slabs(parent: Node3D) -> void:
 
 
 func _build_highway_details(parent: Node3D) -> void:
-	# Continuous road curbstones along the full cobble highway (z = -154.5..-222.5), leaving clean cross-path openings
-	var curb_spans: Array[Array] = [
-		[-3.44, -154.5, -164.5],
-		[-3.44, -173.5, -196.0],
-		[-3.44, -204.0, -222.5],
-		[ 3.44, -154.5, -165.0],
-		[ 3.44, -176.5, -193.0],
-		[ 3.44, -199.0, -222.5],
+	# Organic irregular weathered verge fieldstones & flowering grass-tuft clusters straddling road-to-grass border (cam04)
+	var v_rng := RandomNumberGenerator.new()
+	v_rng.seed = 42041
+	var verge_spans: Array[Array] = [
+		[-155.0, -164.5],
+		[-173.5, -196.0],
+		[-204.0, -222.5],
 	]
-	for ci in range(curb_spans.size()):
-		var cs: Array = curb_spans[ci]
-		var cx: float = float(cs[0])
-		var z0: float = float(cs[1])
-		var z1: float = float(cs[2])
-		_h._mats.add_solid_prop_box(
-			parent, "HighwayCurb_%d" % ci,
-			Vector3(cx, _h.BASE_Y + 0.075, (z0 + z1) * 0.5), Vector3(0.24, 0.15, absf(z1 - z0)),
-			Vector3.ZERO, "curb_stone", 2.4, Color(0.96, 0.94, 0.90), _h.LAYER_SOLID, true
-		)
+	var stone_idx: int = 0
+	var shrub_xfs: Array[Transform3D] = []
+	var shrub_cols: Array[Color] = []
+	var shrub_pal: Array[Color] = [
+		Color(0.84, 0.94, 0.72),
+		Color(0.92, 0.90, 0.70),
+		Color(0.76, 0.88, 0.68),
+	]
+	for vs: Array in verge_spans:
+		var z_cur: float = float(vs[0])
+		var z_end: float = float(vs[1])
+		while z_cur > z_end:
+			for sx_sgn: float in [-1.0, 1.0]:
+				if v_rng.randf() > 0.24:
+					var st_len: float = v_rng.randf_range(0.55, 1.15)
+					var st_w: float = v_rng.randf_range(0.24, 0.44)
+					var st_x: float = sx_sgn * v_rng.randf_range(3.22, 3.68)
+					var st_z: float = z_cur - v_rng.randf_range(0.15, 0.95)
+					var st_mi: MeshInstance3D = _h._mats.add_solid_prop_box(
+						parent, "HighwayVergeStone_%d" % stone_idx,
+						Vector3(st_x, _h.BASE_Y + 0.024, st_z),
+						Vector3(st_w, 0.07, st_len),
+						Vector3(0.0, v_rng.randf_range(-24.0, 24.0), 0.0),
+						"water_stone_moss" if (stone_idx % 3 == 0) else "curb_stone",
+						1.8, Color(0.88, 0.88, 0.82), 0, false
+					)
+					st_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+					st_mi.visibility_range_end = 86.0
+					stone_idx += 1
+				if v_rng.randf() > 0.35:
+					var sh_x: float = sx_sgn * v_rng.randf_range(3.38, 4.45)
+					var sh_z: float = z_cur - v_rng.randf_range(0.0, 1.45)
+					var sc: float = v_rng.randf_range(0.32, 0.56)
+					var bs := Basis(Vector3.UP, v_rng.randf_range(0.0, TAU)).scaled(Vector3(sc, sc * v_rng.randf_range(0.75, 1.05), sc))
+					shrub_xfs.append(Transform3D(bs, Vector3(sh_x, _h.BASE_Y - 0.03, sh_z)))
+					shrub_cols.append(shrub_pal[shrub_xfs.size() % shrub_pal.size()])
+			z_cur -= v_rng.randf_range(1.35, 2.05)
+	if not shrub_xfs.is_empty():
+		Tree3DLibrary.add_3d_grove_multimesh(parent, _h._mats, "HighwayVergeShrubs_MMI", "shrub", shrub_xfs, shrub_cols, 88.0)
 
 	# Wilderness stone cairns & timber wayposts (asymmetrically staggered along z=-162..-214)
 	_h._add_wilderness_stone_cairn(parent, "OutskirtsCairn_SW", Vector3(-4.55, _h.BASE_Y, -162.6), 1.08,  18.0, true)
@@ -1234,6 +1290,9 @@ func _build_zone5_north_pass_and_perimeters() -> void:
 	_h._add_split_rail_fence(g, "CoastFence_E", Vector3(64.8, _h.BASE_Y, -153.8), Vector3(86.5, _h.BASE_Y, -153.8))
 	# 2) Outer West (-86.8) and East (+86.8) plateau perimeter fences
 	_h._add_split_rail_fence(g, "WestEdgeFence_S", Vector3(-86.8, _h.BASE_Y, -183.6), Vector3(-86.8, _h.BASE_Y, -153.8))
+	_h._add_split_rail_fence(g, "WestShoulderClose_S", Vector3(-87.6, _h.BASE_Y, -183.8), Vector3(-85.5, _h.BASE_Y, -183.8))
+	_h._mats.add_world_collider_box(g, "WestShoulderRim_Guard22", Vector3(-87.55, _h.BASE_Y + 2.0, -216.0), Vector3(0.60, 4.0, 65.4), 0.0, _h.LAYER_GUARDRAIL, true)
+	_h._mats.add_world_collider_box(g, "WestShoulderClose_N_Guard22", Vector3(-86.5, _h.BASE_Y + 2.0, -248.0), Vector3(2.40, 4.0, 0.60), 0.0, _h.LAYER_GUARDRAIL, true)
 	_h._add_split_rail_fence(g, "WestEdgeFence_T1", Vector3(-85.4, _h.WHEAT_T1_Y, -215.6), Vector3(-85.4, _h.WHEAT_T1_Y, -184.4))
 	_h._add_split_rail_fence(g, "WestEdgeFence_T2", Vector3(-85.4, _h.WHEAT_T2_Y, -247.6), Vector3(-85.4, _h.WHEAT_T2_Y, -216.4))
 	_h._add_split_rail_fence(g, "NWRidgeWestFence", Vector3(-87.0, 12.60, -289.4), Vector3(-87.0, 12.60, -247.6))

@@ -9,7 +9,7 @@
 
 ## 2. 资产与 UI 视觉基线
 - **HD-2D `128x128` 精灵表与多层级立体世界管线**：城镇、野外与战斗活跃角色/NPC/怪物均使用 HD-2D `128x128` 单元格 Mip-0 精灵表（`6x4` / `8x4`、`filter_nearest`、`r39_hd2d_sprite.gdshader` 2.5D 法线浮雕与 `BattleSpriteActor`，按真实身高 `1.56m–1.80m` 及 Boss 缩放校准 `world_pixel_size_m`）；世界采用多层级立体晨风镇与无缝大陆大地图（海港、崖壁中城、主城广场/圣堂/风车、北郊、翡翠高地、南湾群岛、东境商道、西境古磨坊风脉遗迹），保留 `ff9_cloud_sky.gdshader` / `ff9_water.gdshader` 与平滑跟随 3D 相机；严禁回退已归档的 `chars_v3` glb / `chars_v2` / `monsters_v2` / `monsters_v3` / KayKit 等旧 3D 模型与 `morningwind_town_3d_builder.gd`。
-- **UI 视觉基线与字体规范**：当前运行期采用 **晴空海风琉璃·明亮地中海基调**（`R35UITheme` / `R38UITheme` `design_B_bright` 配色体系，最小字号 `>= 14px`、方形稀有度图标框，已废止第五轮羊皮手账 `windbell_parchment_theme.tres` 锁定），正待 R41 两版奇幻质感原创 UI 设计稿审定换皮；主中文字体 `霞鹜文楷 GB`（SIL OFL-1.1）+ 数字字体 `Bitter`（`tnum` 等宽）+ `马善政毛笔楷书` 等可商用开源字体及随包 `CC0` 音效须保持完整许可清单与 0 缺字。
+- **UI 视觉基线与字体规范**：自 R42 起全游戏（探索、对话、商店、养成、战斗）统一采用 **方案 A〈风铃金箔手札 · 晴日浅光版〉**（`UITheme` `design_A_light`，独立配置于 `res://data/round42/r42_ui_theme_tokens.json`：浅暖羊皮纸 `#FCF8EE` / `#FBF6EA @ 0.88` + 轻香槟金细框 `#C2A673`/`#D8AD5A` + 浅海风青釉主按钮 `#DDF2F4` 配深海茶字 `#1B4A54` + 深胡桃墨字 `#3A2B1F`，最小字号 `>= 14px`、方形稀有度图标框，严禁回退旧蓝白 SaaS 或深蓝战斗割裂态）；全员主角与镇民 NPC 描边锁定 **方案 B（方案 2：`0.8px` 衣色 Sel-out 柔化描边，`outline_unify_mode = 2`）**；主中文字体 `霞鹜文楷 GB`（SIL OFL-1.1）+ 数字字体 `Bitter`（`tnum` 等宽）+ `马善政毛笔楷书` 等可商用开源字体及随包 `CC0` 音效须保持完整许可清单与 0 缺字。
 
 ## 3. 验证与交付门槛
 - 重大改动后必须在本地实机严禁并发多个 Godot GPU 进程、按顺序跑通：
