@@ -166,7 +166,7 @@ func build_tab_items(m) -> void:
 				qty_l.add_theme_font_override("font", m._font_num_cjk)
 			itop.add_child(qty_l)
 
-			var idesc: Label = m._make_label(str(row_dict.get("desc_zh", "")), 15, m.COL_R40_DESC_INK, false, false)
+			var idesc: Label = m._make_label(UITheme.sanitize_zh_display_text(str(row_dict.get("desc_zh", ""))), 15, m.COL_R40_DESC_INK, false, false)
 			idesc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			idesc.add_theme_constant_override("line_spacing", 5)
 			iv.add_child(idesc)
@@ -332,7 +332,7 @@ func build_tab_items(m) -> void:
 		sv.add_theme_constant_override("separation", 4)
 		sh.add_child(sv)
 		sv.add_child(m._make_label("%s  (持有 x%d)" % [str(idef.get("name_zh", m._selected_item_id)), m._rpg.get_item_count(m._selected_item_id)], 19, m.COL_R40_TITLE_INK, true, false))
-		var sd: Label = m._make_label(str(idef.get("desc_zh", "")), 15, m.COL_R40_DESC_INK, false, false)
+		var sd: Label = m._make_label(UITheme.sanitize_zh_display_text(str(idef.get("desc_zh", ""))), 15, m.COL_R40_DESC_INK, false, false)
 		sd.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		sd.add_theme_constant_override("line_spacing", 5)
 		sv.add_child(sd)
@@ -645,7 +645,7 @@ func build_tab_quests(m) -> void:
 
 	rv.add_child(m._make_label(str(sel_q.get("title_zh", sel_q.get("title", m._selected_quest_id))), 20, m.COL_INK, true, false))
 
-	var desc_lbl: Label = m._make_label(str(sel_q.get("desc_zh", sel_q.get("desc", ""))), 14, m.COL_INK_SEC, false, false)
+	var desc_lbl: Label = m._make_label(UITheme.sanitize_zh_display_text(str(sel_q.get("desc_zh", sel_q.get("desc", "")))), 14, m.COL_INK_SEC, false, false)
 	desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rv.add_child(desc_lbl)
 
@@ -1131,7 +1131,7 @@ static func format_combat_effects(ce: Dictionary) -> Array[String]:
 	var out: Array[String] = []
 	var pct_labels: Dictionary = {
 		"cancel_dmg": "风鸣接技伤害", "cancel_bonus": "风鸣接技伤害",
-		"back_crit": "背击暴击率", "flank_dmg": "侧击伤害",
+		"back_crit": "背击暴击", "flank_dmg": "侧击伤害",
 		"break_rate": "破衡效率", "lifesteal": "攻击吸血",
 		"heal_boost": "治疗加成", "dodge_cd_reduce": "闪避冷却缩短",
 		"dmg_taken_reduce": "所受伤害减免", "gale_shatter_dmg": "暴风终结伤害",
@@ -1208,7 +1208,7 @@ static func translate_reason(reason: String) -> String:
 	match reason:
 		"level_too_low": return "角色等级未达到穿戴要求"
 		"all_copies_equipped": return "该装备或晶石已全部被其他同伴穿戴"
-		"no_available_gem": return "没有空闲的同款音律晶石"
+		"no_available_gem": return "没有空闲的同款风铃晶石"
 		"insufficient_wp": return "武技点 WP 不足"
 		"insufficient_sp": return "天赋点 SP 不足"
 		"prerequisite_locked": return "请先解锁上一阶天赋节点"

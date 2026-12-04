@@ -44,9 +44,21 @@ class _R35TalentRingControl extends Control:
 			return
 		var c: Vector2 = sz * 0.5
 		var rad: float = minf(sz.x, sz.y) * 0.5 - 4.0
-		var bg_col: Color = Color(1.0, 0.953, 0.804, 0.96) if is_ready else Color(0.992, 0.973, 0.922, 0.94)
+		var bg_col: Color = Color(1.0, 0.945, 0.788, 0.97) if is_ready else Color(0.922, 0.878, 0.788, 0.97)
 		draw_circle(c, rad, bg_col)
-		draw_arc(c, rad - 2.0, 0.0, TAU, 48, Color(0.84, 0.78, 0.67, 0.92), 6.0, true)
+		if not is_ready:
+			# Brushed muted celadon compass field so uncharged 0% medallion looks intentional & deep
+			draw_circle(c, rad * 0.78, Color(0.824, 0.855, 0.820, 0.94))
+			draw_arc(c, rad * 0.78, 0.0, TAU, 42, Color(0.60, 0.54, 0.42, 0.65), 1.3, true)
+		draw_arc(c, rad - 2.0, 0.0, TAU, 48, Color(0.76, 0.69, 0.56, 0.94), 6.0, true)
+
+		# Deepen center medallion socket behind the pale burst sword icon so 0% reads crisply
+		var icon_center: Vector2 = Vector2(sz.x * 0.5, sz.y * 0.395)
+		var icon_rad: float = rad * 0.44
+		var socket_col: Color = Color(0.329, 0.227, 0.098, 0.96) if is_ready else Color(0.114, 0.275, 0.341, 0.96)
+		var socket_rim: Color = Color(0.92, 0.74, 0.34, 0.98) if is_ready else Color(0.42, 0.66, 0.72, 0.94)
+		draw_circle(icon_center, icon_rad, socket_col)
+		draw_arc(icon_center, icon_rad, 0.0, TAU, 36, socket_rim, 1.8, true)
 
 		var arc_col: Color = Color(0.224, 0.651, 0.722, 1.0)
 		if is_ready:
@@ -555,6 +567,8 @@ func build_combat_hud() -> void:
 
 	_build_r38_party_card_extensions()
 	hud._mod_overlays.build_ally_feed()
+	if hud._cmb_ally_feed_panel != null:
+		hud._cmb_ally_feed_panel.visible = false
 
 	# 3. Bottom-Right Positional Banner + Arc Art Cluster + Talent + Defense + Quickbar
 	hud._cmb_pos_banner = PanelContainer.new()
@@ -1393,6 +1407,10 @@ func update_combat_hud(snapshot: Dictionary, cam_3d: Camera3D = null) -> void:
 				else:
 					tag_pill.add_theme_stylebox_override("panel", hud._sb_keycap)
 					tag_lbl.add_theme_color_override("font_color", UIHud.COL_INK_WALNUT)
+				var s_card: float = abtn.size.x / 96.0 if abtn.size.x > 10.0 else 1.0
+				tag_pill.reset_size()
+				var t_sz: Vector2 = tag_pill.get_combined_minimum_size()
+				tag_pill.position = Vector2(abtn.size.x - t_sz.x - 7.0 * s_card, 7.0 * s_card)
 
 	if l_arts.size() >= 5 and l_arts[4] is Dictionary:
 		var td: Dictionary = l_arts[4] as Dictionary
@@ -1487,9 +1505,10 @@ func update_combat_hud(snapshot: Dictionary, cam_3d: Camera3D = null) -> void:
 	if in_chain and hud._cmb_chain_overlay != null:
 		hud._mod_overlays.update_chain_attack_overlay(snapshot.get("chain_attack", {}) as Dictionary)
 
-	# R38 Combat Extensions
+	# R38 Combat Extensions (redundant bottom-left ally action feed hidden; party cards carry status)
 	_update_r38_party_extensions(snapshot)
-	hud._mod_overlays.update_ally_feed(snapshot)
+	if hud._cmb_ally_feed_panel != null and hud._cmb_ally_feed_panel.visible:
+		hud._cmb_ally_feed_panel.visible = false
 	_update_r38_leash_warning(snapshot)
 	_update_r38_art_synergy(snapshot)
 
@@ -1814,22 +1833,19 @@ func _update_hero_pills(ext: Dictionary, pinfo: Dictionary, alive: bool) -> bool
 			raw_buffs = bv as Array
 			break
 
-	var b_cands: Array[String] = []
-	for b_v: Variant in raw_buffs:
-		var b_txt: String = _format_buff_tag(b_v)
-		if not b_txt.is_empty():
-			b_cands.append(b_txt)
+	var b_cands: Array[String] = _merge_paired_buff_tags(raw_buffs)
 
-	# Cap inline pills strictly to 3 total per hero card; overflow shown as compact "+N"
+	# Cap inline pills strictly to 3 total per hero card; overflow shown with explicit buff labels
 	var max_inline: int = 3
 	var total_cands: int = r_cands.size() + b_cands.size()
 	var keep_r: int = mini(r_pills.size(), r_cands.size())
 	var keep_b: int = mini(b_pills.size(), b_cands.size())
-	var overflow_n: int = 0
+	var overflow_tags: Array[String] = []
 	if total_cands > max_inline:
 		keep_r = mini(2 if b_cands.is_empty() else 1, mini(r_pills.size(), r_cands.size()))
 		keep_b = mini(2 - keep_r, mini(maxi(0, b_pills.size() - 1), b_cands.size()))
-		overflow_n = total_cands - (keep_r + keep_b)
+		for oi: int in range(keep_b, b_cands.size()):
+			overflow_tags.append(b_cands[oi])
 	elif keep_r + keep_b > max_inline:
 		keep_b = maxi(0, max_inline - keep_r)
 
@@ -1860,9 +1876,9 @@ func _update_hero_pills(ext: Dictionary, pinfo: Dictionary, alive: bool) -> bool
 		used_b += 1
 		any_visible = true
 
-	if overflow_n > 0 and used_b < b_pills.size():
+	if not overflow_tags.is_empty() and used_b < b_pills.size():
 		var ov_bp: Dictionary = b_pills[used_b] as Dictionary
-		var ov_txt: String = "态+%d" % overflow_n
+		var ov_txt: String = _summarize_overflow_buffs(overflow_tags)
 		var ov_key: String = "o|%s" % ov_txt
 		if str(ov_bp.get("_txt", "")) != ov_key:
 			ov_bp["_txt"] = ov_key
@@ -1880,6 +1896,71 @@ func _update_hero_pills(ext: Dictionary, pinfo: Dictionary, alive: bool) -> bool
 			(bp_off["panel"] as PanelContainer).visible = false
 
 	return any_visible
+
+
+static func _merge_paired_buff_tags(raw_buffs: Array) -> Array[String]:
+	var tags: Array[String] = []
+	for b_v: Variant in raw_buffs:
+		var bt: String = _format_buff_tag(b_v)
+		if not bt.is_empty():
+			tags.append(bt)
+	# Compact matching-percentage atk/def pair (e.g. "+21%攻" + "+21%防" -> "+21%攻防")
+	var atk_pct_map: Dictionary = {}
+	var def_pct_map: Dictionary = {}
+	for ti: int in range(tags.size()):
+		var t: String = tags[ti]
+		if t.ends_with("攻") and t.contains("%"):
+			atk_pct_map[t.substr(0, t.length() - 1)] = ti
+		elif t.ends_with("防") and t.contains("%"):
+			def_pct_map[t.substr(0, t.length() - 1)] = ti
+	var skip_idx: Dictionary = {}
+	var replace_idx: Dictionary = {}
+	for pk: String in atk_pct_map.keys():
+		if def_pct_map.has(pk):
+			var ai: int = int(atk_pct_map[pk])
+			var di: int = int(def_pct_map[pk])
+			replace_idx[ai] = pk + "攻防"
+			skip_idx[di] = true
+	var out: Array[String] = []
+	for ti: int in range(tags.size()):
+		if skip_idx.has(ti):
+			continue
+		out.append(str(replace_idx.get(ti, tags[ti])))
+	return out
+
+
+static func _summarize_overflow_buffs(hidden_tags: Array[String]) -> String:
+	var short_kinds: Array[String] = []
+	for t: String in hidden_tags:
+		var lbl: String = ""
+		if t.contains("攻防"):
+			lbl = "攻防↑"
+		elif t.contains("攻"):
+			lbl = "攻↑"
+		elif t.contains("防"):
+			lbl = "防↑"
+		elif t.contains("护盾") or t.contains("盾"):
+			lbl = "护盾"
+		elif t.contains("速"):
+			lbl = "速↑"
+		elif t.contains("暴"):
+			lbl = "暴↑"
+		elif t.contains("回"):
+			lbl = "缓回"
+		elif t.contains("仇") or t.contains("嘲"):
+			lbl = "锁仇"
+		else:
+			lbl = t
+		if not lbl.is_empty() and not short_kinds.has(lbl):
+			short_kinds.append(lbl)
+	if short_kinds.is_empty():
+		return "%d项强化" % hidden_tags.size()
+	if short_kinds.size() == 1:
+		return short_kinds[0] if hidden_tags.size() == 1 else ("%s+%d" % [short_kinds[0], hidden_tags.size()])
+	var joined: String = "%s/%s" % [short_kinds[0], short_kinds[1]]
+	if hidden_tags.size() > 2 and short_kinds.size() > 2:
+		joined += "+"
+	return joined
 
 
 func _apply_readiness_pill_slot(slot_d: Dictionary, txt: String, is_ready: bool, tone: String) -> void:
@@ -2098,7 +2179,7 @@ func prewarm_r38_combat_glyphs() -> void:
 	if hud._font_ui == null:
 		return
 	var s: float = hud._scale_factor(hud._get_viewport_size_safe())
-	var sample_str: String = "仇恨降锁就绪破衡倾覆暴风终结弱点背击侧击暴击队友战况释放撤退音效关防全回复护盾烈风斩星辉群愈震岳战吼连携接技超出警戒范围脱离战斗中主控艾伦巴隆莉娜米娅古钟神魔像赛菲尔南湾群岛珊瑚巨螯蟹潮汐星水母深礁海妖精深渊阿奎拉灯塔渔村沉船浅滩码头安全区海怪放弃追击赤礁裂螯剪脉冲碧涛三叉破浪海锚断海斩0123456789!%.·+▶[]/s"
+	var sample_str: String = "仇恨降锁就绪破衡倾覆暴风终结弱点背击侧击暴击增益攻防↑护盾速缓回项强化释放撤退音效关防全回复护盾烈风斩星辉群愈震岳战吼连携接技超出警戒范围脱离战斗中主控艾伦巴隆莉娜米娅古钟神魔像赛菲尔南湾群岛珊瑚巨螯蟹潮汐星水母深礁海妖精深渊阿奎拉灯塔渔村沉船浅滩码头安全区海怪放弃追击赤礁裂螯剪脉冲碧涛三叉破浪海锚断海斩0123456789!%.·+/▶[]/s"
 	for fs: int in [
 		roundi(10.0 * s), roundi(10.5 * s), roundi(12.0 * s), roundi(12.5 * s), roundi(13.5 * s),
 		roundi(16.5 * s), roundi(22.0 * s), roundi(26.0 * s), roundi(30.0 * s), roundi(38.0 * s),
@@ -2269,7 +2350,8 @@ func layout_combat(vp: Vector2, s: float, margin: float) -> void:
 		hud._cmb_left_vbox.size = Vector2(maxf(lw, lmin.x), lmin.y)
 		hud._cmb_left_vbox.position = Vector2(margin, roundf(12.0 * s))
 
-	hud._mod_overlays.layout_ally_feed(vp, s, margin)
+	if hud._cmb_ally_feed_panel != null:
+		hud._cmb_ally_feed_panel.visible = false
 
 	# 3. Bottom-Right Positional Banner + Arc Art Cluster + Defense + Quickbar
 	if hud._cmb_pos_banner != null and hud._cmb_pos_lbl != null:
@@ -2280,33 +2362,35 @@ func layout_combat(vp: Vector2, s: float, margin: float) -> void:
 		hud._cmb_pos_banner.position = Vector2(vp.x - pb_w - margin, vp.y - roundf(402.0 * s))
 		hud._prev_pos_sector = "__init__"
 
-	var art_w: float = roundf(92.0 * s)
-	var art_h: float = roundf(96.0 * s)
+	var art_w: float = roundf(96.0 * s)
+	var art_h: float = roundf(100.0 * s)
 	var art_offsets: Array[Vector2] = [
-		Vector2(-222.0 * s, -324.0 * s),
-		Vector2(-298.0 * s, -212.0 * s),
-		Vector2(-260.0 * s, -98.0 * s),
-		Vector2(-116.0 * s, -348.0 * s),
+		Vector2(-224.0 * s, -326.0 * s),
+		Vector2(-302.0 * s, -214.0 * s),
+		Vector2(-264.0 * s, -100.0 * s),
+		Vector2(-118.0 * s, -352.0 * s),
 	]
 	for ai: int in range(hud._cmb_art_cards.size()):
 		var acard: Dictionary = hud._cmb_art_cards[ai]
 		var abtn: Button = acard["btn"] as Button
-		var cur_h: float = roundf(88.0 * s) if ai == 2 else art_h
+		var cur_h: float = roundf(92.0 * s) if ai == 2 else art_h
 		abtn.size = Vector2(art_w, cur_h)
 		abtn.position = vp + art_offsets[ai]
 
 		var ic: TextureRect = acard["icon"] as TextureRect
-		var ic_sz: float = roundf(42.0 * s)
+		var ic_sz: float = roundf(40.0 * s)
 		ic.size = Vector2(ic_sz, ic_sz)
-		ic.position = Vector2((art_w - ic_sz) * 0.5, roundf(23.0 * s))
+		ic.position = Vector2((art_w - ic_sz) * 0.5, roundf(28.0 * s))
 
-		(acard["key_pill"] as PanelContainer).position = Vector2(4.0 * s, 4.0 * s)
-		hud._apply_lbl(acard["key_lbl"] as Label, hud._font_num, roundi(13.0 * s), UIHud.COL_INK_WALNUT)
+		var kp: PanelContainer = acard["key_pill"] as PanelContainer
+		hud._apply_lbl(acard["key_lbl"] as Label, hud._font_num, roundi(12.5 * s), UIHud.COL_INK_WALNUT)
+		kp.reset_size()
+		kp.position = Vector2(7.0 * s, 7.0 * s)
 
 		var tp: PanelContainer = acard["tag_pill"] as PanelContainer
 		hud._apply_lbl(acard["tag_lbl"] as Label, hud._font_ui, roundi(10.5 * s), UIHud.COL_CELADON_INK)
 		tp.reset_size()
-		tp.position = Vector2(art_w - tp.get_combined_minimum_size().x - 4.0 * s, 5.0 * s)
+		tp.position = Vector2(art_w - tp.get_combined_minimum_size().x - 7.0 * s, 7.0 * s)
 		acard["_tag_key"] = "__init__"
 
 		var wcp: PanelContainer = acard["wc_pill"] as PanelContainer
@@ -2317,8 +2401,8 @@ func layout_combat(vp: Vector2, s: float, margin: float) -> void:
 
 		var nl: Label = acard["name_lbl"] as Label
 		hud._apply_lbl(nl, hud._font_ui, roundi(12.0 * s), UIHud.COL_INK_WALNUT)
-		nl.position = Vector2(4.0 * s, cur_h - roundf(22.0 * s))
-		nl.size = Vector2(art_w - 8.0 * s, roundf(18.0 * s))
+		nl.position = Vector2(5.0 * s, cur_h - roundf(23.0 * s))
+		nl.size = Vector2(art_w - 10.0 * s, roundf(18.0 * s))
 
 		var cds: PanelContainer = acard["cd_scrim"] as PanelContainer
 		hud._apply_lbl(acard["cd_lbl"] as Label, hud._font_num_extra_r35, roundi(16.0 * s), UIHud.COL_INK_ON_DEEP)
@@ -2334,15 +2418,17 @@ func layout_combat(vp: Vector2, s: float, margin: float) -> void:
 		var tsz: float = roundf(114.0 * s)
 		hud._cmb_talent_btn.size = Vector2(tsz, tsz)
 		hud._cmb_talent_btn.position = vp + Vector2(-146.0 * s, -174.0 * s)
+		if hud._cmb_talent_ring != null:
+			hud._cmb_talent_ring.queue_redraw()
 		if hud._cmb_talent_icon != null:
-			var ti_sz: float = roundf(36.0 * s)
+			var ti_sz: float = roundf(34.0 * s)
 			hud._cmb_talent_icon.size = Vector2(ti_sz, ti_sz)
-			hud._cmb_talent_icon.position = Vector2((tsz - ti_sz) * 0.5, roundf(27.0 * s))
+			hud._cmb_talent_icon.position = Vector2((tsz - ti_sz) * 0.5, roundf(30.0 * s))
 		var tkp: PanelContainer = hud._cmb_talent_btn.get_node_or_null("TalentKeyPill") as PanelContainer
 		if tkp != null:
-			hud._apply_lbl(hud._cmb_talent_key_lbl, hud._font_num, roundi(13.0 * s), UIHud.COL_INK_WALNUT)
+			hud._apply_lbl(hud._cmb_talent_key_lbl, hud._font_num, roundi(12.5 * s), UIHud.COL_INK_WALNUT)
 			tkp.reset_size()
-			tkp.position = Vector2((tsz - tkp.get_combined_minimum_size().x) * 0.5, roundf(3.0 * s))
+			tkp.position = Vector2((tsz - tkp.get_combined_minimum_size().x) * 0.5, roundf(7.0 * s))
 		if hud._cmb_talent_name_lbl != null:
 			hud._apply_lbl(hud._cmb_talent_name_lbl, hud._font_ui, roundi(11.0 * s), UIHud.COL_INK_WALNUT)
 			hud._cmb_talent_name_lbl.position = Vector2(10.0 * s, tsz - roundf(45.0 * s))

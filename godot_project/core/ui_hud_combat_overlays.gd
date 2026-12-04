@@ -336,6 +336,26 @@ func push_combat_callout(event: Dictionary, cam_3d: Camera3D = null) -> void:
 		else:
 			slot = hud._callout_pool[hud._callout_next_idx % hud._callout_pool.size()]
 
+	if want_bucket != "ally_skill":
+		var active_center: Array[Dictionary] = []
+		for ac: Dictionary in hud._callout_pool:
+			if bool(ac.get("active", false)) and str(ac.get("_bucket", "")) != "ally_skill" and ac != slot:
+				active_center.append(ac)
+		if active_center.size() >= 3:
+			active_center.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+				return float(a.get("age", 0.0)) > float(b.get("age", 0.0))
+			)
+			for ei: int in range(active_center.size() - 2):
+				var old_sl: Dictionary = active_center[ei]
+				if ei < active_center.size() - 3:
+					old_sl["active"] = false
+					var old_lbl: Label = old_sl.get("lbl", null) as Label
+					if old_lbl != null:
+						old_lbl.visible = false
+						old_lbl.modulate.a = 0.0
+				else:
+					old_sl["duration"] = minf(float(old_sl.get("duration", 1.0)), float(old_sl.get("age", 0.0)) + 0.12)
+
 	var hex_str: String = str(event.get("color_hex", ""))
 	var has_custom_hex: bool = hex_str.begins_with("#") and (hex_str.length() == 7 or hex_str.length() == 9)
 	var custom_col: Color = Color(hex_str) if has_custom_hex else Color("#FFFDF4")
@@ -507,20 +527,27 @@ func push_combat_callout(event: Dictionary, cam_3d: Camera3D = null) -> void:
 		var max_cy: float = maxf(min_cy, vp.y - 236.0 * s - est_sz.y * 0.5)
 
 		var lane_sign: float = -1.0 if ((hud._callout_next_idx % 2) == 0) else 1.0
-		var lane_xs: Array[float] = [0.0, 84.0 * s * lane_sign, -84.0 * s * lane_sign, 168.0 * s * lane_sign, -168.0 * s * lane_sign, 248.0 * s * lane_sign, -248.0 * s * lane_sign]
-		var row_ys: Array[float] = [-20.0 * s, -72.0 * s, 30.0 * s, -124.0 * s, 82.0 * s, -172.0 * s, 130.0 * s]
+		var burst_fan_x: float = float((hud._callout_next_idx % 4) - 1.5) * 28.0 * s
+		var burst_fan_y: float = float(((hud._callout_next_idx / 2) % 3) - 1) * 18.0 * s
+		var lane_xs: Array[float] = [
+			burst_fan_x * 0.5, 108.0 * s * lane_sign, -108.0 * s * lane_sign,
+			196.0 * s * lane_sign, -196.0 * s * lane_sign, 276.0 * s * lane_sign, -276.0 * s * lane_sign,
+		]
+		var row_ys: Array[float] = [
+			-28.0 * s + burst_fan_y * 0.5, -88.0 * s, 32.0 * s, -144.0 * s, 90.0 * s, -196.0 * s, 144.0 * s,
+		]
 		if pin_role == "telegraph":
 			lane_xs = [0.0, -90.0 * s, 90.0 * s]
-			row_ys = [0.0, -28.0 * s, 34.0 * s]
+			row_ys = [0.0, -46.0 * s, 46.0 * s]
 		elif pin_role == "wind_cancel":
 			lane_xs = [0.0, 96.0 * s * lane_sign, -96.0 * s * lane_sign]
-			row_ys = [0.0, 32.0 * s, -34.0 * s]
+			row_ys = [0.0, 46.0 * s, -46.0 * s]
 		elif want_bucket == "crit":
 			lane_xs = [48.0 * s * lane_sign, -68.0 * s * lane_sign, 136.0 * s * lane_sign, -148.0 * s * lane_sign, 0.0, 224.0 * s * lane_sign, -224.0 * s * lane_sign]
-			row_ys = [-34.0 * s, -86.0 * s, 26.0 * s, -138.0 * s, 80.0 * s]
+			row_ys = [-34.0 * s, -92.0 * s, 28.0 * s, -148.0 * s, 86.0 * s]
 		elif want_bucket == "bonus":
 			lane_xs = [110.0 * s * lane_sign, -110.0 * s * lane_sign, 196.0 * s * lane_sign, -196.0 * s * lane_sign, 0.0, 268.0 * s * lane_sign]
-			row_ys = [-24.0 * s, -76.0 * s, 28.0 * s, -126.0 * s, 80.0 * s]
+			row_ys = [-24.0 * s, -82.0 * s, 32.0 * s, -138.0 * s, 88.0 * s]
 
 		var lock_rect: Rect2 = Rect2()
 		var has_lock_rect: bool = (hud._cmb_lock_marker != null and hud._cmb_lock_marker.visible and hud._cmb_lock_marker.size.x > 4.0)
@@ -551,8 +578,10 @@ func push_combat_callout(event: Dictionary, cam_3d: Camera3D = null) -> void:
 					var osz: Vector2 = other.get("_est_sz", octrl.size) as Vector2
 					var ox_mid: float = octrl.position.x + octrl.size.x * 0.5
 					var oy_mid: float = octrl.position.y + octrl.size.y * 0.5
-					var req_x: float = maxf(56.0 * s, (est_sz.x + osz.x) * 0.5 + 16.0 * s)
-					var req_y: float = maxf(42.0 * s, (est_sz.y + osz.y) * 0.5 + 10.0 * s)
+					var pad_x: float = (28.0 * s) if (want_bucket == "norm" or want_bucket == "crit") else (18.0 * s)
+					var pad_y: float = (20.0 * s) if (want_bucket == "norm" or want_bucket == "crit") else (14.0 * s)
+					var req_x: float = maxf(72.0 * s, (est_sz.x + osz.x) * 0.5 + pad_x)
+					var req_y: float = maxf(46.0, maxf(50.0 * s, (est_sz.y + osz.y) * 0.5 + pad_y))
 					var ddx: float = absf(cx_mid - ox_mid)
 					var ddy_cur: float = absf(cy_mid - oy_mid)
 					var ddy_fut: float = absf((cy_mid - 20.0 * s) - (oy_mid - 20.0 * s))
@@ -703,14 +732,19 @@ func _layout_active_ally_bubbles() -> void:
 	for idx: int in range(active_bubbles.size()):
 		var sl: Dictionary = active_bubbles[idx]
 		var bp: PanelContainer = sl["bubble_panel"] as PanelContainer
-		if idx >= 3:
+		if idx >= 2:
 			sl["active"] = false
 			bp.visible = false
 			bp.modulate.a = 0.0
 			continue
 		var dur: float = maxf(0.3, float(sl["duration"]))
 		var rem: float = maxf(0.0, dur - float(sl["age"]))
-		var fade_a: float = clampf(rem / 0.22, 0.0, 1.0) if rem < 0.22 else 1.0
+		var fade_a: float = clampf(rem / 0.11, 0.0, 1.0) if rem < 0.11 else 1.0
+		if fade_a < 0.45:
+			sl["active"] = false
+			bp.visible = false
+			bp.modulate.a = 0.0
+			continue
 		var bsz: Vector2 = bp.size
 		if bsz.x < 10.0:
 			bp.reset_size()
@@ -720,7 +754,7 @@ func _layout_active_ally_bubbles() -> void:
 		var by: float = roundf(start_y + float(idx) * 38.0 * s)
 		bp.position = Vector2(roundf(bx), by)
 		bp.scale = Vector2.ONE
-		bp.visible = show_vis and fade_a > 0.02
+		bp.visible = show_vis
 		bp.modulate.a = fade_a if show_vis else 0.0
 
 
@@ -743,6 +777,7 @@ func step_callout_pool(dt: float) -> void:
 			else:
 				var lbl: Label = slot.get("lbl", null) as Label
 				if lbl != null:
+					lbl.visible = false
 					lbl.modulate.a = 0.0
 		else:
 			slot["age"] = age
@@ -760,34 +795,41 @@ func step_callout_pool(dt: float) -> void:
 		var s: float = hud._scale_factor(vp)
 		var min_y: float = 136.0 * s
 		var max_y: float = vp.y - ((330.0 * s) if hud._cinema_mode_active else (246.0 * s))
+		var min_x: float = 340.0 * s
+		var max_x: float = vp.x - 330.0 * s
 		active_nums.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 			return float(a["age"]) > float(b["age"])
 		)
-		for i: int in range(1, active_nums.size()):
-			var sl_i: Dictionary = active_nums[i]
-			var li: Control = sl_i.get("lbl", null) as Control
-			if li == null:
-				continue
-			var est_i: Vector2 = sl_i.get("_est_sz", Vector2(100.0 * s, 32.0 * s)) as Vector2
-			var c_i: Vector2 = li.position + li.size * 0.5
-			for j: int in range(i):
-				var sl_j: Dictionary = active_nums[j]
-				var lj: Control = sl_j.get("lbl", null) as Control
-				if lj == null:
+		for _pass: int in range(2):
+			for i: int in range(1, active_nums.size()):
+				var sl_i: Dictionary = active_nums[i]
+				var li: Control = sl_i.get("lbl", null) as Control
+				if li == null:
 					continue
-				var est_j: Vector2 = sl_j.get("_est_sz", Vector2(100.0 * s, 32.0 * s)) as Vector2
-				var c_j: Vector2 = lj.position + lj.size * 0.5
-				var req_x: float = maxf(56.0 * s, (est_i.x + est_j.x) * 0.5 + 16.0 * s)
-				var req_y: float = maxf(46.0 * s, (est_i.y + est_j.y) * 0.5 + 12.0 * s)
-				var dx_ij: float = absf(c_i.x - c_j.x)
-				var dy_ij: float = absf(c_i.y - c_j.y)
-				if dx_ij < req_x and dy_ij < req_y:
-					var push_dir: float = 1.0 if (c_i.y >= c_j.y) else -1.0
-					var target_cy: float = c_j.y + push_dir * req_y
-					if target_cy > max_y - est_i.y * 0.5 or target_cy < min_y + est_i.y * 0.5:
-						target_cy = c_j.y - push_dir * req_y
-					c_i.y = clampf(target_cy, min_y, max_y)
-					li.position.y = c_i.y - li.size.y * 0.5
+				var est_i: Vector2 = sl_i.get("_est_sz", Vector2(100.0 * s, 32.0 * s)) as Vector2
+				var c_i: Vector2 = li.position + li.size * 0.5
+				for j: int in range(i):
+					var sl_j: Dictionary = active_nums[j]
+					var lj: Control = sl_j.get("lbl", null) as Control
+					if lj == null:
+						continue
+					var est_j: Vector2 = sl_j.get("_est_sz", Vector2(100.0 * s, 32.0 * s)) as Vector2
+					var c_j: Vector2 = lj.position + lj.size * 0.5
+					var req_x: float = maxf(64.0 * s, (est_i.x + est_j.x) * 0.5 + 18.0 * s)
+					var req_y: float = maxf(46.0, maxf(48.0 * s, (est_i.y + est_j.y) * 0.5 + 12.0 * s))
+					var dx_ij: float = absf(c_i.x - c_j.x)
+					var dy_ij: float = absf(c_i.y - c_j.y)
+					if dx_ij < req_x and dy_ij < req_y:
+						var push_dir: float = 1.0 if (c_i.y >= c_j.y) else -1.0
+						var target_cy: float = c_j.y + push_dir * req_y
+						if target_cy > max_y - est_i.y * 0.5 or target_cy < min_y + est_i.y * 0.5:
+							target_cy = c_j.y - push_dir * req_y
+						c_i.y = clampf(target_cy, min_y, max_y)
+						if absf(c_i.y - c_j.y) < req_y - 2.0:
+							var push_x: float = 1.0 if (c_i.x >= c_j.x) else -1.0
+							c_i.x = clampf(c_j.x + push_x * req_x, min_x, max_x)
+							li.position.x = c_i.x - li.size.x * 0.5
+						li.position.y = c_i.y - li.size.y * 0.5
 
 
 func clear_combat_callouts() -> void:

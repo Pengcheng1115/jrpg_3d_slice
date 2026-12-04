@@ -1,9 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-[R40 CH1 WORLD] west_gate_opened_count=1
-[R40 BATCH] {"batched":true,"chunk_meshes":389,"chunk_size_m":120.0,"collider_bodies":138,"elapsed_ms":3768.9,"source_colliders_batched":9346,"source_meshes_batched":12118}
-[R40 GATHER] extra_added=6
-[R33 FOLIAGE_MM] batches=14 converted=307
-[R33 BLD_BATCH] merged_meshes=8978 into_batches=1185
-[WANDER_BOT_2] sim_sec=630.02 wall_s=85.77 frames=3983 phys_ticks=37810 region=South_Bay_Archipelago
-[R41 WANDER] sim_min=10.50 stuck=0 fall=14 clip=0

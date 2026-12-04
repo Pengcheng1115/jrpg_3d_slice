@@ -37,6 +37,10 @@ const COMBAT_ENGINE_SCRIPT_PATH: String = "res://core/combat_engine.gd"
 const GROWTH_SCRIPT_PATH: String = "res://core/growth_menu_ui.gd"
 const SERVICES_SCRIPT_PATH: String = "res://core/town_services_ui.gd"
 const QUEST_MARKERS_SCRIPT_PATH: String = "res://core/quest_npc_markers.gd"
+const CH1_STORY_SCRIPT_PATH: String = "res://core/ch1_story_controller.gd"
+const PartyVisualsHelper := preload("res://core/player_party_visuals.gd")
+
+const R43_ATMO_MODES: Array[String] = ["day", "warm_night", "dawn_mist"]
 
 const R34_SUPPORTED_ANCHOR_KINDS: Array[String] = [
 	"tavern_inn_rest", "inn_rest", "tavern", "guild", "guild_lore",
@@ -98,6 +102,7 @@ var ch1_builder: Node = null
 var gather_mgr: Node = null
 var monster_mgr: Node = null
 var quest_markers: Node = null
+var ch1_story_controller: Node = null
 
 var rpg_state: Node = null
 var ui_theme: RefCounted = null
@@ -106,6 +111,11 @@ var _r41_seal_vfx_timer: float = 0.0
 var _r41_last_area_ppos: Vector3 = Vector3(INF, INF, INF)
 var _r41_last_door_active: int = -1
 var _r41_last_door_text: String = ""
+var _r43_last_story_prompt: String = ""
+var _r43_atmo_cycle_idx: int = 0
+var _r43_last_kai_follower_want: int = -1
+var _r43_last_sil_suppressed: int = -1
+var _r43_last_beacon_suppressed: int = -1
 var combat_engine: Node = null
 var combat_audio: Node = null
 var growth_menu_ui: CanvasLayer = null
@@ -346,7 +356,8 @@ func _process(dt: float) -> void:
 	var ppos: Vector3 = player_ctrl.player_body.global_position if (player_ctrl != null and player_ctrl.player_body != null) else Vector3.ZERO
 	var cam_pos: Vector3 = _get_active_cam_pos(ppos)
 	var in_combat: bool = _is_in_combat()
-	var modal_busy: bool = (interaction_mgr != null and interaction_mgr.is_modal_busy()) or _is_any_r35_modal_open()
+	var story_dlg_busy: bool = _is_story_dialogue_active()
+	var modal_busy: bool = (interaction_mgr != null and interaction_mgr.is_modal_busy()) or _is_any_r35_modal_open() or story_dlg_busy
 
 	# Intercept legacy TownShopUI during interactive play so TownServicesUI handles all town shops cleanly
 	if not _running_inherited_g1_gate and interaction_mgr != null and interaction_mgr.shop_ui != null and interaction_mgr.shop_ui.is_menu_open():
@@ -431,9 +442,13 @@ func _process(dt: float) -> void:
 	if interaction_mgr != null:
 		if not _all_spawned_npcs_r34.is_empty():
 			interaction_mgr.spawned_npcs = _vis_spawned_npcs_r34
-		interaction_mgr.update(dt, _playable_active and not in_combat and not _is_any_r35_modal_open())
+		interaction_mgr.update(dt, _playable_active and not in_combat and not _is_any_r35_modal_open() and not story_dlg_busy)
 		if not _all_spawned_npcs_r34.is_empty():
 			interaction_mgr.spawned_npcs = _all_spawned_npcs_r34
+	var mgr_modal_busy: bool = interaction_mgr != null and interaction_mgr.is_modal_busy()
+	if story_dlg_busy:
+		_sync_input_lock_state()
+	_sync_r43_beacon_and_sil_states(story_dlg_busy, modal_busy, in_combat, mgr_modal_busy)
 	if combat_engine != null and combat_engine.is_in_combat():
 		if interaction_mgr != null:
 			interaction_mgr.set("_active_prompt", {})
@@ -490,9 +505,27 @@ func _process(dt: float) -> void:
 	if _playable_active and rpg_state != null and rpg_state.has_method("notify_quest_event"):
 		_check_world_gate_arrival(ppos)
 
-	# Nearest gather prompt (only shown when no closer chest/monster/modal is active)
+	# Chapter 1 Story Controller step & Kai exploration follower sync
+	if _playable_active and ch1_story_controller != null and ch1_story_controller.has_method("step"):
+		ch1_story_controller.call("step", dt, ppos)
+	_sync_kai_exploration_follower(in_combat)
+
+	var story_prompt: String = ""
+	if _playable_active and not in_combat and not modal_busy and ch1_story_controller != null and ch1_story_controller.has_method("get_nearby_story_prompt"):
+		story_prompt = str(ch1_story_controller.call("get_nearby_story_prompt", ppos)).strip_edges()
+	if not story_prompt.is_empty():
+		_r43_last_story_prompt = story_prompt
+		if ui_hud != null and ui_hud.has_method("show_interact_prompt"):
+			ui_hud.call("show_interact_prompt", story_prompt)
+	elif not _r43_last_story_prompt.is_empty():
+		_r43_last_story_prompt = ""
+		if _near_chest.is_empty() and _near_monster.is_empty() and _r39_near_gather.is_empty():
+			if ui_hud != null and ui_hud.has_method("hide_interact_prompt"):
+				ui_hud.call("hide_interact_prompt")
+
+	# Nearest gather prompt (only shown when no closer chest/monster/story/modal is active)
 	_r39_near_gather = {}
-	if _playable_active and not _is_in_combat() and not _is_any_r35_modal_open() and _near_chest.is_empty() and _near_monster.is_empty():
+	if _playable_active and not _is_in_combat() and not modal_busy and story_prompt.is_empty() and _near_chest.is_empty() and _near_monster.is_empty():
 		if gather_mgr != null and gather_mgr.has_method("get_nearest_gather_prompt"):
 			var gp_v: Variant = gather_mgr.call("get_nearest_gather_prompt", ppos, 3.0)
 			if gp_v is Dictionary and not (gp_v as Dictionary).is_empty():
@@ -555,6 +588,36 @@ func _process(dt: float) -> void:
 					rpg_state.call("notify_quest_event", "visit_zone", "zone_west_old_mill", 1)
 
 func _input(event: InputEvent) -> void:
+	if _is_story_dialogue_active():
+		var vp_st: Viewport = get_viewport()
+		if event is InputEventMouseButton:
+			var mb_st: InputEventMouseButton = event as InputEventMouseButton
+			if mb_st.pressed and mb_st.button_index == MOUSE_BUTTON_LEFT:
+				var choice_open: bool = ui_hud != null and ui_hud.has_method("is_choice_menu_open") and bool(ui_hud.call("is_choice_menu_open"))
+				if choice_open:
+					return
+				var dlg_wrap_v: Variant = ui_hud.get("_dlg_wrap") if ui_hud != null else null
+				var in_dlg: bool = true
+				if dlg_wrap_v is Control and (dlg_wrap_v as Control).visible:
+					in_dlg = (dlg_wrap_v as Control).get_global_rect().has_point(mb_st.position)
+				if in_dlg and ch1_story_controller != null and ch1_story_controller.has_method("handle_story_input"):
+					ch1_story_controller.call("handle_story_input", KEY_E)
+				if vp_st != null:
+					vp_st.set_input_as_handled()
+				return
+			return
+		if event is InputEventKey:
+			var ke_st: InputEventKey = event as InputEventKey
+			if ke_st.pressed and not ke_st.echo:
+				var kc_st: Key = ke_st.physical_keycode if ke_st.physical_keycode != KEY_NONE else ke_st.keycode
+				if kc_st in [KEY_1, KEY_2, KEY_3, KEY_UP, KEY_DOWN, KEY_W, KEY_S, KEY_E, KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_ESCAPE]:
+					if ch1_story_controller != null and ch1_story_controller.has_method("handle_story_input"):
+						ch1_story_controller.call("handle_story_input", kc_st)
+				if vp_st != null:
+					vp_st.set_input_as_handled()
+			return
+		return
+
 	if event is InputEventKey:
 		var ke: InputEventKey = event as InputEventKey
 		if ke.pressed and not ke.echo:
@@ -594,6 +657,13 @@ func _input(event: InputEvent) -> void:
 			if kc == KEY_M and _playable_active and not _combat_victory_modal_open and not _is_growth_menu_open() and not _is_town_service_open():
 				if interaction_mgr == null or not interaction_mgr.is_modal_busy():
 					_on_r38_audio_mute_toggled()
+					if vp != null:
+						vp.set_input_as_handled()
+					return
+			# [F7] cycle Chapter 1 atmosphere (day / warm_night / dawn_mist)
+			if kc == KEY_F7 and _playable_active and not _is_in_combat() and not _combat_victory_modal_open and not _is_any_r35_modal_open():
+				if interaction_mgr == null or not interaction_mgr.is_modal_busy():
+					_cycle_r43_story_atmosphere()
 					if vp != null:
 						vp.set_input_as_handled()
 					return
@@ -797,6 +867,10 @@ func _on_scene_interact_pressed() -> void:
 		return
 	if not _playable_active or _is_in_combat() or _is_any_r35_modal_open():
 		return
+	if _is_story_dialogue_active():
+		if ch1_story_controller != null and ch1_story_controller.has_method("handle_story_input"):
+			ch1_story_controller.call("handle_story_input", KEY_E)
+		return
 	if interaction_mgr != null:
 		if interaction_mgr.has_method("is_sequence_active") and bool(interaction_mgr.call("is_sequence_active")):
 			if interaction_mgr.has_method("request_advance_from_input"):
@@ -806,15 +880,7 @@ func _on_scene_interact_pressed() -> void:
 			if interaction_mgr.has_method("request_advance_from_input"):
 				interaction_mgr.call("request_advance_from_input", "scene_interact")
 			return
-	if _combat_victory_modal_open:
-		_dismiss_victory_modal()
-		return
-	if not _playable_active or _is_in_combat() or _is_any_r35_modal_open():
-		return
 	if interaction_mgr != null:
-		if bool(interaction_mgr.get("_seq_active")):
-			_call_mgr_interact_with_visible_npcs()
-			return
 		if ui_hud != null and ui_hud.has_method("is_dialogue_visible") and bool(ui_hud.call("is_dialogue_visible")):
 			if ui_hud.has_method("advance_resident_dialogue"):
 				ui_hud.call("advance_resident_dialogue")
@@ -822,6 +888,11 @@ func _on_scene_interact_pressed() -> void:
 				ui_hud.call("hide_dialogue")
 			return
 		if interaction_mgr.is_modal_busy():
+			return
+
+	var ppos: Vector3 = player_ctrl.player_body.global_position if (player_ctrl != null and player_ctrl.player_body != null) else Vector3.ZERO
+	if ch1_story_controller != null and ch1_story_controller.has_method("try_interact_near_player"):
+		if bool(ch1_story_controller.call("try_interact_near_player", ppos)):
 			return
 
 	if not _near_chest.is_empty():
@@ -969,6 +1040,9 @@ func _try_intercept_r35_town_service_prompt() -> bool:
 				var comp_lines: Array[String] = _str_array_from(qdef.get("complete_lines", []))
 				if comp_lines.is_empty():
 					comp_lines = ["干得太漂亮了！这是说好的报酬，请收下吧！"]
+				var npc_body_t: CharacterBody3D = data.get("body", null) as CharacterBody3D
+				if npc_body_t != null and is_instance_valid(npc_body_t) and interaction_mgr != null and interaction_mgr.has_method("ensure_dialogue_standoff"):
+					interaction_mgr.call("ensure_dialogue_standoff", npc_body_t.global_position, 1.80, 1.86)
 				_show_r39_npc_dialogue(str(data.get("name_zh", data.get("name", npc_id))), ckey if not ckey.is_empty() else "morris", comp_lines)
 				if ui_hud != null and ui_hud.has_method("show_toast"):
 					ui_hud.call("show_toast", "任务完成【%s】！+%dG / +%d 宿营EXP" % [
@@ -985,6 +1059,9 @@ func _try_intercept_r35_town_service_prompt() -> bool:
 				var acc_lines: Array[String] = _str_array_from(qdef_a.get("accept_lines", []))
 				if acc_lines.is_empty():
 					acc_lines = ["拜托你们了，这项委托就交给晨风小队吧！"]
+				var npc_body_a: CharacterBody3D = data.get("body", null) as CharacterBody3D
+				if npc_body_a != null and is_instance_valid(npc_body_a) and interaction_mgr != null and interaction_mgr.has_method("ensure_dialogue_standoff"):
+					interaction_mgr.call("ensure_dialogue_standoff", npc_body_a.global_position, 1.80, 1.86)
 				_show_r39_npc_dialogue(str(data.get("name_zh", data.get("name", npc_id))), ckey if not ckey.is_empty() else "morris", acc_lines)
 				if ui_hud != null and ui_hud.has_method("show_toast"):
 					ui_hud.call("show_toast", "已接取并追踪任务【%s】" % str(ares.get("title_zh", qid)), 2.8)
@@ -1126,10 +1203,29 @@ func _on_r35_combat_ended(result: Dictionary) -> void:
 				if str(sp_v) == "mon_siphon_golem":
 					siphon_killed = true
 					break
-		if siphon_killed and rpg_state.has_method("get_wind_seal_stage") and int(rpg_state.call("get_wind_seal_stage")) < 1:
+		var defer_awakening: bool = (
+			ch1_story_controller != null
+			and ch1_story_controller.has_method("is_deferring_golem_awakening")
+			and bool(ch1_story_controller.call("is_deferring_golem_awakening"))
+		)
+		if (not defer_awakening) and siphon_killed and rpg_state.has_method("get_wind_seal_stage") and int(rpg_state.call("get_wind_seal_stage")) < 1:
 			if rpg_state.has_method("unlock_wind_seal_stage"):
 				rpg_state.call("unlock_wind_seal_stage", 1)
 		_push_r39_markers_to_hud()
+
+	if ch1_story_controller != null and ch1_story_controller.has_method("on_combat_ended"):
+		var story_enemy_ids: Array = []
+		var def_sp_v: Variant = result.get("defeated_species", [])
+		if def_sp_v is Array:
+			for sp_it: Variant in (def_sp_v as Array):
+				story_enemy_ids.append(str(sp_it))
+		if not src_mid.is_empty() and not story_enemy_ids.has(src_mid):
+			story_enemy_ids.append(src_mid)
+		ch1_story_controller.call("on_combat_ended", outcome == "victory", story_enemy_ids)
+
+	_sync_kai_exploration_follower(_is_in_combat())
+	if quest_markers != null and quest_markers.has_method("refresh_all_markers"):
+		quest_markers.call("refresh_all_markers")
 
 func _on_monster_encounter_triggered(info: Dictionary) -> void:
 	# MonsterManager handles resident dialogue / proximity toast + recoil;
@@ -1649,28 +1745,37 @@ func _step_seamless_buildings_and_chests(dt: float, force_sync: bool = false) ->
 			_r41_last_area_ppos = Vector3(INF, INF, INF)
 			if player_ctrl.has_method("set_seamless_building_state"):
 				player_ctrl.call("set_seamless_building_state", inside_bid, inside_fl_idx, inside_fl_label, true, inside_yaw_deg, inside_room_center)
-			if ui_hud != null and ui_hud.has_method("set_space_floor_badge") and not inside_fl_label.is_empty():
-				ui_hud.call("set_space_floor_badge", inside_bname, inside_fl_label)
+			if ui_hud != null:
+				if ui_hud.has_method("set_space_floor_badge") and not inside_fl_label.is_empty():
+					ui_hud.call("set_space_floor_badge", inside_bname, inside_fl_label)
+				ui_hud.set_area_by_position(ppos, true, inside_bname, inside_fl_label)
 		elif not rooftop_bid.is_empty():
 			_r41_last_area_ppos = Vector3(INF, INF, INF)
 			if player_ctrl.has_method("set_seamless_building_state"):
 				player_ctrl.call("set_seamless_building_state", "", 0, rooftop_label, false, NAN, Vector3.ZERO)
-			if ui_hud != null and ui_hud.has_method("set_space_floor_badge"):
-				ui_hud.call("set_space_floor_badge", rooftop_bname, rooftop_label)
+			if ui_hud != null:
+				if ui_hud.has_method("set_space_floor_badge"):
+					ui_hud.call("set_space_floor_badge", rooftop_bname, rooftop_label)
+				ui_hud.set_area_by_position(ppos, false, rooftop_bname + " · " + rooftop_label, rooftop_label)
 		else:
 			if player_ctrl.has_method("set_seamless_building_state"):
 				player_ctrl.call("set_seamless_building_state", "", -1, "", false, NAN, Vector3.ZERO)
 			if ui_hud != null:
 				ui_hud.set("_has_explicit_space_floor", false)
-				if space_changed or ppos.distance_squared_to(_r41_last_area_ppos) >= 0.25:
-					_r41_last_area_ppos = ppos
-					ui_hud.set_area_by_position(ppos, false, "", "")
+				_r41_last_area_ppos = ppos
+				ui_hud.set_area_by_position(ppos, false, "", "")
 
 		if space_changed:
 			_sync_space_anchors(inside_bid)
+			_sync_kai_exploration_follower(_is_in_combat(), true)
 		var vis_npcs: Array[Dictionary] = _sync_space_npc_visibility(inside_bid, inside_fl_idx, _get_cam_mode())
 		if space_changed and ui_hud != null:
 			ui_hud.sync_r26_markers(interaction_mgr.shop_anchors if interaction_mgr != null else [], vis_npcs)
+	elif inside_bid.is_empty() and rooftop_bid.is_empty() and ui_hud != null:
+		if ppos.distance_squared_to(_r41_last_area_ppos) >= 2.25:
+			_r41_last_area_ppos = ppos
+			ui_hud.set("_has_explicit_space_floor", false)
+			ui_hud.set_area_by_position(ppos, false, "", "")
 
 	var cur_cm: String = _get_cam_mode()
 	_sync_closed_building_interior_and_light_culling(inside_bid, inside_fl_idx, cur_cm, cam_pos)
@@ -1692,11 +1797,14 @@ func _step_seamless_buildings_and_chests(dt: float, force_sync: bool = false) ->
 		if mv is Dictionary:
 			_near_monster = mv as Dictionary
 
-	var mgr_modal_busy: bool = interaction_mgr != null and interaction_mgr.is_modal_busy()
+	var mgr_modal_busy: bool = (interaction_mgr != null and interaction_mgr.is_modal_busy()) or _is_story_dialogue_active()
 	if ui_hud != null and ui_hud.has_method("set_door_prompt"):
 		var want_dp: bool = false
 		var want_dp_txt: String = ""
-		if not _near_chest.is_empty() and not mgr_modal_busy:
+		if not _r43_last_story_prompt.is_empty() and not mgr_modal_busy:
+			want_dp = true
+			want_dp_txt = _r43_last_story_prompt
+		elif not _near_chest.is_empty() and not mgr_modal_busy:
 			want_dp = true
 			want_dp_txt = "[E] 开启 %s" % str(_near_chest.get("name_zh", "宝箱"))
 		elif not _near_monster.is_empty() and not mgr_modal_busy:
@@ -1855,6 +1963,9 @@ func _is_town_service_open() -> bool:
 func _is_any_r35_modal_open() -> bool:
 	return _is_growth_menu_open() or _is_town_service_open() or _combat_victory_modal_open
 
+func _is_story_dialogue_active() -> bool:
+	return ch1_story_controller != null and ch1_story_controller.has_method("is_story_dialogue_active") and bool(ch1_story_controller.call("is_story_dialogue_active"))
+
 func _sync_input_lock_state() -> void:
 	if player_ctrl == null or not player_ctrl.has_method("set_input_locked"):
 		return
@@ -1862,7 +1973,7 @@ func _sync_input_lock_state() -> void:
 	if _is_in_combat() and combat_engine != null:
 		var snap: Dictionary = combat_engine.get_combat_hud_snapshot()
 		chain_locked = bool(snap.get("chain_attack_active", false))
-	var locked: bool = _is_growth_menu_open() or _is_town_service_open() or _combat_victory_modal_open or chain_locked
+	var locked: bool = _is_growth_menu_open() or _is_town_service_open() or _combat_victory_modal_open or _is_story_dialogue_active() or chain_locked
 	player_ctrl.call("set_input_locked", locked)
 
 func _sync_party_visuals_from_state() -> void:
@@ -1880,6 +1991,85 @@ func _sync_party_visuals_from_state() -> void:
 		if hid != leader_id:
 			comp_ids.append(hid)
 	player_ctrl.call("sync_active_party_visuals", leader_id, comp_ids)
+	_r43_last_kai_follower_want = -1
+	_sync_kai_exploration_follower(_is_in_combat(), true)
+
+func _sync_kai_exploration_follower(in_combat_now: bool, force: bool = false) -> void:
+	if player_ctrl == null or rpg_state == null:
+		return
+	var kai_on: bool = rpg_state.has_method("is_kai_companion_active") and bool(rpg_state.call("is_kai_companion_active"))
+	var kai_staged: bool = false
+	if ch1_story_controller != null and ch1_story_controller.has_method("is_actor_staged"):
+		kai_staged = bool(ch1_story_controller.call("is_actor_staged", "kai"))
+	var want_follower: bool = kai_on and (not in_combat_now) and _active_building_id.is_empty() and (not kai_staged)
+	var want_i: int = 1 if want_follower else 0
+	if not force and want_i == _r43_last_kai_follower_want:
+		return
+	_r43_last_kai_follower_want = want_i
+	PartyVisualsHelper.set_guest_exploration_follower_active(player_ctrl, want_follower, "kai")
+
+func _sync_r43_beacon_and_sil_states(
+	story_dlg_busy: bool,
+	modal_busy: bool,
+	in_combat_now: bool,
+	mgr_modal_busy: bool
+) -> void:
+	var want_sil_suppressed: bool = story_dlg_busy or mgr_modal_busy
+	var want_sil_i: int = 1 if want_sil_suppressed else 0
+	if want_sil_i != _r43_last_sil_suppressed:
+		_r43_last_sil_suppressed = want_sil_i
+		if player_ctrl != null:
+			PartyVisualsHelper.set_party_silhouette_suppressed(player_ctrl, want_sil_suppressed)
+	var in_showcase_cam: bool = (
+		(hero_cam != null and hero_cam.current)
+		or (not _playable_active)
+		or (_mode == "capture_showcase")
+		or (player_ctrl != null and (bool(player_ctrl.get("showcase_freeze_companions")) or (not bool(player_ctrl.get("_active")))))
+		or (ui_hud != null and (not bool(ui_hud.get("_hud_visible"))))
+	)
+	var want_beacon_suppressed: bool = (
+		in_showcase_cam
+		or story_dlg_busy
+		or modal_busy
+		or mgr_modal_busy
+		or in_combat_now
+		or (not _active_building_id.is_empty())
+	)
+	var want_beacon_i: int = 1 if want_beacon_suppressed else 0
+	if want_beacon_i != _r43_last_beacon_suppressed:
+		_r43_last_beacon_suppressed = want_beacon_i
+		if quest_markers != null and quest_markers.has_method("set_story_beacon_suppressed"):
+			quest_markers.call("set_story_beacon_suppressed", want_beacon_suppressed)
+
+
+func _cycle_r43_story_atmosphere() -> void:
+	var cur_mode: String = "day"
+	if lighting_rig != null and lighting_rig.has_method("get_story_atmosphere"):
+		cur_mode = str(lighting_rig.call("get_story_atmosphere")).strip_edges().to_lower()
+	elif rpg_state != null and rpg_state.has_method("get_ch1_atmosphere_override"):
+		var saved_m: String = str(rpg_state.call("get_ch1_atmosphere_override")).strip_edges().to_lower()
+		if not saved_m.is_empty():
+			cur_mode = saved_m
+	var cur_idx: int = R43_ATMO_MODES.find(cur_mode)
+	if cur_idx < 0:
+		cur_idx = _r43_atmo_cycle_idx
+	_r43_atmo_cycle_idx = (cur_idx + 1) % R43_ATMO_MODES.size()
+	var next_mode: String = R43_ATMO_MODES[_r43_atmo_cycle_idx]
+	if lighting_rig != null and lighting_rig.has_method("set_story_atmosphere"):
+		lighting_rig.call("set_story_atmosphere", next_mode, 0.7)
+	if rpg_state != null and rpg_state.has_method("set_ch1_atmosphere_override"):
+		rpg_state.call("set_ch1_atmosphere_override", next_mode)
+	if ui_hud != null and ui_hud.has_method("show_toast"):
+		var label_zh: String = "晴昼金晖"
+		if next_mode == "warm_night":
+			label_zh = "星月暖夜"
+		elif next_mode == "dawn_mist":
+			label_zh = "晨曦薄雾"
+		ui_hud.call("show_toast", "天光氛围：%s（F7 切换）" % label_zh, 2.4)
+
+func _on_r43_dialogue_advance_requested() -> void:
+	if _is_story_dialogue_active() and ch1_story_controller != null and ch1_story_controller.has_method("handle_story_input"):
+		ch1_story_controller.call("handle_story_input", KEY_E)
 
 func _map_legacy_service_to_r35(svc: String, sid: String = "") -> String:
 	var s_low: String = svc.strip_edges().to_lower()
@@ -1942,9 +2132,18 @@ func _start_combat_from_info(info: Dictionary) -> bool:
 		"is_unique": is_uniq,
 	}
 	var specs: Array[Dictionary] = [spec]
+	if combat_engine.has_method("set_guest_ally_enabled"):
+		var mid_low: String = mid.to_lower()
+		var want_kai: bool = ("siphon_golem" in mid_low) or (sp_id == "mon_siphon_golem")
+		if not want_kai and rpg_state != null and rpg_state.has_method("is_kai_companion_active") and bool(rpg_state.call("is_kai_companion_active")):
+			if pos.x <= -220.0 or ("moss_stalker" in mid_low) or sp_id == "mon_moss_stalker" or ("lorne" in mid_low) or ("c1_" in mid_low):
+				want_kai = true
+		if want_kai:
+			combat_engine.call("set_guest_ally_enabled", "kai", true)
 	var ok: bool = combat_engine.start_encounter(specs, pos, mid)
 	if ok:
 		_r35_encounter_seq += 1
+		_sync_kai_exploration_follower(true)
 	return ok
 
 func _on_r35_combat_started(snap: Dictionary) -> void:
@@ -1969,8 +2168,10 @@ func _on_r35_toast_requested(text: String, _kind: String) -> void:
 		ui_hud.call("show_toast", text, 2.6)
 
 func _on_r35_state_changed(section: String) -> void:
-	if section in ["party", "squad", "save"]:
+	if section in ["party", "squad", "save", "ch1", "ch1_story", "story", "reset"]:
 		_sync_party_visuals_from_state()
+	if section in ["ch1", "ch1_story", "story", "quests", "save", "reset"] and quest_markers != null and quest_markers.has_method("refresh_all_markers"):
+		quest_markers.call("refresh_all_markers")
 	if ui_hud != null:
 		if ui_hud.has_method("refresh_party_stats"):
 			ui_hud.call("refresh_party_stats")
@@ -2004,6 +2205,12 @@ func _on_r35_combat_callout(ev: Dictionary) -> void:
 func _on_r35_save_loaded() -> void:
 	_sync_party_visuals_from_state()
 	if rpg_state != null:
+		if lighting_rig != null and lighting_rig.has_method("set_story_atmosphere") and rpg_state.has_method("get_ch1_atmosphere_override"):
+			var atmo_ovr: String = str(rpg_state.call("get_ch1_atmosphere_override")).strip_edges().to_lower()
+			if not atmo_ovr.is_empty():
+				lighting_rig.call("set_story_atmosphere", atmo_ovr, 0.15)
+			else:
+				lighting_rig.call("set_story_atmosphere", "day", 0.15)
 		var opened_map: Dictionary = rpg_state.get_opened_chests()
 		for cd: Dictionary in _chests:
 			var cid: String = str(cd.get("id", ""))
@@ -2018,6 +2225,10 @@ func _on_r35_save_loaded() -> void:
 			if ui_hud.has_method("set_chest_markers"):
 				ui_hud.call("set_chest_markers", _chests)
 			_tick_minimap_viewport_cache(0.0, true)
+	if ch1_story_controller != null and ch1_story_controller.has_method("sync_from_state"):
+		ch1_story_controller.call("sync_from_state")
+	if quest_markers != null and quest_markers.has_method("refresh_all_markers"):
+		quest_markers.call("refresh_all_markers")
 	if ui_hud != null and ui_hud.has_method("refresh_party_stats"):
 		ui_hud.call("refresh_party_stats")
 
@@ -2332,7 +2543,41 @@ func snap_player_and_camera(
 		if bld != null and bld.has_method("update_distance_culling"):
 			bld.call("update_distance_culling", pos)
 	_step_seamless_buildings_and_chests(0.0, true)
+	_sync_r43_beacon_and_sil_states(
+		_is_story_dialogue_active(),
+		_is_any_r35_modal_open(),
+		_is_in_combat(),
+		interaction_mgr != null and interaction_mgr.is_modal_busy()
+	)
 	_tick_minimap_viewport_cache(0.05, true)
+
+
+func force_sync_location_and_minimap(ppos_override: Vector3 = Vector3(INF, INF, INF)) -> void:
+	var sync_pos: Vector3 = Vector3.ZERO
+	if player_ctrl != null and player_ctrl.player_body != null and is_instance_valid(player_ctrl.player_body):
+		sync_pos = player_ctrl.player_body.global_position
+	elif ppos_override.x < 1e8 and absf(ppos_override.x) < 1e6:
+		sync_pos = ppos_override
+	_r41_last_area_ppos = Vector3(INF, INF, INF)
+	_last_minimap_vp_bid = "__force_sync__"
+	_step_seamless_buildings_and_chests(0.0, true)
+	_sync_r43_beacon_and_sil_states(
+		_is_story_dialogue_active(),
+		_is_any_r35_modal_open(),
+		_is_in_combat(),
+		interaction_mgr != null and interaction_mgr.is_modal_busy()
+	)
+	if ui_hud != null:
+		var pyaw_v: Variant = player_ctrl.get("_last_facing_yaw_deg") if player_ctrl != null else null
+		var cyaw_v: Variant = player_ctrl.get("_cam_yaw_deg") if player_ctrl != null else null
+		var pyaw: float = float(pyaw_v) if (pyaw_v is float or pyaw_v is int) else 0.0
+		var cyaw: float = float(cyaw_v) if (cyaw_v is float or cyaw_v is int) else 0.0
+		if ui_hud.has_method("update_player_pose"):
+			ui_hud.call("update_player_pose", sync_pos, pyaw, cyaw, not _active_building_id.is_empty())
+		var mm_v: Variant = ui_hud.get("_mod_minimap")
+		if mm_v is Object and (mm_v as Object).has_method("request_minimap_refresh"):
+			(mm_v as Object).call("request_minimap_refresh")
+	_tick_minimap_viewport_cache(0.0, true)
 
 
 func place_trio(

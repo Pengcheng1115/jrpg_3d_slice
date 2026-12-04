@@ -217,6 +217,29 @@ var _last_outcome: String = ""
 var _last_defeated_species: Array[String] = []
 var _revive_exit_count: int = 0
 
+# R43 Proposal X Guest Combat AI Ally (e.g. Kai thunder crossbow flank assist)
+var _guest_ally_requested_id: String = ""
+var _guest_ally_requested: bool = false
+var _guest_ally_id: String = ""
+var _guest_ally_active: bool = false
+var _guest_ally_actor: BattleSpriteActor = null
+var _guest_ally_pos: Vector3 = Vector3.ZERO
+var _guest_ally_forward: Vector3 = Vector3(0.0, 0.0, 1.0)
+var _guest_ally_timer: float = 1.8
+var _guest_ally_firing_timer: float = 0.0
+var _guest_ally_last_shot_time_sec: float = -1.0
+var _guest_ally_shots_fired: int = 0
+var _guest_ally_total_damage: int = 0
+var _guest_ally_last_telemetry: Dictionary = {
+	"guest_id": "",
+	"active": false,
+	"shots_fired": 0,
+	"total_damage": 0,
+	"kai_assist_shots_fired": 0,
+	"kai_firing_now": false,
+	"last_kai_shot_time_sec": -1.0,
+}
+
 
 func _init() -> void:
 	_rng.randomize()
@@ -257,6 +280,242 @@ func is_audio_muted() -> bool:
 	if _combat_audio != null and is_instance_valid(_combat_audio) and _combat_audio.has_method("is_muted"):
 		return bool(_combat_audio.call("is_muted"))
 	return false
+
+
+func set_guest_ally_enabled(guest_id: String, enabled: bool) -> void:
+	var clean_id: String = guest_id.strip_edges().to_lower()
+	if clean_id.is_empty():
+		clean_id = "kai"
+	_guest_ally_requested_id = clean_id if enabled else ""
+	_guest_ally_requested = enabled
+	if _in_combat:
+		if enabled:
+			_guest_ally_id = clean_id
+			_guest_ally_active = true
+			if _guest_ally_actor == null or not is_instance_valid(_guest_ally_actor):
+				_spawn_guest_ally_actor(clean_id)
+		else:
+			_free_guest_ally_actor()
+			_guest_ally_active = false
+	_sync_guest_telemetry_snapshot()
+
+
+func is_guest_ally_active() -> bool:
+	return _in_combat and _guest_ally_active and (not _guest_ally_id.is_empty())
+
+
+func get_guest_ally_telemetry() -> Dictionary:
+	_sync_guest_telemetry_snapshot()
+	return _guest_ally_last_telemetry.duplicate(true)
+
+
+func _sync_guest_telemetry_snapshot() -> void:
+	var active_now: bool = is_guest_ally_active()
+	var gid_out: String = _guest_ally_id if not _guest_ally_id.is_empty() else _guest_ally_requested_id
+	_guest_ally_last_telemetry = {
+		"guest_id": gid_out,
+		"active": active_now,
+		"shots_fired": _guest_ally_shots_fired,
+		"total_damage": _guest_ally_total_damage,
+		"kai_assist_shots_fired": _guest_ally_shots_fired if gid_out == "kai" else 0,
+		"kai_firing_now": active_now and (gid_out == "kai") and (_guest_ally_firing_timer > 0.0),
+		"last_kai_shot_time_sec": snappedf(_guest_ally_last_shot_time_sec, 0.01) if _guest_ally_last_shot_time_sec >= 0.0 else -1.0,
+	}
+
+
+func _resolve_guest_ally_texture(guest_id: String) -> Texture2D:
+	if _player_ctrl != null and is_instance_valid(_player_ctrl) and _player_ctrl.has_method("_resolve_char_sheet_tex"):
+		var tv: Variant = _player_ctrl.call("_resolve_char_sheet_tex", guest_id)
+		if tv is Texture2D:
+			return tv as Texture2D
+	for cand_p: String in [
+		"res://assets/round43/sprites/chars/%s_sheet.png" % guest_id,
+		"res://assets/round40_polish_ch1/sprites/chars/guard_rain_sheet.png",
+	]:
+		var abs_p: String = ProjectSettings.globalize_path(cand_p)
+		if FileAccess.file_exists(abs_p):
+			var img: Image = Image.load_from_file(abs_p)
+			if img != null and not img.is_empty():
+				if img.is_compressed():
+					img.decompress()
+				if img.has_mipmaps():
+					img.clear_mipmaps()
+				if img.get_format() != Image.FORMAT_RGBA8:
+					img.convert(Image.FORMAT_RGBA8)
+				return ImageTexture.create_from_image(img)
+		elif ResourceLoader.exists(cand_p):
+			var res: Resource = ResourceLoader.load(cand_p)
+			if res is Texture2D:
+				return res as Texture2D
+	return null
+
+
+func _compute_guest_ally_desired_pos(tgt_e: Dictionary) -> Vector3:
+	if tgt_e.is_empty():
+		return _guest_ally_pos
+	var epos: Vector3 = tgt_e["pos"] as Vector3
+	var efwd_raw: Vector3 = tgt_e.get("forward", Vector3(0.0, 0.0, 1.0)) as Vector3
+	var cam_f: Vector3 = Vector3(-efwd_raw.x, 0.0, -efwd_raw.z)
+	if cam_f.length_squared() < 0.001:
+		cam_f = Vector3(0.0, 0.0, -1.0)
+	else:
+		cam_f = cam_f.normalized()
+	if _is_live_3d() and _player_ctrl != null and _player_ctrl.has_method("get_camera_forward_xz"):
+		var cf: Vector3 = _player_ctrl.call("get_camera_forward_xz") as Vector3
+		cf.y = 0.0
+		if cf.length_squared() > 0.001:
+			cam_f = cf.normalized()
+	var cam_r: Vector3 = cam_f.cross(Vector3.UP).normalized()
+	if cam_r.length_squared() < 0.001:
+		cam_r = Vector3(1.0, 0.0, 0.0)
+
+	# Camera-left / upper-left flank so Kai stays between left HUD (<350px) and right skill HUD (>1350px),
+	# with strong lateral component (ar >= 0.84) so ROW_RIGHT crossbow aim pose renders cleanly.
+	var candidate_dirs: Array[Vector3] = [
+		(-cam_r * 0.84 + cam_f * 0.54).normalized(),
+		(-cam_r * 0.90 + cam_f * 0.43).normalized(),
+		(-cam_r * 0.72 + cam_f * 0.69).normalized(),
+		(-cam_r * 0.80 - cam_f * 0.36).normalized(),
+	]
+	var radii: Array[float] = [4.9, 4.3, 3.8]
+	var desired: Vector3 = epos + candidate_dirs[0] * 4.9
+	var picked_valid: bool = false
+
+	for rad: float in radii:
+		for cdir: Vector3 in candidate_dirs:
+			var cand: Vector3 = epos + cdir * rad
+			for _pass_i: int in range(3):
+				for ally: Dictionary in _allies:
+					if not bool(ally.get("alive", false)):
+						continue
+					var ap: Vector3 = ally.get("pos", Vector3.ZERO) as Vector3
+					var d_xz := Vector2(cand.x - ap.x, cand.z - ap.z)
+					if d_xz.length() < 2.0:
+						cand += (-cam_r * 0.75 + cam_f * 0.66).normalized() * 1.1
+			if _monster_mgr != null and _monster_mgr.has_method("resolve_combat_ground_y"):
+				var gy: float = float(_monster_mgr.call("resolve_combat_ground_y", cand.x, cand.z, epos.y))
+				if absf(gy - epos.y) <= 2.2:
+					cand.y = gy
+					desired = cand
+					picked_valid = true
+					break
+			else:
+				cand.y = epos.y
+				desired = cand
+				picked_valid = true
+				break
+		if picked_valid:
+			break
+	if not picked_valid:
+		desired.y = epos.y
+	return desired
+
+
+func _spawn_guest_ally_actor(guest_id: String) -> void:
+	_free_guest_ally_actor()
+	var tgt_e: Dictionary = _get_locked_enemy()
+	_guest_ally_pos = _compute_guest_ally_desired_pos(tgt_e) if not tgt_e.is_empty() else (_encounter_anchor + Vector3(-3.6, 0.0, -3.4))
+	var to_t: Vector3 = ((tgt_e["pos"] as Vector3) - _guest_ally_pos) if not tgt_e.is_empty() else Vector3(0.0, 0.0, -1.0)
+	to_t.y = 0.0
+	_guest_ally_forward = to_t.normalized() if to_t.length_squared() > 0.001 else Vector3(0.0, 0.0, -1.0)
+
+	if not _is_live_3d() or _combat_actors_root == null or not is_instance_valid(_combat_actors_root):
+		return
+
+	var actor := BattleSpriteActor.new()
+	actor.name = "CombatGuest_%s" % guest_id
+	var tex: Texture2D = _resolve_guest_ally_texture(guest_id)
+	var cell_h: int = 128
+	var cols: int = 8
+	var px_h: int = 111
+	var foot_y: float = 124.0
+	if tex != null:
+		if tex.get_height() >= 192:
+			cell_h = maxi(48, int(round(float(tex.get_height()) / 4.0)))
+		cols = maxi(1, int(round(float(tex.get_width()) / float(maxi(1, cell_h)))))
+		foot_y = float(cell_h - 4)
+		var img: Image = tex.get_image()
+		if img != null and not img.is_empty():
+			var cw: int = mini(cell_h, img.get_width())
+			var ch: int = mini(cell_h, img.get_height())
+			var min_y: int = ch
+			var max_y: int = -1
+			for py: int in range(ch):
+				for px: int in range(cw):
+					if img.get_pixel(px, py).a > 0.5:
+						if py < min_y:
+							min_y = py
+						if py > max_y:
+							max_y = py
+						break
+			if max_y >= min_y and (max_y - min_y + 1) >= 16:
+				px_h = max_y - min_y + 1
+				foot_y = float(max_y + 1)
+
+	var target_h: float = 1.72 if guest_id == "kai" else 1.68
+	var px_size_m: float = clampf(target_h / float(maxi(16, px_h)), 0.008, 0.032)
+	var mat: ShaderMaterial = null
+	var mats_obj: Variant = _player_ctrl.get("_mats") if _player_ctrl != null else null
+	if mats_obj is Object and (mats_obj as Object).has_method("get_battle_sprite_mat"):
+		mat = (mats_obj as Object).call("get_battle_sprite_mat", tex, cols, 4, 0.0) as ShaderMaterial
+	if mat == null:
+		mat = ShaderMaterial.new()
+	if ResourceLoader.exists("res://shaders/round41/r41_hd2d_sprite.gdshader"):
+		var sh41: Shader = ResourceLoader.load("res://shaders/round41/r41_hd2d_sprite.gdshader") as Shader
+		if sh41 != null:
+			mat.shader = sh41
+	if tex != null:
+		mat.set_shader_parameter("sprite_tex", tex)
+
+	actor.setup_character(guest_id, tex, mat, {
+		"cols": cols,
+		"rows": 4,
+		"cell_px": Vector2i(cell_h, cell_h),
+		"foot_anchor_y_px": foot_y,
+		"world_pixel_size_m": px_size_m,
+		"shadow_radius": 0.44,
+		"auto_ground_foot": true,
+		"enable_prompt_badge": false,
+		"r40_is_hero": false,
+	})
+	if int(actor.get("_cols")) != cols:
+		actor.set("_cols", cols)
+		var amat_v: Variant = actor.get("_mat")
+		if amat_v is ShaderMaterial:
+			(amat_v as ShaderMaterial).set_shader_parameter("hframes", cols)
+		var smat_v: Variant = actor.get("_silhouette_mat")
+		if smat_v is ShaderMaterial:
+			(smat_v as ShaderMaterial).set_shader_parameter("hframes", cols)
+		actor.invalidate_r40_sync()
+		if actor.has_method("_sync_r36_shader_uniforms"):
+			actor.call("_sync_r36_shader_uniforms")
+	actor.set_outline_unify_mode(2)
+	actor.apply_r39_contact_shadow()
+	actor.set_silhouette_config(false, Color(0.26, 0.72, 0.96, 0.24), Color(0.70, 0.94, 1.0, 0.80))
+	actor.set_silhouette_suppressed(true)
+	actor.set_meta("target_height_m", target_h)
+	actor.set_meta("visual_h_m", float(px_h) * px_size_m)
+	_set_n3d_pos(actor, _guest_ally_pos)
+	actor.set_facing_dir(_guest_ally_forward)
+	actor.set_motion_state("idle", Vector3.ZERO)
+	_combat_actors_root.add_child(actor)
+	if _player_ctrl != null and _player_ctrl.has_method("register_external_tilt_actor"):
+		_player_ctrl.call("register_external_tilt_actor", actor)
+	_guest_ally_actor = actor
+
+
+func _free_guest_ally_actor() -> void:
+	if _guest_ally_actor != null:
+		if _player_ctrl != null and is_instance_valid(_player_ctrl):
+			if _player_ctrl.has_method("unregister_external_tilt_actor"):
+				_player_ctrl.call("unregister_external_tilt_actor", _guest_ally_actor)
+			else:
+				var ext_v: Variant = _player_ctrl.get("_external_tilt_actors")
+				if ext_v is Array:
+					(ext_v as Array).erase(_guest_ally_actor)
+		if is_instance_valid(_guest_ally_actor):
+			_guest_ally_actor.queue_free()
+	_guest_ally_actor = null
 
 
 func is_in_combat() -> bool:
@@ -815,6 +1074,36 @@ func start_encounter(enemy_specs: Array, anchor_pos: Vector3, source_monster_id:
 		_cinema_focus_world_pos = (_allies[_leader_slot]["pos"] as Vector3).lerp(tgt_e["pos"] as Vector3, 0.42)
 
 	_leash_radius_m = R38_BOSS_LEASH_M if _combat_has_boss else R38_NORMAL_LEASH_M
+	_guest_ally_shots_fired = 0
+	_guest_ally_total_damage = 0
+	_guest_ally_firing_timer = 0.0
+	_guest_ally_last_shot_time_sec = -1.0
+	_guest_ally_timer = _rng.randf_range(1.6, 2.2)
+	var want_guest_kai: bool = _guest_ally_requested and (_guest_ally_requested_id == "kai")
+	if not want_guest_kai and _rpg_state != null:
+		var kai_comp: bool = _rpg_state.has_method("is_kai_companion_active") and bool(_rpg_state.call("is_kai_companion_active"))
+		var src_low: String = source_monster_id.to_lower()
+		var is_ch1_or_west_fight: bool = (anchor_pos.x <= -220.0) or ("siphon_golem" in src_low) or ("moss_stalker" in src_low) or ("lorne" in src_low) or ("c1_" in src_low)
+		var has_siphon_boss: bool = ("siphon_golem" in src_low)
+		for e_chk: Dictionary in _enemies:
+			var sp_chk: String = str(e_chk.get("species_id", ""))
+			if sp_chk == "mon_siphon_golem":
+				has_siphon_boss = true
+				is_ch1_or_west_fight = true
+			elif sp_chk == "mon_moss_stalker":
+				is_ch1_or_west_fight = true
+		if (kai_comp and is_ch1_or_west_fight) or has_siphon_boss:
+			want_guest_kai = true
+	if want_guest_kai:
+		_guest_ally_id = "kai"
+		_guest_ally_active = true
+		_spawn_guest_ally_actor("kai")
+	else:
+		_guest_ally_id = ""
+		_guest_ally_active = false
+		_free_guest_ally_actor()
+	_sync_guest_telemetry_snapshot()
+
 	_enemies_helper.update_vfx_rings()
 	_play_audio_event("battle_start", 0.02, 0.0)
 	_set_bgm_state_safe("boss" if _combat_has_boss else "battle")
@@ -838,6 +1127,7 @@ func _init_ally_telemetry_fields(ally: Dictionary) -> void:
 
 
 func _free_combat_actors_root() -> void:
+	_free_guest_ally_actor()
 	if _combat_actors_root != null and is_instance_valid(_combat_actors_root):
 		_combat_actors_root.queue_free()
 	_combat_actors_root = null
@@ -902,6 +1192,7 @@ func step(dt: float) -> void:
 		_actions.step_ally_auto_attack(ally, safe_dt)
 
 	_actions.step_companion_ai(safe_dt)
+	_actions.step_guest_ally(safe_dt)
 	_enemies_helper.step_enemies(safe_dt)
 	_enemies_helper.update_vfx_rings()
 
@@ -1486,6 +1777,7 @@ func _finish_victory() -> void:
 
 	_last_outcome = "victory"
 	_last_defeated_species = defeated_species.duplicate()
+	var guest_snap: Dictionary = get_guest_ally_telemetry()
 
 	combat_ended.emit({
 		"outcome": "victory",
@@ -1500,6 +1792,8 @@ func _finish_victory() -> void:
 		"equip_ids": equip_ids,
 		"rewards": reward_res,
 		"level_ups": reward_res.get("level_ups", []),
+		"guest_ally": guest_snap,
+		"kai_assist_shots_fired": int(guest_snap.get("kai_assist_shots_fired", 0)),
 	})
 
 
@@ -1512,12 +1806,15 @@ func _finish_defeat() -> void:
 	_set_bgm_state_safe("field")
 	_last_outcome = "defeat"
 	_last_defeated_species.clear()
+	var guest_snap: Dictionary = get_guest_ally_telemetry()
 	combat_ended.emit({
 		"outcome": "defeat",
 		"source_monster_id": _source_monster_id,
 		"defeated_species": [],
 		"rewards": {},
 		"level_ups": [],
+		"guest_ally": guest_snap,
+		"kai_assist_shots_fired": int(guest_snap.get("kai_assist_shots_fired", 0)),
 	})
 
 
@@ -1578,6 +1875,13 @@ func _teardown_combat() -> void:
 		_vfx.clear_all()
 	if _monster_mgr != null and _monster_mgr.has_method("clear_combat_engaged_monsters"):
 		_monster_mgr.call("clear_combat_engaged_monsters")
+	_free_guest_ally_actor()
+	_guest_ally_active = false
+	_guest_ally_requested = false
+	_guest_ally_requested_id = ""
+	_guest_ally_firing_timer = 0.0
+	_guest_ally_last_shot_time_sec = -1.0
+	_sync_guest_telemetry_snapshot()
 	_free_combat_actors_root()
 
 
@@ -2056,6 +2360,7 @@ func get_combat_hud_snapshot() -> Dictionary:
 			"status_zh": leash_status_zh,
 		},
 		"recent_ally_events": recent_copy,
+		"guest_ally": get_guest_ally_telemetry(),
 	}
 
 
@@ -2070,4 +2375,5 @@ func get_r40_combat_diagnostics() -> Dictionary:
 		"last_defeated_species": _last_defeated_species.duplicate(),
 		"revive_exit_count": _revive_exit_count,
 		"ooc_regen_supported": (_rpg_state != null and _rpg_state.has_method("step_out_of_combat_recovery")),
+		"guest_ally": get_guest_ally_telemetry(),
 	}

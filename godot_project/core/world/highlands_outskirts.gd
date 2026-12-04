@@ -754,8 +754,8 @@ func _build_zone2_wheat_terraces_and_mill() -> void:
 	_h._add_retaining_parapet_z(g, "T2Wall_South", -86.00, -51.65, -216.00, _h.WHEAT_T1_Y, _h.WHEAT_T2_Y)
 	# Frame NW Meadow Ridge cleanly behind Tier 1/2 wheat (0 bare dark greybox plateau!)
 	_h._add_retaining_parapet_z(g, "NWRidgeWall_W", -85.20, -51.65, -248.00, _h.WHEAT_T2_Y, 12.60)
-	_h._add_retaining_parapet_z(g, "NWRidgeWall_E", -50.65, -34.60, -248.00, _h.WHEAT_T1_Y, 12.60)
-	_h._add_split_rail_fence(g, "NWRidgeEastFence", Vector3(-34.60, 12.60, -287.50), Vector3(-34.60, 12.60, -248.60))
+	_h._add_retaining_parapet_z(g, "NWRidgeWall_E", -50.65, -34.26, -248.00, _h.WHEAT_T1_Y, 12.60)
+	_h._add_split_rail_fence(g, "NWRidgeEastFence", Vector3(-34.26, 12.60, -289.20), Vector3(-34.26, 12.60, -248.20))
 	for nwb: Array in [
 		[-79.0, 12.42, -256.0, Vector3(1.3, 1.2, 1.3), 24.0, true],
 		[-64.0, 12.48, -263.5, Vector3(1.5, 1.4, 1.4), -38.0, false],
@@ -1112,7 +1112,7 @@ func _build_zone4_ancient_ruins() -> void:
 	# Southern retaining stone wall flanking Grand Steps along z = -236.0 (x = -37..-6.72 & +6.72..+34) + chasm fill at [-37..-34]
 	_h._add_grounded_box(g, "Outskirts_RuinsChasmFillW_Ground", -36.96, -34.04, -248.00, -236.04, _h.SEABED_Y, _h.RUINS_Y, "grass_terrace_wheat", 4.4, Color(0.96, 1.00, 0.92), _h.LAYER_WALKABLE | _h.LAYER_SOLID)
 	_h._add_retaining_parapet_z(g, "RuinsSouthWallExt_W", -37.10, -34.08, -236.00, _h.BASE_Y, _h.RUINS_Y)
-	_h._add_guard_line_22(g, "RuinsSouthCorner_Guard22_W", Vector3(-37.45, _h.BASE_Y, -235.85), Vector3(-33.55, _h.BASE_Y, -235.85))
+	_h._add_guard_line_22(g, "RuinsSouthCorner_Guard22_W", Vector3(-37.45, _h.BASE_Y, -235.85), Vector3(-33.60, _h.BASE_Y, -235.85))
 	_h._add_retaining_parapet_z(g, "RuinsSouthWall_W", -34.00, -6.72, -236.00, _h.BASE_Y, _h.RUINS_Y)
 	_h._add_retaining_parapet_z(g, "RuinsSouthWall_E",  6.72, 34.00, -236.00, _h.BASE_Y, _h.RUINS_Y)
 
@@ -1296,13 +1296,15 @@ func _build_zone5_north_pass_and_perimeters() -> void:
 	_h._add_split_rail_fence(g, "WestEdgeFence_T1", Vector3(-85.4, _h.WHEAT_T1_Y, -215.6), Vector3(-85.4, _h.WHEAT_T1_Y, -184.4))
 	_h._add_split_rail_fence(g, "WestEdgeFence_T2", Vector3(-85.4, _h.WHEAT_T2_Y, -247.6), Vector3(-85.4, _h.WHEAT_T2_Y, -216.4))
 	_h._add_split_rail_fence(g, "NWRidgeWestFence", Vector3(-87.0, 12.60, -289.4), Vector3(-87.0, 12.60, -247.6))
-	_h._add_split_rail_fence(g, "NWRidgeNorthFence", Vector3(-87.0, 12.60, -289.4), Vector3(-34.6, 12.60, -289.4))
+	_h._add_split_rail_fence(g, "NWRidgeNorthFence", Vector3(-87.0, 12.60, -289.4), Vector3(-34.26, 12.60, -289.4))
 	_h._add_split_rail_fence(g, "EastEdgeFence_Main", Vector3(86.8, _h.BASE_Y, -245.5), Vector3(86.8, _h.BASE_Y, -153.8))
 	_h._add_split_rail_fence(g, "EastEdgeFence_Spring", Vector3(86.8, 11.60, -289.6), Vector3(86.8, 11.60, -246.2))
 	_h._add_split_rail_fence(g, "BrookSpringNorthFence", Vector3(34.4, 11.60, -289.6), Vector3(86.8, 11.60, -289.6))
-	# 3) Ruins side rim fences & North edge fences / boulders
-	_h._add_split_rail_fence(g, "RuinsEdgeFence_W", Vector3(-33.4, _h.RUINS_Y, -275.5), Vector3(-33.4, _h.RUINS_Y, -236.5))
+	# 3) Ruins side rim fences & North edge fences / canyon pass diagonal funnel rails (0 dead-end wall snags!)
+	_h._add_split_rail_fence(g, "RuinsEdgeFence_W", Vector3(-33.84, _h.RUINS_Y, -275.8), Vector3(-33.84, _h.RUINS_Y, -236.1))
 	_h._add_split_rail_fence(g, "RuinsEdgeFence_E", Vector3( 33.4, _h.RUINS_Y, -275.5), Vector3( 33.4, _h.RUINS_Y, -236.5))
+	_h._add_split_rail_fence(g, "NorthPassFunnel_W", Vector3(-33.8, _h.PASS_Y, -286.2), Vector3(-5.2, _h.PASS_Y, -289.9))
+	_h._add_split_rail_fence(g, "NorthPassFunnel_E", Vector3( 5.2, _h.PASS_Y, -289.9), Vector3(33.8, _h.PASS_Y, -286.2))
 	_h._add_split_rail_fence(g, "NorthPassEndRail", Vector3(-8.0, _h.PASS_Y, -288.2), Vector3(8.0, _h.PASS_Y, -288.2))
 	_h._add_outskirts_boulder(g, "PassBarrierBoulder_W", Vector3(-5.8, _h.PASS_Y - 0.15, -288.6), Vector3(1.1, 1.0, 1.0), 25.0, true, _h.PASS_Y + 0.1, _h.PASS_Y)
 	_h._add_outskirts_boulder(g, "PassBarrierBoulder_E", Vector3( 5.8, _h.PASS_Y - 0.15, -288.6), Vector3(1.1, 1.0, 1.0), -30.0, false, _h.PASS_Y + 0.1, _h.PASS_Y)

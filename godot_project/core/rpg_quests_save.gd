@@ -120,6 +120,12 @@ func init_quest_state_for_new_game() -> void:
 
 func init_r40_state_for_new_game() -> void:
 	_s._wind_seal_stage = 0
+	_s._ch1_stage = 0
+	_s._ch1_flags.clear()
+	_s._ch1_choices.clear()
+	_s._ch1_completed = false
+	_s._ch1_atmosphere_override = ""
+	_s._kai_companion_active = false
 	_s._ooc_idle_sec = 0.0
 	_s._ooc_hp_frac.clear()
 	_s._ooc_recovering = false
@@ -472,6 +478,49 @@ func set_tracked_quest(qid: String) -> bool:
 
 
 func get_tracked_quest_snapshot() -> Dictionary:
+	var use_ch1_tracker: bool = (
+		not _s._ch1_completed
+		and (_s._tracked_quest_id.is_empty() or _s._tracked_quest_id.begins_with("q_main_"))
+	) or (_s._ch1_completed and _s._tracked_quest_id.is_empty())
+	if use_ch1_tracker and _s.has_method("get_ch1_objective_hint"):
+		var hint: Dictionary = _s.get_ch1_objective_hint()
+		var tpos: Vector3 = hint.get("target_pos", Vector3.ZERO) as Vector3
+		var zone_zh: String = String(hint.get("zone", ""))
+		var wp_xz: Array = [tpos.x, tpos.z]
+		var obj_cur: int = clampi(_s._ch1_stage, 0, 8)
+		var qid_out: String = _s._tracked_quest_id if not _s._tracked_quest_id.is_empty() else "q_main_ch1_story"
+		return {
+			"has_quest": true,
+			"quest_id": qid_out,
+			"id": qid_out,
+			"title_zh": String(hint.get("title", "第一章主线")),
+			"quest_type": "main",
+			"is_main": true,
+			"status": "completed" if _s._ch1_completed else "active",
+			"is_tracked": true,
+			"desc_zh": String(hint.get("summary", "")),
+			"location_zh": zone_zh,
+			"progress_label": "%s · 已完结" % zone_zh if _s._ch1_completed else zone_zh,
+			"waypoint_xz": wp_xz,
+			"waypoint_label_zh": zone_zh,
+			"objectives": [{
+				"id": String(hint.get("scene_id", "C1_DONE")),
+				"kind": "story",
+				"cur": obj_cur,
+				"target": 8,
+				"done": _s._ch1_completed,
+				"label_zh": String(hint.get("summary", "")),
+				"waypoint_xz": wp_xz,
+				"waypoint_label_zh": zone_zh,
+			}],
+			"completed_objectives": obj_cur,
+			"total_objectives": 8,
+			"turnin_npc_id": "",
+			"turnin_name_zh": "",
+			"ch1_stage": _s._ch1_stage,
+			"ch1_scene_id": String(hint.get("scene_id", "")),
+		}
+
 	if _s._tracked_quest_id.is_empty() or not _s._quests_db.has(_s._tracked_quest_id):
 		return {
 			"has_quest": false,
@@ -686,6 +735,12 @@ func capture_state() -> Dictionary:
 		"visited_world_gates": _s._visited_world_gates.duplicate(),
 		"wind_seal_stage": _s._wind_seal_stage,
 		"discovered_waystones": _s._discovered_waystones.duplicate(true),
+		"ch1_stage": _s._ch1_stage,
+		"ch1_flags": _s._ch1_flags.duplicate(true),
+		"ch1_choices": _s._ch1_choices.duplicate(true),
+		"ch1_completed": _s._ch1_completed,
+		"ch1_atmosphere_override": _s._ch1_atmosphere_override,
+		"kai_companion_active": _s._kai_companion_active,
 	}
 
 
@@ -903,6 +958,19 @@ func apply_state(data: Dictionary) -> bool:
 	_s._visited_world_gates = _s._to_string_array(data.get("visited_world_gates", []))
 	_s._wind_seal_stage = maxi(0, int(data.get("wind_seal_stage", 0)))
 
+	# Backward-compatible R43 Chapter 1 Story State (safe defaults for R41/R42 saves)
+	_s._ch1_stage = clampi(int(data.get("ch1_stage", 0)), 0, 8)
+	var raw_ch1_flags: Variant = data.get("ch1_flags", {})
+	_s._ch1_flags = (raw_ch1_flags as Dictionary).duplicate(true) if (raw_ch1_flags is Dictionary) else {}
+	var raw_ch1_choices: Variant = data.get("ch1_choices", {})
+	_s._ch1_choices = (raw_ch1_choices as Dictionary).duplicate(true) if (raw_ch1_choices is Dictionary) else {}
+	_s._ch1_completed = bool(data.get("ch1_completed", _s._ch1_stage >= 8))
+	if _s._ch1_completed and _s._ch1_stage < 8:
+		_s._ch1_stage = 8
+	var raw_atmo: String = str(data.get("ch1_atmosphere_override", "")).strip_edges().to_lower()
+	_s._ch1_atmosphere_override = raw_atmo if (raw_atmo in ["", "day", "warm_night", "dawn_mist"]) else ""
+	_s._kai_companion_active = bool(data.get("kai_companion_active", false))
+
 	_s._discovered_waystones.clear()
 	var saved_ws: Variant = data.get("discovered_waystones", {})
 	var saved_ws_dict: Dictionary = saved_ws as Dictionary if (saved_ws is Dictionary) else {}
@@ -939,6 +1007,9 @@ func apply_state(data: Dictionary) -> bool:
 	_s.state_changed.emit("quests")
 	_s.state_changed.emit("waystones")
 	_s.state_changed.emit("wind_seal")
+	_s.state_changed.emit("ch1_story")
+	_s.state_changed.emit("atmosphere")
+	_s.state_changed.emit("save")
 	_s.tracked_quest_changed.emit(get_tracked_quest_snapshot())
 	return true
 
@@ -1089,6 +1160,12 @@ func get_r40_state_diagnostics() -> Dictionary:
 		"waystones_unlocked": unlocked_ws,
 		"wind_seal_stage": _s._wind_seal_stage,
 		"aren_gale_flash_unlocked": _s._to_string_array((_s._heroes.get("aren", {}) as Dictionary).get("unlocked_arts", [])).has("art_aren_gale_flash"),
+		"ch1_stage": _s._ch1_stage,
+		"ch1_completed": _s._ch1_completed,
+		"kai_companion_active": _s._kai_companion_active,
+		"ch1_atmosphere_override": _s._ch1_atmosphere_override,
+		"ch1_flags_count": _s._ch1_flags.size(),
+		"ch1_choices_count": _s._ch1_choices.size(),
 		"party_full_hp": _s.is_party_full_hp(),
 		"ooc_recovering": _s._ooc_recovering,
 		"ooc_idle_sec": snappedf(_s._ooc_idle_sec, 0.01),

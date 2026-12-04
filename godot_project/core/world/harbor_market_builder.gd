@@ -112,8 +112,51 @@ func build_all() -> void:
 	_build_spice_loft_parkour_and_chests()
 	_build_sea_voyage_pier_signpost()
 	_build_harbor_guardrail_reinforcements()
+	_build_harbor_quay_seam_seals()
 	_register_market_npcs_and_anchors()
 	_built = true
+
+
+func _build_harbor_quay_seam_seals() -> void:
+	# Seals the 0.08 deg radial gaps between HarborQuay annulus sectors (esp. 40.46 deg HarborQuay_E)
+	# slightly recessed below HARBOR_Y so horizon sky never peeks through as a diagonal pink line.
+	if _root == null or _mats == null:
+		return
+	var seam_specs: Array[Array] = [
+		[ 32.01,  96.20, 112.00],
+		[ 40.46,  91.90, 112.00],
+		[ 47.54,  91.90, 112.00],
+		[ 92.16,  91.90,  97.50],
+		[ 92.16, 107.80, 112.00],
+		[ 99.84,  91.90,  97.50],
+		[ 99.84, 107.80, 112.00],
+		[113.54,  91.90, 112.00],
+	]
+	var unit_mesh: Mesh = _mats.make_box_mesh(Vector3.ONE, "water_stone_moss", 2.0, Color(0.28, 0.31, 0.30))
+	if unit_mesh == null:
+		return
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.instance_count = seam_specs.size()
+	mm.mesh = unit_mesh
+	for si: int in range(seam_specs.size()):
+		var spec: Array = seam_specs[si]
+		var ang_deg: float = float(spec[0])
+		var r_in: float = float(spec[1])
+		var r_out: float = float(spec[2])
+		var mid_r: float = (r_in + r_out) * 0.5
+		var span_len: float = r_out - r_in
+		var rad: float = deg_to_rad(ang_deg)
+		var pos := Vector3(cos(rad) * mid_r, HARBOR_Y - 0.155, sin(rad) * mid_r)
+		var basis := Basis(Vector3.UP, -rad) * Basis.from_scale(Vector3(span_len, 0.28, 0.72))
+		mm.set_instance_transform(si, Transform3D(basis, pos))
+	var mmi := MultiMeshInstance3D.new()
+	mmi.name = "HarborQuaySeamSeal_MMI"
+	mmi.multimesh = mm
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mmi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+	_root.add_child(mmi)
+	_mats.mark_no_batch(mmi)
 
 
 func _clear_state() -> void:

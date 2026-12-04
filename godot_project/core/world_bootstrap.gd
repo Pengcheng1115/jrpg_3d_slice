@@ -379,6 +379,31 @@ func _build_city() -> void:
 	_connect_r38_hud_signals()
 	_sc._push_r39_markers_to_hud()
 
+	# 15. R43 Chapter 1 Story Controller
+	if ResourceLoader.exists(_sc.CH1_STORY_SCRIPT_PATH):
+		var st_scr: GDScript = ResourceLoader.load(_sc.CH1_STORY_SCRIPT_PATH) as GDScript
+		if st_scr != null:
+			_sc.ch1_story_controller = st_scr.new() as Node
+			if _sc.ch1_story_controller != null:
+				_sc.ch1_story_controller.name = "Ch1StoryController"
+				_sc.add_child(_sc.ch1_story_controller)
+				if _sc.ch1_story_controller.has_method("setup"):
+					_sc.ch1_story_controller.call(
+						"setup",
+						_sc,
+						_sc.rpg_state,
+						_sc.ui_hud,
+						_sc.lighting_rig,
+						_sc.combat_engine,
+						_sc.interaction_mgr,
+						_sc.player_ctrl
+					)
+
+	_connect_r43_story_signals()
+	_sc._sync_party_visuals_from_state()
+	if _sc.quest_markers != null and _sc.quest_markers.has_method("refresh_all_markers"):
+		_sc.quest_markers.call("refresh_all_markers")
+
 	_sc._strengthen_actor_contact_shadows(_sc._actors_root)
 	_sc._setup_minimap_viewport_cache()
 	_sc._init_exterior_light_cache()
@@ -1491,6 +1516,15 @@ func _connect_r40_signals() -> void:
 			_sc.rpg_state.connect("wind_seal_awakened", Callable(_sc, "_on_r40_wind_seal_awakened"))
 
 
+func _connect_r43_story_signals() -> void:
+	# Ch1StoryController connects dialogue_advance_requested natively in setup(); only bind fallback if absent.
+	if _sc.ch1_story_controller != null:
+		return
+	if _sc.ui_hud != null and _sc.ui_hud.has_signal("dialogue_advance_requested"):
+		if not _sc.ui_hud.is_connected("dialogue_advance_requested", Callable(_sc, "_on_r43_dialogue_advance_requested")):
+			_sc.ui_hud.connect("dialogue_advance_requested", Callable(_sc, "_on_r43_dialogue_advance_requested"))
+
+
 func _apply_r42_actor_and_boss_polish() -> void:
 	if _sc._actors_root == null or not is_instance_valid(_sc._actors_root):
 		return
@@ -1540,7 +1574,7 @@ func _apply_r42_actor_and_boss_polish() -> void:
 		elif cur is Label3D and cur.name == "CrownBadge":
 			var cb: Label3D = cur as Label3D
 			if "[第一章首领]" in cb.text:
-				cb.text = cb.text.replace("[第一章首领]", "[古代风脉守卫]")
+				cb.text = cb.text.replace("[第一章首领]", "[失控汲风魔像·零号试作]")
 			cb.modulate = Color("#FFF2C2")
 			cb.outline_modulate = Color(0.07, 0.04, 0.02, 0.98)
 			cb.outline_size = 11
@@ -1548,7 +1582,7 @@ func _apply_r42_actor_and_boss_polish() -> void:
 			cb.outline_render_priority = 3
 			if cb.get_node_or_null("CrownBadgeBacking") == null:
 				var qm := QuadMesh.new()
-				var est_w: float = clampf(float(cb.text.length()) * 0.175 + 0.38, 1.45, 2.55)
+				var est_w: float = clampf(float(cb.text.length()) * 0.168 + 0.42, 1.45, 3.65)
 				qm.size = Vector2(est_w, 0.40)
 				var bg := MeshInstance3D.new()
 				bg.name = "CrownBadgeBacking"

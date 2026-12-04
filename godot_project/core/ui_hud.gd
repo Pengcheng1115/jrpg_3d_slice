@@ -96,6 +96,7 @@ var _links_builder_ref: Node = null
 var _interaction_mgr_ref: Node = null
 var _shop_ui_ref: Node = null
 var _dialogue_runner_ref: Node = null
+var _story_ctrl_ref: Node = null
 var _gs_ref: Node = null
 var _cam_3d_ref: Camera3D = null
 
@@ -385,6 +386,12 @@ var _resident_pages: Array[String] = []
 var _resident_page_idx: int = 0
 var _resident_page_npc_id: String = ""
 var _resident_page_name: String = ""
+var _dlg_choices_vbox: VBoxContainer = null
+var _dlg_choice_open: bool = false
+var _dlg_choice_focus_idx: int = 0
+var _dlg_choice_items: Array = []
+var _dlg_choice_btns: Array[Button] = []
+var _dlg_choice_callback: Callable = Callable()
 
 # ---- Live Combat & Overlays Fields ----
 var _r35_combat_root: Control = null
@@ -625,6 +632,9 @@ var _sb_r40_help: StyleBoxFlat = null
 var _sb_r40_regen_badge: StyleBoxFlat = null
 var _sb_r40_regen_done_badge: StyleBoxFlat = null
 var _sb_r40_seal_banner: StyleBoxFlat = null
+var _sb_r43_choice_idle: StyleBoxFlat = null
+var _sb_r43_choice_focus: StyleBoxFlat = null
+var _sb_r43_choice_hover: StyleBoxFlat = null
 
 
 func _ensure_modules() -> void:
@@ -690,6 +700,12 @@ func _exit_tree() -> void:
 			if _dialogue_runner_ref.has_signal(sig_name) and _dialogue_runner_ref.is_connected(sig_name, Callable(self, "_on_runner_ended")):
 				_dialogue_runner_ref.disconnect(sig_name, Callable(self, "_on_runner_ended"))
 		_dialogue_runner_ref = null
+	if _rpg_state != null and is_instance_valid(_rpg_state):
+		if _rpg_state.has_signal("tracked_quest_changed") and _rpg_state.is_connected("tracked_quest_changed", Callable(self, "_on_r43_rpg_tracked_quest_changed")):
+			_rpg_state.disconnect("tracked_quest_changed", Callable(self, "_on_r43_rpg_tracked_quest_changed"))
+		if _rpg_state.has_signal("state_changed") and _rpg_state.is_connected("state_changed", Callable(self, "_on_r43_rpg_state_changed")):
+			_rpg_state.disconnect("state_changed", Callable(self, "_on_r43_rpg_state_changed"))
+	_story_ctrl_ref = null
 
 
 func _load_fonts() -> void:
@@ -1160,7 +1176,8 @@ func _sync_component_visibility() -> void:
 	if _dlg_wrap != null:
 		_dlg_wrap.visible = _hud_visible and (not hide_for_seal) and (_dlg_open or _showcase_preview)
 	if _dlg_click_catcher != null:
-		_dlg_click_catcher.visible = _hud_visible and (not hide_for_seal) and (_dlg_open or _showcase_preview)
+		_dlg_click_catcher.visible = _hud_visible and (not hide_for_seal) and (_dlg_open or _showcase_preview) and (not _dlg_choice_open)
+		_dlg_click_catcher.mouse_filter = Control.MOUSE_FILTER_IGNORE if _dlg_choice_open else Control.MOUSE_FILTER_STOP
 	if _dlg_open and (not hide_for_seal):
 		_mod_dialogue.layout_prompt_position()
 	elif _prompt_panel != null:
@@ -1230,7 +1247,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if _dlg_open:
+		if _mod_dialogue.is_choice_menu_open():
+			if _mod_dialogue.handle_choice_key_input(pk):
+				get_viewport().set_input_as_handled()
+				return
 		if pk == KEY_E or pk == KEY_SPACE or pk == KEY_ENTER or pk == KEY_KP_ENTER:
+			if _story_ctrl_ref != null and is_instance_valid(_story_ctrl_ref) and _story_ctrl_ref.has_method("is_story_dialogue_active") and bool(_story_ctrl_ref.call("is_story_dialogue_active")):
+				if _story_ctrl_ref.has_method("handle_story_input") and bool(_story_ctrl_ref.call("handle_story_input", pk)):
+					get_viewport().set_input_as_handled()
+					return
 			if _dialogue_runner_ref != null and is_instance_valid(_dialogue_runner_ref) and _dialogue_runner_ref.has_method("advance"):
 				_dialogue_runner_ref.advance()
 			elif _resident_pages.size() > 0:
@@ -1260,11 +1285,31 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func bind_r35_systems(rpg_state, combat_engine, _ui_theme: RefCounted = null) -> void:
+	if _rpg_state != null and is_instance_valid(_rpg_state) and _rpg_state != rpg_state:
+		if _rpg_state.has_signal("tracked_quest_changed") and _rpg_state.is_connected("tracked_quest_changed", Callable(self, "_on_r43_rpg_tracked_quest_changed")):
+			_rpg_state.disconnect("tracked_quest_changed", Callable(self, "_on_r43_rpg_tracked_quest_changed"))
+		if _rpg_state.has_signal("state_changed") and _rpg_state.is_connected("state_changed", Callable(self, "_on_r43_rpg_state_changed")):
+			_rpg_state.disconnect("state_changed", Callable(self, "_on_r43_rpg_state_changed"))
 	_rpg_state = rpg_state
 	_r35_rpg_state = rpg_state
 	_r35_combat_engine = combat_engine
+	if _rpg_state != null and is_instance_valid(_rpg_state):
+		if _rpg_state.has_signal("tracked_quest_changed") and not _rpg_state.is_connected("tracked_quest_changed", Callable(self, "_on_r43_rpg_tracked_quest_changed")):
+			_rpg_state.connect("tracked_quest_changed", Callable(self, "_on_r43_rpg_tracked_quest_changed"))
+		if _rpg_state.has_signal("state_changed") and not _rpg_state.is_connected("state_changed", Callable(self, "_on_r43_rpg_state_changed")):
+			_rpg_state.connect("state_changed", Callable(self, "_on_r43_rpg_state_changed"))
 	if not _in_combat_hud:
 		_mod_explore.refresh_explore_hud()
+		_mod_explore.refresh_tracked_quest_from_rpg()
+
+
+func _on_r43_rpg_tracked_quest_changed(snap: Dictionary) -> void:
+	_mod_explore.apply_tracked_quest_snapshot(snap)
+
+
+func _on_r43_rpg_state_changed(section: String) -> void:
+	if section in ["ch1_story", "quests", "save", "reset"]:
+		_mod_explore.refresh_tracked_quest_from_rpg()
 
 
 func set_active_town_refs(refs: Dictionary) -> void:
@@ -1346,7 +1391,15 @@ func _sync_zone_ribbon_from_banner(txt: String) -> void:
 	_mod_explore.sync_zone_ribbon_from_banner(txt)
 
 
+var _r43_obj_sync_guard: bool = false
+
+
 func _update_objective_label() -> void:
+	if not _r43_obj_sync_guard and _tracked_quest_obj_text.is_empty() and _rpg_state != null and is_instance_valid(_rpg_state):
+		_r43_obj_sync_guard = true
+		_mod_explore.refresh_tracked_quest_from_rpg()
+		_r43_obj_sync_guard = false
+		return
 	_mod_explore.update_objective_label()
 
 
@@ -1507,6 +1560,7 @@ func refresh_r35_explore_hud() -> void:
 		_deferred_explore_refresh = true
 		return
 	_mod_explore.refresh_explore_hud()
+	_mod_explore.refresh_tracked_quest_from_rpg()
 
 
 func refresh_tracked_quest_from_rpg() -> void:
@@ -1527,6 +1581,16 @@ func show_wind_seal_awakening_banner(title_zh: String = "风印已唤醒", subti
 
 func dismiss_wind_seal_cutscene() -> void:
 	_mod_explore.dismiss_wind_seal_cutscene()
+
+
+func hide_wind_seal_banner() -> void:
+	if _r41_seal_cutscene_active:
+		_mod_explore.dismiss_wind_seal_cutscene()
+	_r40_seal_banner_timer = 0.0
+	if _r40_seal_banner != null:
+		_r40_seal_banner.visible = false
+		_r40_seal_banner.modulate.a = 1.0
+		_r40_seal_banner.z_index = 0
 
 
 func is_wind_seal_cutscene_active() -> bool:
@@ -1718,6 +1782,35 @@ func advance_resident_dialogue() -> void:
 
 func bind_dialogue_runner(runner: Node) -> void:
 	_mod_dialogue.bind_dialogue_runner(runner)
+
+
+func bind_story_controller(ctrl: Node) -> void:
+	_story_ctrl_ref = ctrl
+
+
+func show_dialogue_choices(prompt_text: String, speaker_name: String, portrait_id: String, expr_idx: int, choices: Array, on_selected: Callable) -> void:
+	_mod_dialogue.show_dialogue_choices(prompt_text, speaker_name, portrait_id, expr_idx, choices, on_selected)
+
+
+func hide_dialogue_choices() -> void:
+	_mod_dialogue.hide_dialogue_choices()
+
+
+func is_choice_menu_open() -> bool:
+	return _mod_dialogue.is_choice_menu_open()
+
+
+func handle_choice_key_input(physical_keycode: int) -> bool:
+	return _mod_dialogue.handle_choice_key_input(physical_keycode)
+
+
+func get_dialogue_choice_diagnostics() -> Dictionary:
+	return {
+		"choice_menu_open": is_choice_menu_open(),
+		"choice_count": _dlg_choice_items.size(),
+		"choice_focus_idx": _dlg_choice_focus_idx,
+		"click_catcher_visible": _dlg_click_catcher != null and _dlg_click_catcher.visible,
+	}
 
 
 func _on_runner_node_displayed(sid, nd) -> void:

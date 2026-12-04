@@ -11,10 +11,13 @@ const THEME_ID: String = "design_A_light"
 const TOKENS_PATH: String = "res://data/round42/r42_ui_theme_tokens.json"
 const LEGACY_TOKENS_PATH: String = "res://data/round35/r35_ui_theme_tokens.json"
 const ICONS_DIR: String = "res://assets/round35_xc_systems/icons"
+const R43_ICONS_DIR: String = "res://assets/round43/icons"
 const PORTRAITS_DIR: String = "res://assets/portraits"
 const PORTRAITS_FALLBACK_DIR: String = "res://assets/ui_round5/portraits_turn"
 const R38_PORTRAITS_DIR: String = "res://assets/round38_heroes/portraits"
+const R43_PORTRAITS_DIR: String = "res://assets/round43/portraits"
 const R38_HERO_IDS: Array[String] = ["aren", "baron", "lina", "mia"]
+const R43_STORY_PORTRAIT_IDS: Array[String] = ["kai", "vera", "lorne", "inspector"]
 
 const FONT_PATH_REGULAR: String = "res://assets/fonts/round5_ui/LXGWWenKaiGB-Regular.ttf"
 const FONT_PATH_MEDIUM: String = "res://assets/fonts/round5_ui/LXGWWenKaiGB-Medium.ttf"
@@ -129,17 +132,17 @@ const EQUIPMENT_ICON_MAP: Dictionary = {
 	# Accessories (13)
 	"eq_acc_copper_bell": "acc_windbell",
 	"eq_acc_lucky_charm": "acc_charm",
-	"eq_acc_gale_feather": "acc_charm",
+	"eq_acc_gale_feather": "acc_feather",
 	"eq_acc_taunt_emblem": "acc_badge",
-	"eq_acc_ruby_brooch": "acc_amulet",
-	"eq_acc_jade_windbell": "acc_windbell",
+	"eq_acc_ruby_brooch": "acc_ruby_brooch",
+	"eq_acc_jade_windbell": "acc_jade_bell",
 	"eq_acc_seabreeze_ring": "acc_ring",
-	"eq_acc_vital_anklet": "acc_ring",
-	"eq_acc_sentinel_seal": "acc_badge",
+	"eq_acc_vital_anklet": "acc_anklet",
+	"eq_acc_sentinel_seal": "acc_sentinel_seal",
 	"eq_acc_abyssal_compass": "acc_compass",
-	"eq_acc_caravan_compass": "acc_compass",
-	"eq_acc_pearl_pendant": "acc_amulet",
-	"eq_acc_wind_seal_crest": "acc_windbell",
+	"eq_acc_caravan_compass": "acc_caravan_compass",
+	"eq_acc_pearl_pendant": "acc_pearl_pendant",
+	"eq_acc_wind_seal_crest": "acc_wind_crest",
 }
 
 const GEM_ICON_MAP: Dictionary = {
@@ -166,6 +169,7 @@ const ITEM_ICON_MAP: Dictionary = {
 	"item_mint_salve": "item_potion",
 	"item_sea_breeze_tea": "item_tea",
 	"item_gold_honey_elixir": "item_elixir",
+	"item_highland_elixir": "item_highland_elixir",
 	"item_star_nectar": "item_dew",
 	# Tactical (6)
 	"item_flame_flask": "item_flame_flask",
@@ -350,6 +354,8 @@ static func _normalize_r38_hero_id(hero_id: String) -> String:
 		if clean_id.ends_with(suffix):
 			clean_id = clean_id.substr(0, clean_id.length() - suffix.length())
 			break
+	if clean_id == "church_inspector":
+		clean_id = "inspector"
 	if clean_id.is_empty():
 		clean_id = "aren"
 	return clean_id
@@ -357,6 +363,21 @@ static func _normalize_r38_hero_id(hero_id: String) -> String:
 
 static func is_r38_hero_portrait(hero_id: String) -> bool:
 	return R38_HERO_IDS.has(_normalize_r38_hero_id(hero_id))
+
+
+static func is_r43_story_portrait(hero_id: String) -> bool:
+	return R43_STORY_PORTRAIT_IDS.has(_normalize_r38_hero_id(hero_id))
+
+
+static func sanitize_zh_display_text(text: String) -> String:
+	if text.is_empty():
+		return text
+	return (
+		text.replace("魔攻", "魔力")
+		.replace("音律晶石", "风铃晶石")
+		.replace("最大生命", "生命")
+		.replace("暴击率", "暴击")
+	)
 
 
 static func clear_r38_portrait_cache() -> void:
@@ -412,8 +433,11 @@ func get_icon(icon_key: String) -> Texture2D:
 	if _icon_cache.has(clean_key):
 		return _icon_cache[clean_key] as Texture2D
 
-	var res_path: String = ICONS_DIR.path_join(clean_key + ".png")
-	var tex: Texture2D = _load_tex_safe(res_path)
+	var r43_path: String = R43_ICONS_DIR.path_join(clean_key + ".png")
+	var tex: Texture2D = _load_tex_safe(r43_path)
+	if tex == null:
+		var res_path: String = ICONS_DIR.path_join(clean_key + ".png")
+		tex = _load_tex_safe(res_path)
 	if tex == null and clean_key != "ui_windbell":
 		tex = get_icon("ui_windbell")
 	if tex == null:
@@ -533,13 +557,13 @@ func resolve_gem_icon(gem_def: Dictionary) -> Texture2D:
 
 
 func resolve_item_icon(item_def: Dictionary) -> Texture2D:
-	var explicit_key: String = String(item_def.get("icon_key", ""))
-	if explicit_key != "":
-		return get_icon(explicit_key)
-
 	var item_id: String = String(item_def.get("id", item_def.get("item_id", "")))
 	if ITEM_ICON_MAP.has(item_id):
 		return get_icon(String(ITEM_ICON_MAP[item_id]))
+
+	var explicit_key: String = String(item_def.get("icon_key", ""))
+	if explicit_key != "":
+		return get_icon(explicit_key)
 
 	var cat: String = String(item_def.get("category", ""))
 	match cat:
@@ -655,36 +679,41 @@ func _resolve_legacy_portrait(hero_id: String) -> Texture2D:
 	return tex
 
 
-func resolve_portrait(hero_id: String) -> Texture2D:
-	var clean_id: String = _normalize_r38_hero_id(hero_id)
-	if R38_HERO_IDS.has(clean_id):
-		if _r38_portrait_cache.has(clean_id):
-			return _r38_portrait_cache[clean_id] as Texture2D
-		var r38_path: String = R38_PORTRAITS_DIR.path_join(clean_id + "_0.png")
-		var tex: Texture2D = _load_r38_portrait_tex(r38_path)
+func _resolve_tiered_portrait(clean_id: String, dir_path: String, expr_idx: int) -> Texture2D:
+	var clamped_expr: int = maxi(0, expr_idx)
+	var cache_key: String = "%s|%s|%d" % [dir_path, clean_id, clamped_expr]
+	if _r38_portrait_cache.has(cache_key):
+		return _r38_portrait_cache[cache_key] as Texture2D
+
+	var candidates: Array[String] = []
+	if clamped_expr > 0:
+		candidates.append(dir_path.path_join("%s_%d.png" % [clean_id, clamped_expr]))
+	candidates.append(dir_path.path_join("%s_0.png" % clean_id))
+	candidates.append(dir_path.path_join("%s.png" % clean_id))
+
+	for path_candidate: String in candidates:
+		var tex: Texture2D = _load_r38_portrait_tex(path_candidate)
 		if tex != null:
-			_r38_portrait_cache[clean_id] = tex
+			_r38_portrait_cache[cache_key] = tex
 			return tex
-	return _resolve_legacy_portrait(hero_id)
+	return null
+
+
+func resolve_portrait(hero_id: String) -> Texture2D:
+	return resolve_portrait_variant(hero_id, 0)
 
 
 func resolve_portrait_variant(hero_id: String, expr_idx: int = 0) -> Texture2D:
 	var clean_id: String = _normalize_r38_hero_id(hero_id)
 	var clamped_expr: int = maxi(0, expr_idx)
+	if R43_STORY_PORTRAIT_IDS.has(clean_id):
+		var r43_tex: Texture2D = _resolve_tiered_portrait(clean_id, R43_PORTRAITS_DIR, clamped_expr)
+		if r43_tex != null:
+			return r43_tex
 	if R38_HERO_IDS.has(clean_id):
-		var cache_key: String = "%s_%d" % [clean_id, clamped_expr]
-		if _r38_portrait_cache.has(cache_key):
-			return _r38_portrait_cache[cache_key] as Texture2D
-		if clamped_expr > 0:
-			var var_path: String = R38_PORTRAITS_DIR.path_join("%s_%d.png" % [clean_id, clamped_expr])
-			var var_tex: Texture2D = _load_r38_portrait_tex(var_path)
-			if var_tex != null:
-				_r38_portrait_cache[cache_key] = var_tex
-				return var_tex
-		var base_tex: Texture2D = resolve_portrait(clean_id)
-		if base_tex != null:
-			_r38_portrait_cache[cache_key] = base_tex
-		return base_tex
+		var r38_tex: Texture2D = _resolve_tiered_portrait(clean_id, R38_PORTRAITS_DIR, clamped_expr)
+		if r38_tex != null:
+			return r38_tex
 
 	if clamped_expr > 0:
 		var npc_var_path: String = PORTRAITS_DIR.path_join("%s_%d.png" % [clean_id, clamped_expr])

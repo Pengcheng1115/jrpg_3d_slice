@@ -58,7 +58,18 @@ var _base_ambient_energy: float = 0.86
 var _base_ambient_sky: float = 0.60
 var _base_glow_intensity: float = 0.18
 var _base_glow_threshold: float = 1.32
-var _base_fog_energy: float = 0.94
+var _base_fog_energy: float = 1.02
+var _base_tonemap_exposure: float = 0.94
+
+var _story_atmosphere: String = "day"
+var _story_atmo_target: String = "day"
+var _story_atmo_animating: bool = false
+var _story_atmo_t: float = 1.0
+var _story_atmo_dur: float = 0.6
+var _story_atmo_from: Dictionary = {}
+var _story_atmo_to: Dictionary = {}
+var _story_atmo_cur: Dictionary = {}
+var _story_day_sky_defaults: Dictionary = {}
 
 var _dust_mmi: MultiMeshInstance3D = null
 var _dust_data: Array[Dictionary] = []
@@ -257,6 +268,7 @@ func _configure_golden_sky(target_env: Environment) -> void:
 			sky_mat.set_shader_parameter("cloud_shadow_color", Color("#7094B8"))
 			sky_mat.set_shader_parameter("sun_dir_world", SUN_RAY_DIR.normalized())
 			sky_mat.set_shader_parameter("cam_forward_xz", cam_fwd)
+			_capture_story_day_sky_defaults()
 			_golden_sky.sky_material = sky_mat
 		else:
 			var pmat := ProceduralSkyMaterial.new()
@@ -265,6 +277,10 @@ func _configure_golden_sky(target_env: Environment) -> void:
 			pmat.ground_bottom_color = Color("#2C4558")
 			pmat.ground_horizon_color = Color("#94B8CC")
 			_golden_sky.sky_material = pmat
+	_story_atmo_cur = _get_story_preset_dict("day")
+	_story_atmosphere = "day"
+	_story_atmo_target = "day"
+	_story_atmo_animating = false
 	target_env.background_mode = Environment.BG_SKY
 	target_env.sky = _golden_sky
 	target_env.sky_custom_fov = 0.0
@@ -474,6 +490,8 @@ func get_r41_visual_diagnostics(active_cam_arg: Camera3D = null) -> Dictionary:
 		"godray_total_count": _godray_mats.size(),
 		"shadow_mode": "SHADOW_PARALLEL_2_SPLITS",
 		"shadow_max_distance": sun_light.directional_shadow_max_distance if sun_light != null else 0.0,
+		"story_atmosphere": _story_atmosphere,
+		"story_atmosphere_target": _story_atmo_target,
 	}
 
 
@@ -499,7 +517,7 @@ func set_indoor_blend(b: float) -> void:
 	_indoor_blend = clamped
 	_last_atmo_idle = false
 	if env != null:
-		env.tonemap_exposure = lerpf(0.94, 0.98, _indoor_blend)
+		env.tonemap_exposure = lerpf(_base_tonemap_exposure, _base_tonemap_exposure + 0.04, _indoor_blend)
 	_update_post_uniforms()
 	_apply_r36_atmosphere_to_lights_and_env()
 
@@ -572,7 +590,7 @@ func _apply_r36_atmosphere_to_lights_and_env() -> void:
 			_base_bounce_energy * lerpf(1.0, 0.24, cin_t)
 		)
 	if env != null:
-		var base_exp: float = lerpf(0.94, 0.98, _indoor_blend)
+		var base_exp: float = lerpf(_base_tonemap_exposure, _base_tonemap_exposure + 0.04, _indoor_blend)
 		if at_rest:
 			env.ambient_light_energy = _base_ambient_energy
 			env.ambient_light_sky_contribution = _base_ambient_sky
@@ -639,6 +657,246 @@ func _build_dust_and_petals() -> void:
 	_ensure_backdrop_builder().build_dust_and_petals()
 
 
+func set_story_atmosphere(preset: String, duration: float = 0.6) -> void:
+	var clean: String = preset.strip_edges().to_lower()
+	if clean != "day" and clean != "warm_night" and clean != "dawn_mist":
+		clean = "day"
+	if _story_atmo_cur.is_empty():
+		_story_atmo_cur = _get_story_preset_dict(_story_atmosphere)
+	_story_atmo_target = clean
+	var tgt: Dictionary = _get_story_preset_dict(clean)
+	if duration <= 0.01:
+		_story_atmo_animating = false
+		_story_atmo_t = 1.0
+		_story_atmosphere = clean
+		_story_atmo_from.clear()
+		_story_atmo_to.clear()
+		_story_atmo_cur = tgt.duplicate()
+		_apply_story_atmosphere_dict(_story_atmo_cur)
+		return
+	_story_atmo_from = _story_atmo_cur.duplicate()
+	_story_atmo_to = tgt
+	_story_atmo_t = 0.0
+	_story_atmo_dur = maxf(0.05, duration)
+	_story_atmo_animating = true
+	_story_atmosphere = clean
+
+
+func get_story_atmosphere() -> String:
+	return _story_atmosphere
+
+
+func _capture_story_day_sky_defaults() -> void:
+	var fallbacks: Dictionary = {
+		"sky_zenith_color": Color("#0E5EA6"),
+		"sky_mid_color": Color("#4498CE"),
+		"sky_aqua_horizon": Color(0.737, 0.898, 0.918),
+		"sky_peach_mist": Color(0.949, 0.871, 0.753),
+		"ground_color": Color(0.220, 0.320, 0.420),
+		"cloud_lit_color": Color("#FFF3DE"),
+		"cloud_mid_color": Color(0.953, 0.886, 0.769),
+		"cloud_shadow_color": Color("#7094B8"),
+		"sunbeam_strength": 0.11,
+	}
+	_story_day_sky_defaults = fallbacks.duplicate()
+	if sky_mat == null or sky_mat.shader == null:
+		return
+	var rid: RID = sky_mat.shader.get_rid()
+	for k: String in fallbacks.keys():
+		var cur_v: Variant = sky_mat.get_shader_parameter(k)
+		if cur_v != null:
+			_story_day_sky_defaults[k] = cur_v
+		else:
+			var def_v: Variant = RenderingServer.shader_get_parameter_default(rid, StringName(k))
+			if def_v != null:
+				_story_day_sky_defaults[k] = def_v
+
+
+func _get_story_preset_dict(preset: String) -> Dictionary:
+	if _story_day_sky_defaults.is_empty():
+		_capture_story_day_sky_defaults()
+	var day_sky := _story_day_sky_defaults
+	if preset == "warm_night":
+		return {
+			"sun_dir": Vector3(0.52, -0.46, -0.72).normalized(),
+			"sun_color": Color("#8EB4F5"),
+			"sun_energy": 0.30,
+			"fill_dir": Vector3(-0.44, -0.60, 0.66).normalized(),
+			"fill_color": Color("#344C82"),
+			"fill_energy": 0.24,
+			"bounce_dir": Vector3(-0.32, 0.64, 0.70).normalized(),
+			"bounce_color": Color("#FFA854"),
+			"bounce_energy": 0.30,
+			"ambient_color": Color("#2C3E72"),
+			"ambient_sky": 0.24,
+			"ambient_energy": 0.54,
+			"fog_color": Color("#1F3060"),
+			"fog_energy": 0.58,
+			"fog_sun_scatter": 0.22,
+			"fog_density": 0.0018,
+			"fog_aerial_perspective": 0.32,
+			"tonemap_exposure": 0.84,
+			"adj_contrast": 1.06,
+			"adj_saturation": 1.05,
+			"adj_brightness": 0.94,
+			"glow_intensity": 0.26,
+			"glow_threshold": 1.22,
+			"sky_zenith_color": Color("#101D42"),
+			"sky_mid_color": Color("#1A2D5C"),
+			"sky_aqua_horizon": Color("#1D2C56"),
+			"sky_peach_mist": Color("#352C4E"),
+			"ground_color": Color("#141E3E"),
+			"cloud_lit_color": Color("#2D3E6B"),
+			"cloud_mid_color": Color("#1A2648"),
+			"cloud_shadow_color": Color("#162348"),
+			"sunbeam_strength": 0.0,
+		}
+	if preset == "dawn_mist":
+		return {
+			"sun_dir": Vector3(0.76, -0.22, -0.61).normalized(),
+			"sun_color": Color("#FFAC74"),
+			"sun_energy": 1.24,
+			"fill_dir": Vector3(-0.48, -0.58, 0.66).normalized(),
+			"fill_color": Color("#A8A6EA"),
+			"fill_energy": 0.64,
+			"bounce_dir": Vector3(-0.35, 0.62, 0.70).normalized(),
+			"bounce_color": Color("#F6C4A4"),
+			"bounce_energy": 0.26,
+			"ambient_color": Color("#A4A2D8"),
+			"ambient_sky": 0.56,
+			"ambient_energy": 0.90,
+			"fog_color": Color("#ECD8E4"),
+			"fog_energy": 1.18,
+			"fog_sun_scatter": 0.68,
+			"fog_density": 0.0022,
+			"fog_aerial_perspective": 0.58,
+			"tonemap_exposure": 0.98,
+			"adj_contrast": 0.98,
+			"adj_saturation": 1.04,
+			"adj_brightness": 1.02,
+			"glow_intensity": 0.24,
+			"glow_threshold": 1.22,
+			"sky_zenith_color": Color("#425EA8"),
+			"sky_mid_color": Color("#8E90CE"),
+			"sky_aqua_horizon": Color("#F5B89E"),
+			"sky_peach_mist": Color("#FFCA8A"),
+			"ground_color": Color("#52506A"),
+			"cloud_lit_color": Color("#FFE2CE"),
+			"cloud_mid_color": Color("#D8C6DC"),
+			"cloud_shadow_color": Color("#7A80A8"),
+			"sunbeam_strength": 0.26,
+		}
+	return {
+		"sun_dir": SUN_RAY_DIR.normalized(),
+		"sun_color": Color("#FFE2B8"),
+		"sun_energy": 1.44,
+		"fill_dir": Vector3(-0.48, -0.58, 0.66).normalized(),
+		"fill_color": Color("#74A4E0"),
+		"fill_energy": 0.60,
+		"bounce_dir": Vector3(-0.35, 0.62, 0.70).normalized(),
+		"bounce_color": Color("#F2CE9A"),
+		"bounce_energy": 0.18,
+		"ambient_color": Color("#7A9CC8"),
+		"ambient_sky": 0.60,
+		"ambient_energy": 0.86,
+		"fog_color": Color("#B8DCF0"),
+		"fog_energy": 1.02,
+		"fog_sun_scatter": 0.45,
+		"fog_density": 0.0012,
+		"fog_aerial_perspective": 0.42,
+		"tonemap_exposure": 0.94,
+		"adj_contrast": 1.00,
+		"adj_saturation": 1.02,
+		"adj_brightness": 1.00,
+		"glow_intensity": 0.18,
+		"glow_threshold": 1.32,
+		"sky_zenith_color": day_sky.get("sky_zenith_color", Color("#0E5EA6")),
+		"sky_mid_color": day_sky.get("sky_mid_color", Color("#4498CE")),
+		"sky_aqua_horizon": day_sky.get("sky_aqua_horizon", Color(0.737, 0.898, 0.918)),
+		"sky_peach_mist": day_sky.get("sky_peach_mist", Color(0.949, 0.871, 0.753)),
+		"ground_color": day_sky.get("ground_color", Color(0.220, 0.320, 0.420)),
+		"cloud_lit_color": day_sky.get("cloud_lit_color", Color("#FFF3DE")),
+		"cloud_mid_color": day_sky.get("cloud_mid_color", Color(0.953, 0.886, 0.769)),
+		"cloud_shadow_color": day_sky.get("cloud_shadow_color", Color("#7094B8")),
+		"sunbeam_strength": float(day_sky.get("sunbeam_strength", 0.11)),
+	}
+
+
+func _lerp_story_atmosphere_dict(a: Dictionary, b: Dictionary, w: float) -> Dictionary:
+	var out: Dictionary = {}
+	for k: String in b.keys():
+		var va: Variant = a.get(k, b[k])
+		var vb: Variant = b[k]
+		if vb is Vector3:
+			var dv: Vector3 = (va as Vector3).lerp(vb as Vector3, w)
+			out[k] = dv.normalized() if dv.length_squared() > 1e-6 else (vb as Vector3).normalized()
+		elif vb is Color:
+			out[k] = (va as Color).lerp(vb as Color, w)
+		else:
+			out[k] = lerpf(float(va), float(vb), w)
+	return out
+
+
+func _apply_story_atmosphere_dict(d: Dictionary) -> void:
+	if sun_light != null:
+		sun_light.look_at_from_position(Vector3.ZERO, d["sun_dir"] as Vector3, Vector3.UP)
+		sun_light.light_color = d["sun_color"] as Color
+	if fill_light != null:
+		fill_light.look_at_from_position(Vector3.ZERO, d["fill_dir"] as Vector3, Vector3.UP)
+		fill_light.light_color = d["fill_color"] as Color
+	if bounce_light != null:
+		bounce_light.look_at_from_position(Vector3.ZERO, d["bounce_dir"] as Vector3, Vector3.UP)
+		bounce_light.light_color = d["bounce_color"] as Color
+
+	_base_sun_energy = float(d["sun_energy"])
+	_base_fill_energy = float(d["fill_energy"])
+	_base_bounce_energy = float(d["bounce_energy"])
+	_base_ambient_energy = float(d["ambient_energy"])
+	_base_ambient_sky = float(d["ambient_sky"])
+	_base_glow_intensity = float(d["glow_intensity"])
+	_base_glow_threshold = float(d["glow_threshold"])
+	_base_fog_energy = float(d["fog_energy"])
+	_base_tonemap_exposure = float(d["tonemap_exposure"])
+
+	if env != null:
+		env.ambient_light_color = d["ambient_color"] as Color
+		env.fog_light_color = d["fog_color"] as Color
+		env.fog_sun_scatter = float(d["fog_sun_scatter"])
+		env.fog_density = float(d["fog_density"])
+		env.fog_aerial_perspective = float(d["fog_aerial_perspective"])
+		env.adjustment_contrast = float(d["adj_contrast"])
+		env.adjustment_saturation = float(d["adj_saturation"])
+		env.adjustment_brightness = float(d["adj_brightness"])
+
+	if sky_mat != null:
+		for sk: String in [
+			"sky_zenith_color", "sky_mid_color", "sky_aqua_horizon", "sky_peach_mist",
+			"ground_color", "cloud_lit_color", "cloud_mid_color", "cloud_shadow_color", "sunbeam_strength",
+		]:
+			sky_mat.set_shader_parameter(sk, d[sk])
+		sky_mat.set_shader_parameter("sun_dir_world", d["sun_dir"] as Vector3)
+	elif _golden_sky != null and _golden_sky.sky_material is ProceduralSkyMaterial:
+		var pmat: ProceduralSkyMaterial = _golden_sky.sky_material as ProceduralSkyMaterial
+		pmat.sky_top_color = d["sky_zenith_color"] as Color
+		pmat.sky_horizon_color = d["sky_aqua_horizon"] as Color
+		pmat.ground_bottom_color = d["ground_color"] as Color
+		pmat.ground_horizon_color = d["sky_mid_color"] as Color
+
+	_apply_r36_atmosphere_to_lights_and_env()
+
+
+func _step_story_atmosphere(dt: float) -> void:
+	if not _story_atmo_animating:
+		return
+	_story_atmo_t = minf(1.0, _story_atmo_t + maxf(0.0, dt) / maxf(0.05, _story_atmo_dur))
+	var ease_w: float = _story_atmo_t * _story_atmo_t * (3.0 - 2.0 * _story_atmo_t)
+	_story_atmo_cur = _lerp_story_atmosphere_dict(_story_atmo_from, _story_atmo_to, ease_w)
+	_apply_story_atmosphere_dict(_story_atmo_cur)
+	if _story_atmo_t >= 1.0:
+		_story_atmo_animating = false
+		_story_atmosphere = _story_atmo_target
+
+
 func _process(dt: float) -> void:
 	_step_particles(dt)
 
@@ -652,6 +910,7 @@ func step_animations(dt: float) -> void:
 
 
 func _step_particles(dt: float) -> void:
+	_step_story_atmosphere(dt)
 	_anim_time += dt
 	sync_hd2d_camera_post_fx()
 	for sm in _sea_mats:

@@ -16,6 +16,7 @@ const CANCEL_RING_POOL_SIZE: int = 4
 const HEAL_POOL_SIZE: int = 4
 const SLASH_POOL_SIZE: int = 8
 const PIERCE_POOL_SIZE: int = 6
+const THUNDER_BOLT_POOL_SIZE: int = 4
 const NOVA_POOL_SIZE: int = 6
 const TAUNT_POOL_SIZE: int = 3
 const BUFF_POOL_SIZE: int = 4
@@ -108,6 +109,8 @@ var _slash_pool: Array[Dictionary] = []
 var _slash_cursor: int = 0
 var _pierce_pool: Array[Dictionary] = []
 var _pierce_cursor: int = 0
+var _thunder_bolt_pool: Array[Dictionary] = []
+var _thunder_bolt_cursor: int = 0
 var _nova_pool: Array[Dictionary] = []
 var _nova_cursor: int = 0
 var _taunt_pool: Array[Dictionary] = []
@@ -512,6 +515,46 @@ func _build_all_pools() -> void:
 			"is_auto": false,
 			"age": 0.0,
 			"duration": 0.44,
+			"active": false,
+		})
+
+	# 10b. Pooled Kai Thunder Crossbow Bolts (electric-cyan/gold bolt head + lightning streak)
+	for i: int in range(THUNDER_BOLT_POOL_SIZE):
+		var root_tb: Node3D = _make_pool_root("ThunderBolt_%d" % i)
+		root_tb.visible = false
+		var mat_streak: ShaderMaterial = _make_vfx_shader_mat(_sh_tether, 7) as ShaderMaterial
+		if mat_streak != null:
+			mat_streak.set_shader_parameter("base_color", Color(0.16, 0.86, 1.0, 1.0))
+			mat_streak.set_shader_parameter("core_color", Color(1.0, 0.94, 0.45, 1.0))
+			mat_streak.set_shader_parameter("scroll_speed", 8.5)
+			mat_streak.set_shader_parameter("pulse_freq", 11.0)
+			mat_streak.set_shader_parameter("opacity", 0.96)
+			mat_streak.set_shader_parameter("intensity", 2.75)
+		var mat_head: ShaderMaterial = _make_vfx_shader_mat(_sh_nova, 7) as ShaderMaterial
+		if mat_head != null:
+			mat_head.set_shader_parameter("elem_style", 0)
+			mat_head.set_shader_parameter("base_color", Color(0.22, 0.92, 1.0, 1.0))
+			mat_head.set_shader_parameter("core_color", Color(1.0, 0.96, 0.56, 1.0))
+			mat_head.set_shader_parameter("progress", 0.10)
+			mat_head.set_shader_parameter("intensity", 2.85)
+			mat_head.set_shader_parameter("opacity", 0.98)
+		var streak_mi: MeshInstance3D = _make_mesh_inst(_uv_cast_arc_ribbon, mat_streak, "ThunderBoltStreak")
+		var head_mi: MeshInstance3D = _make_mesh_inst(_uv_lance_beam, mat_head, "ThunderBoltHead")
+		root_tb.add_child(streak_mi)
+		root_tb.add_child(head_mi)
+		_thunder_bolt_pool.append({
+			"node": root_tb,
+			"streak_mi": streak_mi,
+			"head_mi": head_mi,
+			"mat_streak": mat_streak,
+			"mat_head": mat_head,
+			"p_start": Vector3.ZERO,
+			"p_end": Vector3.ZERO,
+			"dist": 1.0,
+			"scale_m": 1.0,
+			"hit_burst_fired": false,
+			"age": 0.0,
+			"duration": 0.34,
 			"active": false,
 		})
 
@@ -1272,6 +1315,65 @@ func spawn_pierce_lance(caster_pos: Vector3, target_pos: Vector3, color: Color, 
 		spawn_battle_light(target_pos, color, 1.85, 8.6, 0.40)
 
 
+func spawn_thunder_crossbow_bolt(caster_pos: Vector3, target_pos: Vector3, scale_m: float = 1.0) -> void:
+	_ensure_init()
+	var p_start: Vector3 = caster_pos + Vector3(0.0, 1.04, 0.0)
+	var p_end: Vector3 = target_pos + Vector3(0.0, 1.02, 0.0)
+	var seg: Vector3 = p_end - p_start
+	var dist: float = seg.length()
+	var dir: Vector3 = seg / dist if dist > 0.08 else Vector3(0.0, 0.0, 1.0)
+	var sc: float = clampf(scale_m, 0.65, 1.8)
+
+	if not _thunder_bolt_pool.is_empty():
+		var slot: Dictionary = _thunder_bolt_pool[_thunder_bolt_cursor]
+		_thunder_bolt_cursor = (_thunder_bolt_cursor + 1) % _thunder_bolt_pool.size()
+
+		var node: Node3D = slot["node"] as Node3D
+		_set_vfx_pos(node, p_start)
+		_orient_node_z_to_dir(node, dir)
+		node.scale = Vector3.ONE
+		node.visible = true
+
+		var streak_mi: MeshInstance3D = slot["streak_mi"] as MeshInstance3D
+		if streak_mi != null:
+			streak_mi.position = Vector3.ZERO
+			streak_mi.scale = Vector3(1.65 * sc, clampf(dist * 0.24, 0.52, 1.45), maxf(0.45, dist))
+		var head_mi: MeshInstance3D = slot["head_mi"] as MeshInstance3D
+		if head_mi != null:
+			head_mi.position = Vector3.ZERO
+			head_mi.scale = Vector3(0.58 * sc, 0.58 * sc, 1.65 * sc)
+
+		var mat_s: ShaderMaterial = slot["mat_streak"] as ShaderMaterial
+		if mat_s != null:
+			mat_s.set_shader_parameter("base_color", Color(0.16, 0.88, 1.0, 1.0))
+			mat_s.set_shader_parameter("core_color", Color(1.0, 0.96, 0.52, 1.0))
+			mat_s.set_shader_parameter("opacity", 1.0)
+		var mat_h: ShaderMaterial = slot["mat_head"] as ShaderMaterial
+		if mat_h != null:
+			mat_h.set_shader_parameter("base_color", Color(0.24, 0.94, 1.0, 1.0))
+			mat_h.set_shader_parameter("core_color", Color(1.0, 0.98, 0.62, 1.0))
+			mat_h.set_shader_parameter("progress", 0.08)
+			mat_h.set_shader_parameter("opacity", 1.0)
+
+		slot["p_start"] = p_start
+		slot["p_end"] = p_end
+		slot["dist"] = maxf(0.45, dist)
+		slot["scale_m"] = sc
+		slot["hit_burst_fired"] = false
+		slot["age"] = 0.0
+		slot["duration"] = 0.60
+		slot["active"] = true
+
+	# Crisp cyan-gold muzzle flash + immediate lightning spark impact burst
+	spawn_hit_burst(p_start, Color(0.28, 0.94, 1.0, 1.0), 0.78 * sc)
+	_emit_gpu_particles("spark", p_start, Color(0.35, 0.95, 1.0, 1.0), 1.05 * sc)
+	spawn_battle_light(p_start, Color(0.32, 0.94, 1.0), 1.7, 6.2, 0.48)
+	spawn_hit_burst(p_end, Color(0.28, 0.92, 1.0, 1.0), 1.40 * sc)
+	_emit_gpu_particles("spark", p_end, Color(1.0, 0.90, 0.35, 1.0), 1.55 * sc)
+	_emit_gpu_particles("star", p_end, Color(0.42, 0.96, 1.0, 1.0), 1.38 * sc)
+	spawn_battle_light(target_pos, Color(0.32, 0.92, 1.0), 2.5, 9.6, 0.60)
+
+
 func spawn_aoe_nova(center_pos: Vector3, radius_m: float, color: Color, style: String = "wind") -> void:
 	_ensure_init()
 	var norm_style: String = style.to_lower()
@@ -1627,6 +1729,7 @@ func step(dt: float) -> void:
 	_step_heal_pool(step_dt)
 	_step_slash_pool(step_dt)
 	_step_pierce_pool(step_dt)
+	_step_thunder_bolt_pool(step_dt)
 	_step_nova_pool(step_dt)
 	_step_taunt_pool(step_dt)
 	_step_buff_pool(step_dt)
@@ -1788,6 +1891,42 @@ func _step_pierce_pool(dt: float) -> void:
 		var mat_sp: ShaderMaterial = slot["mat_spiral"] as ShaderMaterial
 		if mat_sp != null and not is_auto:
 			mat_sp.set_shader_parameter("opacity", 0.88 * (1.0 - t * t))
+
+
+func _step_thunder_bolt_pool(dt: float) -> void:
+	for slot: Dictionary in _thunder_bolt_pool:
+		if not bool(slot["active"]):
+			continue
+		var age: float = float(slot["age"]) + dt
+		var dur: float = float(slot["duration"])
+		if age >= dur:
+			slot["active"] = false
+			var done_n: Node3D = slot["node"] as Node3D
+			if done_n != null:
+				done_n.visible = false
+			continue
+		slot["age"] = age
+		var t: float = clampf(age / maxf(0.05, dur), 0.0, 1.0)
+		var travel_t: float = clampf(t / 0.36, 0.0, 1.0)
+		var dist: float = float(slot.get("dist", 1.0))
+		var sc: float = float(slot.get("scale_m", 1.0))
+		var head_mi: MeshInstance3D = slot["head_mi"] as MeshInstance3D
+		if head_mi != null:
+			head_mi.position = Vector3(0.0, 0.0, dist * travel_t)
+			var h_scale: float = (1.0 - clampf((t - 0.34) / 0.66, 0.0, 1.0))
+			head_mi.visible = h_scale > 0.05
+			head_mi.scale = Vector3(0.58 * sc * h_scale, 0.58 * sc * h_scale, 1.65 * sc)
+		var streak_mi: MeshInstance3D = slot["streak_mi"] as MeshInstance3D
+		if streak_mi != null:
+			var w_fade: float = lerpf(1.65, 0.45, t) * sc
+			streak_mi.scale = Vector3(w_fade, clampf(dist * 0.24, 0.52, 1.45) * lerpf(1.0, 0.55, t), dist)
+		var mat_s: ShaderMaterial = slot["mat_streak"] as ShaderMaterial
+		if mat_s != null:
+			mat_s.set_shader_parameter("opacity", 1.0 * (1.0 - pow(t, 1.8)))
+		var mat_h: ShaderMaterial = slot["mat_head"] as ShaderMaterial
+		if mat_h != null:
+			mat_h.set_shader_parameter("progress", t)
+			mat_h.set_shader_parameter("opacity", 1.0 * (1.0 - t * 0.9))
 
 
 func _step_nova_pool(dt: float) -> void:
@@ -2026,6 +2165,7 @@ func clear_all() -> void:
 	_clear_pool(_heal_pool)
 	_clear_pool(_slash_pool)
 	_clear_pool(_pierce_pool)
+	_clear_pool(_thunder_bolt_pool)
 	_clear_pool(_nova_pool)
 	_clear_pool(_taunt_pool)
 	_clear_pool(_buff_pool)
@@ -2053,6 +2193,7 @@ func get_vfx_diagnostics() -> Dictionary:
 		"heal_pulse": {"capacity": _heal_pool.size(), "active": _count_active(_heal_pool)},
 		"slash_arc": {"capacity": _slash_pool.size(), "active": _count_active(_slash_pool)},
 		"pierce_lance": {"capacity": _pierce_pool.size(), "active": _count_active(_pierce_pool)},
+		"thunder_bolt": {"capacity": _thunder_bolt_pool.size(), "active": _count_active(_thunder_bolt_pool)},
 		"aoe_nova": {"capacity": _nova_pool.size(), "active": _count_active(_nova_pool)},
 		"taunt_bastion": {"capacity": _taunt_pool.size(), "active": _count_active(_taunt_pool)},
 		"buff_aura": {"capacity": _buff_pool.size(), "active": _count_active(_buff_pool)},

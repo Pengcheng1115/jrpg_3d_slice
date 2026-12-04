@@ -94,6 +94,7 @@ func build_all() -> void:
 	var r39_roads: Node = _find_r39_roads_node()
 	if r39_roads != null:
 		open_west_gate_passage(r39_roads)
+		_polish_east_road_p2(r39_roads)
 
 	_build_module1_d1_old_windmill_ruins()
 	_build_module2_ch1_interactive_rpg_content()
@@ -208,6 +209,26 @@ func open_west_gate_passage(roads_root: Node) -> int:
 	_opened_roads_ids[rid] = true
 	_west_gate_opened_count += passage_removed
 	return passage_removed
+
+
+func _polish_east_road_p2(roads_root: Node) -> void:
+	var target_root: Node = _resolve_roads_container(roads_root)
+	if target_root == null:
+		return
+	var mod3: Node = target_root.get_node_or_null("Module3_EastRoyalRoad")
+	if mod3 == null:
+		mod3 = target_root
+	var tufts: MultiMeshInstance3D = mod3.get_node_or_null("EastRoad_BorderTuftsMMI") as MultiMeshInstance3D
+	if tufts == null or tufts.multimesh == null:
+		return
+	var mm: MultiMesh = tufts.multimesh
+	var cnt: int = mm.instance_count
+	for ii: int in range(cnt):
+		var xf: Transform3D = mm.get_instance_transform(ii)
+		if absf(xf.origin.z) < 6.26:
+			var sgn: float = 1.0 if xf.origin.z >= 0.0 else -1.0
+			xf.origin.z = sgn * (6.34 + 0.35 * float(ii % 4))
+			mm.set_instance_transform(ii, xf)
 
 
 func _find_named_in_root_or_parent(names: Array[String]) -> Node:
@@ -541,9 +562,9 @@ func _build_module1_d1_old_windmill_ruins() -> void:
 		"grass_terrace_wheat", 4.8, meadow_tint, LAYER_WALKABLE
 	)
 
-	# 1. Disjoint Meadow Plateau Slabs (Y = 9.000m, strictly outside [-322.06..-285.84] x [-18.04..+18.04] & cobble!)
-	_add_grass_cliff_box(g, "D1_Meadow_E_N", -285.80, D1_MAX_X, D1_MIN_Z, -5.54, SKIRT_BOT_Y, MID_Y, meadow_tint)
-	_add_grass_cliff_box(g, "D1_Meadow_E_S", -285.80, D1_MAX_X, 5.54, D1_MAX_Z, SKIRT_BOT_Y, MID_Y, meadow_tint)
+	# 1. Disjoint Meadow Plateau Slabs (Y = 9.000m <= COBBLE_TOP_Y 9.025m -> overlap seam cleanly under cobble/plaza with 0 Z-fighting!)
+	_add_grass_cliff_box(g, "D1_Meadow_E_N", -286.10, D1_MAX_X, D1_MIN_Z, -5.15, SKIRT_BOT_Y, MID_Y, meadow_tint)
+	_add_grass_cliff_box(g, "D1_Meadow_E_S", -286.10, D1_MAX_X, 5.15, D1_MAX_Z, SKIRT_BOT_Y, MID_Y, meadow_tint)
 	_add_grass_cliff_box(g, "D1_Meadow_Center_N", -322.06, -285.84, D1_MIN_Z, -18.04, SKIRT_BOT_Y, MID_Y, meadow_tint)
 	_add_grass_cliff_box(g, "D1_Meadow_Center_S", -322.06, -285.84, 18.04, D1_MAX_Z, SKIRT_BOT_Y, MID_Y, meadow_tint)
 	_add_grass_cliff_box(g, "D1_Meadow_West", D1_MIN_X, -322.10, D1_MIN_Z, D1_MAX_Z, SKIRT_BOT_Y, MID_Y, meadow_tint)
@@ -577,6 +598,9 @@ func _build_module1_d1_old_windmill_ruins() -> void:
 	# 7. Inspectable Carved Wind-Rune Five-Pipe Organ Stone Relief Stele at (-284.0, 9.0, -13.5)
 	_build_orph_organ_relief_stele(g, Vector3(-284.0, MID_Y, -13.5), -24.0)
 
+	# 7b. Smuggler Shaft Entrance at (-275.0, 9.0, -25.5) facing SE toward C1_S08 dawn farewell party
+	_build_d2_smuggler_shaft_entrance(g, Vector3(-275.0, MID_Y, -25.5), 45.0)
+
 	# 8. Perimeter Roadside Cairns & Asymmetric Caravan Supplies (nudge 254_N cleanly into cam06 frame, 0 corner crop)
 	for ac_v: Variant in [
 		[-264.2, -8.10, 0.86,  28.0, true,  "254_N"],
@@ -591,12 +615,12 @@ func _build_module1_d1_old_windmill_ruins() -> void:
 	_scatter_d1_wilderness_dressings(g)
 	# Bridge 0.04m meadow crevice + staggered weathered stepping flagstones spanning cam07 x = -287.6..-282.0, z = -14.2..-4.7 (0 ZF2)
 	for mj_spec: Variant in [
-		["D1_MeadowJoinFiller_N", -37.80, -5.60],
-		["D1_MeadowJoinFiller_S",   5.60, 37.80],
+		["D1_MeadowJoinFiller_N", -37.80, -5.15],
+		["D1_MeadowJoinFiller_S",   5.15, 37.80],
 	]:
 		var mja: Array = mj_spec as Array
 		var mj_mi: MeshInstance3D = _add_box_slab(
-			g, str(mja[0]), -285.94, -285.72, float(mja[1]), float(mja[2]),
+			g, str(mja[0]), -286.10, -285.65, float(mja[1]), float(mja[2]),
 			MID_Y - 0.14, MID_Y - 0.008, "grass_terrace_wheat", 4.8, meadow_tint, LAYER_WALKABLE
 		)
 		if mj_mi != null:
@@ -628,6 +652,7 @@ func _build_module1_d1_old_windmill_ruins() -> void:
 	for tspec: Variant in d1_trees:
 		var ta: Array = tspec as Array
 		_spawn_ch1_tree(g, str(ta[0]), Vector3(float(ta[1]), MID_Y, float(ta[2])), float(ta[3]), float(ta[1]) * 1.3, ta[4] as Color)
+	_build_nw_backdrop_trees_mmi(g, tint_olive, tint_cypress)
 	for er_v: Variant in [
 		[-320.0, -39.5, 3.2, 0.88, 1.6, 12.0], [-306.0, -39.2, 3.6, 0.96, 1.8, -18.0],
 		[-291.0, -39.6, 3.0, 0.84, 1.5, 22.0], [-275.0, -39.4, 3.4, 0.92, 1.7, -14.0],
@@ -776,15 +801,15 @@ func _add_z_band_quad_prism(
 
 
 func _build_plaza_spandrel_meadow_fillers(parent: Node3D, meadow_tint: Color) -> void:
-	# Canonical outward-facing Z-band spandrels filling corners outside radius 18.12m (safe chord sagitta!)
-	var r_in: float = PLAZA_RADIUS + 0.12
+	# Canonical outward-facing Z-band spandrels tucked cleanly 0.028m beneath CircularPlaza lip (0 jagged chords!)
+	var r_in: float = PLAZA_RADIUS - 0.16
 	var y_top: float = MID_Y
 	var y_bot: float = y_top - 0.50
 
-	# East NE & SE corners (outside cobble approach |z| >= 5.56)
+	# East NE & SE corners (high 14-seg arc smoothly sliding beneath cobble & plaza edges)
 	var east_bands: Array = [
-		["NE", -17.98, -5.56, 6],
-		["SE",   5.56, 17.98, 6],
+		["NE", -18.08, -5.15, 14],
+		["SE",   5.15, 18.08, 14],
 	]
 	for eb_v: Variant in east_bands:
 		var eb: Array = eb_v as Array
@@ -792,7 +817,7 @@ func _build_plaza_spandrel_meadow_fillers(parent: Node3D, meadow_tint: Color) ->
 		var z0: float = float(eb[1])
 		var z1: float = float(eb[2])
 		var segs: int = int(eb[3])
-		var x_e: float = -285.84
+		var x_e: float = -285.55
 		for si: int in range(segs):
 			var za: float = lerpf(z0, z1, float(si) / float(segs))
 			var zb: float = lerpf(z0, z1, float(si + 1) / float(segs))
@@ -1076,14 +1101,40 @@ func _build_orph_organ_relief_stele(parent: Node3D, pos: Vector3, yaw_deg: float
 	)
 	_siphon_glow_nodes.append({"mat": cyan_rune_mat, "phase": 1.7, "base": 0.62, "amp": 0.12})
 
-	# Grounded dark mossy AO apron + glowing cyan wind-rune carved forecourt inlays + stepped stone plinth
-	var ao_mi: MeshInstance3D = _mats.add_solid_prop_box(
-		g, "SteleGroundAO", Vector3(0.0, 0.022, 0.12), Vector3(4.50, 0.04, 2.25), Vector3.ZERO,
-		"r36_ruins_flagstone_weathered", 2.2, Color(0.42, 0.46, 0.36), 0, false
-	)
+	# Soft circular-elliptical feathered warm-stone AO contact shadow under the stele plinth (zero dark-green rectangle!)
+	var ao_sh := Shader.new()
+	ao_sh.code = """shader_type spatial;
+render_mode cull_back, depth_draw_never, blend_mix, specular_disabled;
+uniform vec3 ao_col : source_color = vec3(0.24, 0.21, 0.17);
+void fragment() {
+	vec2 d = (UV - vec2(0.5)) * 2.0;
+	float r2 = dot(d, d);
+	float r = sqrt(r2);
+	float fade = exp(-r2 * 3.4) * (1.0 - smoothstep(0.58, 0.98, r));
+	ALBEDO = ao_col;
+	ROUGHNESS = 0.98;
+	SPECULAR = 0.0;
+	ALPHA = clamp(fade * 0.44, 0.0, 0.48);
+}
+"""
+	var ao_mat := ShaderMaterial.new()
+	ao_mat.shader = ao_sh
+	var ao_pm := PlaneMesh.new()
+	ao_pm.size = Vector2(5.1, 2.75)
+	var ao_mi := MeshInstance3D.new()
+	ao_mi.name = "SteleGroundAO"
+	ao_mi.mesh = ao_pm
+	ao_mi.material_override = ao_mat
+	ao_mi.position = Vector3(0.0, 0.020, 0.06)
 	ao_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ao_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	ao_mi.visibility_range_end = 75.0
+	g.add_child(ao_mi)
+	_mats.mark_no_batch(ao_mi)
 	# Multi-octave fBM world-XZ ground transition dissolving z=-5.54 seam & stele clearing seamlessly across cam07/06
-	var pad_sh: Shader = ResourceLoader.load("res://shaders/round42/r42_stele_ground_blend.gdshader") as Shader
+	var pad_sh: Shader = ResourceLoader.load("res://shaders/round43/r43_stele_ground_blend.gdshader") as Shader
+	if pad_sh == null:
+		pad_sh = ResourceLoader.load("res://shaders/round42/r42_stele_ground_blend.gdshader") as Shader
 	if pad_sh == null:
 		pad_sh = Shader.new()
 		pad_sh.code = """shader_type spatial;
@@ -1110,16 +1161,18 @@ void fragment() {
 	var g_tex: Texture2D = ResourceLoader.load("res://assets/round36_battle_cinema/textures/r36_outskirts_meadow_grass.png") as Texture2D
 	if g_tex != null:
 		pad_mat.set_shader_parameter("grass_tex", g_tex)
-	var pad_pm := PlaneMesh.new(); pad_pm.size = Vector2(36.0, 16.4)
+	var pad_pm := PlaneMesh.new(); pad_pm.size = Vector2(38.0, 18.0)
 	var pad_mi := MeshInstance3D.new()
 	pad_mi.name = "D1_SteleTransitionPad"
 	pad_mi.mesh = pad_pm
 	pad_mi.material_override = pad_mat
-	pad_mi.position = Vector3(-280.0, pos.y + 0.031, -8.8)
+	pad_mi.position = Vector3(-282.5, pos.y + 0.031, -8.5)
 	pad_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	pad_mi.visibility_range_end = 90.0
 	parent.add_child(pad_mi)
 	_mats.mark_no_batch(pad_mi)
+
+	# Remove per-node SteleTransitionStone boxes (replaced by batched MultiMesh pebbles/tufts in _scatter_d1_wilderness_dressings for 0 extra DC!)
 	for ri: int in range(3):
 		var rx: float = lerpf(-1.05, 1.05, float(ri) * 0.5)
 		var rz: float = 1.92 + (0.28 if ri == 1 else 0.0)
@@ -1603,16 +1656,30 @@ func _build_field_campfire(parent: Node3D, cname: String, pos: Vector3, phase: f
 		rk_m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		rk_m.visibility_range_end = 74.0
 
+	var is_west_cf: bool = (cname == "R40_WestCampfire")
+	var is_east_cf: bool = (cname == "R40_EastCampfire")
 	var ol: OmniLight3D = OmniLight3D.new()
 	ol.name = "CampfireWarmLight"
 	ol.position = Vector3(0.0, 0.78, 0.0)
 	ol.light_color = Color("#FF7D1E")
-	ol.light_energy = 14.00
-	ol.omni_range = 12.00
-	ol.omni_attenuation = 0.42
+	ol.light_energy = 10.50 if is_west_cf else 14.80
+	ol.omni_range = 6.20 if is_west_cf else 15.50
+	ol.omni_attenuation = 1.45 if is_west_cf else 0.40
 	ol.shadow_enabled = false
 	cf.add_child(ol)
 	_register_light(ol, true, 0.14, phase)
+
+	if is_east_cf:
+		var rim_ol := OmniLight3D.new()
+		rim_ol.name = "CampfireMerchantRimFill"
+		rim_ol.position = Vector3(6.5, 2.2, 2.2)
+		rim_ol.light_color = Color("#FF9D42")
+		rim_ol.light_energy = 4.20
+		rim_ol.omni_range = 14.50
+		rim_ol.omni_attenuation = 0.85
+		rim_ol.shadow_enabled = false
+		cf.add_child(rim_ol)
+		_register_light(rim_ol, true, 0.08, phase + 0.7)
 
 	# 2 grounded pixel-bark sit logs (sunk 0.05m into earth + strong elliptical contact shadow ovals under logs & stones)
 	var bark_mat := StandardMaterial3D.new()
@@ -1717,10 +1784,10 @@ func _build_field_campfire(parent: Node3D, cname: String, pos: Vector3, phase: f
 		fg_mat.shader = fg_sh
 		fg_mat.set_shader_parameter("ember_core", Color(1.00, 0.50, 0.14))
 		fg_mat.set_shader_parameter("warm_halo", Color(0.96, 0.34, 0.06))
-		fg_mat.set_shader_parameter("intensity", 1.15)
+		fg_mat.set_shader_parameter("intensity", 0.90 if is_west_cf else 1.18)
 	fg_mat.render_priority = 4
 	var fg_pm := PlaneMesh.new()
-	fg_pm.size = Vector2(8.4, 8.4)
+	fg_pm.size = Vector2(4.2, 4.2) if is_west_cf else Vector2(8.4, 8.4)
 	var fg_mi := MeshInstance3D.new()
 	fg_mi.name = cname + "_FireGroundGlow"
 	fg_mi.mesh = fg_pm
@@ -1891,7 +1958,7 @@ func _register_ch1_anchors_and_gather_specs() -> void:
 		{
 			"id": "gather_r40_mill_herb_01",
 			"kind": "herb",
-			"pos": Vector3(-266.0, MID_Y, -18.0),
+			"pos": Vector3(-254.0, MID_Y, -24.5),
 			"item_id": "item_mat_star_mint",
 			"item_name_zh": "星辉薄荷草",
 			"name_zh": "古磨坊星辉薄荷簇",
@@ -2031,7 +2098,7 @@ func _get_r41_d1_terrain_mat() -> Material:
 	sm.set_shader_parameter("normal_strength", 0.70)
 	sm.set_shader_parameter("specular_strength", 0.07)
 	sm.set_shader_parameter("road_segment_a", Vector4(-242.0, 0.0, -304.0, 0.0))
-	sm.set_shader_parameter("road_segment_b", Vector4(-286.0, -4.5, -284.0, -11.5))
+	sm.set_shader_parameter("road_segment_b", Vector4(-9999.0, -9999.0, -9999.0, -9999.0))
 	sm.set_shader_parameter("road_half_width", 4.0)
 	sm.set_shader_parameter("road_shoulder_width", 4.2)
 	sm.set_shader_parameter("road_noise_warp", 3.40)
@@ -2204,11 +2271,13 @@ func _scatter_d1_wilderness_dressings(parent: Node3D) -> void:
 	var rects: Array[Array] = [
 		[-282.0, -246.0, -39.0, -7.2],
 		[-282.0, -246.0,   7.2, 39.0],
-		[-320.0, -287.0, -39.0, -20.0],
+		[-320.0, -287.0, -39.0, -22.2],
+		[-320.0, -288.0, -34.0, -22.8],
 		[-320.0, -287.0,  20.0, 39.0],
 		[-332.0, -323.0, -36.0, 36.0],
 		[-293.0, -288.2, -12.0, -6.2],
 		[-292.0, -283.5,   6.4,  9.6],
+		[-287.6, -283.2, -10.8, -6.4],
 	]
 	var bush_pal: Array[Color] = [
 		Color(0.68, 0.80, 0.52, 1.0),
@@ -2218,26 +2287,55 @@ func _scatter_d1_wilderness_dressings(parent: Node3D) -> void:
 	var flower_pal: Array[Color] = [Color(0.68, 0.80, 0.46, 1.0), Color(0.58, 0.74, 0.40, 1.0), Color(0.76, 0.82, 0.50, 1.0)]
 	var rock_pal: Array[Color] = [Color(0.88, 0.84, 0.76, 1.0), Color(0.82, 0.83, 0.74, 1.0), Color(0.85, 0.81, 0.74, 1.0)]
 	var specs: Array[Array] = [
-		["D1_WildernessRocks_MMI", rock_mesh, rock_mat, 100, 0.44, 0.92, 0.32, 0.62, 74.0, "rock"],
-		["D1_WildernessShrubs_MMI", shrub_mesh, shrub_mat, 155, 0.76, 1.18, 0.62, 1.02, 76.0, "bush"],
-		["D1_WildernessFlowers_MMI", flower_mesh, flower_mat, 115, 0.68, 1.14, 0.62, 1.08, 70.0, "flower"],
+		["D1_WildernessRocks_MMI", rock_mesh, rock_mat, 132, 0.44, 0.92, 0.32, 0.62, 74.0, "rock"],
+		["D1_WildernessShrubs_MMI", shrub_mesh, shrub_mat, 180, 0.76, 1.24, 0.66, 1.08, 76.0, "bush"],
+		["D1_WildernessFlowers_MMI", flower_mesh, flower_mat, 130, 0.68, 1.14, 0.62, 1.08, 70.0, "flower"],
 	]
 	for sp: Array in specs:
 		var count_n: int = int(sp[3])
 		var kind_tag: String = str(sp[9])
-		var min_plaza_r: float = PLAZA_RADIUS + (1.35 if kind_tag == "flower" else 2.25)
+		var min_plaza_r: float = PLAZA_RADIUS + (0.95 if kind_tag == "flower" else 1.75)
 		var mm: MultiMesh = MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = true
 		mm.instance_count = count_n
 		mm.mesh = sp[1] as Mesh
 		for ii: int in range(count_n):
+			if kind_tag == "rock" and ii >= 108:
+				if ii < 112:
+					var nw_outcrops: Array[Array] = [
+						[-295.0, MID_Y + 0.10, -23.8, 2.35, 0.88, 1.55],
+						[-304.2, MID_Y + 0.12, -24.4, 2.55, 0.95, 1.70],
+						[-313.6, MID_Y + 0.10, -23.6, 2.25, 0.82, 1.48],
+						[-321.5, MID_Y + 0.14, -25.0, 2.60, 0.96, 1.72],
+					]
+					var oc: Array = nw_outcrops[ii - 108]
+					var oc_bs := Basis(Vector3.UP, rng.randf_range(0.0, TAU))
+					mm.set_instance_transform(
+						ii,
+						Transform3D(oc_bs.scaled(Vector3(float(oc[3]), float(oc[4]), float(oc[5]))), Vector3(float(oc[0]), float(oc[1]), float(oc[2])))
+					)
+					mm.set_instance_color(ii, rock_pal[ii % rock_pal.size()])
+				else:
+					var px: float = rng.randf_range(-289.2, -281.4)
+					var pz: float = rng.randf_range(-11.2, -5.2)
+					if Vector2(px - (-284.0), pz - (-13.5)).length() < 4.4:
+						pz = rng.randf_range(-6.6, -5.2)
+					var py: float = (COBBLE_TOP_Y - 0.01) if pz >= -5.65 else (MID_Y - 0.01)
+					var pb_bs := Basis(Vector3.UP, rng.randf_range(0.0, TAU))
+					var psx: float = rng.randf_range(0.34, 0.58)
+					var psy: float = rng.randf_range(0.08, 0.14)
+					var psz: float = psx * rng.randf_range(0.75, 1.15)
+					mm.set_instance_transform(ii, Transform3D(pb_bs.scaled(Vector3(psx, psy, psz)), Vector3(px, py, pz)))
+					var limestone_shade: float = rng.randf_range(0.92, 1.0)
+					mm.set_instance_color(ii, Color(0.95 * limestone_shade, 0.93 * limestone_shade, 0.86 * limestone_shade))
+				continue
 			var rc: Array = rects[ii % rects.size()]
 			var rx: float = rng.randf_range(float(rc[0]), float(rc[1]))
 			var rz: float = rng.randf_range(float(rc[2]), float(rc[3]))
 			for _attempt: int in range(10):
 				var bad_plaza: bool = Vector2(rx - PLAZA_CENTER.x, rz - PLAZA_CENTER.y).length() < min_plaza_r
-				var bad_stele: bool = Vector2(rx - (-284.0), rz - (-13.5)).length() < 5.6 or Vector2(rx - (-285.0), rz - (-9.0)).length() < 2.8 or Vector2(rx - (-284.0), rz - (-6.5)).length() < 2.8 or (rx >= -288.4 and rx <= -279.6 and rz >= -16.4 and rz <= -5.2)
+				var bad_stele: bool = Vector2(rx - (-284.0), rz - (-13.5)).length() < 4.5 or Vector2(rx - (-284.0), rz - (-6.2)).length() < 2.2 or (rx >= -285.8 and rx <= -280.4 and rz >= -15.4 and rz <= -10.8)
 				var bad_mill: bool = Vector2(rx - (-322.0), rz - (-14.0)).length() < 5.6
 				var bad_siphon: bool = Vector2(rx - (-312.0), rz - 13.0).length() < 4.4
 				if not bad_plaza and not bad_stele and not bad_mill and not bad_siphon:
@@ -2245,7 +2343,7 @@ func _scatter_d1_wilderness_dressings(parent: Node3D) -> void:
 				rc = rects[(ii + _attempt) % rects.size()]
 				rx = rng.randf_range(float(rc[0]), float(rc[1]))
 				rz = rng.randf_range(float(rc[2]), float(rc[3]))
-			if Vector2(rx - PLAZA_CENTER.x, rz - PLAZA_CENTER.y).length() < min_plaza_r or Vector2(rx - (-284.0), rz - (-13.5)).length() < 5.6 or (rx >= -288.4 and rx <= -279.6 and rz >= -16.4 and rz <= -5.2):
+			if Vector2(rx - PLAZA_CENTER.x, rz - PLAZA_CENTER.y).length() < min_plaza_r or Vector2(rx - (-284.0), rz - (-13.5)).length() < 4.5 or (rx >= -285.8 and rx <= -280.4 and rz >= -15.4 and rz <= -10.8):
 				rx = rng.randf_range(-280.0, -248.0)
 				rz = rng.randf_range(8.5, 36.0) if (ii % 2 == 0) else rng.randf_range(-36.0, -8.5)
 			var bs: Basis = Basis(Vector3.UP, rng.randf_range(0.0, TAU))
@@ -2271,22 +2369,23 @@ func _scatter_d1_wilderness_dressings(parent: Node3D) -> void:
 		_mats.mark_no_batch(mmi)
 	var cam07_rects: Array[Array] = [
 		[-292.5, -288.0, -15.5, -5.8],
+		[-288.8, -280.2,  -6.9, -5.15],
 		[-280.6, -256.0,  -5.85, -5.10],
 		[-280.6, -256.0,   5.10,  5.85],
 	]
 	var seam_mm: MultiMesh = MultiMesh.new()
 	seam_mm.transform_format = MultiMesh.TRANSFORM_3D
 	seam_mm.use_colors = true
-	seam_mm.instance_count = 104
+	seam_mm.instance_count = 140
 	seam_mm.mesh = shrub_mesh
-	for si_c: int in range(104):
+	for si_c: int in range(140):
 		var src_r: Array = cam07_rects[si_c % cam07_rects.size()]
 		var srx: float = rng.randf_range(float(src_r[0]), float(src_r[1]))
 		var srz: float = rng.randf_range(float(src_r[2]), float(src_r[3]))
 		var s_plaza_d: float = Vector2(srx - PLAZA_CENTER.x, srz - PLAZA_CENTER.y).length()
 		var s_boot_d: float = minf(Vector2(srx - (-285.0), srz - (-9.0)).length(), Vector2(srx - (-284.0), srz - (-6.5)).length())
-		var s_in_stele: bool = Vector2(srx - (-284.0), srz - (-13.5)).length() < 5.6 or (srx >= -288.4 and srx <= -279.6 and srz >= -16.4 and srz <= -5.2)
-		if (s_plaza_d < PLAZA_RADIUS + 0.55 and srz > -6.5 and srz < 6.5) or s_boot_d < 2.8 or s_in_stele:
+		var s_in_stele: bool = Vector2(srx - (-284.0), srz - (-13.5)).length() < 4.4 or (srx >= -285.8 and srx <= -280.6 and srz >= -15.4 and srz <= -9.8)
+		if (s_plaza_d < PLAZA_RADIUS + 0.55 and srz > -6.5 and srz < 6.5) or s_boot_d < 1.2 or s_in_stele:
 			srx = rng.randf_range(-278.5, -254.0)
 			srz = rng.randf_range(-5.85, -5.20) if (si_c % 2 == 0) else rng.randf_range(5.20, 5.85)
 		var s_bs: Basis = Basis(Vector3.UP, rng.randf_range(0.0, TAU))
@@ -2499,6 +2598,267 @@ func _spawn_ch1_tree(
 	if tnode != null:
 		_upgrade_foliage_to_r29_low_sway(tnode)
 	_record_audit("tree_" + tname.to_lower(), "prop", pos, Vector3(1.6, 5.2, 1.6), pos.y, tnode)
+
+
+func _collect_tree_meshes_recursive(node: Node, root: Node3D, acc: Array) -> void:
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi.mesh != null and mi.mesh.get_surface_count() > 0:
+			var rel_xf: Transform3D = Transform3D.IDENTITY
+			var cur: Node = mi
+			while cur != null and cur != root:
+				if cur is Node3D:
+					rel_xf = (cur as Node3D).transform * rel_xf
+				cur = cur.get_parent()
+			acc.append({"mi": mi, "xf": rel_xf})
+	for ch: Node in node.get_children():
+		_collect_tree_meshes_recursive(ch, root, acc)
+
+
+func _extract_batched_tree_mesh(glb_path: String, tex_stem: String, tint: Color, core_mul: Color) -> ArrayMesh:
+	var tmp_root := Node3D.new()
+	var tpl: Node3D = Tree3DLibrary._spawn_tree_common(
+		tmp_root, _mats, "BatchTpl", Vector3.ZERO, 1.0, 0.0,
+		glb_path, tex_stem, tint, 0.0, 0.010, core_mul
+	)
+	if tpl == null:
+		tmp_root.free()
+		return null
+	_upgrade_foliage_to_r29_low_sway(tpl)
+	var items: Array = []
+	_collect_tree_meshes_recursive(tpl, tpl, items)
+	var combined := ArrayMesh.new()
+	for entry: Dictionary in items:
+		var mi: MeshInstance3D = entry["mi"] as MeshInstance3D
+		var rel_xf: Transform3D = entry["xf"] as Transform3D
+		var src_mesh: Mesh = mi.mesh
+		for si: int in range(src_mesh.get_surface_count()):
+			var mat: Material = mi.get_active_material(si)
+			var st := SurfaceTool.new()
+			st.append_from(src_mesh, si, rel_xf)
+			var before_cnt: int = combined.get_surface_count()
+			st.commit(combined)
+			if combined.get_surface_count() > before_cnt and mat != null:
+				combined.surface_set_material(before_cnt, mat)
+	tmp_root.free()
+	return combined if combined.get_surface_count() > 0 else null
+
+
+func _build_nw_backdrop_trees_mmi(parent: Node3D, tint_olive: Color, tint_cypress: Color) -> void:
+	var cypress_mesh: ArrayMesh = _extract_batched_tree_mesh(
+		Tree3DLibrary.GLB_CYPRESS, "r28_cypress_leaves", tint_cypress, Color(0.86, 0.90, 0.84, 1.0)
+	)
+	var pine_mesh: ArrayMesh = _extract_batched_tree_mesh(
+		Tree3DLibrary.GLB_PINE_TALL, "r28_pine_needles", tint_olive, Color(0.88, 0.91, 0.86, 1.0)
+	)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 43071
+
+	# Midground + far NW horizon cypresses (keeps exact Round-1 midground placements + adds horizon silhouette)
+	var cypress_specs: Array[Array] = [
+		[-290.5, MID_Y - 0.1, -23.2, 1.16],
+		[-306.8, MID_Y - 0.1, -23.6, 1.24],
+		[-322.5, MID_Y - 0.1, -26.0, 1.28],
+		[-308.0, MID_Y - 0.1, -33.2, 1.34],
+		[-338.0, MID_Y + 0.45, -49.5, 1.38],
+		[-325.5, MID_Y + 0.85, -53.0, 1.46],
+		[-312.0, MID_Y + 1.10, -56.5, 1.50],
+		[-297.5, MID_Y + 0.95, -54.0, 1.44],
+		[-285.0, MID_Y + 0.65, -50.5, 1.36],
+		[-273.5, MID_Y + 0.45, -47.5, 1.30],
+		[-319.0, MID_Y + 1.45, -62.0, 1.56],
+		[-291.0, MID_Y + 1.25, -61.0, 1.48],
+	]
+	if cypress_mesh != null:
+		var c_mm := MultiMesh.new()
+		c_mm.transform_format = MultiMesh.TRANSFORM_3D
+		c_mm.instance_count = cypress_specs.size()
+		c_mm.mesh = cypress_mesh
+		for ci: int in range(cypress_specs.size()):
+			var cs: Array = cypress_specs[ci]
+			var yaw: float = rng.randf_range(0.0, TAU)
+			var sc: float = float(cs[3])
+			var c_xf := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc), Vector3(float(cs[0]), float(cs[1]), float(cs[2])))
+			c_mm.set_instance_transform(ci, c_xf)
+		var c_mmi := MultiMeshInstance3D.new()
+		c_mmi.name = "D1_NWCypressRidge_MMI"
+		c_mmi.multimesh = c_mm
+		c_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		c_mmi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+		c_mmi.visibility_range_end = 195.0
+		parent.add_child(c_mmi)
+
+	# Midground + far NW horizon tall pines filling the upper-left meadow sky gap in cam07
+	var pine_specs: Array[Array] = [
+		[-296.8, MID_Y - 0.1, -24.5, 1.02],
+		[-301.5, MID_Y - 0.1, -25.2, 0.96],
+		[-311.2, MID_Y - 0.1, -23.4, 0.94],
+		[-317.8, MID_Y - 0.1, -24.6, 1.08],
+		[-327.0, MID_Y - 0.1, -24.8, 1.12],
+		[-299.2, MID_Y - 0.1, -33.6, 1.22],
+		[-319.5, MID_Y - 0.1, -34.2, 1.16],
+		[-342.0, MID_Y + 0.40, -46.5, 1.28],
+		[-333.5, MID_Y + 0.75, -51.5, 1.38],
+		[-329.0, MID_Y + 1.20, -58.5, 1.52],
+		[-321.5, MID_Y + 0.95, -48.5, 1.34],
+		[-315.5, MID_Y + 1.35, -54.5, 1.48],
+		[-308.5, MID_Y + 1.55, -60.5, 1.58],
+		[-303.0, MID_Y + 1.05, -49.0, 1.36],
+		[-295.0, MID_Y + 1.40, -57.5, 1.50],
+		[-289.5, MID_Y + 0.85, -47.0, 1.32],
+		[-282.5, MID_Y + 1.25, -55.0, 1.44],
+		[-276.0, MID_Y + 0.90, -52.0, 1.36],
+		[-268.5, MID_Y + 0.55, -48.0, 1.28],
+		[-262.0, MID_Y + 0.45, -51.5, 1.26],
+		[-301.5, MID_Y + 1.65, -64.0, 1.62],
+	]
+	if pine_mesh != null:
+		var p_mm := MultiMesh.new()
+		p_mm.transform_format = MultiMesh.TRANSFORM_3D
+		p_mm.instance_count = pine_specs.size()
+		p_mm.mesh = pine_mesh
+		for pi: int in range(pine_specs.size()):
+			var ps: Array = pine_specs[pi]
+			var yaw: float = rng.randf_range(0.0, TAU)
+			var sc: float = float(ps[3])
+			var p_xf := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc), Vector3(float(ps[0]), float(ps[1]), float(ps[2])))
+			p_mm.set_instance_transform(pi, p_xf)
+		var p_mmi := MultiMeshInstance3D.new()
+		p_mmi.name = "D1_NWPineRidge_MMI"
+		p_mmi.multimesh = p_mm
+		p_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		p_mmi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+		p_mmi.visibility_range_end = 195.0
+		parent.add_child(p_mmi)
+
+
+func _append_shaft_box(st: SurfaceTool, ctr: Vector3, sz: Vector3, uv_scale: float = 0.72) -> void:
+	var hx: float = sz.x * 0.5
+	var hy: float = sz.y * 0.5
+	var hz: float = sz.z * 0.5
+	var x0: float = ctr.x - hx
+	var x1: float = ctr.x + hx
+	var y0: float = ctr.y - hy
+	var y1: float = ctr.y + hy
+	var z0: float = ctr.z - hz
+	var z1: float = ctr.z + hz
+	var emit_quad := func(n: Vector3, p0: Vector3, p1: Vector3, p2: Vector3, p3: Vector3, u0: Vector2, u1: Vector2, u2: Vector2, u3: Vector2) -> void:
+		st.set_normal(n); st.set_uv(u0); st.add_vertex(p0)
+		st.set_normal(n); st.set_uv(u1); st.add_vertex(p1)
+		st.set_normal(n); st.set_uv(u2); st.add_vertex(p2)
+		st.set_normal(n); st.set_uv(u0); st.add_vertex(p0)
+		st.set_normal(n); st.set_uv(u2); st.add_vertex(p2)
+		st.set_normal(n); st.set_uv(u3); st.add_vertex(p3)
+	# +Z front
+	emit_quad.call(Vector3(0, 0, 1), Vector3(x0, y0, z1), Vector3(x0, y1, z1), Vector3(x1, y1, z1), Vector3(x1, y0, z1),
+		Vector2(0, sz.y) * uv_scale, Vector2(0, 0), Vector2(sz.x, 0) * uv_scale, Vector2(sz.x, sz.y) * uv_scale)
+	# -Z back
+	emit_quad.call(Vector3(0, 0, -1), Vector3(x1, y0, z0), Vector3(x1, y1, z0), Vector3(x0, y1, z0), Vector3(x0, y0, z0),
+		Vector2(0, sz.y) * uv_scale, Vector2(0, 0), Vector2(sz.x, 0) * uv_scale, Vector2(sz.x, sz.y) * uv_scale)
+	# +X right
+	emit_quad.call(Vector3(1, 0, 0), Vector3(x1, y0, z1), Vector3(x1, y1, z1), Vector3(x1, y1, z0), Vector3(x1, y0, z0),
+		Vector2(0, sz.y) * uv_scale, Vector2(0, 0), Vector2(sz.z, 0) * uv_scale, Vector2(sz.z, sz.y) * uv_scale)
+	# -X left
+	emit_quad.call(Vector3(-1, 0, 0), Vector3(x0, y0, z0), Vector3(x0, y1, z0), Vector3(x0, y1, z1), Vector3(x0, y0, z1),
+		Vector2(0, sz.y) * uv_scale, Vector2(0, 0), Vector2(sz.z, 0) * uv_scale, Vector2(sz.z, sz.y) * uv_scale)
+	# +Y top
+	emit_quad.call(Vector3(0, 1, 0), Vector3(x0, y1, z1), Vector3(x0, y1, z0), Vector3(x1, y1, z0), Vector3(x1, y1, z1),
+		Vector2(0, sz.z) * uv_scale, Vector2(0, 0), Vector2(sz.x, 0) * uv_scale, Vector2(sz.x, sz.z) * uv_scale)
+	# -Y bottom
+	emit_quad.call(Vector3(0, -1, 0), Vector3(x0, y0, z0), Vector3(x0, y0, z1), Vector3(x1, y0, z1), Vector3(x1, y0, z0),
+		Vector2(0, sz.z) * uv_scale, Vector2(0, 0), Vector2(sz.x, 0) * uv_scale, Vector2(sz.x, sz.z) * uv_scale)
+
+
+func _build_d2_smuggler_shaft_entrance(parent: Node3D, pos: Vector3, yaw_deg: float) -> void:
+	var root := Node3D.new()
+	root.name = "D2_SmugglerShaftEntrance"
+	root.position = pos
+	root.rotation_degrees.y = yaw_deg
+	parent.add_child(root)
+
+	# 1. Weathered carved stone arch, buttresses, keystone & stone mound housing (1 draw call)
+	var st_stone := SurfaceTool.new()
+	st_stone.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for s_box: Array in [
+		[Vector3(-1.22, 1.08, 0.05), Vector3(0.74, 2.16, 1.48)],   # left pilaster
+		[Vector3( 1.22, 1.08, 0.05), Vector3(0.74, 2.16, 1.48)],   # right pilaster
+		[Vector3(-1.86, 0.66, -0.25), Vector3(0.86, 1.32, 1.65)],  # left stepped cheek
+		[Vector3( 1.86, 0.66, -0.25), Vector3(0.86, 1.32, 1.65)],  # right stepped cheek
+		[Vector3(-2.46, 0.30, -0.45), Vector3(0.68, 0.60, 1.40)],  # left low curb buttress
+		[Vector3( 2.46, 0.30, -0.45), Vector3(0.68, 0.60, 1.40)],  # right low curb buttress
+		[Vector3( 0.0,  2.40, 0.05), Vector3(3.18, 0.50, 1.50)],   # stepped arch lintel
+		[Vector3( 0.0,  2.78, 0.06), Vector3(3.46, 0.28, 1.64)],   # upper brow cornice
+		[Vector3( 0.0,  2.44, 0.72), Vector3(0.52, 0.62, 0.26)],   # projecting keystone
+		[Vector3( 0.0,  1.26, -0.78), Vector3(3.62, 2.52, 1.05)],  # rear masonry block
+		[Vector3( 0.0,  0.88, -1.26), Vector3(4.80, 1.76, 1.12)],  # earthen rock backing
+		[Vector3( 0.0,  0.07, 0.44), Vector3(2.68, 0.14, 1.56)],   # stone entrance sill
+	]:
+		_append_shaft_box(st_stone, s_box[0] as Vector3, s_box[1] as Vector3, 0.65)
+	var stone_mesh: ArrayMesh = st_stone.commit()
+	if stone_mesh != null and stone_mesh.get_surface_count() > 0:
+		stone_mesh.surface_set_material(0, _mats.get_world_mat("r36_ruins_carved_stone", Vector2.ONE, Color(0.82, 0.85, 0.79), false, false))
+		var stone_mi := MeshInstance3D.new()
+		stone_mi.name = "D2_SmugglerShaftStone_Mesh"
+		stone_mi.mesh = stone_mesh
+		stone_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		stone_mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+		stone_mi.visibility_range_end = 85.0
+		root.add_child(stone_mi)
+		_mats.mark_no_batch(stone_mi)
+
+	# 2. Deep shadow recess inside tunnel mouth (1 draw call)
+	var st_void := SurfaceTool.new()
+	st_void.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_append_shaft_box(st_void, Vector3(0.0, 1.14, -0.18), Vector3(1.72, 2.02, 0.22), 1.0)
+	var void_mesh: ArrayMesh = st_void.commit()
+	if void_mesh != null and void_mesh.get_surface_count() > 0:
+		var void_mat := StandardMaterial3D.new()
+		void_mat.albedo_color = Color(0.020, 0.024, 0.036, 1.0)
+		void_mat.roughness = 0.98
+		void_mat.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+		void_mesh.surface_set_material(0, void_mat)
+		var void_mi := MeshInstance3D.new()
+		void_mi.name = "D2_SmugglerShaftVoid_Mesh"
+		void_mi.mesh = void_mesh
+		void_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		void_mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+		void_mi.visibility_range_end = 85.0
+		root.add_child(void_mi)
+		_mats.mark_no_batch(void_mi)
+
+	# 3. Wrought-iron barred gate + riveted crossbars + brow timber brace (1 draw call)
+	var st_grate := SurfaceTool.new()
+	st_grate.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for gx: float in [-0.64, -0.32, 0.0, 0.32, 0.64]:
+		_append_shaft_box(st_grate, Vector3(gx, 1.08, 0.26), Vector3(0.075, 1.88, 0.075), 1.4)
+	for gy: float in [0.56, 1.66]:
+		_append_shaft_box(st_grate, Vector3(0.0, gy, 0.26), Vector3(1.70, 0.095, 0.095), 1.4)
+	_append_shaft_box(st_grate, Vector3(0.0, 2.04, 0.32), Vector3(1.86, 0.16, 0.20), 1.2)
+	_append_shaft_box(st_grate, Vector3(0.36, 1.12, 0.32), Vector3(0.22, 0.30, 0.06), 1.4)
+	var grate_mesh: ArrayMesh = st_grate.commit()
+	if grate_mesh != null and grate_mesh.get_surface_count() > 0:
+		grate_mesh.surface_set_material(0, _mats.get_world_mat("curb_stone", Vector2.ONE, Color(0.18, 0.20, 0.24), false, false))
+		var grate_mi := MeshInstance3D.new()
+		grate_mi.name = "D2_SmugglerShaftGrate_Mesh"
+		grate_mi.mesh = grate_mesh
+		grate_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		grate_mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
+		grate_mi.visibility_range_end = 85.0
+		root.add_child(grate_mi)
+		_mats.mark_no_batch(grate_mi)
+
+	var col_b := StaticBody3D.new()
+	col_b.name = "D2_SmugglerShaft_Col"
+	col_b.collision_layer = LAYER_SOLID
+	col_b.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	var bx := BoxShape3D.new()
+	bx.size = Vector3(3.8, 2.7, 2.5)
+	cs.shape = bx
+	cs.position = Vector3(0.0, 1.35, -0.35)
+	col_b.add_child(cs)
+	root.add_child(col_b)
+	_record_audit("d2_smuggler_shaft_entrance", "prop", pos, Vector3(4.8, 3.0, 2.8), pos.y, root)
 
 
 func _upgrade_foliage_to_r29_low_sway(root: Node) -> void:
@@ -2856,10 +3216,10 @@ func _add_wind_ribbon_arcs(
 	r_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	r_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	r_mat.albedo_texture = rib_tex
-	r_mat.albedo_color = Color(0.88, 0.98, 1.0, 0.86)
+	r_mat.albedo_color = Color(0.88, 0.98, 1.0, 0.50)
 	r_mat.emission_enabled = true
 	r_mat.emission = Color(0.45, 0.92, 0.90)
-	r_mat.emission_energy_multiplier = 1.45
+	r_mat.emission_energy_multiplier = 0.95
 	r_mat.emission_texture = rib_tex
 
 	var st := SurfaceTool.new()
@@ -3099,7 +3459,7 @@ func _build_wind_altar_arena_ring(parent: Node3D) -> void:
 			sb_mi.visibility_range_end = 110.0
 			parent.add_child(sb_mi)
 			_mats.mark_no_batch(sb_mi)
-	_add_wind_ribbon_arcs(parent, "ArenaWindRibbons", Vector3(PLAZA_CENTER.x, PLAZA_TOP_Y + 0.45, PLAZA_CENTER.y), 8.6, 4.4, 0.52, 3)
+	_add_wind_ribbon_arcs(parent, "ArenaWindRibbons", Vector3(PLAZA_CENTER.x, PLAZA_TOP_Y + 0.14, PLAZA_CENTER.y), 9.2, 1.55, 0.30, 3)
 	_add_wind_motes_particles(parent, "ArenaWindDustGP", Vector3(PLAZA_CENTER.x, PLAZA_TOP_Y + 1.0, PLAZA_CENTER.y), Vector3(11.5, 0.9, 11.0), 22, 3.6, Color(0.56, 0.96, 0.95, 0.82), Color(0.98, 0.86, 0.44, 0.86), 0.22)
 
 

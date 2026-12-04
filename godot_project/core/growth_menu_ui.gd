@@ -24,12 +24,12 @@ const TABS: Array[Dictionary] = [
 const R39_TABS: Array[Dictionary] = TABS
 
 const STAT_META: Array[Dictionary] = [
-	{"key": "max_hp", "label": "最大生命", "cap": 900.0, "step_label": "+14", "allocatable": true},
+	{"key": "max_hp", "label": "生命", "cap": 900.0, "step_label": "+14", "allocatable": true},
 	{"key": "atk", "label": "物理攻击", "cap": 180.0, "step_label": "+2", "allocatable": true},
 	{"key": "mag", "label": "以太魔力", "cap": 180.0, "step_label": "+2", "allocatable": true},
 	{"key": "def", "label": "物理防御", "cap": 150.0, "step_label": "+2", "allocatable": true},
 	{"key": "agi", "label": "身法敏捷", "cap": 90.0, "step_label": "+1", "allocatable": true},
-	{"key": "crit", "label": "暴击概率", "cap": 0.65, "step_label": "", "allocatable": false},
+	{"key": "crit", "label": "暴击", "cap": 0.65, "step_label": "", "allocatable": false},
 ]
 
 const ITEM_CATS: Array[Dictionary] = [
@@ -756,7 +756,7 @@ func _make_r40_wind_seal_card() -> PanelContainer:
 	top_r.add_child(_make_r40_pill("风印一阶 · 听风之纹", COL_CELADON_BG, COL_CELADON_BORDER, COL_CELADON_INK, 14))
 	top_r.add_child(_make_label("源初风印觉醒共振已激活", 18, COL_R40_TITLE_INK, true, false))
 
-	var desc_l: Label = _make_label("古磨坊五管风琴共鸣觉醒：艾伦暴击率永久 +8%、敏捷 +6，并解锁高阶疾风战技「朔风一闪」。", 15, COL_R40_DESC_INK, false, false)
+	var desc_l: Label = _make_label("古磨坊五管风琴共鸣觉醒：艾伦暴击永久 +8%、敏捷 +6，并解锁高阶疾风战技「朔风一闪」。", 15, COL_R40_DESC_INK, false, false)
 	desc_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc_l.add_theme_constant_override("line_spacing", 5)
 	v.add_child(desc_l)
@@ -963,7 +963,7 @@ func _build_tab_overview() -> void:
 			var bonuses: Array = sdict.get("bonuses", []) as Array
 			var b_descs: Array[String] = []
 			for bv: Variant in bonuses:
-				b_descs.append(str((bv as Dictionary).get("desc_zh", "")))
+				b_descs.append(UITheme.sanitize_zh_display_text(str((bv as Dictionary).get("desc_zh", ""))))
 			set_v.add_child(_make_label("%s (%d 件)  —  %s" % [sname, pcs, " | ".join(b_descs)], 14, COL_POS_GREEN, true, false))
 
 	# Active Flavor Pouch Buffs Card
@@ -1012,7 +1012,7 @@ func _build_tab_overview() -> void:
 	var ce_map: Dictionary = st.get("combat_effects", {}) as Dictionary
 	var ce_lines: Array[String] = _format_combat_effects(ce_map)
 	if ce_lines.is_empty():
-		ce_v.add_child(_make_label("当前未激活特殊战斗词条，镶嵌音律晶石或点亮被动树可解锁暴击/破衡/吸血等特效", 14, COL_MUTED, false, false))
+		ce_v.add_child(_make_label("当前未激活特殊战斗词条，镶嵌风铃晶石或点亮被动树可解锁暴击/破衡/吸血等特效", 14, COL_MUTED, false, false))
 	else:
 		for line_s: String in ce_lines:
 			ce_v.add_child(_make_label(line_s, 14, COL_CELADON_INK, true, false))
@@ -1225,7 +1225,7 @@ func _build_tab_equipment() -> void:
 		))
 
 	# 2 Chime Gem Sockets
-	center_panel_wrap.add_child(_make_label("音律晶石镶嵌（点选槽位在右侧更换）", 15, COL_INK_SEC, true, false))
+	center_panel_wrap.add_child(_make_label("风铃晶石镶嵌（点选槽位在右侧更换）", 15, COL_INK_SEC, true, false))
 	var gem_grid: GridContainer = GridContainer.new()
 	gem_grid.columns = 2
 	gem_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1270,7 +1270,7 @@ func _build_tab_equipment() -> void:
 
 		g_info.add_child(_make_label("晶石槽 %d" % (g_idx + 1), 14, COL_MUTED, true, false))
 		g_info.add_child(_make_label(str(gdef.get("name_zh", "（未镶嵌晶石）")) if gid != "" else "（未镶嵌晶石）", 16, COL_INK if gid != "" else COL_MUTED, true, false))
-		var g_desc: Label = _make_label(str(gdef.get("desc_zh", "点击右侧列表镶嵌晶石")) if gid != "" else "点击右侧列表镶嵌晶石", 14, COL_CELADON_INK if gid != "" else COL_MUTED, false, false)
+		var g_desc: Label = _make_label(UITheme.sanitize_zh_display_text(str(gdef.get("desc_zh", "点击右侧列表镶嵌晶石"))) if gid != "" else "点击右侧列表镶嵌晶石", 14, COL_CELADON_INK if gid != "" else COL_MUTED, false, false)
 		g_desc.clip_text = true
 		g_info.add_child(g_desc)
 
@@ -1329,7 +1329,7 @@ func _build_tab_equipment() -> void:
 			sb_top.add_child(_make_r40_pill("%d / 4 件" % int(sdict.get("pieces", 0)), Color("#E9F6EE"), Color("#5FB68A"), COL_POS_GREEN, 14))
 
 			for bv: Variant in (sdict.get("bonuses", []) as Array):
-				var b_desc: String = str((bv as Dictionary).get("desc_zh", ""))
+				var b_desc: String = UITheme.sanitize_zh_display_text(str((bv as Dictionary).get("desc_zh", "")))
 				if not b_desc.is_empty():
 					var bl: Label = _make_label("· " + b_desc, 14, COL_POS_GREEN, true, false)
 					bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1363,7 +1363,7 @@ func _build_tab_equipment() -> void:
 		for ce_t: String in ce_lines:
 			ce_flow.add_child(_make_r40_pill(ce_t, COL_CELADON_BG, COL_CELADON_BORDER, COL_CELADON_INK, 14))
 	else:
-		res_v.add_child(_make_label("镶嵌音律晶石或解锁天赋，可在此汇聚破衡、暴击与连携特技词条。", 14, COL_MUTED, false, false))
+		res_v.add_child(_make_label("镶嵌风铃晶石或解锁天赋，可在此汇聚破衡、暴击与连携特技词条。", 14, COL_MUTED, false, false))
 
 	# Right Column: Inspector + Live Delta + Picker List + Bottom Quick-Action Strip
 	var right_panel: PanelContainer = PanelContainer.new()
@@ -1549,7 +1549,7 @@ func _build_equipment_picker_inspector(
 			)
 			top_r.add_child(equip_act)
 
-		var i_desc_txt: String = str(idef.get("desc_zh", ""))
+		var i_desc_txt: String = UITheme.sanitize_zh_display_text(str(idef.get("desc_zh", "")))
 		if i_desc_txt != "":
 			var i_desc: Label = _make_label(i_desc_txt, 15, COL_INK_SEC, false, false)
 			i_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1657,7 +1657,8 @@ func _build_equipment_picker_inspector(
 		var title_lbl: Label = _make_label(title_t, 15, COL_INK, true, false)
 		title_lbl.clip_text = true
 		r_info.add_child(title_lbl)
-		r_info.add_child(_make_label(_format_eq_summary(cdef, c_enh) + "  ·  库存 %d" % maxi(0, free_copies), 14, COL_CELADON_INK, false, false))
+		var stock_suffix: String = "  ·  已装备" if is_worn_here else (("  ·  %s穿戴中" % worn_other) if (free_copies <= 0 and worn_other != "") else ("  ·  库存 %d" % maxi(0, free_copies)))
+		r_info.add_child(_make_label(_format_eq_summary(cdef, c_enh) + stock_suffix, 14, COL_CELADON_INK, false, false))
 
 		var cap_cid: String = cid
 		var cap_cname: String = str(cdef.get("name_zh", cid))
@@ -1717,7 +1718,7 @@ func _build_gem_picker_inspector(
 		elif not gem_keys.is_empty():
 			_inspected_gem_id = gem_keys[0]
 
-	right_v.add_child(_make_label("音律晶石库 — 晶石槽 %d (%d 枚)" % [g_idx + 1, gem_keys.size()], 17, COL_INK, true, false))
+	right_v.add_child(_make_label("风铃晶石库 — 晶石槽 %d (%d 枚)" % [g_idx + 1, gem_keys.size()], 17, COL_INK, true, false))
 
 	if _inspected_gem_id != "" and db_gems.has(_inspected_gem_id):
 		var gdef: Dictionary = db_gems[_inspected_gem_id] as Dictionary
@@ -1735,7 +1736,7 @@ func _build_gem_picker_inspector(
 		gv.add_theme_constant_override("separation", 2)
 		row.add_child(gv)
 		gv.add_child(_make_label(str(gdef.get("name_zh", _inspected_gem_id)), 16, COL_INK, true, false))
-		var gd: Label = _make_label(str(gdef.get("desc_zh", "")), 14, COL_CELADON_INK, false, false)
+		var gd: Label = _make_label(UITheme.sanitize_zh_display_text(str(gdef.get("desc_zh", ""))), 14, COL_CELADON_INK, false, false)
 		gd.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		gv.add_child(gd)
 
@@ -1779,7 +1780,7 @@ func _build_gem_picker_inspector(
 
 		var tag: String = "" if is_cur else (" [可用 %d]" % maxi(0, free_cnt))
 		rv.add_child(_make_label(str(gdef.get("name_zh", gid)) + tag, 15, COL_INK, true, false))
-		var gdl: Label = _make_label(str(gdef.get("desc_zh", "")), 14, COL_INK_SEC, false, false)
+		var gdl: Label = _make_label(UITheme.sanitize_zh_display_text(str(gdef.get("desc_zh", ""))), 14, COL_INK_SEC, false, false)
 		gdl.clip_text = true
 		rv.add_child(gdl)
 
@@ -1794,7 +1795,7 @@ func _build_gem_picker_inspector(
 				_inspected_gem_id = cap_gid
 				var sres: Dictionary = _rpg.socket_gem(hid, g_idx, cap_gid)
 				if bool(sres.get("ok", false)):
-					_set_feedback("已镶嵌音律晶石【%s】" % cap_gnm, true)
+					_set_feedback("已镶嵌风铃晶石【%s】" % cap_gnm, true)
 				else:
 					_set_feedback("无法镶嵌：%s" % _translate_reason(str(sres.get("reason", ""))), false)
 				_rebuild_current_tab()
@@ -1939,7 +1940,7 @@ func _build_tab_skills() -> void:
 		upg_v.add_theme_constant_override("separation", 2)
 		upg_h.add_child(upg_v)
 		upg_v.add_child(_make_label("%s  (Lv.%d / %d)" % [str(sel_eff.get("name_zh", sel_art_id)), sel_lv, max_lv], 16, COL_INK, true, false))
-		var dlbl: Label = _make_label(str(sel_eff.get("desc_zh", "")), 12, COL_INK_SEC, false, false)
+		var dlbl: Label = _make_label(UITheme.sanitize_zh_display_text(str(sel_eff.get("desc_zh", ""))), 12, COL_INK_SEC, false, false)
 		dlbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		upg_v.add_child(dlbl)
 
@@ -2082,7 +2083,7 @@ func _build_tab_skills() -> void:
 			var state_col: Color = COL_POS_GREEN if is_mastered else (COL_CELADON_INK if can_unlock else COL_MUTED)
 			ntop.add_child(_make_label(state_txt, 12, state_col, true, false))
 
-			var ndesc: Label = _make_label(str(nd.get("desc_zh", "")), 12, COL_INK_SEC, false, false)
+			var ndesc: Label = _make_label(UITheme.sanitize_zh_display_text(str(nd.get("desc_zh", ""))), 12, COL_INK_SEC, false, false)
 			ndesc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			nv.add_child(ndesc)
 
@@ -2363,7 +2364,7 @@ func _format_eq_summary(eq_def: Dictionary, enh_lv: int) -> String:
 			parts.append("%s +%d%%" % [sn, roundi(v * 100.0 if absf(v) < 1.5 else v)])
 		else:
 			parts.append("%s +%d" % [sn, roundi(v)])
-	return "  ".join(parts) if not parts.is_empty() else str(eq_def.get("desc_zh", ""))
+	return "  ".join(parts) if not parts.is_empty() else UITheme.sanitize_zh_display_text(str(eq_def.get("desc_zh", "")))
 
 
 func _format_mods_list(mods: Array) -> String:

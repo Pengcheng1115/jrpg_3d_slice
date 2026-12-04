@@ -969,6 +969,9 @@ func _execute_interaction(entry: Dictionary) -> Dictionary:
 		var nd := entry["data"] as Dictionary
 		var nid := str(nd["id"])
 		var ckey := str(nd["char_key"])
+		var nb := nd.get("body", null) as CharacterBody3D
+		if nb != null and is_instance_valid(nb):
+			ensure_dialogue_standoff(nb.global_position, 1.80, 1.86)
 		var actor := nd.get("actor", null) as BattleSpriteActor
 		if actor != null:
 			actor.trigger_speech_bounce()
@@ -1094,6 +1097,176 @@ func _collect_npc_lines(nd: Dictionary) -> Array[String]:
 	if out.is_empty():
 		out.append("晨风镇今天阳光真暖，从 0m 河港到 +46m 巨风车峰顶都充满生机！")
 	return out
+
+
+func ensure_dialogue_standoff(
+	npc_pos: Vector3,
+	min_dist_m: float = 1.80,
+	target_dist_m: float = 1.86
+) -> bool:
+	if _player_ctrl == null or not is_instance_valid(_player_ctrl):
+		return false
+	var pb: CharacterBody3D = _player_ctrl.player_body
+	if pb == null or not is_instance_valid(pb):
+		return false
+	var ppos: Vector3 = pb.global_position
+	if absf(ppos.y - npc_pos.y) > 2.2:
+		return false
+
+	# Resolve camera forward & lateral axes on XZ so Aren and NPC always stand cleanly side-by-side visually.
+	var cam_f := Vector3(0.0, 0.0, -1.0)
+	if _player_ctrl.has_method("get_camera_forward_xz"):
+		var cf_v: Variant = _player_ctrl.call("get_camera_forward_xz")
+		if cf_v is Vector3:
+			var cf: Vector3 = cf_v as Vector3
+			cf.y = 0.0
+			if cf.length_squared() > 0.001:
+				cam_f = cf.normalized()
+	elif pb.is_inside_tree():
+		var vp_c: Viewport = pb.get_viewport()
+		var cam3: Camera3D = vp_c.get_camera_3d() if vp_c != null else null
+		if cam3 != null and is_instance_valid(cam3):
+			var c_fwd: Vector3 = -cam3.global_transform.basis.z
+			c_fwd.y = 0.0
+			if c_fwd.length_squared() > 0.001:
+				cam_f = c_fwd.normalized()
+	var cam_r: Vector3 = cam_f.cross(Vector3.UP).normalized()
+	if cam_r.length_squared() < 0.001:
+		cam_r = Vector3(1.0, 0.0, 0.0)
+	var cam_to_view := Vector2(-cam_f.x, -cam_f.z) # +dep moves slightly toward camera
+	var cam_r_xz := Vector2(cam_r.x, cam_r.z)
+
+	var eff_min_dist: float = maxf(min_dist_m, 1.80)
+	var eff_target_dist: float = maxf(target_dist_m, 1.86)
+	var min_lat_m: float = 1.15
+	var away_xz := Vector2(ppos.x - npc_pos.x, ppos.z - npc_pos.z)
+	var dist_xz: float = away_xz.length()
+	var lat_cur: float = away_xz.dot(cam_r_xz)
+
+	var best_pos: Vector3 = ppos
+	var moved_player: bool = false
+	var in_tree: bool = pb.is_inside_tree()
+	var excl: Array[RID] = []
+	if in_tree:
+		excl.append(pb.get_rid())
+
+	if dist_xz < eff_min_dist or absf(lat_cur) < min_lat_m:
+		var s_lat: float = 1.0 if lat_cur >= -0.05 else -1.0
+		var s_dep: float = 1.0 if away_xz.dot(cam_to_view) >= -0.25 else -1.0
+		var diag_offsets: Array[Vector2] = [
+			Vector2(s_lat * 1.42, s_dep * 1.24),
+			Vector2(-s_lat * 1.42, s_dep * 1.24),
+			Vector2(s_lat * 1.60, s_dep * 1.00),
+			Vector2(-s_lat * 1.60, s_dep * 1.00),
+			Vector2(s_lat * 1.42, -s_dep * 1.24),
+			Vector2(-s_lat * 1.42, -s_dep * 1.24),
+			Vector2(s_lat * 1.88, 0.25),
+			Vector2(-s_lat * 1.88, 0.25),
+			Vector2(s_lat * 1.32, s_dep * 1.38),
+			Vector2(-s_lat * 1.32, s_dep * 1.38),
+		]
+		var found: bool = false
+		for off_v: Vector2 in diag_offsets:
+			var lat_off: float = off_v.x
+			var dep_off: float = off_v.y
+			var step_vec := Vector2(
+				cam_r_xz.x * lat_off + cam_to_view.x * dep_off,
+				cam_r_xz.y * lat_off + cam_to_view.y * dep_off
+			)
+			if step_vec.length() < eff_min_dist:
+				step_vec = step_vec.normalized() * eff_target_dist
+			var wx: float = npc_pos.x + step_vec.x
+			var wz: float = npc_pos.z + step_vec.y
+			var cand: Vector3 = Vector3(wx, ppos.y, wz)
+			if in_tree and _player_ctrl.has_method("_probe_r39_floor_ray"):
+				var res: Dictionary = _player_ctrl.call(
+					"_probe_r39_floor_ray",
+					wx, wz, ppos.y + 0.70, ppos.y - 0.90,
+					LAYER_WALKABLE, excl
+				) as Dictionary
+				if not bool(res.get("hit", false)):
+					continue
+				var gy: float = float(res.get("y", ppos.y))
+				var gn: Vector3 = res.get("normal", Vector3.UP) as Vector3
+				if gn.y < 0.65 or absf(gy - ppos.y) > 0.45:
+					continue
+				cand.y = gy
+				if _player_ctrl.has_method("_is_capsule_clear_solid") and not bool(_player_ctrl.call("_is_capsule_clear_solid", pb, cand)):
+					continue
+				if _player_ctrl.has_method("_is_los_clear_solid") and not bool(_player_ctrl.call("_is_los_clear_solid", ppos, cand)):
+					continue
+			best_pos = cand
+			found = true
+			break
+
+		if found:
+			pb.velocity = Vector3.ZERO
+			pb.global_position = best_pos
+			pb.reset_physics_interpolation()
+			if _player_ctrl.has_method("_reset_r41_stuck_baseline"):
+				_player_ctrl.call("_reset_r41_stuck_baseline", best_pos)
+			if _player_ctrl.has_method("_reposition_companions_clear"):
+				_player_ctrl.call("_reposition_companions_clear", best_pos, 1.22)
+			moved_player = true
+
+	# Nudge any close companions aside so none sit between/on top of NPC & Aren visually
+	var comps_v: Variant = _player_ctrl.get("companions")
+	if comps_v is Array:
+		var side_sign: float = 1.0 if ((best_pos.x - npc_pos.x) * cam_r_xz.x + (best_pos.z - npc_pos.z) * cam_r_xz.y) >= 0.0 else -1.0
+		var idx_c: int = 0
+		for cv: Variant in (comps_v as Array):
+			if not (cv is Dictionary):
+				continue
+			var cd: Dictionary = cv as Dictionary
+			var cb: CharacterBody3D = cd.get("body", null) as CharacterBody3D
+			var ca: BattleSpriteActor = cd.get("actor", null) as BattleSpriteActor
+			if cb == null or not is_instance_valid(cb):
+				continue
+			var cp: Vector3 = cb.global_position
+			var d_npc := Vector2(cp.x - npc_pos.x, cp.z - npc_pos.z).length()
+			var d_plr := Vector2(cp.x - best_pos.x, cp.z - best_pos.z).length()
+			var lat_npc: float = absf((cp.x - npc_pos.x) * cam_r_xz.x + (cp.z - npc_pos.z) * cam_r_xz.y)
+			if d_npc < 1.50 or d_plr < 1.10 or lat_npc < 0.90:
+				var sign_i: float = side_sign if (idx_c % 2 == 0) else -side_sign
+				var slot_offsets: Array[Vector2] = [
+					Vector2(sign_i * 1.45, -1.05 - 0.35 * float(idx_c)),
+					Vector2(sign_i * 1.85, 0.75),
+					Vector2(-sign_i * 1.65, -0.95),
+				]
+				for so: Vector2 in slot_offsets:
+					var tx: float = best_pos.x + cam_r_xz.x * so.x + cam_to_view.x * so.y
+					var tz: float = best_pos.z + cam_r_xz.y * so.x + cam_to_view.y * so.y
+					if Vector2(tx - npc_pos.x, tz - npc_pos.z).length() < 1.50:
+						continue
+					var cand_c := Vector3(tx, best_pos.y, tz)
+					if in_tree and _player_ctrl.has_method("_probe_r39_floor_ray"):
+						var cres: Dictionary = _player_ctrl.call(
+							"_probe_r39_floor_ray",
+							tx, tz, best_pos.y + 0.70, best_pos.y - 0.90,
+							LAYER_WALKABLE, excl
+						) as Dictionary
+						if not bool(cres.get("hit", false)):
+							continue
+						var cgy: float = float(cres.get("y", best_pos.y))
+						var cgn: Vector3 = cres.get("normal", Vector3.UP) as Vector3
+						if cgn.y < 0.65 or absf(cgy - best_pos.y) > 0.45:
+							continue
+						cand_c.y = cgy
+						if _player_ctrl.has_method("_is_capsule_clear_solid") and not bool(_player_ctrl.call("_is_capsule_clear_solid", cb, cand_c)):
+							continue
+					cb.velocity = Vector3.ZERO
+					cb.global_position = cand_c
+					cb.reset_physics_interpolation()
+					if ca != null and is_instance_valid(ca):
+						ca.set_facing_dir(npc_pos - cand_c)
+						ca.set_motion_state("idle", Vector3.ZERO)
+					break
+			idx_c += 1
+
+	var aa_v: Variant = _player_ctrl.get("aren_actor")
+	if aa_v is BattleSpriteActor and is_instance_valid(aa_v):
+		(aa_v as BattleSpriteActor).set_facing_dir(npc_pos - best_pos)
+	return moved_player
 
 
 func _start_dialogue_sequence(

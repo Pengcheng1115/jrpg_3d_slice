@@ -34,13 +34,20 @@ const R33_COMP_REPEL_AREN_M: float = 0.78
 const R33_COMP_REPEL_PEER_M: float = 0.68
 
 const R38_CHARS_DIR: String = "res://assets/round38_heroes/sprites/chars"
+const R43_CHARS_DIR: String = "res://assets/round43/sprites/chars"
+const R43_FALLBACK_CHAR_PATH: String = "res://assets/round40_polish_ch1/sprites/chars/guard_rain_sheet.png"
+const R43_STORY_CHAR_KEYS: Array[String] = ["kai", "vera", "lorne", "inspector"]
+const R43_GUEST_KAI_ARC_M: float = 3.55
+const R43_GUEST_KAI_META_KEY: String = "_r43_guest_follower_state"
 const R41_SPRITE_SHADER_PATH: String = "res://shaders/round41/r41_hd2d_sprite.gdshader"
 const R39_SPRITE_SHADER_PATH: String = "res://shaders/round39_world_roads/r39_hd2d_sprite.gdshader"
 const R38_SPRITE_SHADER_PATH: String = "res://shaders/round38_polish/r38_hd2d_sprite.gdshader"
 const R36_BATTLE_SPRITE_SHADER_PATH: String = "res://shaders/round36_battle_cinema/r36_hd2d_battle_sprite.gdshader"
 
 const R38_SPRITE_SEARCH_DIRS: Array[String] = [
+	"res://assets/round43/sprites/chars",
 	"res://assets/round38_heroes/sprites/chars",
+	"res://assets/round40_polish_ch1/sprites/chars",
 	"res://assets/round37_emerald_highlands/sprites/chars",
 	"res://assets/round36_battle_cinema/sprites/chars",
 	"res://assets/round35_xc_systems/sprites/chars",
@@ -56,6 +63,10 @@ const R38_HERO_TARGET_HEIGHTS_M: Dictionary = {
 	"baron": 1.82,
 	"lina": 1.60,
 	"mia": 1.56,
+	"kai": 1.72,
+	"vera": 1.68,
+	"lorne": 1.76,
+	"inspector": 1.72,
 }
 
 const R38_LEADER_SIL_FILL: Color = Color(0.24, 0.78, 0.96, 0.34)
@@ -74,29 +85,50 @@ const R40_EXT_NEAR_EVERY_FRAME_SQ: float = 18.0 * 18.0
 const R40_EXT_TELEPORT_FLUSH_SQ: float = 25.0
 
 
+static func _load_mip0_rgba8_tex(res_p: String) -> Texture2D:
+	var abs_p: String = ProjectSettings.globalize_path(res_p)
+	if FileAccess.file_exists(abs_p):
+		var img: Image = Image.load_from_file(abs_p)
+		if img != null and not img.is_empty():
+			if img.is_compressed():
+				img.decompress()
+			if img.has_mipmaps():
+				img.clear_mipmaps()
+			if img.get_format() != Image.FORMAT_RGBA8:
+				img.convert(Image.FORMAT_RGBA8)
+			var itex: ImageTexture = ImageTexture.create_from_image(img)
+			itex.set_meta("r38_tex_path", res_p)
+			return itex
+	elif ResourceLoader.exists(res_p):
+		var loaded: Resource = ResourceLoader.load(res_p)
+		if loaded is Texture2D:
+			return loaded as Texture2D
+	return null
+
+
 static func resolve_char_sheet_tex(host: Node, char_key: String) -> Texture2D:
 	var clean_k: String = char_key.strip_edges().to_lower()
-	if host._r38_tex_cache.has(clean_k):
+	if host != null and host._r38_tex_cache.has(clean_k):
 		return host._r38_tex_cache[clean_k] as Texture2D
 
 	var fn: String = clean_k + "_sheet.png"
-	var p38: String = R38_CHARS_DIR.path_join(fn)
-	var abs_p38: String = ProjectSettings.globalize_path(p38)
-	if FileAccess.file_exists(abs_p38):
-		var img38: Image = Image.load_from_file(abs_p38)
-		if img38 != null and not img38.is_empty():
-			if img38.is_compressed():
-				img38.decompress()
-			if img38.has_mipmaps():
-				img38.clear_mipmaps()
-			if img38.get_format() != Image.FORMAT_RGBA8:
-				img38.convert(Image.FORMAT_RGBA8)
-			var itex38: ImageTexture = ImageTexture.create_from_image(img38)
-			itex38.set_meta("r38_tex_path", p38)
-			host._r38_tex_cache[clean_k] = itex38
-			return itex38
+	if clean_k in R43_STORY_CHAR_KEYS:
+		var t43: Texture2D = _load_mip0_rgba8_tex(R43_CHARS_DIR.path_join(fn))
+		if t43 == null:
+			t43 = _load_mip0_rgba8_tex(R43_FALLBACK_CHAR_PATH)
+		if t43 != null:
+			if host != null:
+				host._r38_tex_cache[clean_k] = t43
+			return t43
 
-	if host._mats != null and host._mats.has_method("get_char_sheet_texture"):
+	var p38: String = R38_CHARS_DIR.path_join(fn)
+	var t38: Texture2D = _load_mip0_rgba8_tex(p38)
+	if t38 != null:
+		if host != null:
+			host._r38_tex_cache[clean_k] = t38
+		return t38
+
+	if host != null and host._mats != null and host._mats.has_method("get_char_sheet_texture"):
 		var t_v: Variant = host._mats.call("get_char_sheet_texture", clean_k)
 		if t_v is Texture2D:
 			var t2d: Texture2D = t_v as Texture2D
@@ -104,27 +136,11 @@ static func resolve_char_sheet_tex(host: Node, char_key: String) -> Texture2D:
 			return t2d
 
 	for dir_p: String in R38_SPRITE_SEARCH_DIRS:
-		var res_p: String = dir_p.path_join(fn)
-		var abs_p: String = ProjectSettings.globalize_path(res_p)
-		if FileAccess.file_exists(abs_p):
-			var img: Image = Image.load_from_file(abs_p)
-			if img != null and not img.is_empty():
-				if img.is_compressed():
-					img.decompress()
-				if img.has_mipmaps():
-					img.clear_mipmaps()
-				if img.get_format() != Image.FORMAT_RGBA8:
-					img.convert(Image.FORMAT_RGBA8)
-				var itex: ImageTexture = ImageTexture.create_from_image(img)
-				itex.set_meta("r38_tex_path", res_p)
-				host._r38_tex_cache[clean_k] = itex
-				return itex
-		elif ResourceLoader.exists(res_p):
-			var loaded: Resource = ResourceLoader.load(res_p)
-			if loaded is Texture2D:
-				var tex_l: Texture2D = loaded as Texture2D
-				host._r38_tex_cache[clean_k] = tex_l
-				return tex_l
+		var loaded_d: Texture2D = _load_mip0_rgba8_tex(dir_p.path_join(fn))
+		if loaded_d != null:
+			if host != null:
+				host._r38_tex_cache[clean_k] = loaded_d
+			return loaded_d
 
 	return null
 
@@ -220,6 +236,22 @@ static func configure_party_sprite_actor(host: Node, actor: BattleSpriteActor, c
 		"auto_ground_foot": true,
 		"enable_prompt_badge": enable_badge,
 	})
+	if int(actor.get("_cols")) != cols:
+		actor.set("_cols", cols)
+		var amat_v: Variant = actor.get("_mat")
+		if amat_v is ShaderMaterial:
+			(amat_v as ShaderMaterial).set_shader_parameter("hframes", cols)
+		var smat_v: Variant = actor.get("_silhouette_mat")
+		if smat_v is ShaderMaterial:
+			(smat_v as ShaderMaterial).set_shader_parameter("hframes", cols)
+		var bmats_v: Variant = actor.get("_relief_back_mats")
+		if bmats_v is Array:
+			for bmat_v: Variant in (bmats_v as Array):
+				if bmat_v is ShaderMaterial:
+					(bmat_v as ShaderMaterial).set_shader_parameter("hframes", cols)
+		actor.invalidate_r40_sync()
+		if actor.has_method("_sync_r36_shader_uniforms"):
+			actor.call("_sync_r36_shader_uniforms")
 	actor.apply_r39_contact_shadow()
 	if sh_r39 != null:
 		var mat_v: Variant = actor.get("_mat")
@@ -238,6 +270,8 @@ static func configure_party_sprite_actor(host: Node, actor: BattleSpriteActor, c
 		actor.set_silhouette_config(true, R38_LEADER_SIL_FILL, R38_LEADER_SIL_RIM)
 	else:
 		actor.set_silhouette_config(true, R38_COMP_SIL_FILL, R38_COMP_SIL_RIM)
+	if bool(host.get_meta("_r43_sil_suppressed_bool", false)):
+		actor.set_silhouette_suppressed(true)
 
 
 static func make_sprite_actor(host: Node, char_key: String, enable_badge: bool) -> BattleSpriteActor:
@@ -261,12 +295,35 @@ static func swap_sprite_actor_identity(host: Node, actor: BattleSpriteActor, cha
 
 
 static func apply_party_silhouette_configs(host: Node) -> void:
+	var sup: bool = bool(host.get_meta("_r43_sil_suppressed_bool", false))
 	if host.aren_actor != null and is_instance_valid(host.aren_actor):
 		host.aren_actor.set_silhouette_config(true, R38_LEADER_SIL_FILL, R38_LEADER_SIL_RIM)
+		host.aren_actor.set_silhouette_suppressed(sup)
 	for comp: Dictionary in host.companions:
 		var ca: BattleSpriteActor = comp.get("actor", null) as BattleSpriteActor
 		if ca != null and is_instance_valid(ca):
 			ca.set_silhouette_config(true, R38_COMP_SIL_FILL, R38_COMP_SIL_RIM)
+			ca.set_silhouette_suppressed(sup)
+
+
+static func set_party_silhouette_suppressed(host: Node, suppressed: bool, force: bool = false) -> void:
+	if host == null or not is_instance_valid(host):
+		return
+	var want_i: int = 1 if suppressed else 0
+	if not force and int(host.get_meta("_r43_sil_suppressed_state", -1)) == want_i:
+		return
+	host.set_meta("_r43_sil_suppressed_state", want_i)
+	host.set_meta("_r43_sil_suppressed_bool", suppressed)
+	if host.aren_actor != null and is_instance_valid(host.aren_actor):
+		host.aren_actor.set_silhouette_suppressed(suppressed)
+	for comp: Dictionary in host.companions:
+		var ca: BattleSpriteActor = comp.get("actor", null) as BattleSpriteActor
+		if ca != null and is_instance_valid(ca):
+			ca.set_silhouette_suppressed(suppressed)
+	var guest_st: Dictionary = host.get_meta(R43_GUEST_KAI_META_KEY, {}) as Dictionary
+	var g_actor: BattleSpriteActor = guest_st.get("actor", null) as BattleSpriteActor
+	if g_actor != null and is_instance_valid(g_actor):
+		g_actor.set_silhouette_suppressed(suppressed)
 
 
 static func sync_active_party_visuals(host: Node, leader_id: String, companion_ids: Array[String]) -> void:
@@ -380,6 +437,13 @@ static func apply_overhead_sprite_scale(host: Node, pitch_deg: float, sprite_ble
 			if not ca.is_relief_depth_enabled():
 				ca.set_relief_depth_enabled(true)
 
+	var guest_st: Dictionary = host.get_meta(R43_GUEST_KAI_META_KEY, {}) as Dictionary
+	var g_actor: BattleSpriteActor = guest_st.get("actor", null) as BattleSpriteActor
+	if g_actor != null and is_instance_valid(g_actor):
+		sync_actor_tilt_and_dist(g_actor, tilt_rad, dist_m)
+		if not g_actor.is_relief_depth_enabled():
+			g_actor.set_relief_depth_enabled(true)
+
 	if host._external_tilt_actors.is_empty():
 		return
 
@@ -397,9 +461,10 @@ static func apply_overhead_sprite_scale(host: Node, pitch_deg: float, sprite_ble
 		host._r40_last_ext_sync_pos = ref_pos
 
 	var pruned: Array[Node] = []
-	for ext_n: Node in host._external_tilt_actors:
-		if ext_n == null or not is_instance_valid(ext_n):
+	for ext_v: Variant in host._external_tilt_actors:
+		if not is_instance_valid(ext_v) or not (ext_v is Node):
 			continue
+		var ext_n: Node = ext_v as Node
 		pruned.append(ext_n)
 		var ext_n3: Node3D = ext_n as Node3D
 		var in_tree: bool = ext_n3 != null and ext_n3.is_inside_tree()
@@ -466,6 +531,199 @@ static func sync_all_party_ground_shadows(host: Node) -> void:
 		var ca: BattleSpriteActor = comp.get("actor", null) as BattleSpriteActor
 		if cb != null and is_instance_valid(cb) and cb.visible and ca != null:
 			update_actor_ground_shadow(host, cb, ca)
+	var guest_st: Dictionary = host.get_meta(R43_GUEST_KAI_META_KEY, {}) as Dictionary
+	var g_node: Node3D = guest_st.get("node", null) as Node3D
+	var g_actor: BattleSpriteActor = guest_st.get("actor", null) as BattleSpriteActor
+	if g_node != null and is_instance_valid(g_node) and g_node.visible and g_actor != null and is_instance_valid(g_actor):
+		var floor_hit: Dictionary = probe_r39_floor_ray(
+			host, g_node.global_position.x, g_node.global_position.z,
+			g_node.global_position.y + 0.55, g_node.global_position.y - 1.5,
+			LAYER_WALKABLE | LAYER_SOLID
+		)
+		var g_off: float = 0.032
+		var g_nrm: Vector3 = Vector3.UP
+		if bool(floor_hit.get("hit", false)):
+			g_off = clampf(float(floor_hit["y"]) - g_node.global_position.y + 0.032, -0.35, 0.35)
+			g_nrm = floor_hit.get("normal", Vector3.UP) as Vector3
+		g_actor.update_ground_shadow_snap(g_off, g_nrm)
+
+
+static func set_guest_exploration_follower_active(host: Node, active: bool, guest_id: String = "kai") -> void:
+	if host == null or not is_instance_valid(host):
+		return
+	var clean_id: String = guest_id.strip_edges().to_lower()
+	if clean_id.is_empty():
+		clean_id = "kai"
+	var st: Dictionary = host.get_meta(R43_GUEST_KAI_META_KEY, {}) as Dictionary
+	var g_node: Node3D = st.get("node", null) as Node3D
+	var g_actor: BattleSpriteActor = st.get("actor", null) as BattleSpriteActor
+	if st.has("enabled") and bool(st["enabled"]) == active and str(st.get("guest_id", "")) == clean_id:
+		if not active:
+			if g_node == null or not is_instance_valid(g_node) or not g_node.visible:
+				return
+		elif g_node != null and is_instance_valid(g_node) and g_node.visible:
+			return
+	var was_enabled: bool = bool(st.get("enabled", false))
+	st["enabled"] = active
+	st["guest_id"] = clean_id
+	if active:
+		var actors_root_v: Variant = host.get("_actors_root")
+		var parent_root: Node3D = actors_root_v as Node3D if (actors_root_v is Node3D and is_instance_valid(actors_root_v)) else (host as Node3D)
+		if (g_node == null or not is_instance_valid(g_node)) and parent_root != null:
+			g_node = Node3D.new()
+			g_node.name = "GuestFollower_%s" % clean_id
+			parent_root.add_child(g_node)
+			g_actor = make_sprite_actor(host, clean_id, false)
+			g_actor.set_silhouette_config(true, R38_COMP_SIL_FILL, R38_COMP_SIL_RIM)
+			g_actor.set_silhouette_suppressed(bool(host.get_meta("_r43_sil_suppressed_bool", false)))
+			g_node.add_child(g_actor)
+			st["node"] = g_node
+			st["actor"] = g_actor
+			st["facing_yaw"] = float(host.get("_last_facing_yaw_deg"))
+			st["settled"] = true
+			was_enabled = false
+		if g_node != null and is_instance_valid(g_node):
+			g_node.visible = true
+			if not was_enabled and host.player_body != null and is_instance_valid(host.player_body):
+				host.set_meta(R43_GUEST_KAI_META_KEY, st)
+				_place_guest_follower_behind_party(host, host.player_body.global_position, float(host.get("_last_facing_yaw_deg")))
+	else:
+		if g_node != null and is_instance_valid(g_node):
+			g_node.visible = false
+	host.set_meta(R43_GUEST_KAI_META_KEY, st)
+
+
+static func is_guest_exploration_follower_active(host: Node) -> bool:
+	if host == null or not is_instance_valid(host):
+		return false
+	var st: Dictionary = host.get_meta(R43_GUEST_KAI_META_KEY, {}) as Dictionary
+	if not bool(st.get("enabled", false)):
+		return false
+	var g_node: Node3D = st.get("node", null) as Node3D
+	return g_node != null and is_instance_valid(g_node) and g_node.visible
+
+
+static func _place_guest_follower_behind_party(host: Node, anchor_pos: Vector3, facing_yaw_deg: float) -> void:
+	if host == null or not is_instance_valid(host):
+		return
+	var st: Dictionary = host.get_meta(R43_GUEST_KAI_META_KEY, {}) as Dictionary
+	if not bool(st.get("enabled", false)):
+		return
+	var g_node: Node3D = st.get("node", null) as Node3D
+	var g_actor: BattleSpriteActor = st.get("actor", null) as BattleSpriteActor
+	if g_node == null or not is_instance_valid(g_node):
+		return
+
+	var p_fwd: Vector3 = Vector3(sin(deg_to_rad(facing_yaw_deg)), 0.0, cos(deg_to_rad(facing_yaw_deg))).normalized()
+	var chosen: Vector3 = anchor_pos - p_fwd * 2.35 + Vector3(p_fwd.z, 0.0, -p_fwd.x) * 0.65
+	for cand_deg: float in [158.0, -158.0, 180.0, 125.0, -125.0, 90.0, -90.0]:
+		var dir3: Vector3 = p_fwd.rotated(Vector3.UP, deg_to_rad(cand_deg))
+		var wx: float = anchor_pos.x + dir3.x * 2.45
+		var wz: float = anchor_pos.z + dir3.z * 2.45
+		var cg: Dictionary = host._probe_ground(wx, wz, anchor_pos.y)
+		if bool(cg.get("hit", false)) and absf(float(cg["y"]) - anchor_pos.y) <= 1.1:
+			chosen = Vector3(wx, float(cg["y"]), wz)
+			break
+	if g_node.is_inside_tree():
+		g_node.global_position = chosen
+	else:
+		g_node.position = chosen
+	st["facing_yaw"] = facing_yaw_deg
+	st["settled"] = true
+	st["last_pos"] = chosen
+	if g_actor != null and is_instance_valid(g_actor):
+		g_actor.set_facing_yaw_deg(facing_yaw_deg)
+		g_actor.set_motion_state("idle", Vector3.ZERO)
+	host.set_meta(R43_GUEST_KAI_META_KEY, st)
+
+
+static func _step_guest_exploration_follower(host: Node, dt: float) -> void:
+	if host == null or not is_instance_valid(host) or host.player_body == null:
+		return
+	var st: Dictionary = host.get_meta(R43_GUEST_KAI_META_KEY, {}) as Dictionary
+	if not bool(st.get("enabled", false)):
+		return
+	var g_node: Node3D = st.get("node", null) as Node3D
+	var g_actor: BattleSpriteActor = st.get("actor", null) as BattleSpriteActor
+	if g_node == null or not is_instance_valid(g_node) or not g_node.visible:
+		return
+
+	var ppos: Vector3 = host.player_body.global_position
+	var cur_pos: Vector3 = g_node.global_position if g_node.is_inside_tree() else g_node.position
+	var d_xz: float = Vector2(ppos.x - cur_pos.x, ppos.z - cur_pos.z).length()
+	if absf(ppos.y - cur_pos.y) > 4.2 or d_xz > 13.0:
+		_place_guest_follower_behind_party(host, ppos, float(host.get("_last_facing_yaw_deg")))
+		return
+
+	var sample: Dictionary = sample_trail_at_arc_dist(host, R43_GUEST_KAI_ARC_M)
+	var slot_pos: Vector3 = sample.get("pos", ppos) as Vector3
+	var slot_tang: Vector3 = sample.get("tangent", Vector3(0.0, 0.0, -1.0)) as Vector3
+	var path_right: Vector3 = Vector3(-slot_tang.z, 0.0, slot_tang.x)
+	var target: Vector3 = slot_pos + path_right * 0.58
+
+	var peer_pts: Array[Vector3] = [ppos]
+	for comp: Dictionary in host.companions:
+		var cb: CharacterBody3D = comp.get("body", null) as CharacterBody3D
+		if cb != null and is_instance_valid(cb) and cb.visible:
+			peer_pts.append(cb.global_position)
+	for pp: Vector3 in peer_pts:
+		var sep_v := Vector2(target.x - pp.x, target.z - pp.z)
+		var sep_d: float = sep_v.length()
+		if sep_d < 0.96 and absf(target.y - pp.y) < 1.2:
+			var push_dir: Vector2 = sep_v / sep_d if sep_d > 0.02 else Vector2(path_right.x, path_right.z).normalized()
+			target.x = pp.x + push_dir.x * 1.04
+			target.z = pp.z + push_dir.y * 1.04
+
+	var fg: Dictionary = probe_r39_floor_ray(
+		host, target.x, target.z, ppos.y + 1.8, ppos.y - 2.4,
+		LAYER_WALKABLE | LAYER_SOLID
+	)
+	if bool(fg.get("hit", false)) and absf(float(fg["y"]) - ppos.y) <= 2.4:
+		target.y = float(fg["y"])
+
+	var diff_xz := Vector2(target.x - cur_pos.x, target.z - cur_pos.z)
+	var dist_to_tgt: float = diff_xz.length()
+	if dist_to_tgt < 0.14 and absf(target.y - cur_pos.y) < 0.25:
+		if g_actor != null and is_instance_valid(g_actor):
+			g_actor.set_motion_state("idle", Vector3.ZERO)
+		return
+
+	var max_spd: float = host._r32_sprint_speed * 1.08
+	var move_spd: float = clampf(dist_to_tgt * 5.0, 1.5, max_spd)
+	var step_h: Vector2 = (diff_xz / maxf(0.001, dist_to_tgt)) * minf(dist_to_tgt, move_spd * dt)
+	var next_pos: Vector3 = Vector3(
+		cur_pos.x + step_h.x,
+		lerpf(cur_pos.y, target.y, minf(1.0, dt * 14.0)),
+		cur_pos.z + step_h.y
+	)
+	var cg_step: Dictionary = probe_r39_floor_ray(
+		host, next_pos.x, next_pos.z, ppos.y + 1.8, ppos.y - 2.4,
+		LAYER_WALKABLE | LAYER_SOLID
+	)
+	if bool(cg_step.get("hit", false)) and absf(float(cg_step["y"]) - ppos.y) <= 2.4:
+		next_pos.y = float(cg_step["y"])
+
+	var vel: Vector3 = (next_pos - cur_pos) / maxf(dt, 0.001)
+	if g_node.is_inside_tree():
+		g_node.global_position = next_pos
+	else:
+		g_node.position = next_pos
+	st["last_pos"] = next_pos
+
+	var hspd: float = Vector2(vel.x, vel.z).length()
+	if g_actor != null and is_instance_valid(g_actor):
+		if hspd > 0.45:
+			var target_yaw: float = rad_to_deg(atan2(vel.x, vel.z))
+			var smooth_yaw: float = host._lerp_angle_deg(float(st.get("facing_yaw", target_yaw)), target_yaw, minf(1.0, dt * 12.0))
+			st["facing_yaw"] = smooth_yaw
+			g_actor.set_facing_yaw_deg(smooth_yaw)
+		if hspd > host._r32_walk_speed + 0.9:
+			g_actor.set_motion_state("sprint", vel)
+		elif hspd > 0.35:
+			g_actor.set_motion_state("walk", vel)
+		else:
+			g_actor.set_motion_state("idle", Vector3.ZERO)
+	host.set_meta(R43_GUEST_KAI_META_KEY, st)
 
 
 static func seed_trail_behind(host: Node, anchor: Vector3, facing_yaw_deg: float, clamp_box_xz: Rect2 = Rect2()) -> void:
@@ -607,6 +865,7 @@ static func place_party_triangle_formation(host: Node, anchor_pos: Vector3, faci
 
 	if compute_live_companion_min_sep_m(host) < host._r33_comp_min_sep:
 		reposition_companions_clear(host, anchor_pos, 0.85)
+	_place_guest_follower_behind_party(host, anchor, facing_yaw_deg)
 
 
 static func is_spot_spaced_from_party(
@@ -763,11 +1022,16 @@ static func step_companions(host: Node, dt: float) -> void:
 	elif not host._breadcrumbs.is_empty() and host.player_body != null:
 		_step_companions_exploration(host, dt)
 		enforce_companion_stair_snap_and_sep(host, dt)
+		_step_guest_exploration_follower(host, dt)
 
 	sync_all_party_ground_shadows(host)
 
 
 static func _step_companions_combat_override(host: Node, dt: float) -> void:
+	var guest_st: Dictionary = host.get_meta(R43_GUEST_KAI_META_KEY, {}) as Dictionary
+	var g_node: Node3D = guest_st.get("node", null) as Node3D
+	if g_node != null and is_instance_valid(g_node) and g_node.visible:
+		g_node.visible = false
 	var ppos: Vector3 = host._get_n3d_pos(host.player_body)
 	for ci: int in range(host.companions.size()):
 		var comp: Dictionary = host.companions[ci]
@@ -1708,9 +1972,9 @@ static func get_r39_physics_diagnostics(host: Node) -> Dictionary:
 		var ca: BattleSpriteActor = comp.get("actor", null) as BattleSpriteActor
 		if ca != null and is_instance_valid(ca):
 			candidates.append(ca)
-	for ext_n: Node in host._external_tilt_actors:
-		if ext_n != null and is_instance_valid(ext_n):
-			candidates.append(ext_n)
+	for ext_v: Variant in host._external_tilt_actors:
+		if is_instance_valid(ext_v) and (ext_v is Node):
+			candidates.append(ext_v as Node)
 	for node_a: Node in candidates:
 		var iid: int = node_a.get_instance_id()
 		if seen_ids.has(iid):

@@ -581,11 +581,11 @@ func _build_artery1_south_sea_bridge() -> void:
 				0.84, -0.52,
 				"r36_ruins_carved_stone", 2.8, Color(0.95, 0.93, 0.88), LAYER_SOLID | LAYER_GUARDRAIL
 			)
-			var g_pos: Vector3 = seg_mid + seg_r * (sgn * ((hwa + hwb) * 0.5 + 0.22))
+			var g_pos: Vector3 = seg_mid + seg_r * (sgn * ((hwa + hwb) * 0.5 + 0.14))
 			_mats.add_world_collider_box(
 				g, "SouthBridge_Guard22_%s_%d" % [tag, si],
-				Vector3(g_pos.x, g_pos.y + 1.10, g_pos.z),
-				Vector3(0.42, 2.20, seg_len + 0.24), seg_yaw, LAYER_GUARDRAIL, true
+				Vector3(g_pos.x, g_pos.y + 1.25, g_pos.z),
+				Vector3(0.58, 2.80, seg_len + 0.44), seg_yaw, LAYER_GUARDRAIL, true
 			)
 
 	# 3 Massive Stone Masonry Piers at t = 0.25, 0.50, 0.75 descending to FOUNDATION_Y (-4.15m)
@@ -721,11 +721,11 @@ func _build_artery2_low_tide_sandbar_causeway() -> void:
 		var cw_yaw: float = rad_to_deg(atan2(cw_fwd.x, cw_fwd.z)) if cw_len > 0.05 else 0.0
 		var rm: Vector3 = (ra + rb).normalized()
 		for sgn_g: float in [-1.0, 1.0]:
-			var gp: Vector3 = cw_mid + rm * (sgn_g * (deck_half_w + 0.36))
+			var gp: Vector3 = cw_mid + rm * (sgn_g * (deck_half_w + 0.14))
 			_mats.add_world_collider_box(
 				g, "Causeway_Guard22_%d_%s" % [si, "W" if sgn_g < 0.0 else "E"],
-				Vector3(gp.x, gp.y + 1.10, gp.z),
-				Vector3(0.42, 2.20, cw_len + 0.35), cw_yaw, LAYER_GUARDRAIL, true
+				Vector3(gp.x, gp.y + 1.25, gp.z),
+				Vector3(0.56, 2.80, cw_len + 0.44), cw_yaw, LAYER_GUARDRAIL, true
 			)
 		if si >= 1 and si <= n_segs - 1:
 			var pm: Vector3 = cw_mid

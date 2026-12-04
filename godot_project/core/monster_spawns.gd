@@ -278,7 +278,7 @@ const R40_CH1_SPECIES_CONFIG: Dictionary = {
 	},
 	"mon_siphon_golem": {
 		"name_zh": "失控汲风魔像·零号试作",
-		"title_zh": "第一章古磨坊首领",
+		"title_zh": "失控汲风魔像·零号试作",
 		"sheet_key": "mon_siphon_golem",
 		"is_unique": true,
 		"target_height_m": 4.00,

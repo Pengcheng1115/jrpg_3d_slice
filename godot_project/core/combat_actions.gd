@@ -1987,3 +1987,98 @@ func evaluate_leader_art_synergy(art_snap: Dictionary, tgt_e: Dictionary) -> Str
 	if (prime_now == "wind" and elem == "holy") or (prime_now == "holy" and elem == "wind"):
 		return "澄风愈浪"
 	return ""
+
+
+func step_guest_ally(dt: float) -> void:
+	if not bool(_e.get("_guest_ally_active")):
+		return
+	var guest_id: String = str(_e.get("_guest_ally_id")).strip_edges().to_lower()
+	if guest_id.is_empty():
+		return
+	var tgt_e: Dictionary = _e._get_locked_enemy()
+	if tgt_e.is_empty() or not bool(tgt_e.get("alive", false)):
+		return
+
+	var cur_pos: Vector3 = _e._guest_ally_pos
+	var desired: Vector3 = _e._compute_guest_ally_desired_pos(tgt_e)
+	var diff_xz := Vector2(desired.x - cur_pos.x, desired.z - cur_pos.z)
+	var dist_move: float = diff_xz.length()
+	var moving: bool = dist_move > 0.16
+	var next_pos: Vector3 = cur_pos
+	if moving:
+		next_pos = cur_pos.move_toward(desired, 7.8 * dt)
+		if _e._monster_mgr != null and _e._monster_mgr.has_method("resolve_combat_ground_y"):
+			var gy: float = float(_e._monster_mgr.call("resolve_combat_ground_y", next_pos.x, next_pos.z, desired.y))
+			if absf(gy - desired.y) <= 2.2:
+				next_pos.y = gy
+		_e._guest_ally_pos = next_pos
+
+	var epos: Vector3 = tgt_e["pos"] as Vector3
+	var to_t: Vector3 = epos - next_pos
+	to_t.y = 0.0
+	var aim_dir: Vector3 = to_t.normalized() if to_t.length_squared() > 0.001 else Vector3(0.0, 0.0, -1.0)
+	_e._guest_ally_forward = aim_dir
+
+	if float(_e._guest_ally_firing_timer) > 0.0:
+		_e._guest_ally_firing_timer = maxf(0.0, float(_e._guest_ally_firing_timer) - dt)
+		_e._sync_guest_telemetry_snapshot()
+
+	var actor: BattleSpriteActor = _e._guest_ally_actor
+	if actor != null and is_instance_valid(actor):
+		_e._set_n3d_pos(actor, next_pos)
+		actor.set_facing_dir(aim_dir)
+		actor.set_motion_state("walk" if moving else "idle", Vector3.ZERO)
+		actor.set_silhouette_suppressed(true)
+
+	var timer: float = float(_e._guest_ally_timer) - dt
+	if timer > 0.0:
+		_e._guest_ally_timer = timer
+		return
+
+	_e._guest_ally_timer = _e._rng.randf_range(3.0, 3.8)
+	_e._guest_ally_firing_timer = 0.75
+	_e._guest_ally_last_shot_time_sec = float(_e._combat_time_sec)
+	if actor != null and is_instance_valid(actor):
+		actor.set_facing_dir(aim_dir)
+		actor.play_attack(aim_dir, 0.75, "shoot")
+	if _e._vfx != null and _e._vfx.has_method("spawn_thunder_crossbow_bolt"):
+		_e._vfx.call("spawn_thunder_crossbow_bolt", next_pos, epos, 1.05)
+	_e._play_audio_event("resonance", 0.08, -3.5)
+
+	var base_dmg: int = _e._rng.randi_range(21, 32)
+	var combo_stage: String = str(tgt_e.get("combo_stage", ""))
+	if combo_stage == "break":
+		base_dmg = clampi(int(round(float(base_dmg) * 1.08)), 22, 34)
+	elif combo_stage == "topple" or combo_stage == "gale_shatter":
+		base_dmg = clampi(int(round(float(base_dmg) * 1.14)), 24, 34)
+	var dmg: int = clampi(base_dmg, 20, 34)
+
+	_e._enemies_helper.apply_damage_to_enemy(tgt_e, dmg, true)
+	_e._guest_ally_shots_fired += 1
+	_e._guest_ally_total_damage += dmg
+	_e._sync_guest_telemetry_snapshot()
+
+	var eh: float = _e._get_enemy_visual_h(tgt_e)
+	_e._emit_callout(next_pos + Vector3(0.0, 1.92, 0.0), "凯伊 · 雷矢援护", "assist", "#55EEFF", "wind", "assist")
+	_e._emit_callout(epos + Vector3(0.0, eh * 0.62, 0.0), "%d" % dmg, "damage", "#FFE866")
+
+	if bool(tgt_e.get("alive", false)):
+		_e._enemies_helper.trigger_enemy_hit_flash(tgt_e, Color(0.32, 0.92, 1.0), 0.14)
+		_e._enemies_helper.trigger_enemy_hit_shake(tgt_e, 0.09, 0.14)
+		# Modest break / stagger pressure
+		if bool(tgt_e.get("normal_windup_active", false)):
+			tgt_e["normal_windup_elapsed"] = maxf(0.0, float(tgt_e.get("normal_windup_elapsed", 0.0)) - 0.18)
+		var g_break: float = float(tgt_e.get("guest_break_meter", 0.0)) + 0.42
+		if combo_stage.is_empty():
+			if g_break >= 1.0:
+				tgt_e["guest_break_meter"] = 0.0
+				var durs: Dictionary = _e._get_combat_cfg().get("combo_stage_durations", {}) as Dictionary
+				var b_dur: float = float(durs.get("break", 8.0))
+				tgt_e["combo_stage"] = "break"
+				tgt_e["combo_timer"] = b_dur
+				tgt_e["combo_max_timer"] = b_dur
+				_e._emit_callout(epos + Vector3(0.0, eh * 0.80, 0.0), "凯伊 · 雷矢破衡!", "combo", "#66D9FF")
+			else:
+				tgt_e["guest_break_meter"] = g_break
+		else:
+			tgt_e["combo_timer"] = minf(float(tgt_e.get("combo_max_timer", 8.0)), float(tgt_e.get("combo_timer", 0.0)) + 0.65)

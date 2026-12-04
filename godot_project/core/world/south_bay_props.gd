@@ -84,6 +84,17 @@ func _build_zone_s2_fishing_village_and_overlook() -> void:
 	_add_collided_fish_barrel(g, "S2_FishBarrel_A", Vector3(-53.2, _sb.S2_VILLAGE_Y, 204.6), 0.96, 15.0)
 	_add_collided_fish_barrel(g, "S2_FishBarrel_B", Vector3(-52.2, _sb.S2_VILLAGE_Y, 205.2), 0.92, -32.0)
 	_add_collided_fish_barrel(g, "S2_FishBarrel_C", Vector3(-68.6, _sb.S2_VILLAGE_Y, 211.8), 0.98, 44.0)
+	# Full-height anti-climb guard over SouthBay_FishmongerStall so jumping bots never wedge on its 0.92m counter/ice-tray
+	_sb._mats.add_world_collider_box(
+		g, "S2_FishmongerStall_AntiClimb_Guard22",
+		Vector3(-58.8, _sb.S2_VILLAGE_Y + 1.40, 217.5),
+		Vector3(2.44, 2.80, 1.54), 0.0, _sb.LAYER_SOLID | _sb.LAYER_GUARDRAIL, true
+	)
+	_sb._mats.add_world_collider_box(
+		g, "S2_FishmongerStall_BarrelGuard22",
+		Vector3(-57.85, _sb.S2_VILLAGE_Y + 1.25, 216.45),
+		Vector3(0.92, 2.50, 0.92), 0.0, _sb.LAYER_SOLID | _sb.LAYER_GUARDRAIL, true
+	)
 
 	# Small Timber Fishing Jetty jutting off West Edge (`x = -87.0..-80.04, z = 208.0..212.0, Y = 3.60m`)
 	_sb._add_uv_box(g, "S2_FishingJetty_BridgeDeck", -87.00, -80.04, 208.00, 212.00, _sb.S2_VILLAGE_Y - 0.28, _sb.S2_VILLAGE_Y, "harbor_wood_pier", 2.8, Color(0.98, 0.92, 0.84), _sb.LAYER_WALKABLE, true)
@@ -201,9 +212,9 @@ func _build_fish_drying_rack(parent: Node3D, rname: String, pos: Vector3, yaw_de
 	rack_body.collision_mask = 0
 	var rack_cs: CollisionShape3D = CollisionShape3D.new()
 	var rack_bx: BoxShape3D = BoxShape3D.new()
-	rack_bx.size = Vector3(2.26, 1.72, 0.36)
+	rack_bx.size = Vector3(2.26, 2.60, 0.36)
 	rack_cs.shape = rack_bx
-	rack_cs.position = Vector3(0.0, 0.86, 0.0)
+	rack_cs.position = Vector3(0.0, 1.30, 0.0)
 	rack_body.add_child(rack_cs)
 	r.add_child(rack_body)
 	_sb._record_audit("r38_" + rname.to_lower(), "prop", pos, Vector3(2.4, 1.9, 0.5), pos.y, r)

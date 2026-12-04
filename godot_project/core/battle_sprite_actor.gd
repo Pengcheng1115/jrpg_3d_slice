@@ -96,6 +96,7 @@ var _hit_flash_timer: float = 0.0
 var _hit_flash_duration: float = 0.16
 var _hit_flash_color: Color = Color(1.0, 0.96, 0.84)
 var _cur_hit_flash: float = 0.0
+var _ambient_lift: float = 0.085
 var _outline_unify_mode: int = 2
 var _foot_ao_strength: float = 0.30
 
@@ -465,6 +466,10 @@ func setup_character(
 		_sprite_mesh.layers = 2
 
 	var target_sh: Shader = sh_r39 if sh_r39 != null else (sh_r38 if sh_r38 != null else sh_r36)
+	var clean_k_lift: String = key.strip_edges().to_lower()
+	var is_monster_key: bool = clean_k_lift.begins_with("mon_")
+	var default_lift: float = 0.045 if is_monster_key else (0.105 if clean_k_lift in ["kai", "vera", "lorne", "inspector"] else 0.085)
+	_ambient_lift = clampf(float(opts2.get("ambient_lift", default_lift)), 0.0, 0.4)
 	if _mat != null and target_sh != null:
 		if _mat.shader != target_sh:
 			_mat.shader = target_sh
@@ -480,7 +485,7 @@ func setup_character(
 		_mat.set_shader_parameter("emissive_strength", preserved_emissive)
 		_mat.set_shader_parameter("backlight_wrap", 0.10)
 		_mat.set_shader_parameter("rim_strength", 0.10)
-		_mat.set_shader_parameter("ambient_lift", 0.0)
+		_mat.set_shader_parameter("ambient_lift", _ambient_lift)
 		_mat.set_shader_parameter("tint", preserved_tint)
 		_mat.set_shader_parameter("tilt_back_rad", _tilt_back_rad)
 		_mat.set_shader_parameter("hit_shake_x", _cur_hit_shake_x)
@@ -864,13 +869,18 @@ func set_silhouette_config(enabled: bool, fill_col: Color, rim_col: Color) -> vo
 
 
 func set_silhouette_suppressed(suppressed: bool) -> void:
+	if suppressed and _silhouette_mesh != null and is_instance_valid(_silhouette_mesh) and _silhouette_mesh.visible:
+		_silhouette_mesh.visible = false
 	if _silhouette_suppressed == suppressed and _r40_sync_inited:
 		return
 	_silhouette_suppressed = suppressed
 	_r40_sync_inited = false
 	if _silhouette_mesh != null and is_instance_valid(_silhouette_mesh):
-		var alpha_ok: bool = (_sprite_mesh == null) or (_sprite_mesh.visible and _sprite_mesh.transparency < 0.95)
-		_silhouette_mesh.visible = _silhouette_enabled and not _silhouette_suppressed and alpha_ok and (_silhouette_mat != null and _silhouette_mat.shader != null)
+		if suppressed:
+			_silhouette_mesh.visible = false
+		else:
+			var alpha_ok: bool = (_sprite_mesh == null) or (_sprite_mesh.visible and _sprite_mesh.transparency < 0.95)
+			_silhouette_mesh.visible = _silhouette_enabled and alpha_ok and (_silhouette_mat != null and _silhouette_mat.shader != null)
 
 
 func set_relief_depth_enabled(enabled: bool) -> void:
@@ -936,13 +946,23 @@ func play_combat_action(action_type: String, toward_dir: Vector3 = Vector3.ZERO,
 		trigger_hit_shake(0.11, 0.16)
 
 
+func play_attack(dir_world: Vector3 = Vector3.ZERO, duration: float = 0.75, act_kind: String = "shoot") -> void:
+	play_combat_action(act_kind, dir_world, duration)
+
+
 func trigger_hit_flash(col: Color = Color(1.0, 0.96, 0.84), duration: float = 0.16) -> void:
 	_hit_flash_color = col
 	_hit_flash_duration = maxf(0.05, duration)
 	_hit_flash_timer = _hit_flash_duration
-	_cur_hit_flash = 0.95
+	_cur_hit_flash = 0.44
 	_r40_sync_inited = false
 	_sync_r36_shader_uniforms()
+
+
+func set_ambient_lift(lift: float) -> void:
+	_ambient_lift = clampf(lift, 0.0, 0.4)
+	if _mat != null:
+		_mat.set_shader_parameter("ambient_lift", _ambient_lift)
 
 
 func set_outline_unify_mode(mode: int) -> void:
@@ -1175,7 +1195,7 @@ func _process_active(dt: float) -> void:
 	if _hit_flash_timer > 0.0:
 		_hit_flash_timer = maxf(0.0, _hit_flash_timer - step_dt)
 		var ft: float = _hit_flash_timer / maxf(0.01, _hit_flash_duration)
-		_cur_hit_flash = 0.95 * pow(clampf(ft, 0.0, 1.0), 0.72)
+		_cur_hit_flash = 0.44 * pow(clampf(ft, 0.0, 1.0), 0.72)
 	else:
 		_cur_hit_flash = 0.0
 
@@ -1224,6 +1244,8 @@ func _update_camera_relative_row(step_dt: float = 0.016) -> void:
 
 	var was_fb := (_cur_row == ROW_DOWN or _cur_row == ROW_UP)
 	var pick_fb := (af >= ar - 0.16) if was_fb else (af > ar + 0.16)
+	if _action_active and _action_type == "shoot" and ar >= 0.42:
+		pick_fb = false
 	var want_row := (ROW_UP if dot_fwd > 0.0 else ROW_DOWN) if pick_fb else (ROW_RIGHT if dot_right >= 0.0 else ROW_LEFT)
 
 	if _dir_hold_timer > 0.0:
@@ -1520,7 +1542,8 @@ func _sync_r36_shader_uniforms() -> void:
 	var lean_q: int = roundi(safe_lean * 1000.0)
 	var squash_q: int = roundi(safe_squash * 1000.0)
 	var dist_q: int = roundi(_cam_distance_m * 10.0)
-	var flash_q: int = roundi(_cur_hit_flash * 1000.0)
+	var safe_flash: float = clampf(_cur_hit_flash, 0.0, 0.44)
+	var flash_q: int = roundi(safe_flash * 1000.0)
 	var aura_q: int = roundi(eff_aura * 1000.0)
 
 	if (
@@ -1562,8 +1585,9 @@ func _sync_r36_shader_uniforms() -> void:
 		_mat.set_shader_parameter("frame_row", _cur_row)
 		_mat.set_shader_parameter("frame_col", _cur_col)
 		_mat.set_shader_parameter("flip_h", false)
-		_mat.set_shader_parameter("hit_flash", _cur_hit_flash)
-		_mat.set_shader_parameter("hit_flash_amount", _cur_hit_flash)
+		_mat.set_shader_parameter("ambient_lift", _ambient_lift)
+		_mat.set_shader_parameter("hit_flash", safe_flash)
+		_mat.set_shader_parameter("hit_flash_amount", safe_flash)
 		_mat.set_shader_parameter("hit_flash_color", _hit_flash_color)
 		_mat.set_shader_parameter("foot_ao_strength", _foot_ao_strength)
 		_mat.set_shader_parameter("outline_unify_mode", _outline_unify_mode)

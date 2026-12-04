@@ -121,6 +121,49 @@ var _visited_world_gates: Array[String] = []
 var _wind_seal_stage: int = 0
 var _discovered_waystones: Dictionary = {}
 
+# R43 Chapter 1 Story State (Proposal X + Warm-Night/Dawn Lighting)
+const R43_RUNTIME_KEY_ITEMS: Dictionary = {
+	"item_key_pressure_gauge": {
+		"id": "item_key_pressure_gauge",
+		"name_zh": "破损联邦压力表",
+		"category": "key",
+		"rarity": "rare",
+		"price": 0,
+		"sell_price": 0,
+		"shop_id": "",
+		"icon_key": "item_key",
+		"usable_in_field": false,
+		"usable_in_combat": false,
+		"target_scope": "none",
+		"effect": {},
+		"source_zh": "第一章 · 西境古磨坊风道焊口",
+		"desc_zh": "卡在西境古磨坊风闸门焊口旁侧的半块联邦制式压力表，内部双簧减压芯刻有铁砧关市军工暗记。",
+	},
+	"item_key_canal_bronze": {
+		"id": "item_key_canal_bronze",
+		"name_zh": "旧水渠铜匙",
+		"category": "key",
+		"rarity": "epic",
+		"price": 0,
+		"sell_price": 0,
+		"shop_id": "",
+		"icon_key": "item_key",
+		"usable_in_field": false,
+		"usable_in_combat": false,
+		"target_scope": "none",
+		"effect": {},
+		"source_zh": "第一章 · 莫里斯官邸夜议交付",
+		"desc_zh": "莫里斯镇长暗藏多年的方孔青铜暗道钥匙，可开启通往西山灰烬走私竖井的旧水渠暗门。",
+	},
+}
+
+var _ch1_stage: int = 0
+var _ch1_flags: Dictionary = {}
+var _ch1_choices: Dictionary = {}
+var _ch1_completed: bool = false
+var _ch1_atmosphere_override: String = ""
+var _kai_companion_active: bool = false
+
 # Out-of-combat auto-recovery tracking
 var _ooc_idle_sec: float = 0.0
 var _ooc_hp_frac: Dictionary = {}
@@ -194,10 +237,15 @@ func setup(db_path: String = R40_DB_PATH) -> bool:
 			for k_str: String in ["desc_zh", "name_zh"]:
 				if eq_d.has(k_str):
 					eq_d[k_str] = _sanitize_zh_display_text(String(eq_d[k_str]))
-	_equipment_sets_db = _db.get("equipment_sets", {}) as Dictionary
-	_chime_gems_db = _db.get("chime_gems", {}) as Dictionary
-	_arts_db = _db.get("arts", {}) as Dictionary
-	_items_db = _db.get("items", {}) as Dictionary
+	_equipment_sets_db = (_db.get("equipment_sets", {}) as Dictionary).duplicate(true)
+	_sanitize_dict_zh_fields(_equipment_sets_db, ["name_zh", "desc_zh", "bonus_2_zh", "bonus_4_zh"])
+	_chime_gems_db = (_db.get("chime_gems", {}) as Dictionary).duplicate(true)
+	_sanitize_dict_zh_fields(_chime_gems_db, ["name_zh", "desc_zh", "source_zh"])
+	_arts_db = (_db.get("arts", {}) as Dictionary).duplicate(true)
+	_sanitize_dict_zh_fields(_arts_db, ["name_zh", "desc_zh"])
+	_items_db = (_db.get("items", {}) as Dictionary).duplicate(true)
+	_sanitize_dict_zh_fields(_items_db, ["name_zh", "desc_zh", "source_zh"])
+	_inject_r43_runtime_items()
 	_alchemy_recipes_db = _to_dict_array(_db.get("alchemy_recipes", []))
 	_forge_enhance_costs_db = _to_dict_array(_db.get("forge_enhance_costs", []))
 	_enemies_db = _db.get("enemies", {}) as Dictionary
@@ -234,6 +282,12 @@ func setup(db_path: String = R40_DB_PATH) -> bool:
 func reset_new_game() -> void:
 	_ensure_helpers()
 	_wind_seal_stage = 0
+	_ch1_stage = 0
+	_ch1_flags.clear()
+	_ch1_choices.clear()
+	_ch1_completed = false
+	_ch1_atmosphere_override = ""
+	_kai_companion_active = false
 	_ooc_idle_sec = 0.0
 	_ooc_hp_frac.clear()
 	_ooc_recovering = false
@@ -349,6 +403,9 @@ func reset_new_game() -> void:
 	_leader_id = _active_squad[0] if not _active_squad.is_empty() else ""
 
 	_inv_eco.seed_starter_inventory()
+	_inject_r43_runtime_items()
+	for r43_key_id: String in R43_RUNTIME_KEY_ITEMS.keys():
+		_inventory.erase(r43_key_id)
 
 	for hid: String in _hero_order:
 		_rebuild_hero_modifiers(hid)
@@ -974,6 +1031,192 @@ func _restore_all_hero_hp_ratios(snap: Dictionary) -> void:
 
 func get_wind_seal_stage() -> int:
 	return _wind_seal_stage
+
+
+func awaken_wind_seal_stage_1() -> Dictionary:
+	return unlock_wind_seal_stage(1)
+
+
+# ============================================================================
+# R43 Chapter 1 Story State & Companion Tracking
+# ============================================================================
+
+func _inject_r43_runtime_items() -> void:
+	for k_v: Variant in R43_RUNTIME_KEY_ITEMS.keys():
+		var iid: String = String(k_v)
+		_items_db[iid] = (R43_RUNTIME_KEY_ITEMS[k_v] as Dictionary).duplicate(true)
+
+
+func _sanitize_dict_zh_fields(table: Dictionary, fields: Array[String]) -> void:
+	for entry_v: Variant in table.values():
+		if entry_v is Dictionary:
+			var ed: Dictionary = entry_v as Dictionary
+			for fn: String in fields:
+				if ed.has(fn) and ed[fn] is String:
+					ed[fn] = _sanitize_zh_display_text(String(ed[fn]))
+
+
+func get_ch1_stage() -> int:
+	return _ch1_stage
+
+
+func set_ch1_stage(s: int) -> void:
+	var clamped: int = clampi(s, 0, 8)
+	_ch1_stage = clamped
+	if _ch1_stage >= 8:
+		_ch1_completed = true
+	state_changed.emit("ch1_story")
+	state_changed.emit("quests")
+	tracked_quest_changed.emit(get_tracked_quest_snapshot())
+
+
+func get_ch1_flag(k: String, default_val: Variant = false) -> Variant:
+	return _ch1_flags.get(k, default_val)
+
+
+func set_ch1_flag(k: String, v: Variant = true) -> void:
+	if k.is_empty():
+		return
+	_ch1_flags[k] = v
+	state_changed.emit("ch1_story")
+
+
+func get_ch1_flags() -> Dictionary:
+	return _ch1_flags.duplicate(true)
+
+
+func set_ch1_choice(scene_id: String, idx: int, flag: String = "") -> void:
+	if not scene_id.is_empty():
+		_ch1_choices[scene_id] = {"idx": idx, "flag": flag}
+	if not flag.is_empty():
+		_ch1_flags[flag] = true
+	state_changed.emit("ch1_story")
+
+
+func get_ch1_choices() -> Dictionary:
+	return _ch1_choices.duplicate(true)
+
+
+func is_ch1_completed() -> bool:
+	return _ch1_completed
+
+
+func set_ch1_completed(v: bool) -> void:
+	_ch1_completed = v
+	if v and _ch1_stage < 8:
+		_ch1_stage = 8
+	state_changed.emit("ch1_story")
+	state_changed.emit("quests")
+	tracked_quest_changed.emit(get_tracked_quest_snapshot())
+
+
+func is_kai_companion_active() -> bool:
+	return _kai_companion_active
+
+
+func set_kai_companion_active(v: bool) -> void:
+	if _kai_companion_active == v:
+		return
+	_kai_companion_active = v
+	state_changed.emit("ch1_story")
+	state_changed.emit("party")
+
+
+func get_ch1_atmosphere_override() -> String:
+	return _ch1_atmosphere_override
+
+
+func set_ch1_atmosphere_override(mode: String) -> void:
+	var norm: String = mode.strip_edges().to_lower()
+	if not (norm in ["", "day", "warm_night", "dawn_mist"]):
+		norm = ""
+	_ch1_atmosphere_override = norm
+	state_changed.emit("atmosphere")
+
+
+func get_ch1_objective_hint() -> Dictionary:
+	if _ch1_completed or _ch1_stage >= 8:
+		return {
+			"stage": 8,
+			"scene_id": "",
+			"title": "第一章已完结 · 迈向铁砧关市",
+			"summary": "穿过西山竖井前往铁砧关市寻找老霍克（按 [F7] 可切换天光昼夜）",
+			"zone": "西境通世林门",
+			"target_pos": Vector3(-232.0, 9.03, 0.0),
+		}
+	match _ch1_stage:
+		0:
+			return {
+				"stage": 0,
+				"scene_id": "C1_S01",
+				"title": "第一章(1/8) · 三色风道拉杆",
+				"summary": "前往西境古磨坊入口检查三色风闸门与联邦焊口",
+				"zone": "西境古磨坊入口",
+				"target_pos": Vector3(-259.0, 9.03, 0.0),
+			}
+		1:
+			return {
+				"stage": 1,
+				"scene_id": "C1_S02",
+				"title": "第一章(2/8) · 井口汲风魔像",
+				"summary": "深入西境古磨坊圆环广场阻止北境青年并击破汲风魔像",
+				"zone": "西境古磨坊圆环广场",
+				"target_pos": Vector3(-304.0, 9.03, 0.0),
+			}
+		2:
+			return {
+				"stage": 2,
+				"scene_id": "C1_S03",
+				"title": "第一章(3/8) · 五管风琴石碑",
+				"summary": "调查西境古磨坊五管风琴石碑，听取凯伊的真实来意",
+				"zone": "西境古磨坊石碑",
+				"target_pos": Vector3(-284.0, 9.0, -13.5),
+			}
+		3:
+			return {
+				"stage": 3,
+				"scene_id": "C1_S04",
+				"title": "第一章(4/8) · 夜返东港对峙",
+				"summary": "入夜返回晨风镇海港东段码头关卡，应对联邦与教国封关",
+				"zone": "海港东段关卡广场",
+				"target_pos": Vector3(81.5, 0.05, 63.5),
+			}
+		4:
+			return {
+				"stage": 4,
+				"scene_id": "C1_S05",
+				"title": "第一章(5/8) · 暗巷交锋觉醒",
+				"summary": "夜探霍克铁匠铺旁暗巷迎击洛恩，唤醒源初风印第一阶",
+				"zone": "铁匠铺暗巷",
+				"target_pos": Vector3(-64.2, 9.03, -19.5),
+			}
+		5:
+			return {
+				"stage": 5,
+				"scene_id": "C1_S06",
+				"title": "第一章(6/8) · 官邸夜议同行",
+				"summary": "前往莫里斯官邸一楼议事厅接过旧水渠铜匙，与凯伊同行",
+				"zone": "莫里斯官邸 1F",
+				"target_pos": Vector3(-45.0, 18.0, 12.0),
+			}
+		6:
+			return {
+				"stage": 6,
+				"scene_id": "C1_S07",
+				"title": "第一章(7/8) · 西山渠口营火",
+				"summary": "前往西境古磨坊营地篝火夜营休整，整备行装",
+				"zone": "西境古磨坊营火",
+				"target_pos": Vector3(-252.0, 9.03, 11.0),
+			}
+		_:
+			return {
+				"stage": 7,
+				"scene_id": "C1_S08",
+				"title": "第一章(8/8) · 黎明启程竖井",
+				"summary": "黎明前登临西境古磨坊崖口与走私竖井入口，启程前往铁砧关市",
+				"zone": "西境古磨坊崖口",
+				"target_pos": Vector3(-270.0, 9.03, -21.5),
+			}
 
 
 func unlock_wind_seal_stage(stage: int) -> Dictionary:
@@ -1838,4 +2081,5 @@ func _sanitize_zh_display_text(text: String) -> String:
 	out = out.replace("Zone 7 · ", "北高地第七域 · ")
 	out = out.replace("Zone 8 · ", "北高地第八域 · ")
 	out = out.replace("Zone 9 · ", "北高地第九域 · ")
+	out = out.replace("魔攻", "魔力")
 	return out
